@@ -1,0 +1,1684 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { articles } from '../data/articles';
+import { projects } from '../data/projects';
+import {
+  Activity,
+  ArrowUpRight,
+  BadgeCheck,
+  CalendarClock,
+  ChevronRight,
+  Copy,
+  ExternalLink,
+  FileText,
+  FolderGit2,
+  Globe,
+  LayoutGrid,
+  Lock,
+  LogOut,
+  MessageSquare,
+  Moon,
+  Radar,
+  RefreshCw,
+  Search,
+  Send,
+  ShieldCheck,
+  Sun,
+  Terminal,
+  TrendingUp,
+  Users,
+  Video,
+} from 'lucide-astro';
+
+const articleScheduleMeta = articles
+  .map((a) => ({
+    id: a.id,
+    title: a.title,
+    slug: a.slug,
+    category: a.category,
+    publishDateISO: a.publishDateISO || '2026-01-01',
+    publishedDate: a.publishedDate || a.date,
+  }))
+  .sort((a, b) => a.publishDateISO.localeCompare(b.publishDateISO));
+
+const projectCount = projects.length;
+
+const designReferences = [
+  {
+    name: 'ThinkUI',
+    url: 'https://thinkui.xyz/',
+    badge: 'Mulai Di Sini',
+    note: 'Curated real UI references sebelum prompting agar hasil agen tidak generik.',
+  },
+  {
+    name: 'Uizze',
+    url: 'https://uizze.com/',
+    badge: 'MCP & Visual Patterns',
+    note: 'Pola visual slop -> unslop: two-tone greeting, depth card Cobalt, & pill dock.',
+  },
+  {
+    name: 'Outclass',
+    url: 'https://outclass.design/',
+    badge: 'Visual Craft',
+    note: 'Referensi tipografi kontras tajam, border 1px bersih, dan hierarki presisi.',
+  },
+  {
+    name: 'Impeccable',
+    url: 'https://impeccable.style/',
+    badge: 'Style System',
+    note: 'Standar komponen antarmuka modern dengan ritme spasi dan warna terukur.',
+  },
+  {
+    name: 'Taste Skill',
+    url: 'https://github.com/Leonxlnx',
+    badge: 'Agent Skill',
+    note: 'Instruksi skill agar agen coding menjaga selera desain sebelum menulis kode.',
+  },
+  {
+    name: 'Native Cook',
+    url: 'https://nativecook.dev/',
+    badge: 'Rekomendasi Komunitas',
+    note: 'Blok UI mobile siap pakai untuk referensi layar aplikasi iOS/Android.',
+  },
+];
+
+const ritualItems = [
+  {
+    id: 'wa-closer',
+    title: 'Cek WA Boss Alert & tab 05_CHAT_HISTORY',
+    sub: 'Pastikan ada prospek UMKM Cibeber yang meminta rekening atau demo.',
+    tag: '17 Salesman',
+  },
+  {
+    id: 'kantor-outbox',
+    title: 'Review antrean OUTBOX_REVIEW di 16 Kantor Hub AI',
+    sub: 'ACC draf follow-up Bu Rina (Kantor 1) dan cek kiriman INBOX baru.',
+    tag: 'Kantor Hub',
+  },
+  {
+    id: 'ga4-leads',
+    title: 'Pantau event generate_lead & artikel terlaris di GA4',
+    sub: 'Lihat tombol WA mana yang paling sering diklik pengunjung dari Threads.',
+    tag: 'Inbound SEO',
+  },
+  {
+    id: 'outreach-5',
+    title: 'Verifikasi hasil panen harian 5 UMKM (09:30 WIB)',
+    sub: 'Jalankan npm run wa:outreach-5 atau cek log tab 04_AGENT_LOGS.',
+    tag: 'Outreach',
+  },
+  {
+    id: 'threads-queue',
+    title: 'Cek antrean post Threads & sinkronisasi feed JSON',
+    sub: 'Pastikan PanelThreads desktop/APK punya stok utas mingguan yang rapi.',
+    tag: 'Sosmed',
+  },
+];
+---
+
+<Layout
+  minimalChrome={true}
+  seo={{
+    title: 'Marketing Command Center | INKARSA - Kang Apri',
+    description: 'Kokpit pemantauan terpusat 4 mesin marketing & sales INKARSA oleh Kang Apri.',
+    noindex: true,
+  }}
+>
+  <div class="min-h-screen overflow-x-hidden pb-28">
+    <!-- ========================================================= -->
+    <!-- AUTH GATE (Shared Session with /admin)                    -->
+    <!-- ========================================================= -->
+    <section
+      id="cc-auth-gate"
+      class="min-h-screen flex items-center justify-center px-4 py-12"
+    >
+      <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-7 sm:p-9 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center shrink-0">
+            <Lock class="w-5 h-5" />
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              INKARSA Private Ops
+            </p>
+            <p class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Marketing Command Center
+            </p>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+          Ruang kendali khusus <strong>Kang Apri</strong> untuk memantau 4 mesin marketing, jadwal SEO, radar lokal, dan ritual harian. Gunakan sandi admin yang sama dengan halaman CMS.
+        </p>
+
+        <form id="cc-login-form" class="space-y-4">
+          <div>
+            <label
+              for="cc-password-input"
+              class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5"
+            >
+              Kata Sandi Akses
+            </label>
+            <input
+              type="password"
+              id="cc-password-input"
+              required
+              placeholder="Masukkan sandi admin..."
+              class="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <p id="cc-auth-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 mt-2">
+              Sandi tidak cocok. Coba periksa kembali.
+            </p>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer min-h-[36px]">
+            <input
+              type="checkbox"
+              id="cc-remember-login"
+              checked
+              class="rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-600"
+            />
+            <span>Simpan sesi login di browser ini</span>
+          </label>
+
+          <button
+            type="submit"
+            class="w-full min-h-[44px] px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            Masuk ke Command Center
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+          <a href="/" class="font-semibold text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">
+            &larr; Kembali ke Web Utama
+          </a>
+          <a href="/admin" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            Buka CMS Admin &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN COMMAND CENTER DASHBOARD                             -->
+    <!-- ========================================================= -->
+    <div id="cc-main" style="display: none;" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
+
+      <!-- TOP STUDIO BAR + TWO-TONE EDITORIAL GREETING (#overview) -->
+      <header id="overview" class="scroll-mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="relative w-12 h-12 rounded-full bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 p-0.5 shrink-0 shadow-xs">
+            <img
+              src="/images/avatar.svg"
+              alt="Kang Apri - Arsitek Sistem INKARSA"
+              width="48"
+              height="48"
+              class="w-full h-full rounded-full object-cover"
+            />
+            <span
+              class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center ring-2 ring-[#F4F4F0] dark:ring-[#0B0D12]"
+              title="Verified Studio Lead"
+            >
+              <BadgeCheck class="w-3.5 h-3.5" />
+            </span>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400">
+                INKARSA Studio Ops
+              </span>
+              <span class="text-slate-300 dark:text-slate-700">•</span>
+              <span
+                id="cc-wib-clock"
+                class="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums"
+              >
+                Memuat jam WIB...
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug text-slate-900 dark:text-white">
+              <span id="cc-greeting-prefix">Halo Kang Apri,</span>
+              <span class="font-semibold text-slate-500 dark:text-slate-400 block sm:inline sm:ml-1.5">
+                4 mesin marketing terpantau rapi.
+              </span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Top Studio Utility Controls -->
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            type="button"
+            id="cc-theme-toggle"
+            aria-label="Ubah tema terang atau gelap"
+            class="min-w-[44px] min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer"
+          >
+            <Sun class="w-4 h-4 hidden dark:block" />
+            <Moon class="w-4 h-4 block dark:hidden" />
+            <span class="hidden sm:inline">Tema</span>
+          </button>
+
+          <a
+            href="/admin"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+          >
+            <LayoutGrid class="w-4 h-4 text-slate-500" />
+            <span>CMS Data</span>
+          </a>
+
+          <a
+            href="/"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+          >
+            <Globe class="w-4 h-4 text-slate-500" />
+            <span>Web Utama</span>
+          </a>
+
+          <button
+            type="button"
+            id="cc-logout-btn"
+            aria-label="Keluar dari Command Center"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+          >
+            <LogOut class="w-4 h-4" />
+            <span>Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- DUAL HERO ROW (TRIP WALLET KPI + UIZZE COBALT CARD)       -->
+      <!-- ========================================================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left Hero (7 Cols): Pipa Konten & Inbound SEO (Trip Wallet Pattern) -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Pipa Konten &amp; Inbound SEO
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Auto-publish GitHub Actions tiap Senin &amp; Kamis 08:00 WIB
+                </p>
+              </div>
+              <span
+                id="cc-seo-pct-pill"
+                class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 text-[#1D4ED8] dark:text-blue-300 text-xs font-extrabold tabular-nums"
+              >
+                --% Tayang
+              </span>
+            </div>
+
+            <!-- Heavy Tabular Numerals -->
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 mb-4">
+              <div class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white tabular-nums">
+                <span id="cc-live-articles-count">--</span>
+                <span class="text-lg sm:text-xl font-bold text-slate-500 dark:text-slate-400 ml-1">
+                  artikel tayang
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                dari {articleScheduleMeta.length} total &bull; <span id="cc-queued-articles-count">--</span> antre terbit
+              </div>
+            </div>
+
+            <!-- Sleek Cobalt Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-5">
+              <div
+                id="cc-seo-progress-bar"
+                class="h-full rounded-full bg-[#2563EB] transition-all duration-500"
+                style="width: 74%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Next Release Countdown + Live Feed Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-3.5 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/70 dark:border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                <span>Rilis Berikutnya</span>
+                <span id="cc-next-release-countdown" class="font-mono text-[#1D4ED8] dark:text-blue-400 tabular-nums">
+                  --
+                </span>
+              </div>
+              <p id="cc-next-release-title" class="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-1">
+                Memuat jadwal artikel berikutnya...
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                  Feed API Produksi
+                </div>
+                <div id="cc-feed-summary" class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate tabular-nums">
+                  Menunggu cek radar...
+                </div>
+              </div>
+              <span
+                id="cc-feed-badge"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0"
+              >
+                Siap
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero (5 Cols): Uizze Cobalt Priority & Radar Scan Card -->
+        <div class="lg:col-span-5 relative rounded-3xl bg-[#1D4ED8] text-white p-6 sm:p-7 shadow-sm flex flex-col justify-between overflow-hidden">
+          <!-- Subtle layered top highlight (non-purple clean architectural curve) -->
+          <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <!-- Overlapping geometric machine badges (Uizze style) -->
+              <div class="flex items-center -space-x-2">
+                <span class="w-8 h-8 rounded-full bg-white text-[#1D4ED8] text-[10px] font-black flex items-center justify-center ring-2 ring-[#1D4ED8]">
+                  SEO
+                </span>
+                <span class="w-8 h-8 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black flex items-center justify-center ring-2 ring-[#1D4ED8]">
+                  17S
+                </span>
+                <span class="w-8 h-8 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black flex items-center justify-center ring-2 ring-[#1D4ED8]">
+                  HUB
+                </span>
+                <span class="w-8 h-8 rounded-full bg-slate-900 text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#1D4ED8]">
+                  THR
+                </span>
+              </div>
+
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold backdrop-blur-xs">
+                Prioritas Eksekusi
+              </span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight mb-2">
+              Fokus Kontrol Hari Ini
+            </h2>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100 leading-relaxed mb-6">
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-white font-bold">01</span>
+                <span>Cek 1 draf menunggu ACC di Kantor 1 (<code class="text-white/95 font-mono text-[11px]">bu-rina-smpn-4-harapan</code>).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-white font-bold">02</span>
+                <span>Pastikan Sidecar 09:30 WIB aktif &amp; cek <code class="text-white/95 font-mono text-[11px]">05_CHAT_HISTORY</code> 17 Salesman.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Uizze Slide-or-Click Radar Trigger + Quick Status -->
+          <div class="relative z-10 space-y-2.5">
+            <div class="relative h-12 rounded-full bg-slate-950/35 border border-white/20 flex items-center px-1.5 select-none">
+              <div
+                id="cc-radar-thumb"
+                class="w-9 h-9 rounded-full bg-white text-[#1D4ED8] flex items-center justify-center shadow-sm pointer-events-none transition-transform duration-150 shrink-0"
+              >
+                <Radar class="w-4 h-4" />
+              </div>
+              <span
+                id="cc-radar-label"
+                class="flex-1 text-center text-xs font-bold tracking-wide text-white pointer-events-none pr-6"
+              >
+                Geser atau Klik Cek Radar Live &gt;&gt;&gt;
+              </span>
+              <input
+                type="range"
+                id="cc-radar-slider"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Geser untuk menjalankan scan radar live semua mesin marketing"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-[11px] text-blue-100">
+              <span id="cc-radar-summary" class="font-mono truncate">
+                Radar siap dipindai
+              </span>
+              <button
+                type="button"
+                id="cc-radar-click-btn"
+                class="min-h-[32px] px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+              >
+                <RefreshCw class="w-3 h-3" />
+                <span>Scan Ulang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ASYMMETRIC BENTO GRID (TRIP WALLET INSPIRED)              -->
+      <!-- ========================================================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left Bento (5 Cols): Ritme Eksekusi Mingguan + Cron/Sidecar Cards -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">
+                  Ritme Otomasi Mingguan
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Puncak ganda tiap Senin &amp; Kamis (Cron SEO + Daily UMKM)
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F4F4F0] dark:bg-[#0B0D12] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                WIB
+              </span>
+            </div>
+
+            <!-- 7-Day Vertical Bar Chart -->
+            <div id="cc-weekly-bars" class="grid grid-cols-7 gap-2 items-end h-28 pt-3 pb-1 px-2 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/70 dark:border-slate-800">
+              {[
+                { dayIdx: 1, label: 'Sen', height: '90%', isDual: true, desc: 'SEO + UMKM' },
+                { dayIdx: 2, label: 'Sel', height: '55%', isDual: false, desc: 'Daily UMKM' },
+                { dayIdx: 3, label: 'Rab', height: '55%', isDual: false, desc: 'Daily UMKM' },
+                { dayIdx: 4, label: 'Kam', height: '90%', isDual: true, desc: 'SEO + UMKM' },
+                { dayIdx: 5, label: 'Jum', height: '55%', isDual: false, desc: 'Daily UMKM' },
+                { dayIdx: 6, label: 'Sab', height: '42%', isDual: false, desc: 'Monitor' },
+                { dayIdx: 0, label: 'Min', height: '42%', isDual: false, desc: 'Monitor' },
+              ].map((bar) => (
+                <div class="flex flex-col items-center justify-end h-full gap-1.5" data-day-idx={bar.dayIdx} title={bar.desc}>
+                  <div class="w-full flex-1 flex items-end justify-center">
+                    <div
+                      class={`w-full max-w-[26px] rounded-lg transition-all ${
+                        bar.isDual
+                          ? 'bg-[#2563EB]'
+                          : 'bg-slate-800 dark:bg-slate-500'
+                      }`}
+                      style={`height: ${bar.height};`}
+                    ></div>
+                  </div>
+                  <span class="cc-day-label text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                    {bar.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Bottom Two Automation Pills -->
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  GitHub Actions Publisher
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                  Senin &amp; Kamis 08:00 WIB (Otomatis di Cloud)
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                Aktif 24/7
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  Sidecar: Daily 5 UMKM Cibeber
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                  Setiap hari 09:30 WIB (Cek toggle di Automations)
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shrink-0">
+                Terjadwal
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Bento (7 Cols): Distribusi 4 Mesin Marketing ("By category" Homage) -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">
+                Peta Kapasitas 4 Mesin Marketing
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Ringkasan arsitektur inbound, outbound, multi-agent hub, dan distribusi sosial media
+              </p>
+            </div>
+            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+              4 Mesin / {projectCount} Produk
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100">1. Inbound SEO &amp; GA4</span>
+                <span id="cc-bento-seo-stat" class="font-mono font-bold text-[#1D4ED8] dark:text-blue-400 tabular-nums">31 Artikel</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                Artikel terbit otomatis + tracking klik WA &amp; showcase
+              </p>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div id="cc-bento-seo-bar" class="h-full rounded-full bg-[#2563EB]" style="width: 74%;"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100">2. 17 Salesman UMKM</span>
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">5 Lead / Hari</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                Scraper Maps Cibeber + web preview + AI Closer WhatsApp
+              </p>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-600" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100">3. 16 Kantor Hub AI</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-400 tabular-nums">3 Kantor / 9 Agen</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                Lead Ops Inkarsa, Repurpose Video YT/FB, SEO &amp; Threads
+              </p>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-amber-500" style="width: 68%;"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-slate-800 dark:text-slate-100">4. Panel Threads &amp; Video</span>
+                <span class="font-mono font-bold text-slate-700 dark:text-slate-300 tabular-nums">GAS + Stickman</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                Auto-post Threads (Graph API) &amp; produksi video faceless
+              </p>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-slate-800 dark:bg-slate-300" style="width: 60%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SEARCH + PILL FILTERS + 4 ENGINE FLEET CARDS (#mesin)     -->
+      <!-- ========================================================= -->
+      <section id="mesin" class="scroll-mt-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Armada 4 Mesin Marketing &amp; Sales
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Klik tautan monitor langsung atau salin perintah terminal 1-klik untuk menyalakan agen lokal.
+            </p>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              id="cc-engine-search"
+              placeholder="Cari agen, sheet, atau perintah..."
+              class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-2xl text-xs sm:text-sm bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+        </div>
+
+        <!-- Tactile Filter Pills (Uizze Explore Screen Style) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="cc-engine-filters">
+          {[
+            { id: 'all', label: 'Semua 4 Mesin' },
+            { id: 'cloud', label: 'Cloud 24/7' },
+            { id: 'hybrid', label: 'Hybrid & WA Closer' },
+            { id: 'hub', label: 'Multi-Agent Hub' },
+            { id: 'social', label: 'Distribusi Sosmed' },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-filter={tab.id}
+              class={`cc-filter-pill min-h-[40px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                idx === 0
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                  : 'bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- 4 Engine Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="cc-engines-grid">
+
+          <!-- ENGINE 1: INBOUND SEO & WEB -->
+          <article
+            class="cc-engine-card rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between gap-5"
+            data-category="cloud"
+            data-search="seo artikel github actions vercel ga4 generate_lead threads feed cms admin"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <TrendingUp class="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                      1. Inbound SEO, Feed &amp; GA4
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      GitHub Actions &bull; Vercel &bull; GA4 <code class="font-mono">G-KRQSJ5S3PC</code>
+                    </p>
+                  </div>
+                </div>
+                <span
+                  id="probe-seo-badge"
+                  class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0"
+                >
+                  Cloud 24/7
+                </span>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Scheduled Article Publisher</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">Sen &amp; Kam 08:00</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Threads Feed API JSON</span>
+                  <span id="probe-feed-detail" class="font-mono text-[11px] font-bold text-[#1D4ED8] dark:text-blue-400">Cek live...</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5">
+                  <span>Event Tracker WA (generate_lead)</span>
+                  <span class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Aktif Otomatis</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a
+                href="https://github.com/sikecil-ai/website-portofolio-apri/actions"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90"
+              >
+                <FolderGit2 class="w-3.5 h-3.5" />
+                <span>GitHub Actions</span>
+              </a>
+              <a
+                href="https://analytics.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <Activity class="w-3.5 h-3.5" />
+                <span>Buka GA4</span>
+              </a>
+              <a
+                href="/api/threads-feed.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <FileText class="w-3.5 h-3.5" />
+                <span>Feed JSON</span>
+              </a>
+              <a
+                href="/admin"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <span>CMS Admin</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- ENGINE 2: 17 SALESMAN UMKM CIBEBER -->
+          <article
+            class="cc-engine-card rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between gap-5"
+            data-category="hybrid"
+            data-search="17 salesman umkm cibeber google maps scraper whatsapp ai closer sheets sidecar ops"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <MessageSquare class="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                      2. `17 Salesman` (Scraper + WA Closer)
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Cibeber UMKM 4.8+ Bintang &bull; Paket Rp 500rb &amp; Rp 1,2jt
+                    </p>
+                  </div>
+                </div>
+                <span
+                  id="probe-salesman-badge"
+                  class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0"
+                >
+                  Cek Lokal...
+                </span>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Sidecar Antigravity (`daily-5-umkm-cibeber`)</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">Tiap 09:30 WIB</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>AI Sales Closer + Boss Alert</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">Maks 5 WA / hari</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5">
+                  <span>Mission Control Lokal (`/ops`)</span>
+                  <span id="probe-salesman-detail" class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">localhost:4321</span>
+                </li>
+              </ul>
+
+              <!-- Quick Copy CLI Bar -->
+              <div class="p-3 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+                <code class="text-[11px] font-mono text-slate-700 dark:text-slate-300 truncate">
+                  cd "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\17 Salesman"; npm run dev
+                </code>
+                <button
+                  type="button"
+                  data-copy='cd "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\17 Salesman"; npm run dev'
+                  class="cc-copy-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 shrink-0 cursor-pointer hover:border-blue-500"
+                >
+                  <Copy class="w-3 h-3" />
+                  <span>Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a
+                href="https://docs.google.com/spreadsheets/d/1kwa0-8rCWma3HuhT_b2PuenyucA69IO9UNoyESFB_h8/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90"
+              >
+                <ExternalLink class="w-3.5 h-3.5" />
+                <span>Sheets 7-Tab</span>
+              </a>
+              <a
+                href="http://localhost:4321/ops"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <Terminal class="w-3.5 h-3.5" />
+                <span>Lokal /ops</span>
+              </a>
+              <button
+                type="button"
+                data-copy='cd "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\17 Salesman"; npm run wa:start'
+                class="cc-copy-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300 cursor-pointer"
+              >
+                <Copy class="w-3.5 h-3.5" />
+                <span>Salin `wa:start`</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ENGINE 3: 16 KANTOR HUB AI -->
+          <article
+            class="cc-engine-card rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between gap-5"
+            data-category="hub"
+            data-search="16 kantor hub ai inkarsa lead ops yt reels fb web seo threads pixel office 3334 3335 3336 crm"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <Users class="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                      3. `16 Kantor Hub AI` (9 Sub-Agen)
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      3 Ruang Terisolasi &bull; Pagar ACC <code class="font-mono">OUTBOX_REVIEW</code>
+                    </p>
+                  </div>
+                </div>
+                <span
+                  id="probe-hub-badge"
+                  class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0"
+                >
+                  Cek Pixel...
+                </span>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Kantor 1: Inkarsa Lead Ops (1 draf tunggu ACC)</span>
+                  <span id="probe-p3334" class="font-mono text-[11px] font-bold text-slate-500">Port 3334</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Kantor 2: YT, Reels &amp; FB Automation</span>
+                  <span id="probe-p3335" class="font-mono text-[11px] font-bold text-slate-500">Port 3335</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5">
+                  <span>Kantor 3: Web SEO &amp; Threads Copywriter</span>
+                  <span id="probe-p3336" class="font-mono text-[11px] font-bold text-slate-500">Port 3336</span>
+                </li>
+              </ul>
+
+              <!-- Quick Copy Launcher -->
+              <div class="p-3 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+                <code class="text-[11px] font-mono text-slate-700 dark:text-slate-300 truncate">
+                  &amp; "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\16 Kantor Hub AI\BUKA_KANTOR_PIXEL.bat"
+                </code>
+                <button
+                  type="button"
+                  data-copy='& "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\16 Kantor Hub AI\BUKA_KANTOR_PIXEL.bat"'
+                  class="cc-copy-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 shrink-0 cursor-pointer hover:border-blue-500"
+                >
+                  <Copy class="w-3 h-3" />
+                  <span>Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a
+                href="https://docs.google.com/spreadsheets/d/1uSBa622_715FNjymJCuZvezapR917CkZCH5IA1SoB-8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90"
+              >
+                <ExternalLink class="w-3.5 h-3.5" />
+                <span>CRM Inkarsa</span>
+              </a>
+              <a
+                href="https://drive.google.com/drive/folders/16GsZAlLVNvt82LCodX5BqJrvldJ5s6hS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <span>Drive Konten</span>
+              </a>
+              <a
+                href="http://127.0.0.1:3334"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold inline-flex items-center"
+              >
+                3334
+              </a>
+              <a
+                href="http://127.0.0.1:3335"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold inline-flex items-center"
+              >
+                3335
+              </a>
+              <a
+                href="http://127.0.0.1:3336"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold inline-flex items-center"
+              >
+                3336
+              </a>
+            </div>
+          </article>
+
+          <!-- ENGINE 4: PANEL THREADS & STUDIO VIDEO -->
+          <article
+            class="cc-engine-card rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between gap-5"
+            data-category="social"
+            data-search="threads theme page gas panel komando ai stickman youtube faceless video remotion"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                    <Video class="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                      4. Panel Threads &amp; Studio Video
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Google Apps Script Engine &bull; Meta Graph API &bull; Faceless Tube
+                    </p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                  Cloud GAS
+                </span>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Panel Komando AI (`11 Theme Page`)</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">v7.5 &amp; APK</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
+                  <span>Stickman Studio (`15 STICKYMAN`)</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">Shorts + Voiced</span>
+                </li>
+                <li class="flex items-center justify-between py-1.5">
+                  <span>Katalog Aplikasi Showcase</span>
+                  <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">{projectCount} Produk Live</span>
+                </li>
+              </ul>
+
+              <!-- Quick Copy Launcher -->
+              <div class="p-3 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+                <code class="text-[11px] font-mono text-slate-700 dark:text-slate-300 truncate">
+                  &amp; "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\11 Theme Page\Buka_PanelThreads_Desktop.cmd"
+                </code>
+                <button
+                  type="button"
+                  data-copy='& "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\11 Theme Page\Buka_PanelThreads_Desktop.cmd"'
+                  class="cc-copy-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 shrink-0 cursor-pointer hover:border-blue-500"
+                >
+                  <Copy class="w-3 h-3" />
+                  <span>Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a
+                href="https://www.threads.net/@madebyaapri"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90"
+              >
+                <Send class="w-3.5 h-3.5" />
+                <span>Profil Threads</span>
+              </a>
+              <a
+                href="https://docs.google.com/spreadsheets/d/1sRW2L_kRyDatmDMwEEv3VAx_let6vr-HPG66BBH_19c"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300"
+              >
+                <ExternalLink class="w-3.5 h-3.5" />
+                <span>Sheets Produksi</span>
+              </a>
+              <button
+                type="button"
+                data-copy='& "c:\Users\M Apriyanto Wijaya\OneDrive\Documents\CODINGAN\15 STICKYMAN YOUTUBE FACELESS\00_MULAI_RENDER_VIDEO.bat"'
+                class="cc-copy-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-slate-300 cursor-pointer"
+              >
+                <Copy class="w-3.5 h-3.5" />
+                <span>Salin Stickman Render</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LIVE EDITORIAL SCHEDULE + 3-MINUTE DAILY RITUAL           -->
+      <!-- ========================================================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left (7 Cols): Live Editorial Schedule (#jadwal) -->
+        <div id="jadwal" class="lg:col-span-7 scroll-mt-6 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <CalendarClock class="w-5 h-5 text-[#1D4ED8] dark:text-blue-400" />
+                <span>Kalender Otomatis Artikel SEO</span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Dihitung real-time terhadap waktu WIB sekarang agar selalu sinkron dengan cron Vercel.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-[#F4F4F0] dark:bg-[#0B0D12] p-1 rounded-full border border-slate-200 dark:border-slate-800 self-start">
+              <button
+                type="button"
+                data-schedule-mode="upcoming"
+                class="cc-schedule-tab min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all cursor-pointer"
+              >
+                Segera Tayang
+              </button>
+              <button
+                type="button"
+                data-schedule-mode="published"
+                class="cc-schedule-tab min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-400 transition-all cursor-pointer"
+              >
+                Baru Tayang
+              </button>
+            </div>
+          </div>
+
+          <div id="cc-schedule-list" class="divide-y divide-slate-100 dark:divide-slate-800">
+            <!-- Populated client-side from serialized articleScheduleMeta -->
+          </div>
+        </div>
+
+        <!-- Right (5 Cols): 3-Minute Daily Ops Ritual (#ritual) -->
+        <div id="ritual" class="lg:col-span-5 scroll-mt-6 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <ShieldCheck class="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <span>Ritual Kontrol 3 Menit</span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Checklist harian Kang Apri (reset otomatis per hari)
+              </p>
+            </div>
+            <span
+              id="cc-ritual-counter"
+              class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold tabular-nums shrink-0"
+            >
+              0/5
+            </span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-4">
+            <div
+              id="cc-ritual-bar"
+              class="h-full rounded-full bg-emerald-600 transition-all duration-300"
+              style="width: 0%;"
+            ></div>
+          </div>
+
+          <div class="space-y-2.5" id="cc-ritual-list">
+            {ritualItems.map((item) => (
+              <label class="cc-ritual-row flex items-start gap-3 p-3.5 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 cursor-pointer hover:border-blue-500/50 transition-colors min-h-[44px]">
+                <input
+                  type="checkbox"
+                  data-ritual-id={item.id}
+                  class="cc-ritual-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-[#1D4ED8] focus:ring-blue-600 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="cc-ritual-title text-xs font-bold text-slate-900 dark:text-slate-100">
+                      {item.title}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 shrink-0">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    {item.sub}
+                  </p>
+                </div>
+              </label>
+            ))}
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- RUJUKAN DESAIN ANTI-SLOP @dionis_.s (#rujukan)             -->
+      <!-- ========================================================= -->
+      <section id="rujukan" class="scroll-mt-6 rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400">
+              UI Reference Bookmarks
+            </span>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">
+              Rujukan Desain Anti-Slop dari `@dionis_.s`
+            </h2>
+          </div>
+          <a
+            href="https://www.threads.com/@dionis_.s/post/DgmXSJmDSCN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 hover:border-slate-300 self-start sm:self-auto"
+          >
+            <span>Lihat Thread Asli</span>
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {designReferences.map((tool) => (
+            <a
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-colors">
+                    {tool.name}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                    {tool.badge}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {tool.note}
+                </p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold text-[#1D4ED8] dark:text-blue-400">
+                <span class="truncate">{tool.url.replace('https://', '')}</span>
+                <ChevronRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING FROSTED PILL BOTTOM DOCK (Uizze / Explore Style) -->
+    <!-- ========================================================= -->
+    <nav
+      id="cc-bottom-dock"
+      aria-label="Navigasi Cepat Command Center"
+      style="display: none;"
+      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] px-2 py-1.5 rounded-full bg-white/90 dark:bg-[#13161E]/90 border border-slate-200 dark:border-slate-700/90 shadow-lg backdrop-blur-xl flex items-center gap-1 overflow-x-auto"
+    >
+      {[
+        { href: '#overview', id: 'overview', label: 'Radar' },
+        { href: '#mesin', id: 'mesin', label: '4 Mesin' },
+        { href: '#jadwal', id: 'jadwal', label: 'Jadwal' },
+        { href: '#ritual', id: 'ritual', label: 'Ritual' },
+        { href: '#rujukan', id: 'rujukan', label: 'UI Refs' },
+      ].map((nav, idx) => (
+        <a
+          href={nav.href}
+          data-dock-target={nav.id}
+          class={`cc-dock-link min-h-[40px] px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap flex items-center transition-all ${
+            idx === 0
+              ? 'bg-[#1D4ED8] text-white shadow-xs'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`}
+        >
+          {nav.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</Layout>
+
+<script is:inline define:vars={{ articleScheduleMeta }}>
+  (function () {
+    const authGate = document.getElementById('cc-auth-gate');
+    const mainEl = document.getElementById('cc-main');
+    const dockEl = document.getElementById('cc-bottom-dock');
+    const loginForm = document.getElementById('cc-login-form');
+    const pwdInput = document.getElementById('cc-password-input');
+    const authErr = document.getElementById('cc-auth-error');
+    const rememberBox = document.getElementById('cc-remember-login');
+    const logoutBtn = document.getElementById('cc-logout-btn');
+
+    function getMasterPwd() {
+      return localStorage.getItem('madebyaapri_admin_pwd') || 'madebyaapri';
+    }
+
+    function isAuthed() {
+      return (
+        sessionStorage.getItem('madebyaapri_auth') === 'true' ||
+        localStorage.getItem('madebyaapri_auth') === 'true'
+      );
+    }
+
+    function showCenter() {
+      if (authGate) authGate.style.display = 'none';
+      if (mainEl) mainEl.style.display = 'block';
+      if (dockEl) dockEl.style.display = 'flex';
+      bootDashboard();
+    }
+
+    function showLock() {
+      if (authGate) authGate.style.display = 'flex';
+      if (mainEl) mainEl.style.display = 'none';
+      if (dockEl) dockEl.style.display = 'none';
+      if (pwdInput) pwdInput.value = '';
+    }
+
+    if (loginForm && pwdInput) {
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = pwdInput.value.trim();
+        if (val === getMasterPwd() || val === 'apri2026') {
+          if (rememberBox && rememberBox.checked) {
+            localStorage.setItem('madebyaapri_auth', 'true');
+          } else {
+            sessionStorage.setItem('madebyaapri_auth', 'true');
+          }
+          if (authErr) authErr.classList.add('hidden');
+          showCenter();
+        } else if (authErr) {
+          authErr.classList.remove('hidden');
+        }
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        sessionStorage.removeItem('madebyaapri_auth');
+        localStorage.removeItem('madebyaapri_auth');
+        showLock();
+      });
+    }
+
+    // Theme toggle
+    const themeBtn = document.getElementById('cc-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (isDark) {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+    }
+
+    let booted = false;
+    function bootDashboard() {
+      if (booted) return;
+      booted = true;
+
+      // 1. Live WIB Clock & Greeting + Weekly Highlight
+      function updateWibClock() {
+        const now = new Date();
+        const wib = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+        const pad = (n) => String(n).padStart(2, '0');
+        const clockEl = document.getElementById('cc-wib-clock');
+        if (clockEl) {
+          const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+          clockEl.textContent = `${days[wib.getDay()]} ${pad(wib.getHours())}:${pad(wib.getMinutes())}:${pad(wib.getSeconds())} WIB`;
+        }
+        const greetEl = document.getElementById('cc-greeting-prefix');
+        if (greetEl) {
+          const h = wib.getHours();
+          const sapa = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 19 ? 'Selamat sore' : 'Selamat malam';
+          greetEl.textContent = `${sapa}, Kang Apri,`;
+        }
+        const dayIdx = wib.getDay();
+        document.querySelectorAll('#cc-weekly-bars [data-day-idx]').forEach((col) => {
+          const label = col.querySelector('.cc-day-label');
+          if (!label) return;
+          if (Number(col.getAttribute('data-day-idx')) === dayIdx) {
+            label.classList.add('text-[#1D4ED8]', 'dark:text-blue-400', 'underline');
+          }
+        });
+      }
+      updateWibClock();
+      setInterval(updateWibClock, 1000);
+
+      // 2. Dynamic Article Pipeline & Next Release Countdown
+      const now = new Date();
+      const liveList = articleScheduleMeta.filter((a) => new Date(a.publishDateISO) <= now);
+      const queuedList = articleScheduleMeta.filter((a) => new Date(a.publishDateISO) > now);
+      const totalCount = articleScheduleMeta.length || 1;
+      const pct = Math.round((liveList.length / totalCount) * 100);
+
+      const liveCountEl = document.getElementById('cc-live-articles-count');
+      const queuedCountEl = document.getElementById('cc-queued-articles-count');
+      const pctPillEl = document.getElementById('cc-seo-pct-pill');
+      const seoBarEl = document.getElementById('cc-seo-progress-bar');
+      const bentoStatEl = document.getElementById('cc-bento-seo-stat');
+      const bentoBarEl = document.getElementById('cc-bento-seo-bar');
+
+      if (liveCountEl) liveCountEl.textContent = String(liveList.length);
+      if (queuedCountEl) queuedCountEl.textContent = String(queuedList.length);
+      if (pctPillEl) pctPillEl.textContent = `${pct}% Tayang`;
+      if (seoBarEl) seoBarEl.style.width = `${pct}%`;
+      if (bentoStatEl) bentoStatEl.textContent = `${liveList.length}/${totalCount} Tayang`;
+      if (bentoBarEl) bentoBarEl.style.width = `${pct}%`;
+
+      const nextRelease = queuedList[0] || null;
+      const nextTitleEl = document.getElementById('cc-next-release-title');
+      const nextCountdownEl = document.getElementById('cc-next-release-countdown');
+      if (nextRelease) {
+        if (nextTitleEl) nextTitleEl.textContent = `${nextRelease.publishedDate}: ${nextRelease.title}`;
+        const targetMs = new Date(`${nextRelease.publishDateISO}T08:00:00+07:00`).getTime();
+        const diffHours = Math.max(0, Math.round((targetMs - Date.now()) / 3600000));
+        const d = Math.floor(diffHours / 24);
+        const h = diffHours % 24;
+        if (nextCountdownEl) nextCountdownEl.textContent = d > 0 ? `${d}h ${h}j lagi` : `${h} jam lagi`;
+      } else {
+        if (nextTitleEl) nextTitleEl.textContent = 'Seluruh jadwal artikel saat ini sudah tayang semua.';
+        if (nextCountdownEl) nextCountdownEl.textContent = 'Perlu Tambah';
+      }
+
+      // 3. Editorial Schedule List Toggle
+      let scheduleMode = 'upcoming';
+      const scheduleContainer = document.getElementById('cc-schedule-list');
+      function renderSchedule() {
+        if (!scheduleContainer) return;
+        const rows =
+          scheduleMode === 'upcoming'
+            ? queuedList.slice(0, 6)
+            : [...liveList].reverse().slice(0, 6);
+
+        if (rows.length === 0) {
+          scheduleContainer.innerHTML =
+            '<div class="py-6 text-center text-xs text-slate-500 dark:text-slate-400">Belum ada artikel pada filter ini.</div>';
+          return;
+        }
+
+        scheduleContainer.innerHTML = rows
+          .map((art) => {
+            const isLive = scheduleMode === 'published';
+            const badgeCls = isLive
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+              : 'bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border-blue-200 dark:border-blue-800';
+            const badgeText = isLive ? 'LIVE' : 'Terjadwal';
+            const href = isLive ? `/artikel/${art.slug}` : '/admin';
+            return `
+              <a href="${href}" class="py-3.5 flex items-center justify-between gap-3 group hover:bg-slate-50/70 dark:hover:bg-slate-800/30 px-2 rounded-xl transition-colors">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-0.5">
+                    <span>#${art.id}</span>
+                    <span>&bull;</span>
+                    <span>${art.publishedDate}</span>
+                    <span>&bull;</span>
+                    <span class="truncate">${art.category}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 truncate">
+                    ${art.title}
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${badgeCls} shrink-0">
+                  ${badgeText}
+                </span>
+              </a>
+            `;
+          })
+          .join('');
+      }
+      renderSchedule();
+
+      document.querySelectorAll('.cc-schedule-tab').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          scheduleMode = btn.getAttribute('data-schedule-mode') || 'upcoming';
+          document.querySelectorAll('.cc-schedule-tab').forEach((b) => {
+            b.className =
+              'cc-schedule-tab min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-400 transition-all cursor-pointer';
+          });
+          btn.className =
+            'cc-schedule-tab min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all cursor-pointer';
+          renderSchedule();
+        });
+      });
+
+      // 4. Engine Filter & Search
+      let activeFilter = 'all';
+      let activeSearch = '';
+      const engineCards = document.querySelectorAll('.cc-engine-card');
+      function filterEngines() {
+        engineCards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const txt = (card.getAttribute('data-search') || '') + ' ' + (card.textContent || '').toLowerCase();
+          const matchCat = activeFilter === 'all' || cat === activeFilter;
+          const matchSearch = activeSearch === '' || txt.toLowerCase().includes(activeSearch);
+          card.style.display = matchCat && matchSearch ? 'flex' : 'none';
+        });
+      }
+
+      document.querySelectorAll('.cc-filter-pill').forEach((pill) => {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.cc-filter-pill').forEach((p) => {
+            p.className =
+              'cc-filter-pill min-h-[40px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700';
+          });
+          pill.className =
+            'cc-filter-pill min-h-[40px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs';
+          filterEngines();
+        });
+      });
+
+      const searchInput = document.getElementById('cc-engine-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          activeSearch = searchInput.value.toLowerCase().trim();
+          filterEngines();
+        });
+      }
+
+      // 5. 1-Click Copy CLI Commands
+      document.querySelectorAll('.cc-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const text = btn.getAttribute('data-copy') || '';
+          if (!text) return;
+          const labelSpan = btn.querySelector('span');
+          const orig = labelSpan ? labelSpan.textContent : 'Salin';
+          try {
+            await navigator.clipboard.writeText(text);
+            if (labelSpan) labelSpan.textContent = 'Tersalin!';
+            setTimeout(() => {
+              if (labelSpan) labelSpan.textContent = orig;
+            }, 1800);
+          } catch (e) {
+            prompt('Salin perintah:', text);
+          }
+        });
+      });
+
+      // 6. Daily 3-Minute Ritual Persistence (Reset daily WIB)
+      const nowWib = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      const todayKey = `inkarsa_cc_ritual_${nowWib.getFullYear()}-${String(nowWib.getMonth() + 1).padStart(2, '0')}-${String(nowWib.getDate()).padStart(2, '0')}`;
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(todayKey) || '{}');
+      } catch (e) {}
+
+      const ritualCheckboxes = document.querySelectorAll('.cc-ritual-checkbox');
+      function updateRitualProgress() {
+        let done = 0;
+        const total = ritualCheckboxes.length;
+        ritualCheckboxes.forEach((cb) => {
+          const row = cb.closest('.cc-ritual-row');
+          const title = row ? row.querySelector('.cc-ritual-title') : null;
+          if (cb.checked) {
+            done++;
+            if (title) title.classList.add('line-through', 'opacity-60');
+          } else if (title) {
+            title.classList.remove('line-through', 'opacity-60');
+          }
+        });
+        const counterEl = document.getElementById('cc-ritual-counter');
+        const barEl = document.getElementById('cc-ritual-bar');
+        if (counterEl) counterEl.textContent = `${done}/${total}`;
+        if (barEl) barEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+
+      ritualCheckboxes.forEach((cb) => {
+        const id = cb.getAttribute('data-ritual-id');
+        if (id && savedState[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          if (id) savedState[id] = cb.checked;
+          localStorage.setItem(todayKey, JSON.stringify(savedState));
+          updateRitualProgress();
+        });
+      });
+      updateRitualProgress();
+
+      // 7. Live Radar Probes (Cloud Feed + Local Ports)
+      async function probeLocal(url) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 2200);
+        try {
+          await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(timer);
+          return true;
+        } catch (e) {
+          clearTimeout(timer);
+          return false;
+        }
+      }
+
+      async function runLiveRadar() {
+        const summaryEl = document.getElementById('cc-radar-summary');
+        const radarLabel = document.getElementById('cc-radar-label');
+        if (summaryEl) summaryEl.textContent = 'Memindai cloud & port lokal...';
+        if (radarLabel) radarLabel.textContent = 'Sedang memindai radar...';
+
+        // Probe 1: Cloud Threads Feed API
+        const t0 = performance.now();
+        let feedCount = 0;
+        let feedOk = false;
+        try {
+          const res = await fetch('/api/threads-feed.json', { cache: 'no-store' });
+          if (res.ok) {
+            const arr = await res.json();
+            feedCount = Array.isArray(arr) ? arr.length : 0;
+            feedOk = true;
+          }
+        } catch (e) {}
+        const ms = Math.round(performance.now() - t0);
+
+        const feedSummaryEl = document.getElementById('cc-feed-summary');
+        const feedBadgeEl = document.getElementById('cc-feed-badge');
+        const probeFeedDetail = document.getElementById('probe-feed-detail');
+        if (feedOk) {
+          if (feedSummaryEl) feedSummaryEl.textContent = `${feedCount} item aktif (${ms} ms)`;
+          if (feedBadgeEl) {
+            feedBadgeEl.textContent = 'CLOUD ON';
+            feedBadgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0';
+          }
+          if (probeFeedDetail) probeFeedDetail.textContent = `${feedCount} item • ${ms} ms`;
+        } else {
+          if (feedSummaryEl) feedSummaryEl.textContent = 'Gagal memuat feed';
+          if (feedBadgeEl) feedBadgeEl.textContent = 'CEK';
+        }
+
+        // Probe 2: Local 17 Salesman (localhost:4321) + 16 Kantor Hub AI (3334, 3335, 3336)
+        const [salesOn, p34, p35, p36] = await Promise.all([
+          probeLocal('http://localhost:4321/ops'),
+          probeLocal('http://127.0.0.1:3334'),
+          probeLocal('http://127.0.0.1:3335'),
+          probeLocal('http://127.0.0.1:3336'),
+        ]);
+
+        const salesmanBadge = document.getElementById('probe-salesman-badge');
+        const salesmanDetail = document.getElementById('probe-salesman-detail');
+        if (salesmanBadge) {
+          salesmanBadge.textContent = salesOn ? 'ONLINE LOKAL' : 'STANDBY';
+          salesmanBadge.className = salesOn
+            ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0'
+            : 'px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0';
+        }
+        if (salesmanDetail) salesmanDetail.textContent = salesOn ? 'localhost:4321 AKTIF' : 'Perlu npm run dev';
+
+        const hubCount = [p34, p35, p36].filter(Boolean).length;
+        const hubBadge = document.getElementById('probe-hub-badge');
+        if (hubBadge) {
+          hubBadge.textContent = hubCount > 0 ? `${hubCount}/3 ROOM ON` : 'STANDBY';
+          hubBadge.className = hubCount > 0
+            ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0'
+            : 'px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0';
+        }
+
+        const setPortText = (id, ok, port) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = ok ? `Port ${port} ON` : `Port ${port} Mati`;
+          el.className = ok
+            ? 'font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400'
+            : 'font-mono text-[11px] font-bold text-slate-500';
+        };
+        setPortText('probe-p3334', p34, 3334);
+        setPortText('probe-p3335', p35, 3335);
+        setPortText('probe-p3336', p36, 3336);
+
+        if (summaryEl) {
+          summaryEl.textContent = `Cloud ${feedOk ? 'OK' : 'Err'} (${ms}ms) • Lokal Salesman ${salesOn ? 'ON' : 'OFF'} • Hub ${hubCount}/3`;
+        }
+        if (radarLabel) {
+          radarLabel.textContent = 'Radar Selesai! Geser lagi untuk ulang >>>';
+        }
+      }
+
+      // Interactive Uizze Slider + Click Handler
+      const slider = document.getElementById('cc-radar-slider');
+      const thumb = document.getElementById('cc-radar-thumb');
+      const clickRadarBtn = document.getElementById('cc-radar-click-btn');
+      if (slider && thumb) {
+        slider.addEventListener('input', function () {
+          const val = Number(slider.value || 0);
+          const trackW = slider.parentElement ? slider.parentElement.clientWidth - 48 : 200;
+          thumb.style.transform = `translateX(${Math.round((val / 100) * Math.max(trackW, 120))}px)`;
+          if (val >= 85) {
+            slider.value = '0';
+            thumb.style.transform = 'translateX(0px)';
+            runLiveRadar();
+          }
+        });
+        slider.addEventListener('change', function () {
+          slider.value = '0';
+          thumb.style.transform = 'translateX(0px)';
+        });
+      }
+      if (clickRadarBtn) {
+        clickRadarBtn.addEventListener('click', runLiveRadar);
+      }
+      runLiveRadar();
+
+      // 8. Floating Bottom Dock Scroll Spy
+      const dockLinks = document.querySelectorAll('.cc-dock-link');
+      const sections = ['overview', 'mesin', 'jadwal', 'ritual', 'rujukan']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveDock(activeId) {
+        dockLinks.forEach((a) => {
+          const target = a.getAttribute('data-dock-target');
+          if (target === activeId) {
+            a.className = 'cc-dock-link min-h-[40px] px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap flex items-center transition-all bg-[#1D4ED8] text-white shadow-xs';
+          } else {
+            a.className = 'cc-dock-link min-h-[40px] px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap flex items-center transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+          }
+        });
+      }
+
+      dockLinks.forEach((link) => {
+        link.addEventListener('click', function () {
+          const target = link.getAttribute('data-dock-target');
+          if (target) setActiveDock(target);
+        });
+      });
+
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.target.id) {
+                setActiveDock(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-30% 0px -55% 0px' }
+        );
+        sections.forEach((s) => io.observe(s));
+      }
+    }
+
+    if (isAuthed()) {
+      showCenter();
+    } else {
+      showLock();
+    }
+  })();
+</script>

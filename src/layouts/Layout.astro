@@ -10,9 +10,10 @@ import type { SEOProps } from '../types';
 
 export interface Props {
   seo?: SEOProps;
+  minimalChrome?: boolean;
 }
 
-const { seo = {} } = Astro.props;
+const { seo = {}, minimalChrome = false } = Astro.props;
 
 // Sanitize Canonical URL without trailing slash
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '';
@@ -50,23 +51,26 @@ const finalSeo = {
       }
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-white transition-colors duration-300">
+  <body
+    class={minimalChrome
+      ? 'min-h-screen flex flex-col bg-[#F4F4F0] dark:bg-[#0B0D12] text-slate-900 dark:text-slate-100 selection:bg-blue-600 selection:text-white transition-colors duration-300'
+      : 'min-h-screen flex flex-col bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-white transition-colors duration-300'}
+  >
     
-    <!-- Background Grid Texture -->
-    <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern-light dark:bg-grid-pattern bg-[size:24px_24px] opacity-60 dark:opacity-40"></div>
+    {!minimalChrome && (
+      <!-- Background Grid Texture -->
+      <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern-light dark:bg-grid-pattern bg-[size:24px_24px] opacity-60 dark:opacity-40"></div>
+    )}
 
-    <!-- Navigation Header -->
-    <Header />
+    {!minimalChrome && <Header />}
 
     <!-- Main Content Body -->
     <main class="flex-1 relative">
       <slot />
     </main>
 
-    <!-- Footer -->
-    <Footer />
+    {!minimalChrome && <Footer />}
 
-    <!-- Floating Actions: Scroll to Top & WhatsApp FAB -->
-    <FloatingActions />
+    {!minimalChrome && <FloatingActions />}
   </body>
 </html>
