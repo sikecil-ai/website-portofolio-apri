@@ -7,29 +7,43 @@ import {
   ArrowUpRight,
   BadgeCheck,
   CalendarClock,
+  CheckCircle2,
   ChevronRight,
+  Columns,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   EyeOff,
+  FileCheck2,
   FileText,
   FolderGit2,
+  FolderOpen,
   Globe,
+  Kanban,
+  KeyRound,
   LayoutGrid,
+  List,
   Lock,
   LogOut,
   MessageSquare,
   Moon,
+  Plus,
+  Printer,
   Radar,
   RefreshCw,
   Search,
   Send,
   ShieldCheck,
+  Sparkles,
   Sun,
   Terminal,
+  Trash2,
   TrendingUp,
+  Upload,
   Users,
   Video,
+  X,
 } from 'lucide-astro';
 
 const articleScheduleMeta = articles
@@ -471,6 +485,337 @@ const ritualItems = [
           </div>
         </div>
 
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LIVE CLOSING KANBAN — INKARSA CRM (2-WAY GAS BRIDGE)      -->
+      <!-- ========================================================= -->
+      <section id="kanban" class="scroll-mt-6 space-y-5">
+        <div class="rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs space-y-5">
+
+          <!-- Header & Action Toolbar -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#1D4ED8] dark:text-blue-400">
+                  <Kanban class="w-4 h-4" />
+                </span>
+                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Live Closing Kanban &mdash; INKARSA CRM
+                </h2>
+                <span
+                  id="cc-crm-conn-pill"
+                  class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                >
+                  Belum Terhubung
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                Sinkronisasi 2-arah langsung dengan <code class="font-mono text-[11px]">CRM_LEADS</code> di <strong class="text-slate-700 dark:text-slate-200">00 SaaS Portal Hub</strong> (Sekolah &amp; UMKM Cibeber).
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                id="cc-btn-new-lead"
+                class="min-h-[44px] px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              >
+                <Plus class="w-4 h-4" />
+                <span>Prospek / Scan WA</span>
+              </button>
+
+              <button
+                type="button"
+                id="cc-btn-sync-crm"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500/60 transition-colors cursor-pointer"
+              >
+                <RefreshCw class="w-3.5 h-3.5" />
+                <span>Sinkronkan</span>
+              </button>
+
+              <button
+                type="button"
+                id="cc-btn-open-archive"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500/60 transition-colors cursor-pointer"
+              >
+                <FolderOpen class="w-3.5 h-3.5" />
+                <span>Arsip PDF</span>
+              </button>
+
+              <button
+                type="button"
+                id="cc-btn-toggle-conn"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500/60 transition-colors cursor-pointer"
+              >
+                <KeyRound class="w-3.5 h-3.5" />
+                <span>Koneksi Hub</span>
+              </button>
+
+              <a
+                href="https://docs.google.com/spreadsheets/d/1uSBa622_715FNjymJCuZvezapR917CkZCH5IA1SoB-8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity"
+              >
+                <ExternalLink class="w-3.5 h-3.5" />
+                <span>Sheets CRM</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 1-Time Secure Bridge Connection Drawer -->
+          <div
+            id="cc-crm-conn-drawer"
+            class="rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <ShieldCheck class="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+                  <span>Otorisasi Jembatan Google Apps Script (1x Setup per Browser)</span>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  Demi menjaga privasi nomor WA sekolah &amp; klien, sandi hanya disimpan lokal di browser <strong>Kang Apri</strong> (tidak pernah masuk ke GitHub).
+                </p>
+              </div>
+              <div class="flex items-center gap-1 bg-white dark:bg-[#13161E] p-1 rounded-full border border-slate-200 dark:border-slate-800 self-start">
+                <button
+                  type="button"
+                  data-auth-tab="master"
+                  class="cc-crm-auth-tab min-h-[34px] px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer"
+                >
+                  Akun Super Admin
+                </button>
+                <button
+                  type="button"
+                  data-auth-tab="token"
+                  class="cc-crm-auth-tab min-h-[34px] px-3 py-1 rounded-full text-[11px] font-bold text-slate-600 dark:text-slate-400 cursor-pointer"
+                >
+                  Token API CRM
+                </button>
+              </div>
+            </div>
+
+            <form id="cc-crm-conn-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div id="cc-auth-master-fields" class="sm:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="cc-crm-username" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                    Username SaaS Portal Hub
+                  </label>
+                  <input
+                    type="text"
+                    id="cc-crm-username"
+                    autocomplete="username"
+                    placeholder="Masukkan username Master Admin..."
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#13161E] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+                <div>
+                  <label for="cc-crm-password" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                    Sandi / PIN SaaS Hub
+                  </label>
+                  <div class="relative">
+                    <input
+                      type="password"
+                      id="cc-crm-password"
+                      autocomplete="off"
+                      placeholder="Masukkan PIN Super Admin..."
+                      class="w-full min-h-[44px] pl-3.5 pr-11 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#13161E] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                    <button
+                      type="button"
+                      id="cc-crm-toggle-secret"
+                      aria-label="Tampilkan atau sembunyikan PIN"
+                      class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+                    >
+                      <Eye class="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="cc-auth-token-field" class="hidden sm:col-span-8">
+                <label for="cc-crm-token" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Token API CRM (ScriptProperties CRM_API_TOKEN)
+                </label>
+                <input
+                  type="password"
+                  id="cc-crm-token"
+                  autocomplete="off"
+                  placeholder="Tempel Token API CRM minimal 6 karakter..."
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#13161E] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <button
+                  type="submit"
+                  id="cc-crm-connect-submit"
+                  class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  Hubungkan Kanban
+                </button>
+                <button
+                  type="button"
+                  id="cc-crm-disconnect-btn"
+                  class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 text-xs font-bold cursor-pointer hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                >
+                  Putuskan
+                </button>
+              </div>
+            </form>
+            <p id="cc-crm-conn-feedback" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+          </div>
+
+          <!-- 4 Financial KPI Cards -->
+          <div id="cc-crm-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Pipeline Aktif
+              </div>
+              <div id="cc-crm-kpi-pipeline" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tabular-nums mt-1">
+                Rp 0
+              </div>
+              <div id="cc-crm-kpi-active-sub" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                0 prospek berjalan
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Hot Leads Siap Closing
+              </div>
+              <div id="cc-crm-kpi-hot" class="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-blue-400 tabular-nums mt-1">
+                0
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                Penawaran &bull; Demo &bull; Trial
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Closing Terbayar
+              </div>
+              <div id="cc-crm-kpi-closing" class="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">
+                Rp 0
+              </div>
+              <div id="cc-crm-kpi-closing-sub" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                0 instansi lunas
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Arsip PDF Resmi
+              </div>
+              <div id="cc-crm-kpi-docs" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tabular-nums mt-1">
+                0
+              </div>
+              <div id="cc-crm-kpi-nextseq" class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                Surat berikutnya #014
+              </div>
+            </div>
+          </div>
+
+          <!-- Priority Follow-up Spotlight -->
+          <div id="cc-crm-spotlight" class="hidden grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated client-side -->
+          </div>
+
+          <!-- Unified Product Filter Pills + Search + View Switcher -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" id="cc-crm-product-filters">
+              {[
+                { val: 'ALL', label: 'Semua Produk' },
+                { val: 'G-7KAIH', label: 'G-7KAIH' },
+                { val: 'Master Komando', label: 'Master Komando' },
+                { val: 'Si Paling Rekap', label: 'Si Paling Rekap' },
+                { val: 'Si Paling Kasir', label: 'Si Paling Kasir (UMKM)' },
+              ].map((prod, idx) => (
+                <button
+                  type="button"
+                  data-crm-prod={prod.val}
+                  class={`cc-crm-prod-pill min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    idx === 0
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                      : 'bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  {prod.label}
+                </button>
+              ))}
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+              <div class="relative flex-1 sm:w-64">
+                <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  id="cc-crm-search"
+                  placeholder="Cari sekolah, UMKM, PIC..."
+                  class="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+
+              <div class="flex items-center gap-1 bg-[#F4F4F0] dark:bg-[#0B0D12] p-1 rounded-xl border border-slate-200 dark:border-slate-800 shrink-0">
+                <button
+                  type="button"
+                  data-crm-view="kanban"
+                  class="cc-crm-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer"
+                >
+                  <Columns class="w-3.5 h-3.5" />
+                  <span>Kanban</span>
+                </button>
+                <button
+                  type="button"
+                  data-crm-view="table"
+                  class="cc-crm-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 cursor-pointer"
+                >
+                  <List class="w-3.5 h-3.5" />
+                  <span>Tabel</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Board Viewport -->
+          <div id="cc-crm-board-container">
+            <div id="cc-crm-empty-state" class="rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <p class="text-sm font-bold text-slate-800 dark:text-slate-200">
+                Papan Kanban Siap Disinkronkan
+              </p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                Masukkan Username &amp; Sandi Super Admin SaaS Portal Hub pada panel Otorisasi di atas untuk memuat kartu prospek sekolah &amp; UMKM secara langsung.
+              </p>
+            </div>
+
+            <!-- 6-Stage Kanban Track -->
+            <div id="cc-kanban-track" class="hidden flex gap-4 overflow-x-auto pb-3 snap-x">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Compact Table View -->
+            <div id="cc-crm-table-wrap" class="hidden overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#F4F4F0] dark:bg-[#0B0D12] text-slate-600 dark:text-slate-300 uppercase tracking-wider text-[11px] font-bold">
+                  <tr>
+                    <th class="px-4 py-3">Instansi &amp; PIC</th>
+                    <th class="px-4 py-3">Produk &amp; Kapasitas</th>
+                    <th class="px-4 py-3">Investasi Promo</th>
+                    <th class="px-4 py-3">Tahap Pipeline</th>
+                    <th class="px-4 py-3">Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="cc-crm-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-[#13161E]">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
       </section>
 
       <!-- ========================================================= -->
@@ -1212,6 +1557,7 @@ const ritualItems = [
     >
       {[
         { href: '#overview', id: 'overview', label: 'Radar' },
+        { href: '#kanban', id: 'kanban', label: 'Kanban CRM' },
         { href: '#mesin', id: 'mesin', label: '4 Mesin' },
         { href: '#jadwal', id: 'jadwal', label: 'Jadwal' },
         { href: '#ritual', id: 'ritual', label: 'Ritual' },
@@ -1230,6 +1576,566 @@ const ritualItems = [
         </a>
       ))}
     </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: QUICK LEAD + PRICE CALCULATOR + AI WA SCANNER    -->
+    <!-- ========================================================= -->
+    <div
+      id="cc-crm-lead-modal"
+      class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cc-crm-lead-modal-title"
+    >
+      <div class="w-full max-w-3xl rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+        <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-[#F4F4F0] dark:bg-[#0B0D12]">
+          <div>
+            <h3 id="cc-crm-lead-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <Sparkles class="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <span>Input Prospek &amp; AI Scanner WA</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Tempel teks chat atau tekan <strong>Ctrl + V</strong> screenshot WA untuk ekstraksi otomatis oleh Gemini AI.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="cc-close-lead-modal"
+            aria-label="Tutup modal prospek"
+            class="min-w-[44px] min-h-[44px] rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+          <!-- AI Scanner Zone -->
+          <div class="rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <Upload class="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+                <span>AI Vision Scanner (Screenshot WhatsApp / Teks Chat)</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                Support Ctrl + V
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div
+                id="cc-crm-dropzone"
+                tabindex="0"
+                class="min-h-[120px] rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#13161E] p-3 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-500 transition-colors relative"
+              >
+                <input type="file" id="cc-crm-file-input" accept="image/*" class="hidden" />
+                <div id="cc-crm-drop-placeholder" class="space-y-1">
+                  <Upload class="w-5 h-5 text-[#1D4ED8] dark:text-blue-400 mx-auto" />
+                  <p class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                    Klik Upload atau Drag Screenshot WA
+                  </p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    Atau copy gambar lalu tekan Ctrl+V di modal ini
+                  </p>
+                </div>
+                <div id="cc-crm-drop-preview-wrap" class="hidden w-full relative">
+                  <img id="cc-crm-drop-preview-img" src="" alt="Preview Screenshot Chat" class="max-h-32 mx-auto rounded-lg object-contain" />
+                  <button
+                    type="button"
+                    id="cc-crm-clear-img"
+                    aria-label="Hapus gambar preview"
+                    class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs cursor-pointer"
+                  >
+                    <X class="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col justify-between gap-2">
+                <textarea
+                  id="cc-crm-raw-chat"
+                  rows="3"
+                  placeholder="Opsional: Tempel chat WA (cth: Halo Pak, dari SMPN 11 Cimahi siswa 457 minta surat penawaran G-7KAIH)..."
+                  class="w-full rounded-xl p-2.5 text-xs bg-white dark:bg-[#13161E] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                ></textarea>
+                <button
+                  type="button"
+                  id="cc-crm-run-ai"
+                  class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer"
+                >
+                  <Sparkles class="w-3.5 h-3.5" />
+                  <span>Ekstrak Otomatis dengan Gemini AI</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lead Form -->
+          <form id="cc-crm-lead-form" class="space-y-4">
+            <input type="hidden" id="cc-lead-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="cc-lead-instansi" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Nama Instansi / Sekolah / UMKM *
+                </label>
+                <input
+                  type="text"
+                  id="cc-lead-instansi"
+                  required
+                  placeholder="cth: SMPN 11 Cimahi / Warung Mbak Sari"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label for="cc-lead-jenjang" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Jenjang / Lokasi / Detail Unit
+                </label>
+                <input
+                  type="text"
+                  id="cc-lead-jenjang"
+                  placeholder="cth: Kelas 7, 8, 9 atau Cibeber Cimahi"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label for="cc-lead-pic" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Nama PIC / Kepala / Owner
+                </label>
+                <input
+                  type="text"
+                  id="cc-lead-pic"
+                  placeholder="cth: Ibu Rina (Wakasek Kesiswaan)"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label for="cc-lead-wa" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  type="text"
+                  id="cc-lead-wa"
+                  placeholder="cth: 0838-9517-8210"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label for="cc-lead-produk" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Produk Diminati
+                </label>
+                <select
+                  id="cc-lead-produk"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                >
+                  <option value="G-7KAIH">G-7KAIH</option>
+                  <option value="Master Komando">Master Komando</option>
+                  <option value="G-7KAIH &amp; Master Komando">G-7KAIH &amp; Master Komando</option>
+                  <option value="Si Paling Rekap">Si Paling Rekap</option>
+                  <option value="Si Paling Kasir">Si Paling Kasir (UMKM)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cc-lead-stage" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Stage Pipeline Kanban
+                </label>
+                <select
+                  id="cc-lead-stage"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                >
+                  <option value="Lead Masuk">1. Lead Masuk</option>
+                  <option value="Hitung Harga">2. Hitung Harga</option>
+                  <option value="Minta Surat Penawaran">3. Minta Surat Penawaran</option>
+                  <option value="Jadwal Demo/Ketemu">4. Jadwal Demo/Ketemu</option>
+                  <option value="Trial Aktif">5. Trial Aktif</option>
+                  <option value="Closing/Terbayar">6. Closing/Terbayar</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cc-lead-qty" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Jumlah Siswa / Unit
+                </label>
+                <input
+                  type="number"
+                  id="cc-lead-qty"
+                  min="0"
+                  value="450"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="cc-lead-promo" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Harga Promo Final (Rp)
+                  </label>
+                  <button
+                    type="button"
+                    id="cc-lead-reset-price"
+                    class="text-[11px] font-bold text-[#1D4ED8] dark:text-blue-400 hover:underline cursor-pointer"
+                  >
+                    Hitung Ulang
+                  </button>
+                </div>
+                <input
+                  type="number"
+                  id="cc-lead-promo"
+                  min="0"
+                  step="10000"
+                  value="1500000"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums"
+                />
+              </div>
+            </div>
+
+            <!-- Live Pricing Preview Bar -->
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="text-slate-600 dark:text-slate-400">Estimasi Tarif Normal 1 Tahun:</span>
+                <strong id="cc-calc-normal" class="ml-1 font-mono text-slate-900 dark:text-white tabular-nums">Rp 0</strong>
+              </div>
+              <div class="font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                Hemat Kemitraan: <span id="cc-calc-hemat">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="cc-lead-periode" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Periode Paket
+                </label>
+                <input
+                  type="text"
+                  id="cc-lead-periode"
+                  value="1 Tahun Penuh + Bonus Gratis Setup &amp; Trial"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+              <div>
+                <label for="cc-lead-sumber" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Sumber Lead
+                </label>
+                <select
+                  id="cc-lead-sumber"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                >
+                  <option value="Threads / Website">Threads / Website INKARSA</option>
+                  <option value="17 Salesman Cibeber">17 Salesman UMKM Cibeber</option>
+                  <option value="Referensi Sekolah">Referensi Sekolah (MAN / SMPN 3)</option>
+                  <option value="WhatsApp Langsung">WhatsApp Langsung</option>
+                  <option value="Inbound SEO Artikel">Inbound SEO Artikel</option>
+                </select>
+              </div>
+              <div>
+                <label for="cc-lead-tgl" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Tanggal Follow-Up
+                </label>
+                <input
+                  type="date"
+                  id="cc-lead-tgl"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="cc-lead-todo" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Next To-Do (Kosongkan untuk otomatis sesuai stage)
+              </label>
+              <input
+                type="text"
+                id="cc-lead-todo"
+                placeholder="cth: Kirim Surat Penawaran PDF untuk Kepsek..."
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label for="cc-lead-catatan" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Catatan Kebutuhan / Konteks Chat
+              </label>
+              <textarea
+                id="cc-lead-catatan"
+                rows="2"
+                placeholder="Ringkasan permintaan prospek..."
+                class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <button
+                type="button"
+                id="cc-lead-delete-btn"
+                class="hidden min-h-[44px] px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:bg-rose-100"
+              >
+                <Trash2 class="w-3.5 h-3.5" />
+                <span>Hapus Prospek</span>
+              </button>
+
+              <div class="flex items-center gap-2 ml-auto">
+                <button
+                  type="button"
+                  id="cc-cancel-lead-modal"
+                  class="min-h-[44px] px-4 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  id="cc-save-lead-btn"
+                  class="min-h-[44px] px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold cursor-pointer shadow-xs"
+                >
+                  Simpan ke Pipeline
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: 1-CLICK CETAK PDF RESMI INKARSA                  -->
+    <!-- ========================================================= -->
+    <div
+      id="cc-crm-pdf-modal"
+      class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cc-crm-pdf-modal-title"
+    >
+      <div class="w-full max-w-4xl rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+        <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-[#F4F4F0] dark:bg-[#0B0D12]">
+          <div>
+            <h3 id="cc-crm-pdf-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <Printer class="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <span>Generator PDF Resmi INKARSA</span>
+            </h3>
+            <p id="cc-pdf-lead-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">
+              Surat Penawaran, Invoice, dan Kwitansi Lunas tersimpan otomatis ke Google Drive.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="cc-close-pdf-modal"
+            aria-label="Tutup modal PDF"
+            class="min-w-[44px] min-h-[44px] rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+          <input type="hidden" id="cc-pdf-lead-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="cc-pdf-type" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Jenis Dokumen
+              </label>
+              <select
+                id="cc-pdf-type"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              >
+                <option value="PENAWARAN">Surat Penawaran Resmi</option>
+                <option value="INVOICE">Invoice Tagihan</option>
+                <option value="KWITANSI">Kwitansi Lunas</option>
+              </select>
+            </div>
+            <div>
+              <label for="cc-pdf-tujuan" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Tujuan Surat
+              </label>
+              <input
+                type="text"
+                id="cc-pdf-tujuan"
+                placeholder="Otomatis: Kepala [Sekolah]"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              />
+            </div>
+            <div>
+              <label for="cc-pdf-pic" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                u.p. Penerima
+              </label>
+              <input
+                type="text"
+                id="cc-pdf-pic"
+                placeholder="u.p. Wakasek Kesiswaan"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="cc-pdf-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Catatan Tambahan di Surat (Opsional)
+              </label>
+              <input
+                type="text"
+                id="cc-pdf-notes"
+                placeholder="cth: Sudah termasuk pendampingan onboarding 1x di sekolah..."
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              />
+            </div>
+            <div>
+              <label for="cc-pdf-valid-days" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                Masa Berlaku (Hari)
+              </label>
+              <input
+                type="number"
+                id="cc-pdf-valid-days"
+                value="14"
+                min="1"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="cc-pdf-preview-btn"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
+            >
+              Pratinjau Dokumen
+            </button>
+            <button
+              type="button"
+              id="cc-pdf-generate-btn"
+              class="min-h-[44px] px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <FileCheck2 class="w-4 h-4" />
+              <span>Terbitkan PDF ke Google Drive</span>
+            </button>
+          </div>
+
+          <!-- Success Generated Result Banner -->
+          <div id="cc-pdf-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 text-xs font-extrabold">
+                <CheckCircle2 class="w-4 h-4" />
+                <span id="cc-pdf-result-title">Dokumen Resmi Berhasil Diterbitkan!</span>
+              </div>
+              <span id="cc-pdf-result-number" class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300"></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a
+                id="cc-pdf-open-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-emerald-300 dark:border-emerald-700 text-xs font-bold text-emerald-800 dark:text-emerald-200 inline-flex items-center gap-1.5"
+              >
+                <ExternalLink class="w-3.5 h-3.5" />
+                <span>Buka PDF di Drive</span>
+              </a>
+              <a
+                id="cc-pdf-download-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#13161E] border border-emerald-300 dark:border-emerald-700 text-xs font-bold text-emerald-800 dark:text-emerald-200 inline-flex items-center gap-1.5"
+              >
+                <Download class="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </a>
+              <a
+                id="cc-pdf-send-wa"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <MessageSquare class="w-3.5 h-3.5" />
+                <span>Kirim Link PDF via WA</span>
+              </a>
+            </div>
+          </div>
+
+          <iframe
+            id="cc-pdf-preview-frame"
+            title="Pratinjau Dokumen Resmi INKARSA"
+            sandbox="allow-same-origin"
+            class="hidden w-full h-[380px] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: ARSIP DOKUMEN PDF (CRM_DOCS_LOG)                 -->
+    <!-- ========================================================= -->
+    <div
+      id="cc-crm-archive-modal"
+      class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cc-crm-archive-title"
+    >
+      <div class="w-full max-w-4xl rounded-3xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+        <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-[#F4F4F0] dark:bg-[#0B0D12]">
+          <div>
+            <h3 id="cc-crm-archive-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <FolderOpen class="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <span>Arsip Dokumen Resmi INKARSA</span>
+            </h3>
+            <p id="cc-archive-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">
+              Riwayat nomor surat resmi dari CRM_DOCS_LOG &amp; Google Drive.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="cc-close-archive-modal"
+            aria-label="Tutup modal arsip PDF"
+            class="min-w-[44px] min-h-[44px] rounded-xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+          <div class="flex items-center gap-2 flex-wrap">
+            {[
+              { key: 'penawaran', label: 'Surat Penawaran' },
+              { key: 'invoice', label: 'Invoice' },
+              { key: 'kwitansi', label: 'Kwitansi' },
+            ].map((t, idx) => (
+              <button
+                type="button"
+                data-arch-tab={t.key}
+                class={`cc-arch-tab min-h-[40px] px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${
+                  idx === 0
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                    : 'bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div id="cc-archive-list" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
+              Memuat arsip PDF...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING TOAST NOTIFICATION                               -->
+    <!-- ========================================================= -->
+    <div
+      id="cc-toast"
+      class="hidden fixed bottom-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl border border-slate-700 dark:border-slate-200"
+    ></div>
   </div>
 </Layout>
 
@@ -1686,7 +2592,7 @@ const ritualItems = [
 
       // 8. Floating Bottom Dock Scroll Spy
       const dockLinks = document.querySelectorAll('.cc-dock-link');
-      const sections = ['overview', 'mesin', 'jadwal', 'ritual', 'rujukan']
+      const sections = ['overview', 'kanban', 'mesin', 'jadwal', 'ritual', 'rujukan']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
@@ -1720,6 +2626,1230 @@ const ritualItems = [
           { rootMargin: '-30% 0px -55% 0px' }
         );
         sections.forEach((s) => io.observe(s));
+      }
+
+      // =========================================================================
+      // 9. REAL-TIME 2-WAY KANBAN CRM BRIDGE (00 SaaS Portal Hub <-> Vercel)
+      // =========================================================================
+      const SAAS_CRM_API_URL =
+        'https://script.google.com/macros/s/AKfycbwT2r3HOQsBXjB7MWk4GCvdaL4Uc01Pmq-ocugpfekGiMHNvRjHV_QQ5SQ8G5klFMwfdA/exec';
+      const CRM_BRIDGE_KEY = 'inkarsa_crm_bridge_v1';
+      const CRM_CACHE_KEY = 'inkarsa_crm_board_cache_v1';
+
+      const CRM_STAGES = [
+        { key: 'Lead Masuk', label: '1. Lead Masuk', accent: 'bg-slate-600' },
+        { key: 'Hitung Harga', label: '2. Hitung Harga', accent: 'bg-blue-600' },
+        { key: 'Minta Surat Penawaran', label: '3. Surat Penawaran', accent: 'bg-amber-500' },
+        { key: 'Jadwal Demo/Ketemu', label: '4. Demo / Ketemu', accent: 'bg-cyan-600' },
+        { key: 'Trial Aktif', label: '5. Trial Aktif', accent: 'bg-sky-600' },
+        { key: 'Closing/Terbayar', label: '6. Closing / Aktif', accent: 'bg-emerald-600' },
+      ];
+
+      let crmLeads = [];
+      let crmProdFilter = 'ALL';
+      let crmSearchQuery = '';
+      let crmViewMode = 'kanban';
+      let crmAuthTab = 'master';
+      let crmCreds = null;
+      let crmImgBase64 = '';
+      let crmImgMime = 'image/png';
+      let crmArchiveData = null;
+      let crmArchiveActiveTab = 'penawaran';
+      let crmLastPdfObj = null;
+
+      function formatRp(num) {
+        const val = Math.round(Number(num) || 0);
+        const s = String(Math.abs(val)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return (val < 0 ? '-Rp ' : 'Rp ') + s;
+      }
+
+      function escHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normWa(raw) {
+        const clean = String(raw || '').replace(/\D/g, '');
+        if (!clean) return '';
+        if (clean.startsWith('0')) return '62' + clean.substring(1);
+        if (clean.startsWith('8')) return '62' + clean;
+        return clean;
+      }
+
+      function prodBadgeCls(prod) {
+        const p = String(prod || '').toLowerCase();
+        if (p.includes('g-7') && p.includes('komando')) return 'bg-teal-700 text-white';
+        if (p.includes('g-7')) return 'bg-emerald-700 text-white';
+        if (p.includes('komando')) return 'bg-[#006D5B] text-white';
+        if (p.includes('rekap')) return 'bg-cyan-700 text-white';
+        if (p.includes('kasir')) return 'bg-amber-600 text-white';
+        return 'bg-slate-700 text-white';
+      }
+
+      function calcLocalPricing(prod, qtyRaw, customPromo) {
+        const p = String(prod || '').toLowerCase();
+        const qty = Math.max(0, parseInt(qtyRaw, 10) || 0);
+        let bln = 0;
+        let thn = 0;
+        let defPromo = 0;
+        if (p.includes('g-7') || p.includes('g7')) {
+          bln = qty * 500;
+          thn = bln * 12;
+          defPromo = qty > 0 ? Math.min(1500000, thn) : 1500000;
+        } else if (p.includes('komando')) {
+          bln = Math.max(150000, qty * 1000);
+          thn = bln * 12;
+          defPromo = 1200000;
+        } else if (p.includes('rekap')) {
+          thn = 2500000;
+          defPromo = 750000;
+        } else if (p.includes('kasir')) {
+          thn = 1800000;
+          defPromo = 500000;
+        } else {
+          thn = qty * 6000;
+          defPromo = 1500000;
+        }
+        const promo =
+          customPromo !== undefined && customPromo !== null && String(customPromo).trim() !== ''
+            ? Math.max(0, Number(customPromo) || 0)
+            : defPromo;
+        return { normalThn: thn, defPromo, promo, hemat: Math.max(0, thn - promo) };
+      }
+
+      function buildWaTemplate(lead, optPdfUrl) {
+        const inst = lead.nama_instansi || 'Bapak/Ibu';
+        const greet = lead.nama_pic
+          ? `Halo ${lead.nama_pic} dari ${inst}`
+          : `Assalamu'alaikum / Halo Bapak/Ibu dari ${inst}`;
+        const prod = lead.produk_diminati || 'G-7KAIH';
+        const qty = Number(lead.jumlah_siswa) || 0;
+        const thn = formatRp(lead.harga_tahunan_normal);
+        const promo = formatRp(lead.harga_promo_final);
+        const hemat = formatRp(lead.penghematan);
+        const stage = lead.status_stage || 'Lead Masuk';
+
+        if (optPdfUrl) {
+          return (
+            `${greet}, salam kenal saya Kang Apri dari INKARSA 🙏\n\n` +
+            `Berikut saya kirimkan dokumen resmi untuk *${inst}* (Program *${prod}*):\n` +
+            `📄 Link PDF: ${optPdfUrl}\n\n` +
+            (qty > 0
+              ? `Untuk kapasitas *${qty} siswa/unit*, skema normalnya ${thn}/thn, khusus kemitraan cukup *${promo}* (Hemat ${hemat}) sudah All-In termasuk kustomisasi, setup awal, dan gratis masa uji coba.\n\n`
+              : '') +
+            `Jika berkenan, hari apa kira-kira saya bisa silaturahmi / demo singkat? Terima kasih banyak 🙏`
+          );
+        }
+
+        switch (stage) {
+          case 'Lead Masuk':
+            return (
+              `${greet}, salam kenal saya Kang Apri dari INKARSA 🙏\n\n` +
+              `Terima kasih sudah menghubungi terkait sistem *${prod}*. Supaya saya bisa bantu hitungkan paket kemitraan paling hemat, boleh info:\n` +
+              `1. Nama lengkap sekolah/instansi/usaha?\n` +
+              `2. Perkiraan total siswa atau unit aktifnya?\n\n` +
+              `Nanti langsung saya hitungkan estimasi beserta opsi gratis uji coba. Makasih 🙏`
+            );
+          case 'Hitung Harga':
+            return (
+              `${greet}, izin kirim estimasi paket *${prod}* untuk *${inst}* 🙏\n\n` +
+              (qty > 0 ? `• Kapasitas: *${qty}* (${lead.jenjang_detail || 'Semua unit'})\n• Tarif Normal 1 Tahun: ~${thn}~\n` : '') +
+              `• *Harga Promo Kemitraan:* *${promo}* (${lead.periode_paket || '1 Tahun All-In'})\n` +
+              (lead.penghematan > 0 ? `• 🎉 *Hemat: ${hemat}*\n` : '') +
+              `\nSudah terima beres kustomisasi logo, impor data awal, & gratis masa trial.\n\n` +
+              `Apakah perlu saya buatkan *PDF Surat Penawaran Resmi* dari INKARSA? 🙏`
+            );
+          case 'Minta Surat Penawaran':
+            return (
+              `${greet}, alhamdulillah *Surat Penawaran Resmi ${prod}* untuk *${inst}* sudah siap 🙏\n\n` +
+              (lead.last_pdf_url ? `📄 Link PDF Resmi: ${lead.last_pdf_url}\n\n` : '') +
+              `Di dalamnya sudah tercantum rincian tarif promo *${promo}* (Hemat ${hemat}) + gratis setup & trial.\n\n` +
+              `Boleh konfirmasi hari & jam berapa saya bisa silaturahmi untuk demo singkat? Terima kasih 🙏`
+            );
+          case 'Jadwal Demo/Ketemu':
+            return (
+              `${greet}, izin konfirmasi jadwal demo sistem *${prod}* di *${inst}* 🙏\n\n` +
+              `Saya sekalian siapkan *akun Demo/Trial khusus berlogo ${inst}* agar tim bisa langsung coba di HP masing-masing.\n\n` +
+              `Untuk hari dan jam pertemuannya jadi di jadwal kapan ya? Makasih banyak 🙏`
+            );
+          case 'Trial Aktif':
+            return (
+              `${greet}, bagaimana hasil uji coba (trial) sistem *${prod}* di *${inst}* sejauh ini? 🙏\n\n` +
+              `Jika tim sudah nyaman dan butuh penyesuaian minor, kabari saja langsung saya bereskan. Kalau siap aktivasi penuh (${promo}), saya siap terbitkan *Invoice Resmi INKARSA*. Terima kasih 🙏`
+            );
+          case 'Closing/Terbayar':
+            return (
+              `${greet}, terima kasih banyak atas kepercayaan *${inst}* bergabung di ekosistem INKARSA 🙏\n\n` +
+              `Pembayaran *${prod}* sudah kami verifikasi lunas. Jika sewaktu-waktu tim butuh bantuan teknis, silakan langsung kabari saya di nomor ini ya. Semoga berkah & lancar selalu! 🚀`
+            );
+          default:
+            return `${greet}, salam hangat dari Kang Apri (INKARSA) terkait *${prod}* 🙏`;
+        }
+      }
+
+      function buildWaUrl(lead, optPdfUrl) {
+        const num = normWa(lead.nomor_wa);
+        const msg = encodeURIComponent(buildWaTemplate(lead, optPdfUrl));
+        return num ? `https://wa.me/${num}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      }
+
+      const toastEl = document.getElementById('cc-toast');
+      let toastTimer = null;
+      function showToast(msg, isError) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.className = isError
+          ? 'fixed bottom-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl bg-rose-700 text-white text-xs font-bold shadow-xl'
+          : 'fixed bottom-20 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl border border-slate-700 dark:border-slate-200';
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3600);
+      }
+
+      const connPill = document.getElementById('cc-crm-conn-pill');
+      const connDrawer = document.getElementById('cc-crm-conn-drawer');
+      const connFeedback = document.getElementById('cc-crm-conn-feedback');
+
+      function setConnPill(state, text) {
+        if (!connPill) return;
+        connPill.textContent = text;
+        if (state === 'live') {
+          connPill.className =
+            'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+        } else if (state === 'sync') {
+          connPill.className =
+            'px-3 py-1 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border border-blue-200 dark:border-blue-800';
+        } else {
+          connPill.className =
+            'px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        }
+      }
+
+      function loadSavedCreds() {
+        try {
+          const raw = localStorage.getItem(CRM_BRIDGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function callCrmBridge(action, payloadObj, overrideCreds) {
+        const creds = overrideCreds || crmCreds;
+        if (!creds) {
+          throw new Error('Koneksi ke SaaS Portal Hub belum diatur.');
+        }
+        const authPayload =
+          creds.mode === 'token'
+            ? { apiToken: creds.apiToken || '' }
+            : { username: creds.username || '', password: creds.password || '' };
+
+        const res = await fetch(SAAS_CRM_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify(Object.assign({}, authPayload, { action }, payloadObj || {})),
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error('Respon server Apps Script bukan JSON valid.');
+        }
+        return data;
+      }
+
+      function getFilteredLeads() {
+        return crmLeads.filter((item) => {
+          const p = String(item.produk_diminati || '').toLowerCase();
+          let matchProd = true;
+          if (crmProdFilter !== 'ALL') {
+            if (crmProdFilter === 'G-7KAIH') matchProd = p.includes('g-7') || p.includes('g7');
+            else if (crmProdFilter === 'Master Komando') matchProd = p.includes('komando');
+            else if (crmProdFilter === 'Si Paling Rekap') matchProd = p.includes('rekap');
+            else if (crmProdFilter === 'Si Paling Kasir') matchProd = p.includes('kasir');
+          }
+          if (!matchProd) return false;
+          if (!crmSearchQuery) return true;
+          const hay = `${item.nama_instansi} ${item.nama_pic} ${item.jenjang_detail} ${item.catatan_kebutuhan} ${item.produk_diminati}`.toLowerCase();
+          return hay.includes(crmSearchQuery);
+        });
+      }
+
+      function renderCrmBoard(res) {
+        if (res && Array.isArray(res.leads)) {
+          crmLeads = res.leads;
+        }
+        const sum = (res && res.summary) || {};
+        const info = (res && res.settingsInfo) || {};
+
+        let pipeVal = 0;
+        let closeVal = 0;
+        let hotCnt = 0;
+        let closeCnt = 0;
+        crmLeads.forEach((l) => {
+          const v = Number(l.harga_promo_final) || 0;
+          if (l.status_stage === 'Closing/Terbayar') {
+            closeCnt++;
+            closeVal += v;
+          } else {
+            pipeVal += v;
+            if (
+              l.status_stage === 'Minta Surat Penawaran' ||
+              l.status_stage === 'Jadwal Demo/Ketemu' ||
+              l.status_stage === 'Trial Aktif'
+            ) {
+              hotCnt++;
+            }
+          }
+        });
+
+        const elPipe = document.getElementById('cc-crm-kpi-pipeline');
+        const elActiveSub = document.getElementById('cc-crm-kpi-active-sub');
+        const elHot = document.getElementById('cc-crm-kpi-hot');
+        const elClose = document.getElementById('cc-crm-kpi-closing');
+        const elCloseSub = document.getElementById('cc-crm-kpi-closing-sub');
+        const elDocs = document.getElementById('cc-crm-kpi-docs');
+        const elNextSeq = document.getElementById('cc-crm-kpi-nextseq');
+
+        if (elPipe) elPipe.textContent = formatRp(sum.totalPipelineValue ?? pipeVal);
+        if (elActiveSub) elActiveSub.textContent = `${crmLeads.length - closeCnt} prospek berjalan`;
+        if (elHot) elHot.textContent = String(sum.hotLeadsCount ?? hotCnt);
+        if (elClose) elClose.textContent = formatRp(sum.totalClosingValue ?? closeVal);
+        if (elCloseSub) elCloseSub.textContent = `${closeCnt} instansi lunas`;
+        if (elDocs && sum.totalDocsGenerated !== undefined) elDocs.textContent = String(sum.totalDocsGenerated);
+        if (elNextSeq && info.nextDocSeq) elNextSeq.textContent = `Surat berikutnya #${String(info.nextDocSeq).padStart(3, '0')}`;
+
+        const spotEl = document.getElementById('cc-crm-spotlight');
+        const priorityLeads = crmLeads
+          .filter((l) => l.status_stage !== 'Closing/Terbayar')
+          .slice(0, 2);
+
+        if (spotEl) {
+          if (priorityLeads.length > 0) {
+            spotEl.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+            spotEl.innerHTML = priorityLeads
+              .map(
+                (l) => `
+              <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-900/60 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${prodBadgeCls(l.produk_diminati)}">${escHtml(l.produk_diminati)}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">${escHtml(l.status_stage)}</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escHtml(l.nama_instansi)}</h3>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">To-Do: ${escHtml(l.next_todo || '-')}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-xs font-black text-[#1D4ED8] dark:text-blue-400 tabular-nums">${formatRp(l.harga_promo_final)}</div>
+                    <div class="text-[10px] text-slate-500 tabular-nums">${l.jumlah_siswa || 0} unit</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="${buildWaUrl(l)}" target="_blank" rel="noopener noreferrer" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                    Chat WA
+                  </a>
+                  <button type="button" data-crm-action="pdf" data-lead-id="${escHtml(l.id_lead)}" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-[11px] font-bold cursor-pointer">
+                    Cetak PDF
+                  </button>
+                  <button type="button" data-crm-action="edit" data-lead-id="${escHtml(l.id_lead)}" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-semibold cursor-pointer">
+                    Detail
+                  </button>
+                </div>
+              </div>`
+              )
+              .join('');
+          } else {
+            spotEl.className = 'hidden';
+            spotEl.innerHTML = '';
+          }
+        }
+
+        const filtered = getFilteredLeads();
+        const emptyEl = document.getElementById('cc-crm-empty-state');
+        const kanbanTrack = document.getElementById('cc-kanban-track');
+        const tableWrap = document.getElementById('cc-crm-table-wrap');
+        const tableBody = document.getElementById('cc-crm-table-body');
+
+        if (emptyEl) emptyEl.classList.add('hidden');
+
+        if (crmViewMode === 'kanban') {
+          if (tableWrap) tableWrap.classList.add('hidden');
+          if (kanbanTrack) {
+            kanbanTrack.classList.remove('hidden');
+            kanbanTrack.classList.add('flex');
+
+            kanbanTrack.innerHTML = CRM_STAGES.map((st) => {
+              const colLeads = filtered.filter((l) => l.status_stage === st.key);
+              const colTotal = colLeads.reduce((acc, cur) => acc + (Number(cur.harga_promo_final) || 0), 0);
+
+              const cardsHtml =
+                colLeads.length === 0
+                  ? `<div class="py-8 text-center text-[11px] text-slate-400 dark:text-slate-500 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Belum ada prospek</div>`
+                  : colLeads
+                      .map((l) => {
+                        const pdfBadge = l.last_pdf_url
+                          ? `<a href="${escHtml(l.last_pdf_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 text-[10px] font-bold hover:underline">${escHtml(l.last_doc_number || 'Lihat PDF')} ↗</a>`
+                          : '';
+
+                        const stageOptions = CRM_STAGES.map(
+                          (opt) =>
+                            `<option value="${escHtml(opt.key)}" ${opt.key === l.status_stage ? 'selected' : ''}>${escHtml(opt.label)}</option>`
+                        ).join('');
+
+                        return `
+                      <div
+                        draggable="true"
+                        data-lead-id="${escHtml(l.id_lead)}"
+                        class="cc-kanban-card rounded-2xl bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-800 p-3.5 shadow-xs space-y-2.5 cursor-grab active:cursor-grabbing hover:border-blue-500/60 transition-colors"
+                      >
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${prodBadgeCls(l.produk_diminati)} truncate">${escHtml(l.produk_diminati)}</span>
+                          <span class="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">${l.jumlah_siswa || 0} unit</span>
+                        </div>
+
+                        <div>
+                          <h4 class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">${escHtml(l.nama_instansi)}</h4>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escHtml(l.nama_pic || l.jenjang_detail || '-')}</p>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+                          <div>
+                            <div class="text-xs font-black text-slate-900 dark:text-white tabular-nums">${formatRp(l.harga_promo_final)}</div>
+                            ${l.penghematan > 0 ? `<div class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums">Hemat ${formatRp(l.penghematan)}</div>` : ''}
+                          </div>
+                          ${pdfBadge}
+                        </div>
+
+                        <div class="p-2 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] text-[10px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-2">
+                          ${escHtml(l.next_todo || '-')}
+                        </div>
+
+                        <div>
+                          <select
+                            data-crm-stage-select="${escHtml(l.id_lead)}"
+                            aria-label="Pindah stage ${escHtml(l.nama_instansi)}"
+                            class="w-full min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer"
+                          >
+                            ${stageOptions}
+                          </select>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 pt-1">
+                          <a
+                            href="${buildWaUrl(l)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="min-h-[36px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center"
+                          >
+                            WA
+                          </a>
+                          <button
+                            type="button"
+                            data-crm-action="pdf"
+                            data-lead-id="${escHtml(l.id_lead)}"
+                            class="min-h-[36px] rounded-lg bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer hover:border-blue-500"
+                          >
+                            PDF
+                          </button>
+                          <button
+                            type="button"
+                            data-crm-action="edit"
+                            data-lead-id="${escHtml(l.id_lead)}"
+                            class="min-h-[36px] rounded-lg bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[11px] font-bold cursor-pointer hover:border-blue-500"
+                          >
+                            Edit
+                          </button>
+                        </div>
+                      </div>`;
+                      })
+                      .join('');
+
+              return `
+                <div
+                  data-stage-col="${escHtml(st.key)}"
+                  class="cc-kanban-col w-[285px] sm:w-[300px] shrink-0 snap-start rounded-2xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200/80 dark:border-slate-800 p-3 flex flex-col gap-3 transition-all"
+                >
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2.5 h-2.5 rounded-full ${st.accent} shrink-0"></span>
+                      <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escHtml(st.label)}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-white dark:bg-[#13161E] border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold text-slate-700 dark:text-slate-200 tabular-nums shrink-0">${colLeads.length}</span>
+                  </div>
+                  <div class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 -mt-1 tabular-nums">
+                    Total: ${formatRp(colTotal)}
+                  </div>
+                  <div class="space-y-2.5 flex-1">
+                    ${cardsHtml}
+                  </div>
+                </div>`;
+            }).join('');
+
+            bindKanbanDnD();
+          }
+        } else {
+          if (kanbanTrack) {
+            kanbanTrack.classList.add('hidden');
+            kanbanTrack.classList.remove('flex');
+          }
+          if (tableWrap) tableWrap.classList.remove('hidden');
+          if (tableBody) {
+            tableBody.innerHTML =
+              filtered.length === 0
+                ? `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Tidak ada prospek cocok dengan filter.</td></tr>`
+                : filtered
+                    .map((l) => {
+                      const stageOptions = CRM_STAGES.map(
+                        (opt) =>
+                          `<option value="${escHtml(opt.key)}" ${opt.key === l.status_stage ? 'selected' : ''}>${escHtml(opt.label)}</option>`
+                      ).join('');
+                      return `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                      <td class="px-4 py-3">
+                        <div class="font-bold text-slate-900 dark:text-white">${escHtml(l.nama_instansi)}</div>
+                        <div class="text-[11px] text-slate-500">${escHtml(l.nama_pic || '-')} &bull; ${escHtml(l.nomor_wa || '-')}</div>
+                      </td>
+                      <td class="px-4 py-3">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${prodBadgeCls(l.produk_diminati)}">${escHtml(l.produk_diminati)}</span>
+                        <div class="text-[11px] text-slate-500 mt-1 tabular-nums">${l.jumlah_siswa || 0} siswa/unit</div>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums">
+                        <div class="font-extrabold text-slate-900 dark:text-white">${formatRp(l.harga_promo_final)}</div>
+                        ${l.penghematan > 0 ? `<div class="text-[10px] text-emerald-700 dark:text-emerald-400">Hemat ${formatRp(l.penghematan)}</div>` : ''}
+                      </td>
+                      <td class="px-4 py-3">
+                        <select data-crm-stage-select="${escHtml(l.id_lead)}" class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
+                          ${stageOptions}
+                        </select>
+                      </td>
+                      <td class="px-4 py-3">
+                        <div class="flex items-center gap-1.5">
+                          <a href="${buildWaUrl(l)}" target="_blank" rel="noopener noreferrer" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold inline-flex items-center">WA</a>
+                          <button type="button" data-crm-action="pdf" data-lead-id="${escHtml(l.id_lead)}" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-[11px] font-bold cursor-pointer">PDF</button>
+                          <button type="button" data-crm-action="edit" data-lead-id="${escHtml(l.id_lead)}" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-[11px] font-bold cursor-pointer">Edit</button>
+                        </div>
+                      </td>
+                    </tr>`;
+                    })
+                    .join('');
+          }
+        }
+      }
+
+      let draggedLeadId = '';
+      function bindKanbanDnD() {
+        document.querySelectorAll('.cc-kanban-card').forEach((card) => {
+          card.addEventListener('dragstart', function (e) {
+            draggedLeadId = card.getAttribute('data-lead-id') || '';
+            if (e.dataTransfer) {
+              e.dataTransfer.setData('text/plain', draggedLeadId);
+              e.dataTransfer.effectAllowed = 'move';
+            }
+            card.classList.add('opacity-50');
+          });
+          card.addEventListener('dragend', function () {
+            card.classList.remove('opacity-50');
+          });
+        });
+
+        document.querySelectorAll('.cc-kanban-col').forEach((col) => {
+          col.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            col.classList.add('ring-2', 'ring-blue-600');
+          });
+          col.addEventListener('dragleave', function () {
+            col.classList.remove('ring-2', 'ring-blue-600');
+          });
+          col.addEventListener('drop', function (e) {
+            e.preventDefault();
+            col.classList.remove('ring-2', 'ring-blue-600');
+            const targetStage = col.getAttribute('data-stage-col');
+            const lid = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || draggedLeadId;
+            if (lid && targetStage) {
+              moveLeadStage(lid, targetStage);
+            }
+          });
+        });
+      }
+
+      async function moveLeadStage(leadId, newStage) {
+        const idx = crmLeads.findIndex((l) => l.id_lead === leadId);
+        if (idx === -1 || crmLeads[idx].status_stage === newStage) return;
+        const prevStage = crmLeads[idx].status_stage;
+        crmLeads[idx].status_stage = newStage;
+        renderCrmBoard();
+        showToast(`Memindahkan ke ${newStage}...`);
+
+        try {
+          const res = await callCrmBridge('updateLeadStage', { leadId, newStage });
+          if (!res || !res.success) {
+            throw new Error((res && res.message) || 'Gagal memindahkan stage.');
+          }
+          if (res.next_todo) crmLeads[idx].next_todo = res.next_todo;
+          showToast(`Tersinkron ke Sheets: ${newStage}`);
+          syncCrmBoard(true);
+        } catch (err) {
+          crmLeads[idx].status_stage = prevStage;
+          renderCrmBoard();
+          showToast(err.message || 'Gagal sinkron ke server', true);
+        }
+      }
+
+      async function syncCrmBoard(silent) {
+        if (!crmCreds) {
+          if (!silent && connDrawer) connDrawer.classList.remove('hidden');
+          setConnPill('off', 'Belum Terhubung');
+          return;
+        }
+        if (!silent) setConnPill('sync', 'Menyinkronkan...');
+        try {
+          const res = await callCrmBridge('getCrmBoard', {});
+          if (!res || !res.success) {
+            setConnPill('off', res && res.code === 'UNAUTHORIZED' ? 'Sandi / Token Salah' : 'Error Koneksi');
+            if (connFeedback && res && res.message) {
+              connFeedback.textContent = res.message;
+              connFeedback.classList.remove('hidden');
+            }
+            if (connDrawer && res && res.code === 'UNAUTHORIZED') connDrawer.classList.remove('hidden');
+            return;
+          }
+          setConnPill('live', 'LIVE 2-ARAH');
+          if (connDrawer) connDrawer.classList.add('hidden');
+          if (connFeedback) connFeedback.classList.add('hidden');
+          try {
+            localStorage.setItem(CRM_CACHE_KEY, JSON.stringify(res));
+          } catch (e) {}
+          renderCrmBoard(res);
+          if (!silent) showToast(`Tersinkron (${(res.leads || []).length} prospek aktif & closing)`);
+        } catch (err) {
+          setConnPill('off', 'Koneksi Gagal');
+          if (!silent) showToast(err.message || 'Gagal menghubungi GAS SaaS Hub', true);
+        }
+      }
+
+      const kanbanSection = document.getElementById('kanban');
+      if (kanbanSection) {
+        kanbanSection.addEventListener('click', function (e) {
+          const target = e.target.closest('[data-crm-action]');
+          if (!target) return;
+          const act = target.getAttribute('data-crm-action');
+          const lid = target.getAttribute('data-lead-id');
+          const lead = crmLeads.find((l) => l.id_lead === lid);
+          if (!lead) return;
+          if (act === 'edit') openLeadModal(lead);
+          else if (act === 'pdf') openPdfModal(lead);
+        });
+
+        kanbanSection.addEventListener('change', function (e) {
+          const sel = e.target.closest('[data-crm-stage-select]');
+          if (!sel) return;
+          const lid = sel.getAttribute('data-crm-stage-select');
+          if (lid && sel.value) moveLeadStage(lid, sel.value);
+        });
+      }
+
+      document.querySelectorAll('.cc-crm-auth-tab').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          crmAuthTab = btn.getAttribute('data-auth-tab') || 'master';
+          document.querySelectorAll('.cc-crm-auth-tab').forEach((b) => {
+            b.className =
+              'cc-crm-auth-tab min-h-[34px] px-3 py-1 rounded-full text-[11px] font-bold text-slate-600 dark:text-slate-400 cursor-pointer';
+          });
+          btn.className =
+            'cc-crm-auth-tab min-h-[34px] px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer';
+          const masterBox = document.getElementById('cc-auth-master-fields');
+          const tokenBox = document.getElementById('cc-auth-token-field');
+          if (masterBox) masterBox.classList.toggle('hidden', crmAuthTab !== 'master');
+          if (tokenBox) tokenBox.classList.toggle('hidden', crmAuthTab !== 'token');
+        });
+      });
+
+      const toggleSecretBtn = document.getElementById('cc-crm-toggle-secret');
+      const crmPwdInput = document.getElementById('cc-crm-password');
+      if (toggleSecretBtn && crmPwdInput) {
+        toggleSecretBtn.addEventListener('click', function () {
+          crmPwdInput.type = crmPwdInput.type === 'password' ? 'text' : 'password';
+        });
+      }
+
+      const toggleConnBtn = document.getElementById('cc-btn-toggle-conn');
+      if (toggleConnBtn && connDrawer) {
+        toggleConnBtn.addEventListener('click', function () {
+          connDrawer.classList.toggle('hidden');
+        });
+      }
+
+      const connForm = document.getElementById('cc-crm-conn-form');
+      if (connForm) {
+        connForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const username = (document.getElementById('cc-crm-username')?.value || '').trim();
+          const password = (document.getElementById('cc-crm-password')?.value || '').trim();
+          const apiToken = (document.getElementById('cc-crm-token')?.value || '').trim();
+
+          const candidate =
+            crmAuthTab === 'token'
+              ? { mode: 'token', apiToken }
+              : { mode: 'master', username, password };
+
+          if (crmAuthTab === 'token' && !apiToken) {
+            if (connFeedback) {
+              connFeedback.textContent = 'Masukkan Token API CRM terlebih dahulu.';
+              connFeedback.classList.remove('hidden');
+            }
+            return;
+          }
+          if (crmAuthTab === 'master' && (!username || !password)) {
+            if (connFeedback) {
+              connFeedback.textContent = 'Masukkan Username dan PIN Super Admin SaaS Portal Hub.';
+              connFeedback.classList.remove('hidden');
+            }
+            return;
+          }
+
+          setConnPill('sync', 'Memverifikasi...');
+          if (connFeedback) connFeedback.classList.add('hidden');
+          try {
+            const res = await callCrmBridge('pingCrmAuth', { includeBoard: true }, candidate);
+            if (!res || !res.success) {
+              setConnPill('off', 'Otorisasi Ditolak');
+              if (connFeedback) {
+                connFeedback.textContent = (res && res.message) || 'Kredensial tidak cocok.';
+                connFeedback.classList.remove('hidden');
+              }
+              return;
+            }
+            crmCreds = candidate;
+            localStorage.setItem(CRM_BRIDGE_KEY, JSON.stringify(candidate));
+            localStorage.setItem(CRM_CACHE_KEY, JSON.stringify(res));
+            setConnPill('live', 'LIVE 2-ARAH');
+            if (connDrawer) connDrawer.classList.add('hidden');
+            renderCrmBoard(res);
+            showToast(`Terhubung ke Kanban CRM! ${(res.leads || []).length} kartu dimuat.`);
+          } catch (err) {
+            setConnPill('off', 'Error Koneksi');
+            if (connFeedback) {
+              connFeedback.textContent = err.message || 'Gagal terhubung ke server Apps Script.';
+              connFeedback.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      const disconnectBtn = document.getElementById('cc-crm-disconnect-btn');
+      if (disconnectBtn) {
+        disconnectBtn.addEventListener('click', function () {
+          localStorage.removeItem(CRM_BRIDGE_KEY);
+          localStorage.removeItem(CRM_CACHE_KEY);
+          crmCreds = null;
+          crmLeads = [];
+          setConnPill('off', 'Belum Terhubung');
+          const emptyEl = document.getElementById('cc-crm-empty-state');
+          const kanbanTrack = document.getElementById('cc-kanban-track');
+          const tableWrap = document.getElementById('cc-crm-table-wrap');
+          const spotEl = document.getElementById('cc-crm-spotlight');
+          if (emptyEl) emptyEl.classList.remove('hidden');
+          if (kanbanTrack) kanbanTrack.classList.add('hidden');
+          if (tableWrap) tableWrap.classList.add('hidden');
+          if (spotEl) spotEl.className = 'hidden';
+          showToast('Koneksi bridge diputus dari browser ini.');
+        });
+      }
+
+      const syncBtn = document.getElementById('cc-btn-sync-crm');
+      if (syncBtn) syncBtn.addEventListener('click', () => syncCrmBoard(false));
+
+      document.querySelectorAll('.cc-crm-prod-pill').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          crmProdFilter = btn.getAttribute('data-crm-prod') || 'ALL';
+          document.querySelectorAll('.cc-crm-prod-pill').forEach((b) => {
+            b.className =
+              'cc-crm-prod-pill min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700';
+          });
+          btn.className =
+            'cc-crm-prod-pill min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs';
+          if (crmCreds || crmLeads.length > 0) renderCrmBoard();
+        });
+      });
+
+      const crmSearchInput = document.getElementById('cc-crm-search');
+      if (crmSearchInput) {
+        crmSearchInput.addEventListener('input', function () {
+          crmSearchQuery = crmSearchInput.value.toLowerCase().trim();
+          if (crmCreds || crmLeads.length > 0) renderCrmBoard();
+        });
+      }
+
+      document.querySelectorAll('.cc-crm-view-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          crmViewMode = btn.getAttribute('data-crm-view') || 'kanban';
+          document.querySelectorAll('.cc-crm-view-btn').forEach((b) => {
+            b.className =
+              'cc-crm-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 cursor-pointer';
+          });
+          btn.className =
+            'cc-crm-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer';
+          if (crmCreds || crmLeads.length > 0) renderCrmBoard();
+        });
+      });
+
+      const leadModal = document.getElementById('cc-crm-lead-modal');
+      const leadProdEl = document.getElementById('cc-lead-produk');
+      const leadQtyEl = document.getElementById('cc-lead-qty');
+      const leadPromoEl = document.getElementById('cc-lead-promo');
+
+      function updateLeadCalcPreview(forceResetPromo) {
+        const calc = calcLocalPricing(leadProdEl?.value, leadQtyEl?.value, forceResetPromo ? '' : leadPromoEl?.value);
+        if (forceResetPromo && leadPromoEl) leadPromoEl.value = String(calc.defPromo);
+        const normalEl = document.getElementById('cc-calc-normal');
+        const hematEl = document.getElementById('cc-calc-hemat');
+        if (normalEl) normalEl.textContent = formatRp(calc.normalThn);
+        if (hematEl) hematEl.textContent = formatRp(calc.hemat);
+      }
+
+      if (leadProdEl) leadProdEl.addEventListener('change', () => updateLeadCalcPreview(true));
+      if (leadQtyEl) leadQtyEl.addEventListener('input', () => updateLeadCalcPreview(true));
+      if (leadPromoEl) leadPromoEl.addEventListener('input', () => updateLeadCalcPreview(false));
+      const resetPriceBtn = document.getElementById('cc-lead-reset-price');
+      if (resetPriceBtn) resetPriceBtn.addEventListener('click', () => updateLeadCalcPreview(true));
+
+      function clearScannerImage() {
+        crmImgBase64 = '';
+        const img = document.getElementById('cc-crm-drop-preview-img');
+        const wrap = document.getElementById('cc-crm-drop-preview-wrap');
+        const ph = document.getElementById('cc-crm-drop-placeholder');
+        if (img) img.src = '';
+        if (wrap) wrap.classList.add('hidden');
+        if (ph) ph.classList.remove('hidden');
+      }
+
+      function loadImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        crmImgMime = file.type || 'image/png';
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          crmImgBase64 = String(ev.target?.result || '');
+          const img = document.getElementById('cc-crm-drop-preview-img');
+          const wrap = document.getElementById('cc-crm-drop-preview-wrap');
+          const ph = document.getElementById('cc-crm-drop-placeholder');
+          if (img) img.src = crmImgBase64;
+          if (wrap) wrap.classList.remove('hidden');
+          if (ph) ph.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const dropzone = document.getElementById('cc-crm-dropzone');
+      const fileInput = document.getElementById('cc-crm-file-input');
+      if (dropzone && fileInput) {
+        dropzone.addEventListener('click', (e) => {
+          if (!e.target.closest('#cc-crm-clear-img')) fileInput.click();
+        });
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+        });
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-blue-600');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-blue-600'));
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-blue-600');
+          if (e.dataTransfer?.files?.[0]) loadImageFile(e.dataTransfer.files[0]);
+        });
+      }
+      const clearImgBtn = document.getElementById('cc-crm-clear-img');
+      if (clearImgBtn) clearImgBtn.addEventListener('click', clearScannerImage);
+
+      if (leadModal) {
+        leadModal.addEventListener('paste', function (e) {
+          const items = e.clipboardData?.items || [];
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.startsWith('image/')) {
+              const f = items[i].getAsFile();
+              if (f) loadImageFile(f);
+              break;
+            }
+          }
+        });
+      }
+
+      function openLeadModal(lead) {
+        if (!crmCreds) {
+          if (connDrawer) connDrawer.classList.remove('hidden');
+          showToast('Hubungkan terlebih dahulu ke SaaS Portal Hub sebelum menambah prospek.', true);
+          return;
+        }
+        clearScannerImage();
+        const rawChat = document.getElementById('cc-crm-raw-chat');
+        if (rawChat) rawChat.value = '';
+
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.value = v ?? '';
+        };
+        const delBtn = document.getElementById('cc-lead-delete-btn');
+
+        if (lead) {
+          setVal('cc-lead-id', lead.id_lead);
+          setVal('cc-lead-instansi', lead.nama_instansi);
+          setVal('cc-lead-jenjang', lead.jenjang_detail);
+          setVal('cc-lead-pic', lead.nama_pic);
+          setVal('cc-lead-wa', lead.nomor_wa);
+          setVal('cc-lead-produk', lead.produk_diminati || 'G-7KAIH');
+          setVal('cc-lead-stage', lead.status_stage || 'Lead Masuk');
+          setVal('cc-lead-qty', lead.jumlah_siswa || 0);
+          setVal('cc-lead-promo', lead.harga_promo_final || 0);
+          setVal('cc-lead-periode', lead.periode_paket || '1 Tahun Penuh + Bonus Gratis Setup & Trial');
+          setVal('cc-lead-sumber', lead.sumber_lead || 'Threads / Website');
+          setVal('cc-lead-tgl', String(lead.tanggal_followup || '').slice(0, 10));
+          setVal('cc-lead-todo', lead.next_todo);
+          setVal('cc-lead-catatan', lead.catatan_kebutuhan);
+          if (delBtn) delBtn.classList.remove('hidden');
+          updateLeadCalcPreview(false);
+        } else {
+          const todayIso = `${nowWib.getFullYear()}-${String(nowWib.getMonth() + 1).padStart(2, '0')}-${String(nowWib.getDate()).padStart(2, '0')}`;
+          setVal('cc-lead-id', '');
+          setVal('cc-lead-instansi', '');
+          setVal('cc-lead-jenjang', '');
+          setVal('cc-lead-pic', '');
+          setVal('cc-lead-wa', '');
+          setVal('cc-lead-produk', crmProdFilter !== 'ALL' ? crmProdFilter : 'G-7KAIH');
+          setVal('cc-lead-stage', 'Lead Masuk');
+          setVal('cc-lead-qty', crmProdFilter === 'Si Paling Kasir' ? 1 : 450);
+          setVal('cc-lead-periode', '1 Tahun Penuh + Bonus Gratis Setup & Trial');
+          setVal('cc-lead-sumber', crmProdFilter === 'Si Paling Kasir' ? '17 Salesman Cibeber' : 'Threads / Website');
+          setVal('cc-lead-tgl', todayIso);
+          setVal('cc-lead-todo', '');
+          setVal('cc-lead-catatan', '');
+          if (delBtn) delBtn.classList.add('hidden');
+          updateLeadCalcPreview(true);
+        }
+
+        if (leadModal) {
+          leadModal.classList.remove('hidden');
+          leadModal.classList.add('flex');
+        }
+      }
+
+      function closeLeadModal() {
+        if (leadModal) {
+          leadModal.classList.add('hidden');
+          leadModal.classList.remove('flex');
+        }
+      }
+
+      const btnNewLead = document.getElementById('cc-btn-new-lead');
+      if (btnNewLead) btnNewLead.addEventListener('click', () => openLeadModal(null));
+      const closeLeadBtn = document.getElementById('cc-close-lead-modal');
+      const cancelLeadBtn = document.getElementById('cc-cancel-lead-modal');
+      if (closeLeadBtn) closeLeadBtn.addEventListener('click', closeLeadModal);
+      if (cancelLeadBtn) cancelLeadBtn.addEventListener('click', closeLeadModal);
+
+      const runAiBtn = document.getElementById('cc-crm-run-ai');
+      if (runAiBtn) {
+        runAiBtn.addEventListener('click', async function () {
+          const rawText = (document.getElementById('cc-crm-raw-chat')?.value || '').trim();
+          if (!crmImgBase64 && !rawText) {
+            showToast('Upload/paste screenshot WA atau tempel teks percakapan dahulu.', true);
+            return;
+          }
+          const orig = runAiBtn.textContent;
+          runAiBtn.textContent = 'Menganalisis via Gemini AI...';
+          runAiBtn.disabled = true;
+          try {
+            const res = await callCrmBridge('parseLeadAi', {
+              base64Image: crmImgBase64,
+              mimeType: crmImgMime,
+              rawText,
+            });
+            if (!res || !res.success || !res.data) {
+              throw new Error((res && res.message) || 'Gagal mengekstrak data AI.');
+            }
+            const d = res.data;
+            const setIf = (id, v) => {
+              const el = document.getElementById(id);
+              if (el && v !== undefined && v !== null && String(v).trim() !== '') el.value = v;
+            };
+            setIf('cc-lead-instansi', d.nama_instansi);
+            setIf('cc-lead-jenjang', d.jenjang_detail);
+            setIf('cc-lead-pic', d.nama_pic);
+            setIf('cc-lead-wa', d.nomor_wa);
+            setIf('cc-lead-produk', d.produk_diminati);
+            setIf('cc-lead-stage', d.status_stage);
+            if (d.jumlah_siswa_atau_unit > 0) setIf('cc-lead-qty', d.jumlah_siswa_atau_unit);
+            setIf('cc-lead-catatan', d.catatan_kebutuhan);
+            updateLeadCalcPreview(true);
+            showToast(res.message || 'Ekstraksi Gemini AI selesai!');
+          } catch (err) {
+            showToast(err.message || 'Error AI Parser', true);
+          } finally {
+            runAiBtn.textContent = orig;
+            runAiBtn.disabled = false;
+          }
+        });
+      }
+
+      const leadForm = document.getElementById('cc-crm-lead-form');
+      if (leadForm) {
+        leadForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const saveBtn = document.getElementById('cc-save-lead-btn');
+          if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Menyimpan...';
+          }
+          try {
+            const leadPayload = {
+              id_lead: document.getElementById('cc-lead-id')?.value || '',
+              nama_instansi: (document.getElementById('cc-lead-instansi')?.value || '').trim(),
+              jenjang_detail: (document.getElementById('cc-lead-jenjang')?.value || '').trim(),
+              nama_pic: (document.getElementById('cc-lead-pic')?.value || '').trim(),
+              nomor_wa: (document.getElementById('cc-lead-wa')?.value || '').trim(),
+              produk_diminati: document.getElementById('cc-lead-produk')?.value || 'G-7KAIH',
+              status_stage: document.getElementById('cc-lead-stage')?.value || 'Lead Masuk',
+              jumlah_siswa: parseInt(document.getElementById('cc-lead-qty')?.value || '0', 10) || 0,
+              harga_promo_final: Number(document.getElementById('cc-lead-promo')?.value || 0),
+              periode_paket: (document.getElementById('cc-lead-periode')?.value || '').trim(),
+              sumber_lead: document.getElementById('cc-lead-sumber')?.value || 'Threads / Website',
+              tanggal_followup: document.getElementById('cc-lead-tgl')?.value || '',
+              next_todo: (document.getElementById('cc-lead-todo')?.value || '').trim(),
+              catatan_kebutuhan: (document.getElementById('cc-lead-catatan')?.value || '').trim(),
+            };
+            const res = await callCrmBridge('saveLead', { lead: leadPayload });
+            if (!res || !res.success) {
+              throw new Error((res && res.message) || 'Gagal menyimpan lead.');
+            }
+            closeLeadModal();
+            showToast(res.message || 'Prospek tersimpan ke CRM Sheets!');
+            syncCrmBoard(true);
+          } catch (err) {
+            showToast(err.message || 'Gagal menyimpan lead', true);
+          } finally {
+            if (saveBtn) {
+              saveBtn.disabled = false;
+              saveBtn.textContent = 'Simpan ke Pipeline';
+            }
+          }
+        });
+      }
+
+      const deleteLeadBtn = document.getElementById('cc-lead-delete-btn');
+      if (deleteLeadBtn) {
+        deleteLeadBtn.addEventListener('click', async function () {
+          const lid = document.getElementById('cc-lead-id')?.value || '';
+          if (!lid || !confirm('Yakin hapus prospek ini dari Google Sheets CRM_LEADS?')) return;
+          try {
+            const res = await callCrmBridge('deleteLead', { leadId: lid });
+            if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menghapus lead.');
+            closeLeadModal();
+            showToast('Prospek dihapus dari pipeline.');
+            syncCrmBoard(true);
+          } catch (err) {
+            showToast(err.message || 'Error menghapus lead', true);
+          }
+        });
+      }
+
+      const pdfModal = document.getElementById('cc-crm-pdf-modal');
+      const pdfFrame = document.getElementById('cc-pdf-preview-frame');
+      const pdfResBox = document.getElementById('cc-pdf-result-box');
+
+      function openPdfModal(lead) {
+        const lidEl = document.getElementById('cc-pdf-lead-id');
+        const subEl = document.getElementById('cc-pdf-lead-subtitle');
+        const tujuanEl = document.getElementById('cc-pdf-tujuan');
+        const picEl = document.getElementById('cc-pdf-pic');
+        const typeEl = document.getElementById('cc-pdf-type');
+
+        if (lidEl) lidEl.value = lead.id_lead;
+        if (subEl) subEl.textContent = `${lead.nama_instansi} • ${lead.produk_diminati} • ${formatRp(lead.harga_promo_final)}`;
+        if (tujuanEl) tujuanEl.value = `Kepala ${lead.nama_instansi}`;
+        if (picEl) picEl.value = lead.nama_pic ? `u.p. ${lead.nama_pic}` : 'u.p. Wakasek Kesiswaan';
+        if (typeEl) {
+          typeEl.value =
+            lead.status_stage === 'Closing/Terbayar'
+              ? 'KWITANSI'
+              : lead.status_stage === 'Trial Aktif'
+                ? 'INVOICE'
+                : 'PENAWARAN';
+        }
+        if (pdfFrame) pdfFrame.classList.add('hidden');
+        if (pdfResBox) pdfResBox.classList.add('hidden');
+        crmLastPdfObj = lead;
+
+        if (pdfModal) {
+          pdfModal.classList.remove('hidden');
+          pdfModal.classList.add('flex');
+        }
+      }
+
+      function closePdfModal() {
+        if (pdfModal) {
+          pdfModal.classList.add('hidden');
+          pdfModal.classList.remove('flex');
+        }
+      }
+
+      const closePdfBtn = document.getElementById('cc-close-pdf-modal');
+      if (closePdfBtn) closePdfBtn.addEventListener('click', closePdfModal);
+
+      async function runPdfEngine(previewOnly) {
+        const leadId = document.getElementById('cc-pdf-lead-id')?.value || '';
+        const docType = document.getElementById('cc-pdf-type')?.value || 'PENAWARAN';
+        const tujuan = (document.getElementById('cc-pdf-tujuan')?.value || '').trim();
+        const pic = (document.getElementById('cc-pdf-pic')?.value || '').trim();
+        const extraNotes = (document.getElementById('cc-pdf-notes')?.value || '').trim();
+        const validDays = parseInt(document.getElementById('cc-pdf-valid-days')?.value || '14', 10) || 14;
+        if (!leadId) return;
+
+        const btn = document.getElementById(previewOnly ? 'cc-pdf-preview-btn' : 'cc-pdf-generate-btn');
+        const origText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = previewOnly ? 'Menyiapkan Pratinjau...' : 'Menerbitkan PDF ke Drive...';
+        }
+
+        try {
+          const res = await callCrmBridge('generatePdf', {
+            leadId,
+            docType,
+            customOpts: { previewOnly, tujuan, pic, extraNotes, validDays },
+          });
+          if (!res || !res.success) {
+            throw new Error((res && res.message) || 'Gagal memproses dokumen.');
+          }
+          if (pdfFrame && res.htmlPreview) {
+            pdfFrame.srcdoc = res.htmlPreview;
+            pdfFrame.classList.remove('hidden');
+          }
+          if (!previewOnly && res.pdfUrl) {
+            const titleEl = document.getElementById('cc-pdf-result-title');
+            const numEl = document.getElementById('cc-pdf-result-number');
+            const openA = document.getElementById('cc-pdf-open-link');
+            const dlA = document.getElementById('cc-pdf-download-link');
+            const waA = document.getElementById('cc-pdf-send-wa');
+            if (titleEl) titleEl.textContent = res.message || 'PDF Resmi Terbit & Tersimpan di Drive!';
+            if (numEl) numEl.textContent = res.docNumber || '';
+            if (openA) openA.href = res.pdfUrl;
+            if (dlA) dlA.href = res.downloadUrl || res.pdfUrl;
+            if (waA && crmLastPdfObj) waA.href = buildWaUrl(crmLastPdfObj, res.pdfUrl);
+            if (pdfResBox) pdfResBox.classList.remove('hidden');
+            showToast(`PDF ${res.docNumber} tersimpan ke Google Drive!`);
+            syncCrmBoard(true);
+          }
+        } catch (err) {
+          showToast(err.message || 'Gagal memproses PDF', true);
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        }
+      }
+
+      const previewPdfBtn = document.getElementById('cc-pdf-preview-btn');
+      const genPdfBtn = document.getElementById('cc-pdf-generate-btn');
+      if (previewPdfBtn) previewPdfBtn.addEventListener('click', () => runPdfEngine(true));
+      if (genPdfBtn) genPdfBtn.addEventListener('click', () => runPdfEngine(false));
+
+      const archiveModal = document.getElementById('cc-crm-archive-modal');
+      function renderArchiveList() {
+        const listEl = document.getElementById('cc-archive-list');
+        if (!listEl || !crmArchiveData) return;
+        const rows = crmArchiveData[crmArchiveActiveTab] || [];
+        if (rows.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Belum ada arsip ${crmArchiveActiveTab}.</div>`;
+          return;
+        }
+        listEl.innerHTML = rows
+          .map(
+            (d) => `
+          <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white dark:bg-[#13161E]">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-extrabold text-[#1D4ED8] dark:text-blue-400">${escHtml(d.doc_number)}</span>
+                <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escHtml(d.nama_instansi)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                ${escHtml(d.produk)} &bull; ${formatRp(d.nominal_final)} &bull; ${escHtml(String(d.created_at || '').slice(0, 10))}
+              </div>
+            </div>
+            ${
+              d.pdf_url
+                ? `<a href="${escHtml(d.pdf_url)}" target="_blank" rel="noopener noreferrer" class="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1 self-start sm:self-auto">Buka PDF ↗</a>`
+                : `<span class="text-[11px] text-slate-400">Tanpa link</span>`
+            }
+          </div>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('.cc-arch-tab').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          crmArchiveActiveTab = btn.getAttribute('data-arch-tab') || 'penawaran';
+          document.querySelectorAll('.cc-arch-tab').forEach((b) => {
+            b.className =
+              'cc-arch-tab min-h-[40px] px-4 py-2 rounded-full text-xs font-bold cursor-pointer bg-[#F4F4F0] dark:bg-[#0B0D12] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300';
+          });
+          btn.className =
+            'cc-arch-tab min-h-[40px] px-4 py-2 rounded-full text-xs font-bold cursor-pointer bg-slate-900 dark:bg-white text-white dark:text-slate-900';
+          renderArchiveList();
+        });
+      });
+
+      const openArchiveBtn = document.getElementById('cc-btn-open-archive');
+      const closeArchiveBtn = document.getElementById('cc-close-archive-modal');
+      if (closeArchiveBtn && archiveModal) {
+        closeArchiveBtn.addEventListener('click', () => {
+          archiveModal.classList.add('hidden');
+          archiveModal.classList.remove('flex');
+        });
+      }
+      if (openArchiveBtn && archiveModal) {
+        openArchiveBtn.addEventListener('click', async function () {
+          if (!crmCreds) {
+            if (connDrawer) connDrawer.classList.remove('hidden');
+            showToast('Hubungkan ke SaaS Portal Hub dahulu untuk melihat arsip PDF.', true);
+            return;
+          }
+          archiveModal.classList.remove('hidden');
+          archiveModal.classList.add('flex');
+          const listEl = document.getElementById('cc-archive-list');
+          if (listEl) listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Memuat arsip dari Drive...</div>`;
+          try {
+            const res = await callCrmBridge('getDocsArchive', {});
+            if (!res || !res.success) throw new Error((res && res.message) || 'Gagal memuat arsip.');
+            crmArchiveData = res;
+            const subEl = document.getElementById('cc-archive-subtitle');
+            if (subEl) subEl.textContent = `Total ${res.totalCount || 0} dokumen • Nomor surat berikutnya: ${res.nextDocNumber || '-'}`;
+            renderArchiveList();
+          } catch (err) {
+            if (listEl) listEl.innerHTML = `<div class="p-6 text-center text-xs text-rose-600">${escHtml(err.message)}</div>`;
+          }
+        });
+      }
+
+      crmCreds = loadSavedCreds();
+      if (crmCreds) {
+        try {
+          const cached = localStorage.getItem(CRM_CACHE_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.leads) renderCrmBoard(parsed);
+          }
+        } catch (e) {}
+        syncCrmBoard(true);
+      } else {
+        setConnPill('off', 'Belum Terhubung');
       }
     }
 
