@@ -11,6 +11,7 @@ export const projects: Project[] = [
     category: 'Otomasi Google Sheets (GAS)',
     tags: ['Google Apps Script', 'Google Sheets Engine', 'HTML5', 'Tailwind CSS', 'JavaScript ES6+', 'Database 147 Anggota'],
     image: '/images/og-komando-organisasi.png',
+    heroDesktopImage: '/images/screenshots/komando/komando-desktop-cockpit.png',
     heroMobileImage: '/images/screenshots/komando/komando-02-beranda.jpg',
     appIcon: '/images/og-komando-organisasi.png',
     rating: '5.0',
@@ -51,26 +52,27 @@ export const projects: Project[] = [
       { label: 'Integritas Kode', value: '20.000+ Baris', icon: '🛡️' },
     ],
     features: [
-      'Database terpadu riwayat 147 anggota aktif dan purna',
-      'Presensi kehadiran latihan digital ramah smartphone',
-      'Modul kurikulum materi pelatihan & inventaris perlengkapan',
-      'Pencetakan laporan administrasi otomatis siap cetak dalam 1 klik',
+      'Database terpadu riwayat 147 anggota aktif dan purna (Smart Matcher per angkatan)',
+      'Desktop Command Cockpit (11 modul navigasi, peta wilayah SVG, & cetak A4)',
+      'Presensi latihan digital ramah smartphone + integrasi Jurnal G-7KAIH natif',
+      'Modul Pelantikan & Paket Cetak A4 (SKU 5 Pos, Database Angkatan, & Kop Surat Sekjen)',
+      'Aplikasi Android APK mandiri (Capacitor) lengkap dengan sistem OTA Updater & gestur swipe',
     ],
     featureBenefits: [
       {
-        feature: 'Presensi Digital Latihan Mingguan',
-        benefit: 'Anggota cukup scan atau pilih nama dari smartphone; presensi langsung tercatat rapi tanpa kertas absen basah kena keringat atau hujan di lapangan.',
-        tag: 'Operasional Lapangan',
+        feature: 'Desktop Command Cockpit & Peta Teritori Markas',
+        benefit: 'Pelatih dan pengurus memantau tren kehadiran, kas satuan, agenda kegiatan, serta status berkas SPJ dari satu layar lebar desktop.',
+        tag: 'Desktop Command Center',
       },
       {
-        feature: 'Bank Soal & CBT Materi Kepaskibraan',
-        benefit: 'Evaluasi berkala materi kepaskibraan dari Semester 1 hingga 6 tersaji otomatis, nilai langsung terhitung detik itu juga tanpa koreksi manual lembaran kertas.',
-        tag: 'Akademik & Ujian',
+        feature: 'Modul Kesiapan Pelantikan & Kop Surat Sekjen SSOT A4',
+        benefit: 'Mengelola master berkas SKU 5 Pos, verifikasi calon terlantik, dan format kop surat kedinasan seragam untuk seluruh cetak A4.',
+        tag: 'Administrasi & Pelantikan',
       },
       {
-        feature: 'Inventaris & Logistik Sekre Terpusat',
-        benefit: 'Peminjaman atribut, evolet, peci, bendera latihan, dan seragam terpantau real-time, meniadakan drama barang hilang atau tertukar.',
-        tag: 'Manajemen Aset',
+        feature: 'Android APK Mandiri + OTA Updater & Integrasi G-7KAIH',
+        benefit: 'Anggota memakai aplikasi Android ringan dengan pembaruan antarmuka otomatis (OTA) sekaligus bisa mengisi jurnal 7 kebiasaan langsung dari satu aplikasi.',
+        tag: 'Mobile APK & Ekosistem',
       },
       {
         feature: 'Generator SPJ & Laporan 1-Klik Siap Print',
@@ -79,6 +81,20 @@ export const projects: Project[] = [
       },
     ],
     screenshots: [
+      {
+        title: 'Desktop Command Cockpit & Tren Kehadiran Real-Time',
+        description: 'Konsol desktop untuk pelatih dan pengurus inti: grafik tren kehadiran sesi, komposisi pasukan aktif, kas satuan, dan tombol aksi cepat cetak laporan harian.',
+        tag: 'Desktop Command Cockpit',
+        statsHighlight: '11 Modul Navigasi Desktop',
+        image: '/images/screenshots/komando/komando-desktop-cockpit.png',
+      },
+      {
+        title: 'Desktop Modul Kesiapan Pelantikan & Paket Berkas A4',
+        description: 'Pengelolaan pelantikan calon anggota inti multi-tenant: aktivasi pangkalan, arsip berkas SKU 5 Pos, dan verifikasi syarat administrasi sebelum apel.',
+        tag: 'Desktop Modul Pelantikan',
+        statsHighlight: 'Cetak Paket A4 Instan',
+        image: '/images/screenshots/komando/komando-desktop-pelantikan.png',
+      },
       {
         title: 'Dashboard Eksekutif & Monitoring Latihan Lapangan',
         description: 'Pusat kendali operasional harian: pantauan kekuatan anggota live (hadir, izin, sakit, alfa), sinkronisasi cepat, dan generator laporan kegiatan A4 instan.',
@@ -195,22 +211,22 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
     articleSlug: 'kisah-g7kaih-mankoci-sistem-kebiasaan-siswa',
     onboardingGuide: {
-      guideDocUrl: 'https://docs.google.com/document/d/e/2PACX-1vQ-G7KAIH-SOP-GUIDE-OFFICIAL/pub',
+      guideDocUrl: '/presentasi/g7kaih',
       steps: [
         {
           num: 1,
-          title: 'Verifikasi 7 Indikator Kebiasaan',
-          desc: 'Buka Database Google Sheets pada tab Master Indikator. Pastikan 7 butir kebiasaan karakter (Bangun Pagi, Ibadah, Berbakti, dll.) telah selaras dengan visi tata tertib sekolah.',
+          title: 'Atur Profil, Logo & Mode Agama (Desktop Terkunci)',
+          desc: 'Buka Dashboard Admin dari laptop, masuk ke Pengaturan Sekolah untuk unggah logo WebP, atur warna tema, serta pilih Mode Agama (Khusus Islam atau Multi-Agama 6 Keyakinan).',
         },
         {
           num: 2,
-          title: 'Daftarkan Kelas & Siswa Uji Coba',
-          desc: 'Input 1 data rombel/kelas percontohan ke tab Data Siswa di spreadsheet master agar nama siswa langsung terindeks di formulir checklist mobile guru dan siswa.',
+          title: 'Daftarkan Guru & Siswa (Impor / Manual)',
+          desc: 'Tambahkan daftar Wali Kelas, Guru BK, serta siswa per rombel di tab Data Guru & Data Siswa. Siswa baru tanpa agama otomatis muncul di posisi paling atas di HP.',
         },
         {
           num: 3,
-          title: 'Simulasi Input Smartphone & Dashboard',
-          desc: 'Rekam 1 checklist kebiasaan via web mobile, amati grafik poin kepatuhan siswa yang langsung teragregasi secara otomatis di dashboard analitik Looker Studio.',
+          title: 'Siswa Login 2-Tap, Kunci Agama 1× & Pantau Live',
+          desc: 'Siswa cukup pilih kelas & nama di HP, pilih agama 1× saat onboarding, lalu tap 7 kebiasaan (< 1 menit). Hasil langsung muncul di Laporan Pribadi & Dashboard Guru BK.',
         },
       ],
     },
@@ -232,24 +248,24 @@ export const projects: Project[] = [
     ],
     featureBenefits: [
       {
-        feature: 'Input Cepat Tap-Tap Smartphone (Anti Ketik)',
-        benefit: 'Siswa cukup tap tombol "Ya" untuk 7 kebiasaan; laporan selesai terkirim dalam 1 menit tanpa drama malas isi.',
-        tag: 'User Experience',
+        feature: 'Multi-Agama 6 Keyakinan Resmi & 1× Onboarding Lock',
+        benefit: 'Mendukung Sekolah Umum maupun Madrasah: siswa memilih agama 1× saat awal masuk (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu) agar agenda Ibadah K2 otomatis menyesuaikan.',
+        tag: 'Inklusif Sekolah Umum',
       },
       {
-        feature: 'Fitur Streak & Retroactive Input',
-        benefit: 'Memotivasi konsistensi karakter siswa lewat hitungan streak harian, serta tetap fleksibel jika siswa lupa input hari kemarin.',
-        tag: 'Gamifikasi Karakter',
+        feature: 'Input Tap-Tap < 1 Menit + Optimistic Background Sync',
+        benefit: 'Form anti-ngetik (termasuk radio durasi olahraga & opsi Tidak Olahraga/Sakit) langsung mengarahkan siswa ke Laporan Pribadi sambil sinkron di latar belakang.',
+        tag: 'Mobile UX Ramah Jempol',
       },
       {
-        feature: 'Dashboard Web Desktop Guru BK & Wali Kelas',
-        benefit: 'Wali kelas dan guru BK dapat memantau grafik kepatuhan per angkatan (Kelas X dan XI) secara live dari laptop.',
-        tag: 'Monitoring Madrasah',
+        feature: 'Dashboard Cockpit Real-Time (Grafik K2 per Agama)',
+        benefit: 'Kepala Sekolah, Guru BK, dan Wali Kelas memantau progres 7 kebiasaan & kepatuhan ibadah per agama dari laptop tanpa menunggu loading berat.',
+        tag: 'Desktop Guru & Kepsek',
       },
       {
-        feature: 'Ekspor Rapor Karakter 1-Klik Siap Cetak',
-        benefit: 'Admin sekolah dapat mencetak laporan perkembangan siswa per orang atau rekapitulasi satu kelas utuh dalam format resmi.',
-        tag: 'Efisiensi Administrasi',
+        feature: 'Pengaturan Terkunci Desktop, Audit Log & Rapor PDF 1-Klik',
+        benefit: 'Identitas & logo WebP sekolah terkunci khusus Desktop lengkap dengan Audit Trail, plus cetak rapor perkembangan siswa/kelas dalam 1 klik.',
+        tag: 'Keamanan & Administrasi',
       },
     ],
     screenshots: [
@@ -315,8 +331,8 @@ export const projects: Project[] = [
       { label: 'Database Relasional', value: 'Google Sheets Engine (doGet & doPost API)' },
       { label: 'Dashboard Admin', value: 'Responsive Web Interface (Desktop & Mobile)' },
       { label: 'Skema Langganan', value: 'Rp 500 / Siswa / Bulan (Bebas Biaya Server)' },
-      { label: 'Basis Pengguna', value: '871 Siswa Aktif (Kelas X & XI MAN Kota Cimahi)' },
-      { label: 'Dukungan Resmi', value: 'Kepala Madrasah, Guru BK, & Wali Kelas MAN Kota Cimahi' },
+      { label: 'Keamanan & Audit', value: 'Desktop Lock Pengaturan, Audit Log & Multi-Tenant DB' },
+      { label: 'Basis Teruji', value: '871 Siswa (MAN Kota Cimahi) & Siap Sekolah Umum (SMPN 11 Cimahi)' },
     ],
     faqs: [
       {
@@ -395,10 +411,10 @@ export const projects: Project[] = [
       { label: 'Tingkat ACC Pelatih', value: '100% Sah', icon: '🛡️' },
     ],
     features: [
-      'Formulir penilaian juri digital dengan validasi otomatis per pos/kategori',
-      'Papan klasemen/standing nilai real-time saat peserta tampil',
-      'Kalkulasi penalti waktu dan pengurangan nilai otomatis',
-      'Rekapitulasi juara umum, piala bergilir, dan sertifikat siap print',
+      'Formulir penilaian juri layar sentuh "Rekap Tap-Tap" dengan validasi otomatis per pos/kategori',
+      'Papan klasemen/standing nilai real-time sinkron 32 detik saat peserta tampil',
+      'Logika Tie-Break resmi & kalkulasi 11 parameter penalti waktu/lapangan otomatis',
+      'SaaS Multi-Tenant Auto-Provisioning & generator Berita Acara + Lembar Sah Juri A4 siap print',
     ],
     featureBenefits: [
       {

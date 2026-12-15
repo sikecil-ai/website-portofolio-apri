@@ -39,6 +39,9 @@ const ogImageMap: Record<string, string> = {
 function cleanText(text: string): string {
   if (!text) return '';
   return text
+    .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
+    .replace(/<figcaption[\s\S]*?<\/figcaption>/gi, ' ')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, ' ')
     .replace(/<[^>]*>/g, '') // remove HTML tags
     .replace(/[#*`_~\[\]()>-]/g, ' ') // remove markdown syntax
     .replace(/\s+/g, ' ')
@@ -70,7 +73,7 @@ export const GET: APIRoute = async () => {
   const publishedArticles = getPublishedArticles();
 
   const articleItems = publishedArticles.map((art) => {
-    const rawImage = ogImageMap[art.slug] || '/images/og-image.png';
+    const rawImage = art.coverImage || ogImageMap[art.slug] || '/images/og-image.png';
     const coverImage = rawImage.startsWith('http') ? rawImage : `${siteConfig.url}${rawImage}`;
     
     return {

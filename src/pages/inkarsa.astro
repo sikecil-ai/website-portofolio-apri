@@ -2,6 +2,30 @@
 import Layout from '../layouts/Layout.astro';
 import { siteConfig } from '../data/siteConfig';
 import { projects } from '../data/projects';
+import { getPublishedArticles } from '../data/articles';
+
+const publishedSlugs = new Set(getPublishedArticles().map((a) => a.slug));
+
+const eighteenAiApps = [
+  { num: '01', name: 'KOMANDO Paskibra', domain: 'Pendidikan & Organisasi', summary: 'Manajemen 147 anggota, Desktop Command Cockpit, Pelantikan A4, & APK Android OTA.', slug: 'kisah-komando-sistem-manajemen-paskibra', scheduleLabel: 'Sudah Tayang' },
+  { num: '02', name: 'G-7KAIH Karakter', domain: 'Madrasah & Sekolah', summary: 'Jurnal 7 kebiasaan untuk 871 siswa, mode Multi-Agama 6 keyakinan, & rapor PDF.', slug: 'kisah-g7kaih-mankoci-sistem-kebiasaan-siswa', scheduleLabel: 'Sudah Tayang' },
+  { num: '03', name: 'Si Paling Rekap', domain: 'Event & Kejuaraan', summary: 'Tabulasi lomba LKBB 0 detik jeda, tie-break otomatis, & Berita Acara A4 sah.', slug: 'kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi', scheduleLabel: 'Sudah Tayang' },
+  { num: '04', name: 'Tahfidz Pro', domain: 'Ma\'had & Tahfidz', summary: 'Mutabaah setoran Ziyadah/Muraja\'ah, live ujian hafalan, & cetak Syahadah A4.', slug: 'tahfidz-pro-sistem-hafalan-quran-mahad-digital', scheduleLabel: 'Sudah Tayang' },
+  { num: '05', name: 'Apex Node OS', domain: 'Komando Eksekutif', summary: 'Executive Command Center pribadi bergaya Sunlit Warm dengan aturan sprint < 2 jam.', slug: 'apex-node-executive-command-center-cognitive-os', scheduleLabel: 'Tayang 7 Jan 2027' },
+  { num: '06', name: 'FacelessTube Studio US', domain: 'Media & YouTube', summary: 'Pipeline 5 engine AI untuk Shorts market US lengkap dengan subtitle & GAS sync.', slug: 'facelesstube-komando-studio-us-youtube-shorts-otomatis', scheduleLabel: 'Tayang 11 Jan 2027' },
+  { num: '07', name: 'Trah Nusantara', domain: 'Komunitas & Nasab', summary: 'Pohon silsilah keluarga besar 7 generasi, kalkulator mahram, & agenda haul.', slug: 'trah-nusantara-aplikasi-silsilah-keluarga-digital', scheduleLabel: 'Tayang 14 Jan 2027' },
+  { num: '08', name: 'AI Content Factory v6.0', domain: 'Kurikulum & LMS', summary: 'Robot pembuat materi ajar siswa bebas bocor kunci, panduan pelatih, & soal CBT.', slug: 'ai-content-factory-robot-pembuat-materi-lms-komando', scheduleLabel: 'Tayang 18 Jan 2027' },
+  { num: '09', name: 'Noviar & Partners Web', domain: 'Korporasi & Hukum', summary: 'Website firma hukum Midnight Gold berbasis Astro 5 cepat dengan biaya server Rp 0.', slug: 'website-firma-hukum-noviar-partners-astro-zero-cost', scheduleLabel: 'Tayang 21 Jan 2027' },
+  { num: '10', name: 'KaryaPulse HR & Payroll', domain: 'HR & Operasional', summary: 'Konsol desktop HR 50 pegawai: jadwal 3 shift, presensi, PPh 21, & slip gaji WA.', slug: 'karyapulse-aplikasi-hr-presensi-shift-payroll-desktop', scheduleLabel: 'Tayang 25 Jan 2027' },
+  { num: '11', name: 'Panel Komando AI v7.5', domain: 'Distribusi Konten', summary: 'Widescreen Bento Studio Pro terhubung Meta Threads API & rotasi portofolio.', slug: 'panel-komando-ai-v7-theme-page-threads-bento-studio', scheduleLabel: 'Tayang 28 Jan 2027' },
+  { num: '12', name: 'Iuran Paskibra 43 (APK)', domain: 'Keuangan & Kas', summary: 'Pembukuan kas bergaya blu BCA, kuitansi PNG, & tutup buku selisih Rp 0.', slug: 'aplikasi-iuran-paskibra-blu-bca-digital-android-apk', scheduleLabel: 'Sudah Tayang' },
+  { num: '13', name: 'TAC-RUN Kompi 4', domain: 'Kesatuan Taktis', summary: 'Rekap performa lari personel Batalyon D Pelopor target 5,0 km & laporan A4.', slug: 'tac-run-sistem-komando-lari-taktis-batalyon-pelopor', scheduleLabel: 'Tayang 1 Feb 2027' },
+  { num: '14', name: 'SaaS Portal Hub', domain: 'Orkestrasi Pusat', summary: 'Master Super Admin pengelola multi-tenant sekolah, skema tabel, & Sales CRM 2-arah.', slug: 'saas-portal-hub-multi-tenant-crm-inkarsa', scheduleLabel: 'Tayang 4 Jan 2027' },
+  { num: '15', name: 'Stickman YouTube Studio', domain: 'Edukasi Video', summary: 'Otomasi produksi video dokumenter sejarah stickman hingga siap unggah YouTube.', slug: 'stickman-youtube-faceless-studio-render-otomatis', scheduleLabel: 'Tayang 4 Feb 2027' },
+  { num: '16', name: 'Kantor Hub AI', domain: 'Multi-Agent AI', summary: '3 kantor agen terisolasi di Google Antigravity dengan memori revisi & pagar ACC.', slug: 'kantor-hub-ai-3-kantor-otonom-antigravity-pixel-office', scheduleLabel: 'Sudah Tayang' },
+  { num: '17', name: 'Salesman UMKM Cibeber', domain: 'Lead Gen & Web', summary: 'Pemindai Google Maps & generator pratinjau web nyata usaha lokal sekitar Cimahi.', slug: 'salesman-umkm-cibeber-google-maps-harvester-ai-closer', scheduleLabel: 'Tayang 8 Feb 2027' },
+  { num: '18', name: 'TikTok Affiliate AI Studio', domain: 'Video Komersial', summary: 'Next.js + Gemini + Edge TTS + Remotion render MP4 9:16 berjangkar foto produk asli.', slug: 'tiktok-affiliate-ai-studio-gemini-remotion-otomatis', scheduleLabel: 'Sudah Tayang' },
+];
 
 const canonicalURL = `${siteConfig.url}/inkarsa`;
 
@@ -335,6 +359,82 @@ const architecturePillars = [
               </div>
             </a>
           ))}
+        </div>
+      </section>
+
+      <!-- Selebrasi 18 Aplikasi AI -->
+      <section class="mb-14 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+              <span>🎉</span>
+              <span>Milestone 2026 • INKARSA</span>
+            </span>
+            <h2 class="type-h2 mb-2">
+              Selebrasi <span class="text-gradient-cyan">18 Aplikasi Dibangun Bersama AI</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Katalog lengkap 18 aplikasi nyata yang diarsiteki Kang Apri bersama AI, mulai dari sekolah, kejuaraan, pembukuan APK, hingga pabrik konten otomatis.
+            </p>
+          </div>
+          <a
+            href="/artikel/selebrasi-18-aplikasi-ai-kang-apri-inkarsa"
+            class="px-5 py-3 min-h-[44px] rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <span>📖 Baca Artikel Selebrasi 18 Aplikasi →</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {eighteenAiApps.map((item) => {
+            const isLive = publishedSlugs.has(item.slug);
+            return isLive ? (
+              <a
+                href={`/artikel/${item.slug}`}
+                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 transition-all shadow-sm flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-mono font-extrabold text-cyan-700 dark:text-cyan-400">#{item.num}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                      {item.domain}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-1">
+                    {item.name}
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span>Baca Studi Kasus</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </a>
+            ) : (
+              <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-mono font-extrabold text-slate-500 dark:text-slate-400">#{item.num}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                      {item.domain}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">
+                    {item.name}
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span>Antrean Q1 2027</span>
+                  <span>{item.scheduleLabel}</span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

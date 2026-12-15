@@ -47,7 +47,7 @@ const ogImageMap: Record<string, string> = {
   'level-penggunaan-ai-dunia-nyata': '/images/og-image.png',
 };
 
-const articleOgImage = ogImageMap[article.slug] || '/images/og-image.png';
+const articleOgImage = article.coverImage || ogImageMap[article.slug] || '/images/og-image.png';
 const fullArticleImage = articleOgImage.startsWith('http')
   ? articleOgImage
   : `${siteConfig.url}${articleOgImage}`;
@@ -434,8 +434,131 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
     </article>
   </div>
 
-  <!-- Interactive Scripts for Copy Link, Instagram Share & Real GoatCounter Views -->
+  <!-- Article Image Lightbox Modal -->
+  <div
+    id="article-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="article-lightbox-caption"
+  >
+    <div class="relative w-full max-w-6xl flex flex-col items-center justify-center gap-3">
+      <div class="w-full flex items-center justify-between gap-4 px-1">
+        <span id="article-lightbox-badge" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+          Pratinjau Layar
+        </span>
+        <button
+          type="button"
+          id="article-lightbox-close"
+          class="min-w-[44px] min-h-[44px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          aria-label="Tutup pratinjau gambar"
+        >
+          <span>✕</span>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <div
+        id="article-lightbox-frame"
+        class="relative max-h-[78vh] w-full max-w-5xl rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col"
+      >
+        <div id="article-lightbox-browser-bar" class="h-8 bg-slate-800 border-b border-slate-700 px-3 flex items-center gap-1.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="ml-2 text-[10px] font-mono text-slate-400 truncate">INKARSA Live System Preview</span>
+        </div>
+        <div id="article-lightbox-notch" class="hidden h-5 bg-slate-950 border-b border-slate-800 items-center justify-center shrink-0">
+          <span class="w-16 h-1.5 rounded-full bg-slate-700"></span>
+        </div>
+        <div class="overflow-auto bg-slate-950 flex items-center justify-center p-1 sm:p-2">
+          <img
+            id="article-lightbox-img"
+            src=""
+            alt=""
+            class="max-h-[70vh] w-auto max-w-full object-contain rounded-lg"
+          />
+        </div>
+      </div>
+
+      <p id="article-lightbox-caption" class="text-xs sm:text-sm text-slate-200 text-center max-w-2xl px-2 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts for Copy Link, Instagram Share, Lightbox & Real Views -->
   <script is:inline define:vars={{ canonicalURL, articleTitle: article.title, slug: article.slug }}>
+    // Article Image Lightbox (Adaptive Desktop vs Mobile Framing)
+    (function setupArticleLightbox() {
+      const modal = document.getElementById('article-lightbox');
+      const frame = document.getElementById('article-lightbox-frame');
+      const browserBar = document.getElementById('article-lightbox-browser-bar');
+      const notch = document.getElementById('article-lightbox-notch');
+      const modalImg = document.getElementById('article-lightbox-img');
+      const caption = document.getElementById('article-lightbox-caption');
+      const badge = document.getElementById('article-lightbox-badge');
+      const closeBtn = document.getElementById('article-lightbox-close');
+      if (!modal || !frame || !modalImg) return;
+
+      function applyAdaptiveFrame(isWide) {
+        if (isWide) {
+          frame.className = 'relative max-h-[78vh] w-full max-w-[96vw] lg:max-w-5xl rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col';
+          if (browserBar) browserBar.style.display = 'flex';
+          if (notch) notch.style.display = 'none';
+          if (badge) badge.textContent = 'Tampilan Desktop / Dokumen';
+        } else {
+          frame.className = 'relative max-h-[82vh] w-full max-w-[340px] rounded-[2.25rem] border-4 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col';
+          if (browserBar) browserBar.style.display = 'none';
+          if (notch) notch.style.display = 'flex';
+          if (badge) badge.textContent = 'Tampilan Mobile Smartphone';
+        }
+      }
+
+      function openLightbox(imgEl) {
+        const src = imgEl.getAttribute('src');
+        if (!src) return;
+        modalImg.setAttribute('src', src);
+        modalImg.setAttribute('alt', imgEl.getAttribute('alt') || '');
+        const fig = imgEl.closest('figure');
+        const capEl = fig ? fig.querySelector('figcaption') : null;
+        if (caption) caption.textContent = (capEl ? capEl.textContent : imgEl.getAttribute('alt')) || '';
+
+        const isMobileMarked = Boolean(imgEl.closest('.article-figure-mobile'));
+        let isWide = !isMobileMarked;
+        if (imgEl.naturalWidth && imgEl.naturalHeight) {
+          if (imgEl.naturalWidth >= imgEl.naturalHeight * 1.05) isWide = true;
+          else if (imgEl.naturalHeight > imgEl.naturalWidth * 1.15) isWide = false;
+        }
+        applyAdaptiveFrame(isWide);
+
+        modalImg.onload = function () {
+          if (modalImg.naturalWidth >= modalImg.naturalHeight * 1.05) applyAdaptiveFrame(true);
+          else if (modalImg.naturalHeight > modalImg.naturalWidth * 1.15) applyAdaptiveFrame(false);
+        };
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.article-body img').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img));
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeLightbox();
+      });
+    })();
+
     // Live Reader Counter with Local Session Sync (Zero Console Errors)
     (function fetchRealViews() {
       const storageKey = `pv_${slug}`;
@@ -550,6 +673,114 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
     margin: 2.5rem 0;
     border: 0;
     border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* ========================================================
+     STYLING VISUAL SHOWCASE ARTIKEL (DESKTOP & MOBILE FRAME)
+     ======================================================== */
+  .article-body img {
+    cursor: zoom-in;
+    border-radius: 0.75rem;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease;
+  }
+  .article-body img:hover {
+    transform: scale(1.01);
+  }
+  .article-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 2rem 0;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .article-showcase {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+  }
+  .article-showcase-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 2rem 0;
+  }
+  @media (min-width: 768px) {
+    .article-showcase-grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .article-figure-desktop,
+  .article-figure-mobile {
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.04);
+    box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
+  }
+  .dark .article-figure-desktop,
+  .dark .article-figure-mobile {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(51, 65, 85, 0.9);
+  }
+  .article-figure-desktop {
+    width: 100%;
+  }
+  .article-figure-desktop img {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .article-figure-mobile {
+    max-width: 270px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 2rem;
+    padding: 0.65rem;
+    border-width: 2px;
+  }
+  .article-figure-mobile img {
+    width: 100%;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .article-figure-desktop figcaption,
+  .article-figure-mobile figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    text-align: center;
+    color: #475569;
+    font-weight: 500;
+  }
+  .dark .article-figure-desktop figcaption,
+  .dark .article-figure-mobile figcaption {
+    color: #94a3b8;
+  }
+  .article-frame-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    margin-bottom: 0.5rem;
+    background: rgba(6, 182, 212, 0.12);
+    color: #0e7490;
+    border: 1px solid rgba(6, 182, 212, 0.25);
+  }
+  .dark .article-frame-tag {
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.14);
+    border-color: rgba(34, 211, 238, 0.3);
   }
   .article-body blockquote {
     margin: 1.5rem 0;

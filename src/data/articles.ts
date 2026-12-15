@@ -1,6 +1,7 @@
 import type { Article } from '../types';
+import { articles18Apps } from './articles-18apps';
 
-export const articles: Article[] = [
+const baseArticles: Article[] = [
   {
     id: '31',
     title: 'Resolusi Bisnis 2027: Tinggalkan Spreadsheet Rusak dan Rapikan Alur Kerja Bersama Kang Apri',
@@ -9,12 +10,13 @@ export const articles: Article[] = [
     readTime: '8 Menit Baca',
     date: '2026',
     coverEmoji: '🚀',
+    coverImage: '/images/screenshots/saas-portal-hub/saas-hub-desktop.png',
     projectRelation: 'Arsitektur Web Modern & Standar Produksi INKARSA',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '31 Desember 2026',
     publishDateISO: '2026-12-31',
-    updatedDate: '31 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Sambut tahun baru 2027 dengan alur kerja tim yang terbebas dari kepusingan rumus error. Pelajari cara memanfaatkan jasa perapihan spreadsheet otomatis dan jasa ubah excel jadi aplikasi agar cara lihat omset usaha dari hp bisa dipantau santai tanpa sewa server.',
     tags: ['Resolusi Bisnis 2027', 'Jasa Perapihan Spreadsheet Otomatis', 'Jasa Ubah Excel Jadi Aplikasi', 'Cara Lihat Omset Usaha dari HP', 'Vibecoding', 'Zero Server Cost'],
     content: `Setiap kali malam pergantian tahun tiba, banyak pemilik usaha, manajer operasional, hingga kepala sekolah menuliskan resolusi bisnis yang muluk: target omzet naik dua kali lipat, pembukaan cabang baru, atau peningkatan mutu lulusan.
@@ -46,6 +48,19 @@ Apa bedanya cara kerja tim konvensional dengan tim yang sudah memanfaatkan **jas
 * **Kepemilikan Penuh Tanpa Beban Sewa Bulanan:** Sistem dibangun di atas akun Google Drive resmi milik Anda sendiri dengan biaya server Rp 0 seumur hidup. Tidak ada biaya izin pakai per pengguna yang mencekik kas bulanan.
 
 Model arsitektur ini sudah terbukti nyata di berbagai lini: mulai dari sistem kasir dapur [Si Paling Kasir di Megumi Hotplate](/sistem/si-paling-kasir-fnb-pos-inventory), tabulasi kejuaraan [Si Paling Rekap di FORBASI](/sistem/si-paling-rekap-tabulasi-kejuaraan), hingga pemantauan 871 siswa [G-7KAIH di MAN Kota Cimahi](/sistem/g7kaih-sistem-kebiasaan-anak-hebat).
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Master Portal</span>
+    <img src="/images/screenshots/saas-portal-hub/saas-hub-desktop.png" alt="Dashboard SaaS Portal Hub INKARSA" loading="lazy" />
+    <figcaption>SaaS Command Master Hub yang mengorkestrasi seluruh database Google Sheets klien, lisensi, serta modul CRM dalam satu kendali.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Portal Klien</span>
+    <img src="/images/screenshots/saas-portal-hub/saas-hub-mobile.png" alt="Tampilan Mobile SaaS Portal Hub" loading="lazy" />
+    <figcaption>Akses cepat pemantauan status layanan dan klien langsung dari layar smartphone.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -82,7 +97,7 @@ Mari kita diskusikan alur kerja tim Anda yang ingin dirapikan lewat WhatsApp:
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '28 Desember 2026',
     publishDateISO: '2026-12-28',
-    updatedDate: '28 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Punya alur kerja unik di sekolah atau kantor yang tidak cocok dengan software pabrikan? Manfaatkan jasa rancang sistem kustom berbasis Google Apps Script: jasa ubah excel jadi aplikasi yang 100% tailor-made, aman, dan tanpa biaya server bulanan seumur hidup.',
     tags: ['Jasa Rancang Sistem Kustom', 'Jasa Ubah Excel Jadi Aplikasi', 'Jasa Perapihan Spreadsheet Otomatis', 'Google Apps Script', 'Solopreneur Engineer', 'Zero Server Cost'],
     content: `Banyak pemilik usaha, pengurus yayasan pendidikan, hingga kepala divisi operasional merasa serba salah saat ingin memodernisasi cara kerja timnya.
@@ -102,6 +117,19 @@ Perangkat lunak yang hebat bukanlah yang memiliki menu terbanyak di brosur penju
 * **Ringan Dibuka dari Smartphone Apapun:** Aplikasi berbasis web portal ramah jempol, dapat dibuka langsung dari peramban HP Android maupun iPhone tanpa kewajiban mengunduh berkas instalasi besar di Play Store.
 
 Melalui **jasa ubah excel jadi aplikasi**, data yang masuk dari formulir ponsel staf langsung tersimpan terstruktur ke lembar master Google Sheets akun resmi Anda sendiri.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Control Hub</span>
+    <img src="/images/screenshots/saas-portal-hub/saas-hub-desktop.png" alt="SaaS Command Master Hub Kustom" loading="lazy" />
+    <figcaption>Contoh panel kontrol terpusat yang menghubungkan berbagai modul alur kerja tim ke database Google Sheets.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Input Staf</span>
+    <img src="/images/screenshots/iuran-paskibra/iuran-mobile.png" alt="Antarmuka Input Mobile Ramah Jempol" loading="lazy" />
+    <figcaption>Formulir seluler cepat yang menggantikan keharusan membuka tabel Excel berat di layar HP.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -153,7 +181,7 @@ Mari diskusikan alur unik di organisasi atau bisnis Anda lewat WhatsApp untuk me
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '24 Desember 2026',
     publishDateISO: '2026-12-24',
-    updatedDate: '24 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Panduan resmi bagi kepala madrasah dan bendahara sekolah menyusun pos anggaran RKAS dan dana BOS untuk adopsi buku jurnal pembiasaan siswa digital G-7KAIH Rp 500 per siswa per bulan. Lengkap dengan bukti penghematan kas kertas dan format kuitansi resmi.',
     tags: ['Dana BOS', 'RKAS Sekolah', 'Buku Jurnal Pembiasaan Siswa Digital', 'G-7KAIH', 'Biaya Sistem Sekolah', 'Otomasi Madrasah'],
     content: `Menjelang penutupan tahun anggaran dan persiapan penyusunan Rencana Kerja dan Anggaran Sekolah (RKAS) untuk semester genap, kepala madrasah dan bendahara sekolah sering dihadapkan pada dilema klasik: bagaimana cara mendanai program penguatan karakter siswa tanpa melanggar petunjuk teknis (juknis) penggunaan Dana Bantuan Operasional Sekolah (BOS)?
@@ -200,6 +228,19 @@ Ketika madrasah atau sekolah Anda bermitra dengan saya untuk adopsi sistem G-7KA
 * Berita Acara Serah Terima (BAST) sistem dan tautan portal kesiswaan aktif.
 
 Detail kalkulasi lengkap mengenai perbandingan biaya fotokopi kertas vs sistem digital juga dapat Anda pelajari di [Artikel Biaya Pembuatan Sistem G-7KAIH Rp 500/Siswa](/artikel/biaya-sistem-monitoring-karakter-sekolah-g7kaih) serta alur teknisnya di [Panduan Pasang G-7KAIH dalam 3 Hari Kerja](/artikel/cara-pasang-buku-jurnal-pembiasaan-siswa-digital-3-hari).
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Monitoring Sekolah</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png" alt="Dashboard Statistik G-7KAIH di Laptop Sekolah" loading="lazy" />
+    <figcaption>Dashboard G-7KAIH yang menjadi bukti serah terima layanan digital kesiswaan dalam SPJ RKAS sekolah.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Portal Siswa</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-02-mobile-portal-beranda.jpg" alt="Portal Siswa G-7KAIH di Smartphone" loading="lazy" />
+    <figcaption>Portal mobile ringan tanpa biaya kuota besar yang dipakai siswa setiap hari.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -289,12 +330,13 @@ Konsultasikan produk atau layanan yang ingin Anda pasarkan secara online lewat c
     readTime: '8 Menit Baca',
     date: '2026',
     coverEmoji: '📱',
+    coverImage: '/images/screenshots/g7kaih/g7kaih-02-mobile-portal-beranda.jpg',
     projectRelation: 'G-7KAIH: Sistem Monitoring Gerakan 7 Kebiasaan Anak Indonesia Hebat',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '17 Desember 2026',
     publishDateISO: '2026-12-17',
-    updatedDate: '17 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Bongkar rahasia antarmuka buku jurnal pembiasaan siswa digital G-7KAIH. Kenapa 871 siswa MAN Kota Cimahi disiplin lapor bangun pagi dan ibadah setiap hari dalam 1 menit tanpa rasa terpaksa atau beban kuota.',
     tags: ['Buku Jurnal Pembiasaan Siswa Digital', 'G-7KAIH', 'Desain Antarmuka Siswa', 'MAN Kota Cimahi', 'Karakter Siswa', 'Otomasi Madrasah'],
     content: `Salah satu ketakutan terbesar guru Bimbingan Konseling (BK) dan kepala sekolah saat berencana mendigitalkan pemantauan karakter adalah: *"Jangan-jangan aplikasinya cuma dipakai seminggu pertama oleh siswa, setelah itu tidak ada yang mau buka lagi."*
@@ -324,6 +366,20 @@ Karakter disiplin tidak bisa dipaksakan hanya dengan ancaman hukuman. Anak-anak 
 * **Fitur Streak Harian:** Sistem menghitung rekor berapa hari berturut-turut siswa berhasil lapor tepat waktu. Siswa merasa tertantang mempertahankan rekor streak tanpa terputus.
 * **Fitur Input Hari Terlewat (Retroactive Input):** Jika siswa kemarin lupa lapor karena kuota habis atau sedang di perjalanan, mereka tetap diberi ruang kejujuran mencatat hari kemarin agar rekam jejak pembiasaan tidak hangus sia-sia.
 * **Layar Submisi 7/7 Perfect:** Ketika ketujuh pilar terisi lengkap, muncul status ucapan selamat yang membuat siswa bangga memulai hari mereka dengan disiplin.
+* **Onboarding Multi-Agama 1 Kali & Sync Latar Belakang:** Di versi terbaru untuk sekolah umum, siswa cukup memilih keyakinannya satu kali saat login awal agar daftar ibadah pilar K2 menyesuaikan, sedangkan proses simpan langsung mengarah ke Laporan Pribadi sambil menyinkronkan data di latar belakang.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Rekap Rombel</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png" alt="Rekap Partisipasi Kelas Desktop G-7KAIH" loading="lazy" />
+    <figcaption>Pemantauan partisipasi harian per rombel di laptop Wali Kelas dan Guru BK.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Validasi 7/7</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-07-mobile-form-submit.jpg" alt="Status 7/7 Perfect Mobile G-7KAIH" loading="lazy" />
+    <figcaption>Layar konfirmasi 7/7 Perfect sekali tap yang membuat siswa bersemangat menjaga streak harian.</figcaption>
+  </figure>
+</div>
 
 Detail tangkapan layar antarmuka siswa ini dapat Anda lihat langsung di [lembar etalase aplikasi G-7KAIH](/sistem/g7kaih-sistem-kebiasaan-anak-hebat).
 
@@ -361,12 +417,13 @@ Mari diskusikan simulasi pemasangan sistem G-7KAIH untuk madrasah atau sekolah B
     readTime: '8 Menit Baca',
     date: '2026',
     coverEmoji: '🍳',
+    coverImage: '/images/og-si-paling-kasir.png',
     projectRelation: 'Si Paling Kasir: Sistem POS, HPP & Inventaris F&B',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '14 Desember 2026',
     publishDateISO: '2026-12-14',
-    updatedDate: '14 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Jelang tutup buku akhir tahun, periksa kesehatan margin bisnis kuliner Anda. Pelajari cara hitung hpp makanan otomatis dan integrasikan aplikasi kasir toko sekali bayar tanpa langganan agar cara lihat omset usaha dari hp bisa mendeteksi kebocoran stok dapur.',
     tags: ['Cara Hitung HPP Makanan Otomatis', 'Aplikasi Kasir Toko Sekali Bayar Tanpa Langganan', 'Cara Lihat Omset Usaha dari HP', 'Audit Resto', 'Si Paling Kasir', 'Megumi Hotplate'],
     content: `Bulan Desember selalu menjadi bulan paling sibuk bagi pemilik kafe, restoran, dan kedai kuliner. Lalu lintas pesanan memuncak karena libur akhir tahun, meja kasir tidak pernah sepi, dan dapur bekerja nonstop melayani antrean pembeli.
@@ -413,6 +470,19 @@ Sebelum memasuki tahun baru, lakukan tiga evaluasi sederhana di gerai Anda:
 
 Pelajari ulasan teknis dan tangkapan layarnya di [Etalase Aplikasi Si Paling Kasir](/sistem/si-paling-kasir-fnb-pos-inventory) serta studi kasus awalnya di [Arsitektur Zero Server Cost Megumi Hotplate](/artikel/arsitektur-zero-server-cost-megumi-hotplate).
 
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Sistem POS &amp; HPP Dapur</span>
+    <img src="/images/og-si-paling-kasir.png" alt="Visual Arsitektur Si Paling Kasir F&B" loading="lazy" />
+    <figcaption>Alur kasir smartphone terhubung ke pemotongan stok bahan baku dan kalkulasi HPP resep otomatis.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Implementasi Megumi Hotplate</span>
+    <img src="/images/og-megumi.png" alt="Implementasi Nyata Si Paling Kasir di Megumi Hotplate" loading="lazy" />
+    <figcaption>Pengujian harian di gerai kuliner Megumi Hotplate tanpa biaya langganan kasir bulanan.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### Ingin Margin Restoran Anda Lebih Terlindungi di Tahun Baru?
@@ -433,12 +503,13 @@ Mari kita bedah resep HPP dan alur kasir kedai kuliner Anda lewat WhatsApp:
     readTime: '8 Menit Baca',
     date: '2026',
     coverEmoji: '🎖️',
+    coverImage: '/images/screenshots/komando/komando-desktop-pelantikan.png',
     projectRelation: 'KOMANDO: Sistem Manajemen Organisasi Paskibra',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '10 Desember 2026',
     publishDateISO: '2026-12-10',
-    updatedDate: '10 Desember 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Akhir semester bukan saatnya stres mengurus tumpukan buku presensi ekstrakurikuler. Pelajari bagaimana sistem KOMANDO membantu pembina dan pelatih menerbitkan rapor anggota serta berkas SPJ honor siap cetak dalam 5 menit tanpa server.',
     tags: ['KOMANDO Paskibra', 'Aplikasi Ekstrakurikuler', 'Aplikasi Rekap Nilai Lomba Otomatis', 'SPJ Honor Pelatih', 'Google Apps Script', 'MAN Cimahi'],
     content: `Bagi para pembina OSIS, pelatih ekstrakurikuler Paskibra, Pramuka, Palang Merah Remaja (PMR), maupun klub olahraga sekolah, bulan Desember selalu menyisakan beban administratif yang melelahkan.
@@ -470,6 +541,20 @@ Ekosistem KOMANDO mengelola lebih dari **147 anggota aktif dan purna** di pangka
 * **Generator Rapor Anggota 1-Klik:** Pembina dapat mencetak lembar rapor capaian materi, rekor kehadiran, dan predikat kedisiplinan tiap anggota dalam format PDF resmi berlogo sekolah untuk diserahkan ke orang tua murid.
 * **Cetak Berkas SPJ Honor Siap Tanda Tangan:** Sistem mengagregasi kehadiran pelatih per bulan lengkap dengan tanggal latihan, jam pertemuan, dan format tanda tangan resmi, sehingga berkas SPJ langsung siap diserahkan ke bendahara sekolah dalam hitungan menit.
 * **Bank Soal CBT & Kurikulum Materi Terpusat:** Silabus materi kepaskibraan dari semester 1 hingga semester 6 tersimpan rapi, lengkap dengan modul ujian digital yang bisa dikerjakan anggota dari HP masing-masing.
+* **Desktop Command Cockpit, Modul Pelantikan, & Android APK OTA:** Pengurus kini dapat mengatur Kop Surat Sekjen terpadu, mencetak paket berkas Pelantikan SKU 5 Pos standar A4, hingga mengakses versi Android APK mandiri yang mendukung sinkronisasi Jurnal G-7KAIH secara langsung.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Pelantikan &amp; A4</span>
+    <img src="/images/screenshots/komando/komando-desktop-pelantikan.png" alt="Desktop Modul Pelantikan dan Administrasi KOMANDO" loading="lazy" />
+    <figcaption>Konsol desktop KOMANDO untuk verifikasi kesiapan pelantikan anggota dan pencetakan paket dokumen resmi A4.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Kawah Candradimuka</span>
+    <img src="/images/screenshots/komando/komando-04-kawah-candradimuka.jpg" alt="Pusat Diklat dan Kurikulum Mobile KOMANDO" loading="lazy" />
+    <figcaption>Pusat Diklat Kawah Candradimuka di layar HP untuk akses silabus materi dan jurnal karakter anggota.</figcaption>
+  </figure>
+</div>
 
 Pengalaman ini juga saling melengkapi dengan kebutuhan penjurian event kejuaraan melalui [aplikasi rekap nilai lomba otomatis Si Paling Rekap](/sistem/si-paling-rekap-tabulasi-kejuaraan) yang biasa digunakan saat pangkalan mengadakan kejuaraan baris-berbaris.
 
@@ -506,8 +591,8 @@ Silakan hubungi saya lewat WhatsApp jika ingin berkonsultasi mengenai penerapan 
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '7 Desember 2026',
     publishDateISO: '2026-12-07',
-    updatedDate: '7 Desember 2026',
-    excerpt: 'Memasuki persiapan semester genap, tinggalkan fotokopi lembar mutabaah yang terbukti boros dan tidak efektif. Simak mengapa madrasah beralih ke buku jurnal pembiasaan siswa digital G-7KAIH seharga Rp 500 per siswa per bulan tanpa server.',
+    updatedDate: '15 Desember 2026',
+    excerpt: 'Memasuki persiapan semester genap, tinggalkan fotokopi lembar mutabaah yang terbukti boros dan tidak efektif. Simak mengapa madrasah dan sekolah umum beralih ke buku jurnal pembiasaan siswa digital G-7KAIH multi-agama seharga Rp 500 per siswa per bulan tanpa server.',
     tags: ['Buku Jurnal Pembiasaan Siswa Digital', 'G-7KAIH', 'Persiapan Semester Genap', 'MAN Kota Cimahi', 'Otomasi Madrasah', 'Rp 500 per Siswa'],
     content: `Memasuki minggu pertama bulan Desember, para pimpinan madrasah, wakil kepala bidang kesiswaan, dan koordinator guru Bimbingan Konseling (BK) mulai disibukkan dengan evaluasi program kesiswaan semester ganjil sekaligus menyiapkan agenda semester genap mendatang.
 
@@ -548,7 +633,20 @@ Mengadopsi sistem G-7KAIH tidak membutuhkan persiapan rumit berminggu-minggu:
 * Hari 2: Pembangunan database master Google Sheets di akun Google sekolah Anda + konfigurasi portal siswa.
 * Hari 3: Simulasi bersama guru BK dan tautan portal siap dibagikan ke wali kelas saat hari pertama semester genap dimulai.
 
-Panduan teknis langkah demi langkahnya dapat Anda pelajari di [Cara Pasang Buku Jurnal Pembiasaan Siswa Digital dalam 3 Hari](/artikel/cara-pasang-buku-jurnal-pembiasaan-siswa-digital-3-hari) serta rincian paketnya di [Artikel Biaya G-7KAIH Rp 500/Siswa/Bulan](/artikel/biaya-sistem-monitoring-karakter-sekolah-g7kaih).
+Panduan teknis langkah demi langkahnya dapat Anda pelajari di [Cara Pasang Buku Jurnal Pembiasaan Siswa Digital dalam 3 Hari](/artikel/cara-pasang-buku-jurnal-pembiasaan-siswa-digital-3-hari) serta rincian paketnya di [Artikel Biaya G-7KAIH Rp 500/Siswa/Bulan](/artikel/biaya-sistem-monitoring-karakter-sekolah-g7kaih). Kini sistem G-7KAIH juga mendukung mode multi-agama 6 keyakinan resmi untuk sekolah umum serta fitur kunci pengaturan khusus desktop dengan pencatatan audit log.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Pengaturan &amp; Audit</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-04-desktop-pengaturan-admin.png" alt="Panel Pengaturan Admin Desktop G-7KAIH" loading="lazy" />
+    <figcaption>Panel pengaturan admin desktop G-7KAIH yang terkunci aman beserta pencatatan hak akses dan profil sekolah.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Laporan BK</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-08-mobile-laporan-statistik.jpg" alt="Laporan Statistik Mobile G-7KAIH" loading="lazy" />
+    <figcaption>Rekap statistik harian dan tombol ekspor rapor PDF 1 klik langsung dari layar ponsel guru BK.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -643,7 +741,7 @@ Kirimkan contoh format file spreadsheet Anda lewat WhatsApp untuk evaluasi awal 
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '30 November 2026',
     publishDateISO: '2026-11-30',
-    updatedDate: '30 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Tinggalkan buku hitam tata tertib manual yang rawan hilang dan sering memicu debat dengan orang tua murid. Kenali manfaat aplikasi pencatat pelanggaran siswa dan poin konseling digital yang terintegrasi dengan buku jurnal pembiasaan siswa digital G-7KAIH.',
     tags: ['Aplikasi Pencatat Pelanggaran Siswa', 'Buku Jurnal Pembiasaan Siswa Digital', 'Tata Tertib Sekolah', 'Guru BK', 'Otomasi Madrasah', 'G-7KAIH'],
     content: `Di hampir setiap ruang Bimbingan Konseling (BK) dan ruang piket sekolah di Indonesia, selalu ada satu benda keramat yang sering ditakuti oleh para siswa: **buku catatan pelanggaran tata tertib, atau yang sering dijuluki "Buku Hitam"**.
@@ -677,6 +775,19 @@ Di MAN Kota Cimahi, sistem pemantauan karakter siswa berjalan terintegrasi di at
 * Biaya adopsi sistem karakter G-7KAIH sangat terjangkau: **hanya Rp 500 per siswa per bulan**, jauh lebih hemat dibandingkan biaya cetak buku tata tertib fisik.
 
 Anda bisa mempelajari latar belakang implementasinya di [Kisah G-7KAIH MAN Kota Cimahi](/artikel/kisah-g7kaih-mankoci-sistem-kebiasaan-siswa) serta rincian investasinya di [Rincian Biaya Sistem G-7KAIH](/artikel/biaya-sistem-monitoring-karakter-sekolah-g7kaih).
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Rekap Pembinaan</span>
+    <img src="/images/screenshots/komando/komando-desktop-cockpit.png" alt="Dashboard Monitoring Kedisiplinan KOMANDO" loading="lazy" />
+    <figcaption>Konsol desktop yang memantau riwayat kedisiplinan, poin pembinaan, serta tindak lanjut kasus anggota secara adil.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Markas &amp; Komdis</span>
+    <img src="/images/screenshots/komando/komando-06-markas-divisi.jpg" alt="Menu Markas dan Komisi Disiplin di HP" loading="lazy" />
+    <figcaption>Akses cepat Komisi Disiplin dan Tindak Lanjut dari smartphone pengurus maupun pembina.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -767,6 +878,19 @@ Dengan memisahkan form input kasir dari lembar ringkasan visual, **cara lihat om
 
 Pendekatan ini sudah terbukti di lapangan: mulai dari pengelolaan 147 anggota organisasi di [sistem KOMANDO Paskibra](/sistem/komando-sistem-manajemen-paskibra) hingga pencatatan transaksi harian di [sistem kasir Megumi Hotplate](/sistem/si-paling-kasir-fnb-pos-inventory). Pekerjaan administrasi yang tadinya memakan waktu berjam-jam tiap minggu dipangkas menjadi hitungan menit siap cetak PDF.
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Ledger &amp; Rekap</span>
+    <img src="/images/screenshots/iuran-paskibra/iuran-desktop.png" alt="Dashboard Keuangan dan Rekap Desktop" loading="lazy" />
+    <figcaption>Spreadsheet keuangan dan status anggota yang dibungkus menjadi dashboard desktop modern bebas salah hapus rumus.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Input Kas</span>
+    <img src="/images/screenshots/iuran-paskibra/iuran-mobile.png" alt="Tampilan Mobile Input Transaksi" loading="lazy" />
+    <figcaption>Input transaksi dari HP langsung memperbarui buku besar tanpa menyentuh sel formula mentah.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### 4. Kapan Waktu Terbaik Merapikan Alur Kerja Tim Anda?
@@ -800,7 +924,7 @@ Ceritakan masalah spreadsheet atau alur kerja yang paling sering bikin pusing di
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '23 November 2026',
     publishDateISO: '2026-11-23',
-    updatedDate: '23 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Tinggalkan rekapitulasi kertas yang bikin panitia lomba lembur sampai tengah malam. Pelajari cara kerja aplikasi rekap nilai lomba otomatis dan sistem skor pertandingan langsung di layar yang terbukti mengawal Kejurcab FORBASI Kota Cimahi tanpa jeda.',
     tags: ['Aplikasi Rekap Nilai Lomba Otomatis', 'Sistem Skor Pertandingan Langsung di Layar', 'Si Paling Rekap', 'Tabulasi Kejuaraan Paskibra', 'FORBASI', 'Event Organizer'],
     content: `Siapa pun yang pernah menjadi panitia perlombaan, mulai dari kejuaraan Paskibra LKBB, turnamen olahraga pelajar, hingga lomba seni antar sekolah, pasti hafal betul suasana menegangkan di ruang rekapitulasi menjelang pengumuman juara.
@@ -853,7 +977,20 @@ Bagi penyelenggara acara seperti sekolah, pengurus cabang olahraga, atau panitia
 
 Keunggulan terpenting dari sebuah sistem lomba bukan hanya tampilannya saat diuji di kamar yang sepi, melainkan ketahanannya saat puluhan tim bertanding secara maraton dari pagi hingga sore.
 
-Di [studi kasus Kejurcab FORBASI Kota Cimahi](/artikel/kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi), sistem ini membuktikan kemampuannya mengolah ribuan butir nilai juri dengan jeda 0 detik saat perpindahan sesi penilaian. Detail spesifikasi perangkat dan tangkapan layar papan skornya juga dapat Anda pelajari di [etalase aplikasi Si Paling Rekap](/sistem/si-paling-rekap-tabulasi-kejuaraan).
+Di [studi kasus Kejurcab FORBASI Kota Cimahi](/artikel/kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi), sistem ini membuktikan kemampuannya mengolah ribuan butir nilai juri dengan jeda 0 detik saat perpindahan sesi penilaian, dan kini dilengkapi *Auto-Provisioning* multi-event serta lembar pengesahan Dewan Juri standar A4. Detail spesifikasi perangkat dan tangkapan layar papan skornya juga dapat Anda pelajari di [etalase aplikasi Si Paling Rekap](/sistem/si-paling-rekap-tabulasi-kejuaraan).
+
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Input Tap-Tap Juri</span>
+    <img src="/images/screenshots/sipalingrekap/sipalingrekap-04-form-tap-tap-juri.png" alt="Formulir Juri Layar Sentuh Tap-Tap Si Paling Rekap" loading="lazy" />
+    <figcaption>Formulir tap-tap juri 14 materi gerakan PBB tanpa mengetik angka manual di keyboard.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Dokumen A4 Pengesahan Juri</span>
+    <img src="/images/screenshots/sipalingrekap/sipalingrekap-07-tandatangan-dewan-juri-a4.png" alt="Lembar Pengesahan Dewan Juri A4 Si Paling Rekap" loading="lazy" />
+    <figcaption>Lembar pengesahan resmi Dewan Juri dan Ketua Pelaksana berformat A4 yang siap cetak seketika.</figcaption>
+  </figure>
+</div>
 
 Dengan mengandalkan sistem yang rapi, panitia tidak lagi terlihat panik atau kelelahan di akhir acara. Seluruh energi pengurus dapat dialihkan untuk memastikan pelayanan kepada tamu, keselamatan peserta, dan kemeriahan pengumuman juara berjalan tepat waktu.
 
@@ -882,7 +1019,7 @@ Ceritakan format penilaian, jumlah juri, dan jadwal acara Anda kepada saya lewat
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '19 November 2026',
     publishDateISO: '2026-11-19',
-    updatedDate: '19 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Panduan praktis sekolah dan madrasah menjalankan program 7 Kebiasaan Anak Indonesia Hebat memakai buku jurnal pembiasaan siswa digital. Terintegrasi dengan pemantauan wali kelas dan pencatatan kedisiplinan siswa tanpa lembur rekap kertas.',
     tags: ['Buku Jurnal Pembiasaan Siswa Digital', '7 Kebiasaan Anak Indonesia Hebat', 'Aplikasi Pencatat Pelanggaran Siswa', 'G-7KAIH', 'MAN Kota Cimahi', 'Karakter Siswa'],
     content: `Gerakan **7 Kebiasaan Anak Indonesia Hebat (G-7KAIH)** yang digaungkan secara nasional disambut positif oleh kepala sekolah, guru Bimbingan Konseling (BK), dan orang tua murid. Tujuannya sangat mulia: membentuk generasi pelajar yang tidak hanya mengejar nilai ujian, tetapi juga kuat dalam kedisiplinan harian, ibadah, kesehatan fisik, dan kepedulian sosial.
@@ -931,6 +1068,19 @@ Dengan **buku jurnal pembiasaan siswa digital**, pengalaman siswa dibuat secepat
 
 Untuk sekolah berisi 500 siswa misalnya, total biaya berlangganan sistem G-7KAIH hanya **Rp 250.000 per bulan** (atau Rp 1.500.000 per semester), jauh lebih ringan dibandingkan biaya fotokopi kertas bulanan yang menembus Rp 1.500.000 setiap bulannya.
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Statistik BK</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png" alt="Overview Statistik 7 Pilar Kebiasaan G-7KAIH" loading="lazy" />
+    <figcaption>Ringkasan kepatuhan 7 pilar karakter dan grafik tren 30 hari di dashboard Guru BK.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Ceklis Interaktif</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-06-mobile-form-validasi.jpg" alt="Validasi Live Checkmark G-7KAIH di HP" loading="lazy" />
+    <figcaption>Kartu kebiasaan langsung menyala hijau saat ditap siswa di layar smartphone.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### 4. Langkah Nyata Memulai Program Tanpa Membebani Operator
@@ -964,7 +1114,7 @@ Mari diskusikan jumlah rombel dan format 7 indikator kebiasaan yang sesuai denga
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '16 November 2026',
     publishDateISO: '2026-11-16',
-    updatedDate: '16 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Pelajari cara hitung hpp makanan otomatis agar pemilik kedai kopi dan usaha kuliner tidak tertipu omzet ramai namun untung tipis. Gunakan aplikasi kasir toko sekali bayar tanpa langganan yang langsung memotong stok dapur dan memudahkan cara lihat omset usaha dari hp.',
     tags: ['Cara Hitung HPP Makanan Otomatis', 'Aplikasi Kasir Toko Sekali Bayar Tanpa Langganan', 'Cara Lihat Omset Usaha dari HP', 'Si Paling Kasir', 'Megumi Hotplate', 'Kuliner UMKM'],
     content: `Banyak pemilik kedai kopi, warung makan, maupun usaha kuliner kekinian mengalami kejadian yang bikin pusing tujuh keliling: gerai selalu ramai pembeli setiap akhir pekan, kasir sibuk menerima transfer QRIS dan uang tunai, tetapi saat dicek saldo rekening di akhir bulan, keuntungan bersihnya nyaris tidak terasa.
@@ -1014,6 +1164,19 @@ Di kedai **Megumi Hotplate**, sistem kasir dan dapur dihubungkan ke Google Sheet
 
 Begitu kasir menekan tombol bayar untuk 1 porsi menu hotplate, sistem tidak hanya mencatat pemasukan tunai atau QRIS, tetapi langsung memotong stok gramasi daging, saus, dan sayuran di dapur serta menghitung keuntungan kotor harian secara seketika. Pemilik bisa melihat grafik omzet hari itu langsung dari layar ponselnya tanpa mengganggu staf yang sedang melayani pembeli. Anda dapat melihat detail tampilannya di [etalase aplikasi Si Paling Kasir F&B](/sistem/si-paling-kasir-fnb-pos-inventory).
 
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">POS &amp; Stok Otomatis</span>
+    <img src="/images/og-si-paling-kasir.png" alt="Alur Kerja Si Paling Kasir POS" loading="lazy" />
+    <figcaption>Input transaksi kasir yang langsung memotong stok bahan baku dan menghitung HPP harian.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Studi Kasus Megumi Hotplate</span>
+    <img src="/images/og-megumi.png" alt="Operasional Megumi Hotplate dengan Si Paling Kasir" loading="lazy" />
+    <figcaption>Kontrol margin resep harian tanpa biaya langganan software kasir bulanan.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### 4. Tiga Langkah Merapikan Hitungan HPP & Kasir Usaha Anda Minggu Ini
@@ -1049,7 +1212,7 @@ Mari diskusikan alur dapur, resep HPP, dan sistem kasir toko yang paling pas unt
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '12 November 2026',
     publishDateISO: '2026-11-12',
-    updatedDate: '12 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Panduan langkah demi langkah cara pasang buku jurnal pembiasaan siswa digital G-7KAIH hanya dalam 3 hari kerja tanpa mengganggu jadwal belajar. Mulai dari impor Excel daftar siswa hingga dashboard BK dan biaya Rp 500 per siswa per bulan tanpa server.',
     tags: ['Buku Jurnal Pembiasaan Siswa Digital', 'G-7KAIH', 'Implementasi Sekolah', 'MAN Kota Cimahi', 'Otomasi Madrasah', 'Rp 500 per Siswa', 'Guru BK'],
     content: `Setelah banyak pimpinan sekolah dan guru BK melihat bagaimana sistem G-7KAIH berjalan mulus mengawal 871 siswa di MAN Kota Cimahi serta membaca transparansi biayanya yang hanya **Rp 500 per siswa per bulan**, pertanyaan lanjutan yang paling sering muncul di pesan masuk saya adalah soal teknis pemasangan:
@@ -1095,6 +1258,19 @@ Pengalaman kami di MAN Kota Cimahi bersama Pak Kholis Aliyudin, M.Si. membuktika
 
 Jika Anda ingin meninjau rincian simulasi anggaran untuk skala 300, 500, hingga 1.200 siswa beserta perbandingannya dengan pengeluaran fotokopi kertas manual, silakan buka ulasan lengkapnya di [Rincian Biaya G-7KAIH Rp 500/Siswa/Bulan & Hemat Biaya Kertas](/artikel/biaya-sistem-monitoring-karakter-sekolah-g7kaih). Anda juga bisa membaca latar belakang kolaborasinya di [Kisah G-7KAIH di MAN Kota Cimahi](/artikel/kisah-g7kaih-mankoci-sistem-kebiasaan-siswa).
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Guru &amp; Admin</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png" alt="Rekap Partisipasi Kelas G-7KAIH" loading="lazy" />
+    <figcaption>Peringkat kepatuhan antar rombel kelas yang siap dipakai wali kelas sejak hari ketiga pemasangan.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Portal Siswa</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-02-mobile-portal-beranda.jpg" alt="Beranda Portal Mobile G-7KAIH" loading="lazy" />
+    <figcaption>Tampilan portal siswa di ponsel dengan sambutan resmi kepala madrasah/sekolah.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### 4. Berapa Biaya & Bagaimana Penagihannya untuk Anggaran BOS / Komite?
@@ -1131,7 +1307,7 @@ Silakan kirim jumlah siswa di sekolah atau madrasah Bapak/Ibu lewat WhatsApp unt
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '3 November 2026',
     publishDateISO: '2026-11-03',
-    updatedDate: '3 November 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Kupas tuntas transparansi biaya adopsi sistem monitoring karakter siswa G-7KAIH. Rincian skema Rp 500 per siswa per bulan, Rp 0 biaya server bulanan seumur hidup, kalkulasi penghematan anggaran fotokopi kertas hingga 85%, simulasi dana BOS per semester, dan alur integrasi 3 hari kerja.',
     tags: ['G-7KAIH', 'Biaya Sistem Sekolah', 'Otomasi Madrasah', 'Google Apps Script', 'Zero Server Cost', 'Buku Kontrol Siswa', 'Karakter Siswa', 'MAN Kota Cimahi', 'Investasi Sekolah', 'Dana BOS'],
     content: `Pertanyaan yang paling sering mendarat di pesan masuk (DM) Threads dan WhatsApp saya setelah cerita implementasi sistem G-7KAIH di MAN Kota Cimahi viral adalah:
@@ -1221,6 +1397,19 @@ Mengapa beralih ke G-7KAIH adalah keputusan paling rasional bagi efisiensi angga
 | **Dampak Lingkungan** | Menghabiskan puluhan rim kertas per tahun | **Eco-friendly (100% paperless)** |
 
 Dengan menghemat anggaran hingga Rp 20 juta lebih setiap tahunnya, sekolah dapat mengalihkan dana kas tersebut untuk kebutuhan lain yang lebih mendesak: perbaikan sarana kelas, pengadaan buku perpustakaan, atau apresiasi prestasi siswa dan guru.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Overview 871 Siswa</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png" alt="Dashboard Statistik 871 Siswa G-7KAIH" loading="lazy" />
+    <figcaption>Bukti pemantauan 871 siswa di MAN Kota Cimahi dengan biaya server Rp 0 per bulan.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Rapor &amp; PDF</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-08-mobile-laporan-statistik.jpg" alt="Laporan Statistik Mobile G-7KAIH" loading="lazy" />
+    <figcaption>Menu statistik dan ekspor laporan karakter PDF langsung dari smartphone wali kelas atau guru BK.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -2323,12 +2512,13 @@ Yuk bagikan tanggapanmu atau ngobrol santai langsung via WhatsApp di bawah!`,
     readTime: '6 Menit Baca',
     date: '2026',
     coverEmoji: '🎖️',
+    coverImage: '/images/screenshots/komando/komando-desktop-cockpit.png',
     projectRelation: 'Aplikasi KOMANDO Paskibra',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '15 Januari 2025',
     publishDateISO: '2025-01-15',
-    updatedDate: '3 September 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Bagaimana drama pencairan honor pelatih melahirkan KOMANDO: sistem manajemen Paskibra 20.000 baris kode yang memangkas laporan 3 bulan jadi 5 menit siap print.',
     tags: ['KOMANDO', 'Manajemen Paskibra', 'Google Apps Script', 'Zero Server Cost', 'Cimahi'],
     content: `KOMANDO adalah sistem manajemen organisasi Paskibra terpadu yang lahir dari sebuah drama klasik di lingkungan sekolah: urusan birokrasi dan pencairan honor pelatih.
@@ -2375,21 +2565,46 @@ Lompatan terbesar terjadi pada awal Agustus 2026, ketika saya beralih menggunaka
 
 Hasilnya hari ini: KOMANDO berdiri kokoh di atas lebih dari 20.000 baris kode bersih, dan semuanya berjalan mulus tanpa error.
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Command Cockpit</span>
+    <img src="/images/screenshots/komando/komando-desktop-cockpit.png" alt="Desktop Command Cockpit KOMANDO Paskibra" loading="lazy" />
+    <figcaption>Konsol Desktop Command Center KOMANDO: memantau tren kehadiran, kas satuan, agenda kegiatan, dan rapor anggota dari satu layar lebar.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile APK &amp; Web App</span>
+    <img src="/images/screenshots/komando/komando-02-beranda.jpg" alt="Tampilan Mobile Beranda KOMANDO Paskibra" loading="lazy" />
+    <figcaption>Antarmuka smartphone &amp; Android APK KOMANDO untuk presensi lapangan cepat, akses materi, serta pengisian jurnal harian.</figcaption>
+  </figure>
+</div>
+
 ---
 
-### Hasil di Lapangan: Zero Drama, 1 Bulan Jadi 5 Menit Siap Print
+### Hasil di Lapangan & Evolusi Modul Terbaru: APK Android, Cockpit Desktop, hingga Pelantikan
 
 Ketika KOMANDO pertama kali diluncurkan ke anak-anak dan pelatih di unit Paskibra MAN Kota Cimahi dan SMPN 3 Cimahi, apakah ada drama gagap teknologi?
 
-Jawabannya: nol drama. Semua berjalan mulus dan anak-anak sangat antusias menggunakannya. 
+Jawabannya: nol drama. Semua berjalan mulus dan anak-anak sangat antusias menggunakannya.
 
-Mengapa bisa begitu mulus? Karena sebelum sistem ini disentuh oleh anak-anak, saya sudah mengujinya berulang-ulang dari hulu ke hilir. Setiap potensi salah klik dan celah eror sudah saya tutup rapat di tahap pengujian mandiri.
+Mengapa bisa begitu mulus? Karena sebelum sistem ini disentuh oleh anak-anak, saya sudah mengujinya berulang-ulang dari hulu ke hilir. Seiring kebutuhan lapangan yang terus berkembang hingga akhir 2026, ekosistem KOMANDO tidak berhenti pada versi awal, melainkan diperluas dengan pembaruan besar:
 
-Fitur-fitur andalan KOMANDO yang kini dipakai harian antara lain:
-1. **Presensi Digital Terintegrasi:** Rekap kehadiran latihan mingguan yang otomatis terhubung ke laporan semua divisi.
-2. **Manajemen Inventaris Sekretariat:** Pencatatan seragam dinas, lencana, bendera, dan logistik latihan secara transparan.
-3. **Modul CBT dan Materi Terpusat:** Menghimpun seluruh silabus materi kepaskibraan dari semester 1 hingga semester 6, lengkap dengan ujian digital.
-4. **Rapor dan Standing Anggota:** Papan klasemen keaktifan dan perkembangan kompetensi tiap siswa secara terukur.
+1. **Desktop Command Cockpit & Peta Teritori SVG:** Pelatih dan pengurus inti kini punya layar kerja desktop dengan 11 modul navigasi lengkap, mulai dari tren kehadiran, modul keuangan, surat menyurat, humas, tindak lanjut kasus, hingga cetak berkas A4.
+2. **Modul Kesiapan Pelantikan & Kop Surat Sekjen SSOT:** Pengurus bisa mengaktifkan agenda pelantikan calon anggota inti per angkatan, mengunggah master berkas SKU 5 Pos, dan menyetel format kop surat resmi satu pintu untuk seluruh cetakan PDF A4.
+3. **Integrasi Natif Jurnal G-7KAIH:** Anggota dapat langsung mengisi 7 Kebiasaan Anak Indonesia Hebat dari dalam aplikasi KOMANDO tanpa perlu keluar atau login ulang ke aplikasi terpisah.
+4. **Aplikasi Android APK Mandiri dengan OTA Updater:** Selain versi browser web, KOMANDO kini dikemas menjadi file APK Android native yang mendukung gestur swipe antar-tab, tombol Back fisik Android yang aman, dan pembaruan antarmuka otomatis (*Over-The-Air*) tanpa perlu instal ulang manual.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Modul Pelantikan</span>
+    <img src="/images/screenshots/komando/komando-desktop-pelantikan.png" alt="Modul Pelantikan dan Paket Cetak A4 KOMANDO" loading="lazy" />
+    <figcaption>Modul Kesiapan Pelantikan di Desktop KOMANDO untuk pengelolaan syarat administrasi, database angkatan, dan paket cetak A4.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Rapor 5 Dimensi</span>
+    <img src="/images/screenshots/komando/komando-09-rapor-profil-selina.jpg" alt="Rapor Profil Anggota KOMANDO di Smartphone" loading="lazy" />
+    <figcaption>Kartu profil dan rapor 5 dimensi anggota di ponsel yang merekam kehadiran, kedisiplinan, serta capaian akademik secara otomatis.</figcaption>
+  </figure>
+</div>
 
 Dampaknya sangat nyata. Pekerjaan administratif yang dulunya menyita waktu 1 sampai 3 bulan penuh, kini tuntas dalam 1 kali klik dan siap cetak rapi dalam waktu 5 menit. Honor pelatih cair tepat waktu, pihak sekolah puas dengan laporan rapi berformat PDF resmi, dan pengurus organisasi bisa fokus 100% pada pembinaan mental serta fisik di lapangan.
 
@@ -2428,12 +2643,13 @@ Yuk bagikan ceritamu atau ngobrol santai langsung bareng Kang Apri via WhatsApp 
     readTime: '7 Menit Baca',
     date: '2026',
     coverEmoji: '🏫',
+    coverImage: '/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png',
     projectRelation: 'G-7KAIH, Gerakan 7 Kebiasaan Indonesia Hebat di MAN Kota Cimahi',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Pak Kholis Aliyudin, M.Si. (Guru BK MAN Kota Cimahi)',
     publishedDate: '4 September 2026',
     publishDateISO: '2026-09-04',
-    updatedDate: '4 September 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Perjalanan membangun sistem G-7KAIH: silaturahmi ke guru BK Pak Kholis Aliyudin, M.Si., mengawal Gerakan 7 Kebiasaan Indonesia Hebat di MAN Kota Cimahi untuk 871 siswa.',
     tags: ['G-7KAIH', 'MAN Kota Cimahi', 'Otomasi Madrasah', 'Google Apps Script', 'Habit Tracker', 'Sedekah Alumni', 'Gemini Pro'],
     content: `Bagi saya, sekolah bukan sekadar tempat menuntut ilmu lalu dilupakan begitu saja setelah wisuda kelulusan. Sampai hari ini, saya masih rutin menyempatkan diri mampir ke almamater tercinta, **MAN Kota Cimahi (Mankoci)**. Entah sekadar menyapa bapak dan ibu guru untuk merawat silaturahmi, maupun mendampingi adik-adik latihan Paskibra di lapangan upacara.
@@ -2486,6 +2702,30 @@ Ada dua fitur kunci yang membuat siswa MAN Kota Cimahi sangat menyukai aplikasi 
 
 Seluruh data transaksi 871 siswa ini berjalan stabil di atas server Google Workspace dengan biaya bulanan **Rp 0 seumur hidup**.
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Guru BK &amp; Admin</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png" alt="Dashboard Statistik Desktop G-7KAIH 871 Siswa" loading="lazy" />
+    <figcaption>Dashboard Desktop G-7KAIH: memantau tren partisipasi 30 hari, grafik kepatuhan 7 pilar kebiasaan, dan peringkat rombel kelas secara live.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Portal Siswa</span>
+    <img src="/images/screenshots/g7kaih/g7kaih-05-mobile-form-jurnal.jpg" alt="Formulir Jurnal Harian Mobile G-7KAIH" loading="lazy" />
+    <figcaption>Formulir jurnal harian siswa di smartphone dengan grafik progres 7 hari terakhir dan tombol tap-tap selesai di bawah 1 menit.</figcaption>
+  </figure>
+</div>
+
+---
+
+### Pembaruan Multi-Agama, Audit Log, & SaaS Multi-Tenant Sekolah Umum
+
+Seiring banyaknya permintaan dari sekolah umum di luar madrasah, sistem G-7KAIH kini telah diperbarui dengan arsitektur SaaS multi-tenant yang jauh lebih inklusif dan aman:
+
+1. **Dukungan Multi-Agama 6 Keyakinan & Onboarding Lock 1 Kali:** Selain mode khusus madrasah, sekolah umum kini dapat mengaktifkan mode 6 agama resmi (Islam, Kristen, Katolik, Hindu, Buddha, dan Konghucu). Siswa cukup memilih agamanya satu kali saat pertama masuk, lalu daftar ibadah pilar K2 otomatis menyesuaikan keyakinan masing-masing.
+2. **Optimistic Background Sync & Opsi Olahraga Realistis:** Siswa tidak perlu menunggu putaran loading lama saat menekan tombol kirim. Aplikasi langsung menampilkan Laporan Pribadi sambil menyinkronkan data di latar belakang, lengkap dengan pilihan durasi olahraga maupun keterangan sedang sakit atau tidak berolahraga.
+3. **Kunci Pengaturan Khusus Desktop & Audit Log:** Panel identitas sekolah, unggah logo WebP, dan mode agama dikunci khusus di tampilan desktop admin serta dicatat otomatis ke tab \`LOG_PENGATURAN\` demi keamanan tata kelola sekolah.
+4. **Auto-Provisioning Sekolah Baru:** Sekolah atau madrasah baru kini bisa dibuatkan database mandiri, folder Drive, dan portal login siswa hanya dalam hitungan menit.
+
 ---
 
 ### Berkah Sedekah Alumni: Niat Tulus yang Membuka Jalan Rezeki
@@ -2534,12 +2774,13 @@ Sistem G-7KAIH membuktikan bahwa program karakter Gerakan 7 Kebiasaan Indonesia 
     readTime: '7 Menit Baca',
     date: '2026',
     coverEmoji: '⏱️',
+    coverImage: '/images/screenshots/sipalingrekap/sipalingrekap-01-dashboard-cms-statistik.png',
     projectRelation: 'Si Paling Rekap, Tabulasi Kejuaraan Real-Time',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Kang Jabar (Pembina PPI) & Pengcab FORBASI Kota Cimahi',
     publishedDate: '30 Agustus 2026',
     publishDateISO: '2026-08-30',
-    updatedDate: '5 September 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Di balik suksesnya Kejurcab FORBASI Kota Cimahi 2026: kisah dramatis live hotfix 1 jam saat standing goyang di kategori SD, merelakan tidak nonton tim sendiri, hingga standing 0 detik di-ACC 100% pelatih tanpa sengketa.',
     tags: ['Si Paling Rekap', 'FORBASI Kota Cimahi', 'Tabulasi LKBB', 'Google Apps Script', 'Zero Server Cost', 'Debater Workflow', 'Live Hotfix', 'Pemkot Cimahi'],
     content: `Sebagai seorang pelatih sekaligus praktisi otomasi sistem, saya selalu terobsesi dengan keteraturan data. Bagi saya, data itu tidak pernah berbohong. Dari tumpukan data abstrak yang berserakan, kita bisa menarik benang merah korelasi, mengukur ekspektasi, dan merumuskan keputusan taktis yang paling relevan untuk diuji di lapangan.
@@ -2660,6 +2901,20 @@ Capaian terukur dari penerapan Si Paling Rekap di Kejurcab FORBASI Cimahi 2026:
 1. **Zero Delay (Pangkas 2 sampai 4 Jam Jadi 0 Detik):** Tidak ada lagi tradisi menunggu hasil rekap berjam-jam hingga larut malam. Data terbarui secara live setiap 32 detik.
 2. **0% Sengketa (100% ACC Pelatih):** Seluruh pelatih dari berbagai kontingen menandatangani lembar berita acara hasil kejuaraan tanpa ada satu pun nota protes atau perselisihan nilai.
 3. **Zero Server Cost:** Seluruh lalu lintas data kejuaraan berjalan kokoh di atas Google Sheets Modular Engine dan Google Apps Script tanpa membebani kas panitia untuk sewa server cloud bulanan.
+4. **Siap Multi-Event & Cetak Lembar Sah A4:** Setelah sukses di Cimahi, Si Paling Rekap kini dilengkapi modul *Auto-Provisioning* multi-tenant untuk menyiapkan database lomba baru, folder arsip juri, serta lembar Berita Acara dan pengesahan tanda tangan Dewan Juri A4 dalam satu klik.
+
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop CMS &amp; Podium</span>
+    <img src="/images/screenshots/sipalingrekap/sipalingrekap-02-leaderboard-sd-podium.png" alt="Leaderboard Podium Juara Live Si Paling Rekap" loading="lazy" />
+    <figcaption>Papan klasemen live dengan podium juara 1, 2, dan 3 otomatis lengkap dengan status ACC Pelatih.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Dokumen A4 Berita Acara</span>
+    <img src="/images/screenshots/sipalingrekap/sipalingrekap-06-preview-berita-acara-a4.png" alt="Preview Dokumen A4 Berita Acara Resmi Si Paling Rekap" loading="lazy" />
+    <figcaption>Lembar Berita Acara A4 resmi berkop surat panitia yang otomatis menghitung peringkat serta aturan tie-break tanpa salah ketik.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -2707,7 +2962,7 @@ Yuk bagikan tanggapanmu atau ngobrol santai seputar sistem tabulasi lomba langsu
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '10 Februari 2025',
     publishDateISO: '2025-02-10',
-    updatedDate: '22 September 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Cerita nyata membangun aplikasi kasir toko sekali bayar tanpa langganan bernama Si Paling Kasir. Dari catatan Excel manual, lembar print harian, hingga sistem tap-tap HP yang langsung melempar pesanan ke dapur dan cara hitung hpp makanan otomatis saat orderan tembus 100 bungkus sehari.',
     tags: ['Aplikasi Kasir Sekali Bayar', 'Cara Hitung HPP Makanan', 'Si Paling Kasir', 'Otomasi Toko', 'Google Sheets Engine', 'Usaha Kuliner'],
     content: `Bagi pemilik usaha kuliner dan toko rintisan, mencari **aplikasi kasir toko sekali bayar tanpa langganan** adalah langkah penting untuk menjaga arus kas agar tidak terbebani biaya rutin setiap bulan.
@@ -2798,6 +3053,19 @@ Sistem langsung menampilkan berapa modal riil satu porsi hotplate hari ini dan b
 
 Dampak paling melegakan yang kami rasakan setelah menggunakan sistem ini adalah kecepatan pelaporan dan keadilan kerja bagi seluruh tim.
 
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Arsitektur Si Paling Kasir</span>
+    <img src="/images/og-si-paling-kasir.png" alt="Sistem POS dan HPP Si Paling Kasir" loading="lazy" />
+    <figcaption>Integrasi input pesanan HP, kalkulasi HPP resep, serta pemantauan stok harian bebas sewa server.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Living Lab Megumi Hotplate</span>
+    <img src="/images/og-megumi.png" alt="Implementasi Nyata Si Paling Kasir di Megumi Hotplate" loading="lazy" />
+    <figcaption>Diuji langsung setiap hari pada operasional Megumi Hotplate hingga tembus 100 bungkus per hari.</figcaption>
+  </figure>
+</div>
+
 Dulu, tutup buku malam hari adalah momen yang menegangkan. Kasir cemas jika uang kas fisik kurang dan harus nombok dari kantong pribadi, sementara pemilik waswas jika sisa bahan baku di dapur tidak sesuai dengan pemasukan yang tercatat.
 
 Kini, proses tutup buku malam hari selesai dalam waktu kurang dari 30 detik. Kasir cukup menekan satu tombol rekap di layar HP, dan sistem langsung menampilkan total omzet tunai, pembayaran non-tunai (QRIS), total belanja modal hari ini, serta laba bersih yang terkumpul.
@@ -2834,14 +3102,15 @@ Yuk, ceritakan alur tokomu dan diskusikan solusinya secara santai lewat WhatsApp
     readTime: '4 Menit Baca',
     date: '2024',
     coverEmoji: '🤖',
-    projectRelation: 'Auto Content Publisher Bot',
+    coverImage: '/images/screenshots/panel-komando-ai/panel-desktop.png',
+    projectRelation: 'Auto Content Publisher Bot & Panel Komando AI',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '12 November 2024',
     publishDateISO: '2024-11-12',
-    updatedDate: '22 September 2026',
-    excerpt: 'Pengalaman membangun skrip otomasi Python untuk menjadwalkan publikasi video YouTube Shorts dan mendistribusikan penawaran ke media sosial secara otomatis tanpa menyita waktu harian.',
-    tags: ['Python', 'Gemini AI API', 'Social Media Bot', 'Content Scheduler', 'Automation'],
+    updatedDate: '15 Desember 2026',
+    excerpt: 'Perjalanan otomasi distribusi konten: mulai dari skrip Python penjadwal video hingga berevolusi menjadi Panel Komando AI v7.5 berbasis Bento Studio Pro, Meta Threads API, dan Android APK.',
+    tags: ['Python', 'Gemini AI API', 'Panel Komando AI', 'Meta Threads API', 'Content Scheduler', 'Automation'],
     content: `Bagi seorang kreator konten dan pengembang mandiri, konsistensi publikasi adalah kunci penting dalam menjangkau calon klien. Namun, proses mengunggah video pendek setiap hari, merangkai teks penawaran, dan menyusun tagar secara manual sangat menguras tenaga dan menyita waktu kerja yang seharusnya bisa dipakai untuk ngoding.
 
 Untuk mengatasi kejenuhan teknis tersebut, saya merancang skrip otomasi berbasis **Python** yang dihubungkan dengan **Google Gemini AI API** dan antarmuka pemrograman aplikasi media sosial.
@@ -2857,6 +3126,29 @@ Skrip otomasi ini bekerja dengan alur terpadu:
 4. **Distribusi Silang ke Media Sosial:** Teks penawaran layanan dan tautan konsultasi WhatsApp didistribusikan ke platform Threads dan media sosial lainnya secara berkala.
 
 Hasilnya, proses distribusi konten berjalan teratur tanpa mengganggu fokus utama saya dalam melayani pembuatan sistem untuk klien. Otomasi ini membebaskan waktu produktif agar energi kita bisa dialokasikan untuk menghasilkan karya yang lebih bermutu.
+
+---
+
+### Evolusi Terbaru: Dari Skrip Python ke Panel Komando AI v7.5 (Bento Studio + APK)
+
+Memasuki akhir 2026, skrip otomasi sederhana tersebut sudah saya kembangkan penuh menjadi aplikasi web dan Android APK bernama **Panel Komando AI v7.5**. Kini pengelolaan konten tidak lagi terbatas di terminal laptop:
+
+* **Widescreen Bento Studio Pro:** Tampilan desktop eksekutif untuk memantau jadwal slot harian (Pagi, Siang, Malam), merotasi artikel portofolio INKARSA secara merata, serta mengelola antrean 21 utas mingguan dalam satu layar.
+* **Koneksi Langsung Meta Threads API:** Draf yang disetujui dapat langsung diterbitkan terjadwal ke akun Threads resmi beserta tautan artikel studi kasus.
+* **Kontrol Mobile & Pembaruan OTA:** Versi mobile dan Android APK memungkinkan saya menyetujui draf penawaran langsung dari ponsel kapan saja.
+
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Bento Studio</span>
+    <img src="/images/screenshots/panel-komando-ai/panel-desktop.png" alt="Desktop Bento Studio Panel Komando AI v7.5" loading="lazy" />
+    <figcaption>Widescreen Bento Studio Pro pada Panel Komando AI v7.5 yang mengatur kalender posting mingguan dan rotasi artikel portofolio.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Kontrol Threads</span>
+    <img src="/images/screenshots/panel-komando-ai/panel-mobile.png" alt="Tampilan Mobile Dashboard Panel Komando AI" loading="lazy" />
+    <figcaption>Antarmuka mobile Panel Komando AI untuk kurasi draf, cek jadwal tayang, dan pemantauan antrean dari smartphone.</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -2924,7 +3216,7 @@ Jika Anda adalah pelaku usaha di Cimahi, Bandung, atau sekitarnya yang membutuhk
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '5 Januari 2025',
     publishDateISO: '2025-01-05',
-    updatedDate: '22 September 2026',
+    updatedDate: '15 Desember 2026',
     excerpt: 'Solusi jasa ubah excel jadi aplikasi web dan jasa perapihan spreadsheet otomatis. Mengubah file Excel yang lambat, sering rusak, dan rawan salah rumus menjadi aplikasi database berbasis cloud tanpa sewa server.',
     tags: ['Jasa Ubah Excel Jadi Aplikasi', 'Jasa Perapihan Spreadsheet Otomatis', 'Google Sheets Cloud', 'Aplikasi Kasir Tanpa Server', 'Otomasi Laporan WhatsApp'],
     content: `Hampir setiap kantor dan pelaku usaha di Indonesia mengawali pencatatan bisnis mereka menggunakan Microsoft Excel atau Google Sheets. Mulai dari rekap penjualan harian, daftar utang-piutang pelanggan, stok barang gudang, hingga absensi karyawan, semuanya dimasukkan ke dalam baris-baris tabel spreadsheet.
@@ -3030,6 +3322,19 @@ Pengalaman nyata inilah yang mendorong saya merancang sistem manajemen terpadu y
 
 Hasilnya, organisasi memiliki aset data pembinaan yang rapi, laporan berkala tersaji dalam hitungan detik, dan komunikasi dengan orang tua siswa menjadi jauh lebih meyakinkan berbasis data nyata.
 
+<div class="article-showcase">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Desktop Komando Cockpit</span>
+    <img src="/images/screenshots/komando/komando-desktop-cockpit.png" alt="Dashboard KOMANDO Pengelola Data Organisasi" loading="lazy" />
+    <figcaption>Dashboard terpusat untuk memantau kehadiran, kedisiplinan, serta laporan pembinaan organisasi tanpa tumpukan kertas.</figcaption>
+  </figure>
+  <figure class="article-figure-mobile">
+    <span class="article-frame-tag">Mobile Direktori Anggota</span>
+    <img src="/images/screenshots/komando/komando-08-database-anggota.jpg" alt="Direktori Anggota Organisasi di Smartphone" loading="lazy" />
+    <figcaption>Database anggota lintas angkatan yang langsung bisa disaring per tahun masuk dari layar HP.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### Ingin Mendigitalkan Administrasi Sekolah atau Komunitas Anda?
@@ -3080,6 +3385,19 @@ Dashboard ini dirancang khusus dengan tata letak vertikal yang pas di genggaman 
 
 Dengan tampilan visual yang rapi ini, pemilik usaha tidak lagi mengambil keputusan penting berdasarkan tebakan semata, melainkan memegang kendali penuh atas arah perkembangan bisnis berbasis data nyata langsung dari layar HP.
 
+<div class="article-showcase-grid-2">
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Visualisasi Omset &amp; POS</span>
+    <img src="/images/og-si-paling-kasir.png" alt="Dashboard Monitoring Omset Si Paling Kasir" loading="lazy" />
+    <figcaption>Integrasi kasir harian dengan ringkasan omzet dan HPP yang langsung terbaca jelas di smartphone.</figcaption>
+  </figure>
+  <figure class="article-figure-desktop">
+    <span class="article-frame-tag">Laporan Bisnis Nyata</span>
+    <img src="/images/og-megumi.png" alt="Implementasi Monitoring Omset di Megumi Hotplate" loading="lazy" />
+    <figcaption>Pemantauan performa harian kedai kuliner tanpa harus mencubit tabel spreadsheet mentah.</figcaption>
+  </figure>
+</div>
+
 ---
 
 ### Ingin Memantau Penjualan Usaha Lebih Nyaman dari Ponsel?
@@ -3092,6 +3410,10 @@ Yuk, kita ubah data tokomu menjadi tampilan grafik dashboard yang rapi dan mudah
   },
 ];
 
+export const articles: Article[] = [
+  ...articles18Apps,
+  ...baseArticles,
+];
 
 export function getPublishedArticles(): Article[] {
   const now = new Date();

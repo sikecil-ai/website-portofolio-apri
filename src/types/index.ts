@@ -147,6 +147,7 @@ export interface Article {
   content: string;
   tags: string[];
   coverEmoji: string;
+  coverImage?: string;
   projectRelation: string;
   author?: string;
   editor?: string;
