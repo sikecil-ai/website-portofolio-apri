@@ -1,0 +1,1038 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const EXEC_BASE =
+  'https://script.google.com/macros/s/AKfycbyXii-bUsrBffulF7W0m0nKsm8JmUOvu_zIvx_aqjtlG9RjFVWcd4KE3ZwH-1Y6gjD4FA/exec';
+const DEMO_STUDENT_URL = `${EXEC_BASE}?sekolah=smpn-11-cimahi`;
+const DEMO_DASHBOARD_URL = `${EXEC_BASE}?page=dashboard&sekolah=smpn-11-cimahi`;
+const SHORT_STUDENT_LABEL = 'madebyaapri.vercel.app/smp11';
+const SHORT_DASHBOARD_LABEL = 'madebyaapri.vercel.app/dash11';
+const WA_URL =
+  'https://wa.me/6282118313655?text=' +
+  encodeURIComponent(
+    'Halo Kang Apri, kami dari sekolah baru saja melihat slide presentasi G-7KAIH untuk SMPN 11 Cimahi dan ingin berdiskusi implementasi di sekolah kami.'
+  );
+
+const seoProps = {
+  title: 'Slide Presentasi & Onboarding G-7KAIH | SMPN 11 Cimahi — INKARSA',
+  description:
+    'Deck presentasi interaktif & panduan onboarding sistem G-7KAIH (Mobile Siswa + Desktop Guru BK) untuk sekolah umum 6 agama, studi kasus SMPN 11 Cimahi.',
+  image: '/images/og-g7kaih.png?v=2026',
+  canonicalURL: `${siteConfig.url}/presentasi/g7kaih`,
+  type: 'website' as const,
+};
+
+const slideTitles = [
+  '1. Sampul & Masalah',
+  '2. Ekosistem Mobile & Desktop',
+  '3. Fitur Siswa (Mobile UX)',
+  '4. Fitur Guru & Kepsek (Desktop)',
+  '5. Cara Awal Memulai',
+  '6. Kemampuan & Keamanan',
+  '7. Demo Live SMPN 11 Cimahi',
+  '8. Adopsi & Langkah Lanjut',
+];
+---
+
+<Layout seo={seoProps} minimalChrome={true}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <div id="deck-root" class="deck-genz min-h-screen flex flex-col bg-[#f4f8f5] dark:bg-[#090e17] text-slate-900 dark:text-slate-100 select-none print:bg-white print:text-slate-900">
+    <!-- Top Clean Presenter Bar -->
+    <header class="sticky top-0 z-40 h-14 px-4 sm:px-6 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 flex items-center justify-between gap-3 print:hidden">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a
+          href="/sistem/g7kaih-sistem-kebiasaan-anak-hebat"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shrink-0"
+          title="Kembali ke Halaman Sistem G-7KAIH"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Kembali ke Etalase</span>
+        </a>
+        <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <span class="text-xs sm:text-sm font-black tracking-tight truncate">
+            Presentasi &amp; Onboarding G-7KAIH
+          </span>
+          <span class="hidden md:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            SMPN 11 Cimahi Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Slide Counter & Tools -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="slide-counter" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          1 / 8
+        </span>
+        <button
+          type="button"
+          id="btn-theme-slide"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+          title="Ganti Mode Terang / Gelap (Proyektor)"
+        >
+          <span>🌓</span>
+        </button>
+        <button
+          type="button"
+          id="btn-print-deck"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+          title="Cetak seluruh 8 slide sebagai PDF Handout"
+        >
+          <span>🖨️</span>
+          <span>PDF</span>
+        </button>
+        <button
+          type="button"
+          id="btn-fullscreen"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer transition-colors"
+          title="Masuk / Keluar Layar Penuh untuk Proyektor"
+        >
+          <span>⛶</span>
+          <span class="hidden sm:inline">Layar Penuh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Thin Top Progress Line -->
+    <div class="h-1 w-full bg-slate-200/80 dark:bg-slate-800 print:hidden">
+      <div id="slide-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 12.5%"></div>
+    </div>
+
+    <!-- Main Slide Stage -->
+    <main class="flex-1 flex items-center justify-center px-3 sm:px-6 lg:px-10 py-5 sm:py-8 print:block print:p-0">
+      <div class="w-full max-w-6xl mx-auto">
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 1: SAMPUL & MASALAH YANG DISELESAIKAN               -->
+        <!-- ========================================================== -->
+        <section class="deck-slide active bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10 lg:p-12" data-slide="0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span>🌿</span>
+                <span>Gerakan 7 Kebiasaan Anak Indonesia Hebat</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-slate-900 dark:text-white">
+                Monitoring Karakter Siswa Tanpa Kertas,
+                <span class="text-emerald-600 dark:text-emerald-400">1 Menit Selesai.</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                Platform SaaS Multi-Sekolah karya <strong>INKARSA (Kang Apri)</strong> untuk mendigitalisasi jurnal harian siswa &amp; dashboard pemantauan Guru BK, Wali Kelas, dan Kepala Sekolah — <strong>siap diadopsi SMPN 11 Cimahi</strong> dengan <strong>Rp 0 biaya sewa server</strong>.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60">
+                  <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400 uppercase mb-1">❌ Cara Manual</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Buku mutabaah kertas boros fotokopi, mudah hilang, dan guru menumpuk rekap manual.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70">
+                  <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 uppercase mb-1">✅ G-7KAIH Digital</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Siswa tap-tap di HP &lt; 1 menit, rekap kelas &amp; rapor PDF otomatis terbit 1 klik.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70">
+                  <div class="text-xs font-extrabold text-sky-700 dark:text-sky-400 uppercase mb-1">🏫 Inklusif Umum</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Mendukung penuh <strong>6 Agama Resmi Indonesia</strong> &amp; branding nama serta logo sekolah sendiri.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 dark:from-slate-800 dark:to-slate-900 border border-emerald-200/80 dark:border-slate-700 p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">7 Pilar Kebiasaan</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Kemendikdasmen</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>🌅</span><span>1. Bangun Pagi</span></div>
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>🙏</span><span>2. Beribadah (6 Agama)</span></div>
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>⚽</span><span>3. Berolahraga</span></div>
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>🥗</span><span>4. Makan Sehat</span></div>
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>📚</span><span>5. Gemar Belajar</span></div>
+                  <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center gap-2"><span>🤝</span><span>6. Bermasyarakat</span></div>
+                  <div class="sm:col-span-2 p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 flex items-center justify-center gap-2"><span>😴</span><span>7. Tidur Cepat Tepat Waktu</span></div>
+                </div>
+                <div class="pt-2 border-t border-emerald-200/70 dark:border-slate-700 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                  <span>Teruji Lapangan: <strong>871+ Siswa Aktif</strong></span>
+                  <span class="font-extrabold text-emerald-700 dark:text-emerald-400">★ Siap SMPN 11 Cimahi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 2: EKOSISTEM DUAL-DEVICE (MOBILE & DESKTOP)          -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="1">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Dual-Device Architecture</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                Dua Pengalaman Khusus: 📱 HP Siswa &amp; 💻 Laptop Guru
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              1 Database Real-Time • Tanpa Install Play Store
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Mobile Siswa Showcase -->
+            <div class="lg:col-span-5 rounded-2xl bg-[#f3faf5] dark:bg-slate-800/70 border border-emerald-200/80 dark:border-slate-700 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">📱 Sisi Siswa (Mobile-First)</span>
+                  <span class="text-[11px] font-bold text-slate-500">Font Plus Jakarta Sans</span>
+                </div>
+                <h3 class="text-lg font-black mb-2">Portal Jurnal Ramah Jempol</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                  Dirancang bergaya <strong>Material You Pastel</strong> untuk Gen Z &amp; Alpha. Logo &amp; nama sekolah tampil dominan, bebas instalasi berat, ringan di kuota siswa.
+                </p>
+              </div>
+              <div class="group relative mx-auto w-[195px] rounded-2xl bg-slate-900 p-1.5 border-2 border-slate-700 shadow-xl cursor-zoom-in" data-zoom-trigger>
+                <img
+                  src="/images/screenshots/g7kaih/g7kaih-02-mobile-portal-beranda.jpg"
+                  alt="Tampilan Mobile Portal Siswa G-7KAIH"
+                  class="zoomable-img w-full h-[230px] object-cover object-top rounded-xl transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+                <span class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/85 text-white border border-white/20 backdrop-blur-sm opacity-90 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow">
+                  🔍 Perbesar
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Desktop Guru & Admin Showcase -->
+            <div class="lg:col-span-7 rounded-2xl bg-[#f2f8fb] dark:bg-slate-800/70 border border-sky-200/80 dark:border-slate-700 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800">💻 Sisi Guru BK, Wali &amp; Kepsek (Desktop)</span>
+                  <span class="text-[11px] font-bold text-slate-500">Pastel Cockpit SaaS</span>
+                </div>
+                <h3 class="text-lg font-black mb-2">Dashboard Analitik &amp; Ekspor Rapor</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                  Pantau kepatuhan seluruh kelas VII, VIII, IX secara serentak, filter prioritas BK, lihat grafik Ibadah per agama, hingga cetak PDF per siswa atau per kelas dalam 1 klik.
+                </p>
+              </div>
+              <div class="group relative rounded-xl bg-slate-900 border-2 border-slate-700 overflow-hidden shadow-xl cursor-zoom-in" data-zoom-trigger>
+                <div class="px-3 py-1.5 bg-slate-800 flex items-center justify-between gap-1.5 border-b border-slate-700">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="ml-2 text-[10px] font-mono text-slate-400">Dashboard Sekolah • Real-Time Sync</span>
+                  </div>
+                  <span class="text-[10px] font-bold text-emerald-300">🔍 Klik Zoom</span>
+                </div>
+                <img
+                  src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png"
+                  alt="Tampilan Desktop Dashboard G-7KAIH"
+                  class="zoomable-img w-full h-[215px] object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 3: FITUR UNGGULAN MOBILE (SISI SISWA)                -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="2">
+          <div class="mb-6">
+            <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Mobile Experience</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+              6 Fitur Utama di Smartphone Siswa
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-slate-800/80 border border-emerald-200/80 dark:border-slate-700">
+              <div class="text-2xl mb-2">🔐</div>
+              <h3 class="text-sm font-black mb-1">Pseudo-Login 2-Tap</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Tanpa lupa password. Pilih kelas lalu pilih nama (siswa baru otomatis tampil di urutan paling atas).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-slate-800/80 border border-sky-200/80 dark:border-slate-700">
+              <div class="text-2xl mb-2">🙏</div>
+              <h3 class="text-sm font-black mb-1">Pop-Up 6 Agama Resmi (1×)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Saat masuk pertama kali, siswa memilih agama (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu) lalu dikunci permanen.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-slate-800/80 border border-amber-200/80 dark:border-slate-700">
+              <div class="text-2xl mb-2">⚽</div>
+              <h3 class="text-sm font-black mb-1">Radio Olahraga + Opsi Sakit</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Tidak perlu mengetik angka. Tersedia pilihan cepat durasi (&lt;15 s/d &gt;90 menit) dan <strong>Tidak Olahraga (Sakit/Istirahat)</strong>.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50/70 dark:bg-slate-800/80 border border-teal-200/80 dark:border-slate-700">
+              <div class="text-2xl mb-2">⚡</div>
+              <h3 class="text-sm font-black mb-1">Instant Redirect &amp; Sync</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Begitu tekan Kirim, siswa langsung masuk ke <strong>Laporan Pribadi</strong> sementara upload berjalan di latar belakang.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-slate-800/80 border border-purple-200/80 dark:border-slate-700">
+              <div class="text-2xl mb-2">🔥</div>
+              <h3 class="text-sm font-black mb-1">Streak &amp; Laporan Kelasmu</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Menampilkan skor pribadi, grafik 7 hari, streak harian, serta perbandingan keaktifan kelas siswa sendiri.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <div class="text-2xl mb-2">⚙️</div>
+              <h3 class="text-sm font-black mb-1">Pengaturan Profil Mandiri</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Siswa bisa koreksi Nama, NISN, Kelas, atau Agama lewat tombol <strong>Buka Edit Terkunci + Konfirmasi</strong> agar wali kelas tidak repot.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="font-bold text-slate-700 dark:text-slate-200">✨ Dilengkapi juga <strong>Tombol Panduan Interaktif 4 Langkah</strong> langsung di beranda HP siswa.</span>
+            <span class="px-3 py-1 rounded-full font-extrabold bg-emerald-100 text-emerald-800">Multi-CDN Anti Error Grafik</span>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 4: FITUR UNGGULAN DESKTOP (GURU, BK & KEPSEK)        -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="3">
+          <div class="mb-6">
+            <span class="text-xs font-black uppercase tracking-widest text-sky-600 dark:text-sky-400">Desktop Command Center</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+              Kemampuan Dashboard untuk Kepala Sekolah, BK &amp; Wali Kelas
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3">
+                <span class="text-xl shrink-0">📊</span>
+                <div>
+                  <h3 class="text-sm font-black">Analisis Ibadah K2 Spesifik per 6 Agama</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">Kebiasaan umum digabung satu sekolah, sedangkan grafik Ibadah (K2) dipecah adil per masing-masing agama siswa.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3">
+                <span class="text-xl shrink-0">⚡</span>
+                <div>
+                  <h3 class="text-sm font-black">Tabel Instan Progresif + Cache</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">Rekap kelas, data siswa ratusan orang, hingga data guru langsung tampil dengan kerangka shimmer tanpa layar blank.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3">
+                <span class="text-xl shrink-0">🖥️</span>
+                <div>
+                  <h3 class="text-sm font-black">Pusat Pengaturan Sekolah Terkunci Desktop</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">Edit nama populer, logo sekolah (auto-kompres WebP), warna tema, dan mode agama hanya di desktop + password admin + Audit Log.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3">
+                <span class="text-xl shrink-0">📄</span>
+                <div>
+                  <h3 class="text-sm font-black">Ekspor Laporan PDF Resmi 1-Klik</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">Rekap harian, per siswa, per rombel lengkap dengan nama Wali Kelas, hingga rekap periode siap cetak rapat.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md bg-slate-900 cursor-zoom-in" data-zoom-trigger>
+                <img
+                  src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png"
+                  alt="Rekap Partisipasi Kelas Dashboard Desktop"
+                  class="zoomable-img w-full h-[210px] object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+                <div class="px-4 py-2 bg-slate-800 text-[11px] font-bold text-slate-200 flex items-center justify-between gap-2">
+                  <span>Rekap Partisipasi &amp; Peringkat Kelas VII, VIII, IX</span>
+                  <span class="text-emerald-400 shrink-0">🔍 Klik untuk 1 Layar</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                  <div class="text-xl font-black text-emerald-700 dark:text-emerald-300">1-Klik PDF</div>
+                  <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Siswa, Kelas &amp; Periode</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                  <div class="text-xl font-black text-sky-700 dark:text-sky-300">Multi-Tahun</div>
+                  <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Arsip Riwayat Ajaran</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 5: CARA AWAL MEMULAI (ONBOARDING 4 LANGKAH)          -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="4">
+          <div class="mb-7">
+            <span class="text-xs font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">Onboarding Sekolah</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+              Cara Awal Memulai di Sekolah Baru (4 Langkah Praktis)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Dari nol hingga siap dipakai serentak oleh ratusan siswa dalam 3 hari kerja tanpa butuh tim IT khusus.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-800/80 border-2 border-emerald-200 dark:border-emerald-800/60 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-black text-sm flex items-center justify-center">1</span>
+                  <span class="text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300">Admin (Laptop)</span>
+                </div>
+                <h3 class="text-base font-black mb-2">Atur Identitas &amp; Logo</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Buka Dashboard dari laptop → masuk tab <strong>Pengaturan Admin</strong> → unggah logo sekolah (otomatis jadi WebP ringan), warna tema, dan pilih <strong>Mode Multi-Agama</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-2 border-t border-emerald-200/70 dark:border-slate-700 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                ⏱️ Estimasi: 5 Menit
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-slate-800/80 border-2 border-sky-200 dark:border-sky-800/60 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-full bg-sky-600 text-white font-black text-sm flex items-center justify-center">2</span>
+                  <span class="text-[10px] font-black uppercase text-sky-700 dark:text-sky-300">Operator / TU</span>
+                </div>
+                <h3 class="text-base font-black mb-2">Impor Guru &amp; Siswa</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Copy-paste daftar siswa dari Excel (Nama, NISN, Kelas) ke tab <strong>Data_Siswa</strong> atau input lewat Dashboard, plus petakan Wali Kelas di <strong>Data Guru</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-2 border-t border-sky-200/70 dark:border-slate-700 text-[11px] font-bold text-sky-700 dark:text-sky-400">
+                ⏱️ Estimasi: 15 Menit
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-slate-800/80 border-2 border-amber-200 dark:border-amber-800/60 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-black text-sm flex items-center justify-center">3</span>
+                  <span class="text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Siswa (HP)</span>
+                </div>
+                <h3 class="text-base font-black mb-2">Bagikan 1 Link ke Siswa</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Siswa buka tautan sekolah di grup WA kelas → pilih Kelas &amp; Nama → pilih Agama <strong>1× di awal</strong> → langsung isi 7 kebiasaan harian &lt; 1 menit!
+                </p>
+              </div>
+              <div class="mt-4 pt-2 border-t border-amber-200/70 dark:border-slate-700 text-[11px] font-bold text-amber-700 dark:text-amber-400">
+                ⚡ Tanpa Install &amp; Password
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-slate-800/80 border-2 border-teal-200 dark:border-teal-800/60 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">4</span>
+                  <span class="text-[10px] font-black uppercase text-teal-700 dark:text-teal-300">BK &amp; Kepsek</span>
+                </div>
+                <h3 class="text-base font-black mb-2">Pantau &amp; Cetak Rapor</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Wali Kelas memantau siswa yang belum lapor, Guru BK melakukan pembinaan berbasis data, dan akhir bulan cetak Rapor PDF resmi 1 klik.
+                </p>
+              </div>
+              <div class="mt-4 pt-2 border-t border-teal-200/70 dark:border-slate-700 text-[11px] font-bold text-teal-700 dark:text-teal-400">
+                📄 Siap Evaluasi &amp; Akreditasi
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 6: KEMAMPUAN TEKNIS, SKALABILITAS & KEAMANAN         -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="5">
+          <div class="mb-6">
+            <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Arsitektur &amp; Keamanan</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+              Kenapa Ringan, Aman, dan Bebas Biaya Server?
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">🏛️</span>
+                <h3 class="text-base font-black">Isolasi Database Per Sekolah (Multi-Tenant)</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Setiap sekolah memiliki <strong>Google Spreadsheet &amp; Folder Drive sendiri</strong>. Data SMPN 11 Cimahi sepenuhnya terpisah dan aman, tidak pernah tercampur dengan sekolah lain.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl">⚡</span>
+                <h3 class="text-base font-black">Tahan Lonjakan Ratusan Siswa Bersamaan</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Menggunakan <strong>LockService Google Apps Script</strong> agar input serentak saat jam pulang/pagi tidak saling menimpa, serta caching cerdas di sisi HP &amp; Dashboard.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🛡️</span>
+                <h3 class="text-base font-black">Audit Trail &amp; Proteksi Pengaturan Utama</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Setiap perubahan nama sekolah, logo, atau mode agama hanya bisa dilakukan dari <strong>Desktop</strong> dengan verifikasi password admin dan otomatis tercatat di sheet <code>LOG_PENGATURAN</code>.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">🌐</span>
+                <h3 class="text-base font-black">Keandalan Multi-CDN &amp; Ekosistem KOMANDO</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Terproteksi fallback CDN otomatis untuk grafik siswa di berbagai jaringan seluler, plus struktur kolom data kompatibel dengan ekosistem sekolah &amp; ekstrakurikuler <strong>INKARSA / KOMANDO</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 7: DEMO LIVE SMPN 11 CIMAHI (SIAP UJI PRESENTASI)    -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Live Playground</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                Uji Coba Langsung: SMPN 11 Cimahi
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              ✅ 15 Siswa • 2 Guru • Data s/d 22 Des 2026
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Live Action Cards -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-5 rounded-2xl bg-[#f0fdfa] dark:bg-slate-800 border-2 border-teal-300 dark:border-teal-800">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-black uppercase text-teal-800 dark:text-teal-300">📱 Portal Siswa SMPN 11 Cimahi</span>
+                  <span class="text-[11px] font-bold text-teal-700 dark:text-teal-300">Scan QR di HP</span>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
+                  <div
+                    class="group relative shrink-0 w-32 h-32 p-2 rounded-2xl bg-white border-2 border-teal-200 shadow-md cursor-zoom-in flex items-center justify-center"
+                    data-zoom-trigger
+                    title="Klik untuk perbesar QR Code 1 layar penuh agar mudah di-scan dari jauh"
+                  >
+                    <img
+                      src="/images/qr-smpn11-siswa.svg"
+                      alt="QR Code Uji Coba Langsung Portal Siswa SMPN 11 Cimahi (Scan pakai kamera HP)"
+                      class="w-full h-full object-contain rounded-lg transition-transform duration-200 group-hover:scale-105"
+                    />
+                    <span class="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-teal-600 text-white whitespace-nowrap shadow">
+                      🔍 Zoom QR
+                    </span>
+                  </div>
+                  <div class="space-y-2 text-center sm:text-left">
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <strong>Scan QR</strong> pakai kamera HP untuk langsung masuk! Coba pilih siswa baru: <strong>Aditya Pratama (VII-A)</strong>, <strong>Bima Sakti (VIII-A)</strong>, atau <strong>Dina Maharani (IX-A)</strong>.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-slate-700">
+                      <span class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-300 select-all">{SHORT_STUDENT_LABEL}</span>
+                      <button
+                        type="button"
+                        data-copy-text={`https://${SHORT_STUDENT_LABEL}`}
+                        class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-200 hover:bg-teal-200 cursor-pointer transition-colors"
+                      >
+                        📋 Salin
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href={DEMO_STUDENT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-black text-xs sm:text-sm transition-colors shadow-sm"
+                >
+                  <span>🚀 Buka Web App Siswa SMPN 11 Cimahi ↗</span>
+                </a>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#f5f9ff] dark:bg-slate-800 border-2 border-sky-300 dark:border-sky-800">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-black uppercase text-sky-800 dark:text-sky-300">💻 Dashboard Admin &amp; Guru BK (Desktop)</span>
+                  <span class="text-[11px] font-mono font-bold bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-sky-200 dark:border-slate-700">admin / admin123</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">
+                  Ketik langsung link singkat ini di browser laptop / komputer sekolah untuk membuka Dashboard real-time:
+                </p>
+                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 mb-3 rounded-xl bg-white dark:bg-slate-900 border-2 border-dashed border-sky-300 dark:border-sky-700">
+                  <span class="font-mono text-sm sm:text-base font-bold text-sky-700 dark:text-sky-300 tracking-tight select-all truncate">
+                    {SHORT_DASHBOARD_LABEL}
+                  </span>
+                  <button
+                    type="button"
+                    data-copy-text={`https://${SHORT_DASHBOARD_LABEL}`}
+                    class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-200 hover:bg-sky-200 cursor-pointer transition-colors"
+                  >
+                    📋 Salin
+                  </button>
+                </div>
+                <a
+                  href={DEMO_DASHBOARD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm transition-colors shadow-sm"
+                >
+                  <span>📊 Buka Dashboard Admin SMPN 11 Cimahi ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: 3-Minute Demo Script for Presenter -->
+            <div class="lg:col-span-6 p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-black uppercase tracking-wider text-slate-800 dark:text-slate-100 mb-4">
+                  🎬 Alur Demo Cepat Saat Presentasi (3 Menit)
+                </h3>
+                <ol class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <li class="flex gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center shrink-0">1</span>
+                    <span>Buka <strong>Portal Siswa</strong> → tunjukkan Logo &amp; Nama <strong>SMPN 11 Cimahi</strong> yang dominan + pilih <em>Aditya Pratama (VII-A)</em> untuk memperlihatkan Pop-Up 6 Agama 1×.</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center shrink-0">2</span>
+                    <span>Tap 7 kebiasaan (termasuk radio durasi olahraga / <em>Tidak Olahraga</em>) → klik <strong>Kirim</strong> → tunjukkan langsung pindah ke halaman <strong>Laporan Pribadi</strong> sambil sync otomatis.</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center shrink-0">3</span>
+                    <span>Buka tab <strong>Pengaturan</strong> (bawah kanan) → demonstrasikan fitur edit identitas siswa terkunci + konfirmasi.</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 font-black text-xs flex items-center justify-center shrink-0">4</span>
+                    <span>Beralih ke <strong>Dashboard Desktop</strong> → login <code>admin</code> / <code>admin123</code> → perlihatkan grafik Ibadah per Agama &amp; ekspor PDF 1-klik.</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 font-semibold">
+                💡 Semua tombol demo di slide ini terbuka di tab baru tanpa menutup presentasi.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 8: PENUTUP, INVESTASI & LANGKAH ADOPSI               -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-gradient-to-br from-[#0e2a25] via-[#0f1f2e] to-[#09121e] text-white rounded-3xl border border-emerald-500/30 shadow-xl p-6 sm:p-10 lg:p-12" data-slide="7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span>🤝</span>
+                <span>Siap Diterapkan di SMPN 11 Cimahi</span>
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+                Digitalisasi Karakter Siswa Lebih Hemat &amp; Menyenangkan.
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                Tim INKARSA mendampingi penuh mulai dari import data siswa &amp; wali kelas, penyesuaian branding sekolah, uji coba bersama guru BK, hingga sosialisasi awal ke siswa — <strong>selesai dalam 3 hari kerja</strong>.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+                  <div class="text-lg font-black text-emerald-300">85%+</div>
+                  <div class="text-[11px] text-slate-300">Lebih hemat dari fotokopi buku jurnal kertas</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+                  <div class="text-lg font-black text-sky-300">Rp 0</div>
+                  <div class="text-[11px] text-slate-300">Biaya sewa server cloud bulanan seumur hidup</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+                  <div class="text-lg font-black text-amber-300">3 Hari</div>
+                  <div class="text-[11px] text-slate-300">Dari setup data hingga peluncuran di sekolah</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 p-6 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Kontak &amp; Akses Cepat</div>
+              <div class="text-sm font-bold">M. Apriyanto Wijaya (Kang Apri)</div>
+              <p class="text-xs text-slate-300">INKARSA • Studio Sistem &amp; Otomasi Sekolah, Kota Cimahi</p>
+              <div class="space-y-2.5 pt-2">
+                <a
+                  href={WA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition-colors"
+                >
+                  <span>💬 Diskusi Implementasi via WhatsApp</span>
+                </a>
+                <a
+                  href={DEMO_STUDENT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-colors"
+                >
+                  <span>📱 Buka Demo Siswa SMPN 11 Cimahi</span>
+                </a>
+                <a
+                  href="/sistem/g7kaih-sistem-kebiasaan-anak-hebat"
+                  class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 font-bold text-xs transition-colors"
+                >
+                  <span>📖 Kembali ke Halaman Etalase Sistem</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Clean Presentation Controls -->
+    <footer class="sticky bottom-0 z-40 px-4 sm:px-6 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 print:hidden">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          id="btn-prev-slide"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+        >
+          <span>←</span>
+          <span>Sebelumnya</span>
+        </button>
+
+        <!-- Slide Quick Jump Pills -->
+        <div class="hidden md:flex items-center gap-1.5 overflow-x-auto max-w-2xl py-0.5" id="slide-pills">
+          {slideTitles.map((lbl, idx) => (
+            <button
+              type="button"
+              data-jump={idx}
+              class={`slide-pill px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all ${
+                idx === 0
+                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                  : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+
+        <!-- Mobile Slide Dots -->
+        <div class="flex md:hidden items-center gap-1.5" id="slide-dots">
+          {slideTitles.map((_, idx) => (
+            <button
+              type="button"
+              data-jump={idx}
+              aria-label={`Slide ${idx + 1}`}
+              class={`slide-dot h-2 rounded-full transition-all cursor-pointer ${
+                idx === 0 ? 'w-6 bg-emerald-600' : 'w-2 bg-slate-300 dark:bg-slate-700'
+              }`}
+            ></button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          id="btn-next-slide"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-sm"
+        >
+          <span>Selanjutnya</span>
+          <span>→</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Full-Screen Image Zoom Lightbox -->
+    <div
+      id="img-lightbox"
+      class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/95 backdrop-blur-md p-3 sm:p-6 print:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau Gambar Layar Penuh"
+    >
+      <div class="relative w-full h-full flex flex-col items-center justify-center gap-3">
+        <!-- Lightbox Top Bar -->
+        <div class="w-full max-w-6xl flex items-center justify-between gap-3 px-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
+              🔍 Mode Zoom 1 Layar
+            </span>
+            <p id="lightbox-caption" class="text-xs sm:text-sm font-bold text-white truncate"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="lightbox-toggle-scale"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer transition-colors"
+              title="Perbesar ekstra (1.5x) / Pas 1 Layar"
+            >
+              🔎 Zoom 1.5×
+            </button>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer transition-colors shadow"
+              title="Tutup (Esc)"
+            >
+              ✕ Tutup
+            </button>
+          </div>
+        </div>
+
+        <!-- Zoomed Image Stage -->
+        <div
+          id="lightbox-stage"
+          class="flex-1 w-full flex items-center justify-center overflow-auto rounded-2xl p-2"
+        >
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            class="max-w-[95vw] max-h-[84vh] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/15 transition-transform duration-200 cursor-zoom-in"
+          />
+        </div>
+
+        <p class="text-[11px] text-slate-400 font-medium">
+          Klik gambar untuk zoom ekstra • Klik area gelap atau tekan <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">Esc</kbd> untuk kembali ke slide
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .deck-genz {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .deck-genz h1,
+  .deck-genz h2,
+  .deck-genz h3 {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .deck-genz .font-mono,
+  .deck-genz #slide-counter {
+    font-family: 'Space Grotesk', ui-monospace, monospace;
+  }
+
+  @media print {
+    .deck-slide {
+      display: block !important;
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 24px;
+      box-shadow: none !important;
+    }
+    .deck-slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.deck-slide'));
+    const counterEl = document.getElementById('slide-counter');
+    const progressEl = document.getElementById('slide-progress');
+    const prevBtn = document.getElementById('btn-prev-slide');
+    const nextBtn = document.getElementById('btn-next-slide');
+    const pills = Array.from(document.querySelectorAll('.slide-pill'));
+    const dots = Array.from(document.querySelectorAll('.slide-dot'));
+    const fsBtn = document.getElementById('btn-fullscreen');
+    const printBtn = document.getElementById('btn-print-deck');
+    const themeBtn = document.getElementById('btn-theme-slide');
+    const lightbox = document.getElementById('img-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxScaleBtn = document.getElementById('lightbox-toggle-scale');
+    const lightboxStage = document.getElementById('lightbox-stage');
+
+    let isLightboxOpen = false;
+    let isZoomedExtra = false;
+
+    function setExtraZoom(zoomed) {
+      isZoomedExtra = zoomed;
+      if (!lightboxImg) return;
+      if (zoomed) {
+        lightboxImg.classList.remove('max-w-[95vw]', 'max-h-[84vh]', 'cursor-zoom-in');
+        lightboxImg.classList.add('w-auto', 'max-w-none', 'cursor-zoom-out');
+        lightboxImg.style.maxHeight = '140vh';
+        if (lightboxScaleBtn) lightboxScaleBtn.textContent = '↩ Pas 1 Layar';
+      } else {
+        lightboxImg.classList.add('max-w-[95vw]', 'max-h-[84vh]', 'cursor-zoom-in');
+        lightboxImg.classList.remove('max-w-none', 'cursor-zoom-out');
+        lightboxImg.style.maxHeight = '';
+        if (lightboxScaleBtn) lightboxScaleBtn.textContent = '🔎 Zoom 1.5×';
+      }
+    }
+
+    function openLightbox(src, alt) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Pratinjau Gambar';
+      if (lightboxCaption) lightboxCaption.textContent = alt || 'Pratinjau Gambar';
+      setExtraZoom(false);
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      isLightboxOpen = true;
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+      isLightboxOpen = false;
+      setExtraZoom(false);
+    }
+
+    document.querySelectorAll('[data-zoom-trigger]').forEach((wrap) => {
+      wrap.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const img = wrap.querySelector('img');
+        if (img && img.src) openLightbox(img.src, img.alt);
+      });
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxScaleBtn) {
+      lightboxScaleBtn.addEventListener('click', () => setExtraZoom(!isZoomedExtra));
+    }
+    if (lightboxImg) {
+      lightboxImg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setExtraZoom(!isZoomedExtra);
+      });
+    }
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === lightboxStage) {
+          closeLightbox();
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const text = btn.getAttribute('data-copy-text');
+        if (!text) return;
+        const orig = btn.textContent;
+        navigator.clipboard?.writeText(text).then(() => {
+          btn.textContent = '✅ Tersalin';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        }).catch(() => {});
+      });
+    });
+
+    let current = 0;
+    const total = slides.length;
+
+    function updateSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      current = idx;
+
+      slides.forEach((s, i) => {
+        if (i === current) {
+          s.classList.remove('hidden');
+          s.classList.add('active');
+        } else {
+          s.classList.add('hidden');
+          s.classList.remove('active');
+        }
+      });
+
+      if (counterEl) counterEl.textContent = `${current + 1} / ${total}`;
+      if (progressEl) progressEl.style.width = `${((current + 1) / total) * 100}%`;
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) nextBtn.disabled = current === total - 1;
+
+      pills.forEach((p, i) => {
+        if (i === current) {
+          p.className = 'slide-pill px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700';
+          p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          p.className = 'slide-pill px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer transition-all text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+
+      dots.forEach((d, i) => {
+        d.className = i === current
+          ? 'slide-dot h-2 rounded-full transition-all cursor-pointer w-6 bg-emerald-600'
+          : 'slide-dot h-2 rounded-full transition-all cursor-pointer w-2 bg-slate-300 dark:bg-slate-700';
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => updateSlide(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => updateSlide(current + 1));
+
+    [...pills, ...dots].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-jump'));
+        if (!isNaN(target)) updateSlide(target);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (isLightboxOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        updateSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        updateSlide(current - 1);
+      } else if (e.key >= '1' && e.key <= String(total)) {
+        updateSlide(Number(e.key) - 1);
+      }
+    });
+
+    // Touch swipe support for mobile/tablet presentation
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) updateSlide(current + 1);
+        else updateSlide(current - 1);
+      }
+    }, { passive: true });
+
+    if (fsBtn) {
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+    }
+
+    updateSlide(0);
+  })();
+</script>

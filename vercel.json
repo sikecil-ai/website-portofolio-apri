@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/smp11",
+      "destination": "https://script.google.com/macros/s/AKfycbyXii-bUsrBffulF7W0m0nKsm8JmUOvu_zIvx_aqjtlG9RjFVWcd4KE3ZwH-1Y6gjD4FA/exec?sekolah=smpn-11-cimahi",
+      "permanent": false
+    },
+    {
+      "source": "/dash11",
+      "destination": "https://script.google.com/macros/s/AKfycbyXii-bUsrBffulF7W0m0nKsm8JmUOvu_zIvx_aqjtlG9RjFVWcd4KE3ZwH-1Y6gjD4FA/exec?page=dashboard&sekolah=smpn-11-cimahi",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -56,6 +68,15 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' blob: https://drive.google.com; connect-src 'self' http://127.0.0.1:3334 http://127.0.0.1:3335 http://127.0.0.1:3336 http://localhost:4321 http://127.0.0.1:4321 https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://script.google.com https://script.googleusercontent.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/presentasi/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://script.google.com https://script.googleusercontent.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'; upgrade-insecure-requests"
         }
       ]
     },
