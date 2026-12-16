@@ -422,7 +422,7 @@ function buildSlideContent(idx) {
         : '';
       return (
         '<div class="cover-grid">' +
-          '<div class="card brutal" style="justify-content:space-between; padding:26px 28px;">' +
+          '<div class="card brutal" style="justify-content:space-between; gap:14px; padding:24px 26px;">' +
             '<div>' +
               '<div style="display:flex; align-items:center; gap:12px;">' +
                 logoCover +
@@ -432,18 +432,31 @@ function buildSlideContent(idx) {
                 '</div>' +
               '</div>' +
               '<h1 class="cover-hero-title">6 Bulan Tempaan,<br/>Lahirnya <span class="cover-highlight">Angkatan 43</span></h1>' +
-              '<p style="font-size:15.5px; color:var(--muted); margin-top:14px; line-height:1.55; max-width:560px;">' +
+              '<p style="font-size:14.5px; color:var(--muted); margin-top:10px; line-height:1.5; max-width:580px;">' +
                 'Rekapitulasi perjalanan kaderisasi, kedisiplinan, ketangguhan fisik, pencapaian kurikulum, dan dokumentasi lapangan — tentang perjuangan <strong>Angkatan 43</strong> dan pengorbanan kakak-kakaknya (<strong>41 &amp; 42</strong>).' +
               '</p>' +
             '</div>' +
-            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; border-top:1.5px dashed var(--border);">' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div class="mini-kpi-grid">' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + (f43.total || 49) + '→' + (f43.aktif || 36) + '</div><div class="mini-kpi-lbl">Kader Aktif Akt 43</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">' + (kpi.totalAbsenSessions || 44) + ' Sesi</div><div class="mini-kpi-lbl">' + (kpi.avgHadirPct || 81) + '% Rata Hadir</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--gold);">' + (kpi.totalKebugaranTes || 67) + ' Tes</div><div class="mini-kpi-lbl">Uji Fisik Jasmani</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + (kpi.avgNilaiRapor || 93.2) + '</div><div class="mini-kpi-lbl">Avg ' + (kpi.totalRaporLocked || 62) + ' Rapor</div></div>' +
+              '</div>' +
+              '<div class="milestone-ribbon">' +
+                '<div class="milestone-step"><strong>Jul • MPLS</strong>' + (f43.total || 49) + ' pendaftar perdana</div>' +
+                '<div class="milestone-step"><strong>Agu–Nov • Gembleng</strong>' + (kpi.totalJadwal || 43) + ' giat &amp; 21 materi</div>' +
+                '<div class="milestone-step"><strong>Des • Pelantikan</strong>' + ((timeline[5] && timeline[5].hadirPct) || 91) + '% puncak hadir</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1.5px dashed var(--border);">' +
               '<div>' +
                 '<div class="card-kicker">Disampaikan Oleh</div>' +
                 '<div style="font-size:16px; font-weight:800; margin-top:2px;">' + esc((D.meta && D.meta.presenter) || 'M. Apriyanto Wijaya') + '</div>' +
                 '<div style="font-size:12px; color:var(--muted);">' + esc((D.meta && D.meta.presenterRole) || 'Pelatih & Pengembang Sistem KOMANDO') + '</div>' +
               '</div>' +
               '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                '<span class="pill pill-blue">👥 Audiens: Ortu • Sekolah • Anggota</span>' +
+                '<span class="pill pill-blue">👥 Ortu • Sekolah • Anggota</span>' +
                 '<span class="pill pill-dark mono">⏱️ 30 Menit</span>' +
               '</div>' +
             '</div>' +
@@ -463,27 +476,79 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 2: KPI HERO BENTO
-    case 1:
+    case 1: {
+      var totRec = kpi.totalRecAll || 2571;
+      var pctH = Math.round(((kpi.totalHadirAll || 2075) / totRec) * 100);
+      var pctI = Math.round(((kpi.totalIzinAll || 194) / totRec) * 100);
+      var pctS = Math.round(((kpi.totalSakitAll || 118) / totRec) * 100);
+      var pctA = Math.max(1, 100 - pctH - pctI - pctS);
+      var a43R = byAngk['43'] || {};
+      var a42R = byAngk['42'] || {};
+      var a41R = byAngk['41'] || {};
+      var totalAPlus = ((a43R.predikat && a43R.predikat['A+']) || 29) + ((a42R.predikat && a42R.predikat['A+']) || 9) + ((a41R.predikat && a41R.predikat['A+']) || 9);
       return (
         '<div style="display:flex; flex-direction:column; gap:14px; height:100%;">' +
           '<div class="bento-3" style="flex:1;">' +
-            '<div class="card blue-hero">' +
-              '<div class="card-kicker">Agenda Pembinaan Resmi</div>' +
-              '<div class="big-num" style="margin-top:10px; color:var(--lime);" data-count="' + (kpi.totalJadwal || 43) + '">' + (kpi.totalJadwal || 43) + '</div>' +
-              '<div style="font-size:14px; font-weight:700; margin-top:6px;">Jadwal Giat Terlaksana</div>' +
-              '<p style="font-size:12.5px; opacity:0.85; margin-top:auto;">Latihan rutin Selasa–Kamis–Sabtu, materi kelas, tes fisik, &amp; upacara hari besar.</p>' +
+            '<div class="card blue-hero" style="justify-content:space-between;">' +
+              '<div>' +
+                '<div class="card-kicker">Agenda Pembinaan Resmi</div>' +
+                '<div class="big-num" style="margin-top:8px; color:var(--lime);" data-count="' + (kpi.totalJadwal || 43) + '">' + (kpi.totalJadwal || 43) + '</div>' +
+                '<div style="font-size:14px; font-weight:700; margin-top:4px;">Jadwal Giat Terlaksana</div>' +
+                '<p style="font-size:12px; opacity:0.86; margin-top:6px;">Latihan rutin Selasa–Kamis–Sabtu, materi kelas, tes fisik, &amp; upacara hari besar.</p>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:8px;">' +
+                '<div class="date-chips">' +
+                  timeline.slice(1).map(function (m) {
+                    return '<span class="date-chip" style="background:rgba(15,23,42,0.45); border-color:rgba(255,255,255,0.25); color:#fff;">' + esc(m.shortLabel) + ': ' + (m.sessionsJadwal || 0) + '</span>';
+                  }).join('') +
+                '</div>' +
+                '<div style="background:rgba(15,23,42,0.35); border-radius:10px; padding:8px 10px; font-size:11.5px; display:flex; justify-content:space-between;">' +
+                  '<span>Puncak Intensitas</span><strong class="mono" style="color:var(--lime);">Nov • 11 Giat</strong>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<div class="card brutal lime-wash">' +
-              '<div class="card-kicker">Rekam Kehadiran Digital</div>' +
-              '<div class="big-num" style="margin-top:10px; color:var(--blue);" data-count="' + (kpi.avgHadirPct || 81) + '" data-suffix="%">' + (kpi.avgHadirPct || 81) + '%</div>' +
-              '<div style="font-size:14px; font-weight:700; margin-top:6px;">' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + ' Hadir dari ' + (kpi.totalAbsenSessions || 44) + ' Sesi</div>' +
-              '<p style="font-size:12.5px; color:var(--muted); margin-top:auto;">Tercatat real-time per siswa &amp; per angkatan di database KOMANDO.</p>' +
+            '<div class="card brutal lime-wash" style="justify-content:space-between;">' +
+              '<div>' +
+                '<div class="card-kicker">Rekam Kehadiran Digital</div>' +
+                '<div class="big-num" style="margin-top:8px; color:var(--blue);" data-count="' + (kpi.avgHadirPct || 81) + '" data-suffix="%">' + (kpi.avgHadirPct || 81) + '%</div>' +
+                '<div style="font-size:14px; font-weight:700; margin-top:4px;">' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + ' Hadir dari ' + (kpi.totalAbsenSessions || 44) + ' Sesi</div>' +
+                '<p style="font-size:12px; color:var(--muted); margin-top:6px;">Tercatat real-time per siswa &amp; per angkatan di database KOMANDO.</p>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:8px;">' +
+                '<div class="stacked-bar">' +
+                  '<div class="stacked-bar-seg" style="width:' + pctH + '%; background:var(--emerald);"></div>' +
+                  '<div class="stacked-bar-seg" style="width:' + pctI + '%; background:var(--blue);"></div>' +
+                  '<div class="stacked-bar-seg" style="width:' + pctS + '%; background:var(--gold);"></div>' +
+                  '<div class="stacked-bar-seg" style="width:' + pctA + '%; background:var(--coral);"></div>' +
+                '</div>' +
+                '<div class="stacked-legend">' +
+                  '<span style="color:var(--emerald);">H: ' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + '</span>' +
+                  '<span style="color:var(--blue);">I: ' + (kpi.totalIzinAll || 194) + '</span>' +
+                  '<span style="color:var(--gold);">S: ' + (kpi.totalSakitAll || 118) + '</span>' +
+                  '<span style="color:var(--coral);">A: ' + (kpi.totalAlfaAll || 184) + '</span>' +
+                '</div>' +
+                '<div class="soft-callout" style="padding:7px 10px; font-size:11.5px; display:flex; justify-content:space-between;">' +
+                  '<span>Tren Disiplin</span><strong class="mono" style="color:var(--emerald);">72% → 91% (+19%)</strong>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<div class="card brutal">' +
-              '<div class="card-kicker">Evaluasi Akademik &amp; Kurikulum</div>' +
-              '<div class="big-num" style="margin-top:10px; color:var(--emerald);">' + (kpi.avgNilaiRapor || 93.2) + '</div>' +
-              '<div style="font-size:14px; font-weight:700; margin-top:6px;">Rata-rata ' + (kpi.totalRaporLocked || 62) + ' Rapor Final</div>' +
-              '<p style="font-size:12.5px; color:var(--muted); margin-top:auto;">Menguji ' + (kpi.totalKurikulum || 21) + ' materi resmi dengan kelulusan 100% di Angkatan 43.</p>' +
+            '<div class="card brutal" style="justify-content:space-between;">' +
+              '<div>' +
+                '<div class="card-kicker">Evaluasi Akademik &amp; Kurikulum</div>' +
+                '<div class="big-num" style="margin-top:8px; color:var(--emerald);">' + (kpi.avgNilaiRapor || 93.2) + '</div>' +
+                '<div style="font-size:14px; font-weight:700; margin-top:4px;">Rata-rata ' + (kpi.totalRaporLocked || 62) + ' Rapor Final</div>' +
+                '<p style="font-size:12px; color:var(--muted); margin-top:6px;">Menguji ' + (kpi.totalKurikulum || 21) + ' materi resmi dengan kelulusan 100% di Angkatan 43.</p>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:8px;">' +
+                '<div class="mini-kpi-grid">' +
+                  '<div class="mini-kpi-box"><div class="mini-kpi-val" style="font-size:15px; color:var(--blue);">' + (a43R.avgNilai || 93.6) + '</div><div class="mini-kpi-lbl">Akt 43 (' + (a43R.count || 38) + ')</div></div>' +
+                  '<div class="mini-kpi-box"><div class="mini-kpi-val" style="font-size:15px; color:var(--emerald);">' + (a42R.avgNilai || 95.4) + '</div><div class="mini-kpi-lbl">Akt 42 (' + (a42R.count || 10) + ')</div></div>' +
+                  '<div class="mini-kpi-box"><div class="mini-kpi-val" style="font-size:15px;">' + (a41R.avgNilai || 90.9) + '</div><div class="mini-kpi-lbl">Akt 41 (' + (a41R.count || 14) + ')</div></div>' +
+                '</div>' +
+                '<div class="soft-callout" style="padding:7px 10px; font-size:11.5px; display:flex; justify-content:space-between;">' +
+                  '<span>Predikat A+ Nasional</span><strong class="mono" style="color:var(--emerald);">' + totalAPlus + '/' + (kpi.totalRaporLocked || 62) + ' (' + Math.round((totalAPlus / (kpi.totalRaporLocked || 62)) * 100) + '%)</strong>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="bento-4">' +
@@ -510,30 +575,43 @@ function buildSlideContent(idx) {
           '</div>' +
         '</div>'
       );
+    }
 
     // SLIDE 3: PROLOG JULI - AGUSTUS 2026
     case 2: {
       var mJul = timeline[0] || {};
       var mAgu = timeline[1] || {};
+      var aguTot = mAgu.totalRec || 381;
+      var aguH = Math.round(((mAgu.hadir || 306) / aguTot) * 100);
+      var aguI = Math.round(((mAgu.izin || 26) / aguTot) * 100);
+      var aguS = Math.round(((mAgu.sakit || 8) / aguTot) * 100);
+      var aguA = Math.max(1, 100 - aguH - aguI - aguS);
       return (
         '<div class="bento-2">' +
           '<div class="card brutal lime-wash" style="justify-content:space-between;">' +
             '<div>' +
               '<div style="display:flex; justify-content:space-between; align-items:center;">' +
                 '<span class="pill pill-dark">BULAN 1 • JULI 2026</span>' +
-                '<span class="sticker-tag">49 Pendaftar Awal!</span>' +
+                '<span class="sticker-tag">' + (f43.total || 49) + ' Pendaftar Awal!</span>' +
               '</div>' +
               '<h2 style="font-family:var(--font-display); font-size:24px; font-weight:800; margin-top:12px;">Prolog MPLS &amp; Daya Tarik Barisan</h2>' +
               '<p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Titik awal perkenalan siswa baru kelas 7 dengan disiplin PASRIGA SMPN 3 Cimahi.</p>' +
-              '<ul class="bullet-list" style="margin-top:14px;">' +
+              '<ul class="bullet-list" style="margin-top:12px;">' +
                 (mJul.highlights || []).map(function (h, i) {
                   return '<li><span class="bullet-dot">' + (i + 1) + '</span><span>' + esc(h) + '</span></li>';
                 }).join('') +
               '</ul>' +
             '</div>' +
-            '<div style="background:#FFFFFF; border:1.5px solid var(--border); border-radius:14px; padding:12px 14px;">' +
-              '<div class="card-kicker">Target Fase Juli</div>' +
-              '<div style="font-size:13.5px; font-weight:700; margin-top:3px;">Menarik minat positif &amp; memetakan komitmen awal orang tua + siswa.</div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div class="mini-kpi-grid">' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + (f43.total || 49) + '</div><div class="mini-kpi-lbl">Pendaftar Kls 7</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">' + (f41.aktif || 14) + '</div><div class="mini-kpi-lbl">Pengurus Akt 41</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--ink);">' + (f42.aktif || 10) + '</div><div class="mini-kpi-lbl">Mentor Akt 42</div></div>' +
+              '</div>' +
+              '<div class="soft-callout">' +
+                '<div class="card-kicker">Target Fase Juli</div>' +
+                '<div style="font-size:13px; font-weight:700; margin-top:3px;">Menarik minat positif &amp; memetakan komitmen awal orang tua + siswa.</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="card blue-wash" style="justify-content:space-between;">' +
@@ -544,16 +622,27 @@ function buildSlideContent(idx) {
               '</div>' +
               '<h2 style="font-family:var(--font-display); font-size:24px; font-weight:800; margin-top:12px;">Adaptasi Lapangan &amp; PBB Dasar</h2>' +
               '<p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Minggu-minggu awal membiasakan transisi dari SD ke ritme SMP yang tertib.</p>' +
-              '<ul class="bullet-list" style="margin-top:14px;">' +
-                '<li><span class="bullet-dot">✓</span><span><strong>6 Agenda Latihan Resmi</strong> (7, 8, 13, 15, 20, 22 Agu) dengan total <strong>' + (mAgu.hadir || 306) + '</strong> catatan hadir.</span></li>' +
+              '<ul class="bullet-list" style="margin-top:12px;">' +
+                '<li><span class="bullet-dot">✓</span><span><strong>' + (mAgu.sessionsJadwal || 6) + ' Agenda Latihan Resmi</strong> dengan total <strong>' + (mAgu.hadir || 306) + '</strong> catatan hadir dari ' + aguTot + ' rekaman.</span></li>' +
                 '<li><span class="bullet-dot">✓</span><span>Pengenalan sikap sempurna, hadap kanan/kiri, lencang depan, &amp; etika apel.</span></li>' +
                 '<li><span class="bullet-dot">✓</span><span>Mulai mengintegrasikan presensi digital KOMANDO agar kehadiran transparan.</span></li>' +
               '</ul>' +
             '</div>' +
-            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">' +
-              '<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center;"><div class="mid-num" style="color:var(--blue);">' + (mAgu.hadir || 306) + '</div><div style="font-size:11px; color:var(--muted);">Hadir</div></div>' +
-              '<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center;"><div class="mid-num" style="color:var(--gold);">' + ((mAgu.izin || 26) + (mAgu.sakit || 8)) + '</div><div style="font-size:11px; color:var(--muted);">Izin / Sakit</div></div>' +
-              '<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center;"><div class="mid-num" style="color:var(--emerald);">' + (mAgu.hadirPct || 80) + '%</div><div style="font-size:11px; color:var(--muted);">Disiplin Awal</div></div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div class="date-chips">' +
+                '<span class="date-chip">07 Agu</span><span class="date-chip">08 Agu</span><span class="date-chip">13 Agu</span><span class="date-chip">15 Agu</span><span class="date-chip">20 Agu</span><span class="date-chip">22 Agu</span>' +
+              '</div>' +
+              '<div class="stacked-bar">' +
+                '<div class="stacked-bar-seg" style="width:' + aguH + '%; background:var(--emerald);"></div>' +
+                '<div class="stacked-bar-seg" style="width:' + aguI + '%; background:var(--blue);"></div>' +
+                '<div class="stacked-bar-seg" style="width:' + aguS + '%; background:var(--gold);"></div>' +
+                '<div class="stacked-bar-seg" style="width:' + aguA + '%; background:var(--coral);"></div>' +
+              '</div>' +
+              '<div class="mini-kpi-grid">' +
+                '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--blue);">' + (mAgu.hadir || 306) + '</div><div class="mini-kpi-lbl">Hadir</div></div>' +
+                '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--gold);">' + ((mAgu.izin || 26) + (mAgu.sakit || 8)) + '</div><div class="mini-kpi-lbl">Izin / Sakit</div></div>' +
+                '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--coral);">' + (mAgu.alfa || 41) + '</div><div class="mini-kpi-lbl">Tanpa Ket.</div></div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -598,6 +687,11 @@ function buildSlideContent(idx) {
                 '</div>' +
                 '<div class="bar-track"><div class="bar-fill" style="width:' + pctTidak + '%; background:var(--rose);"></div></div>' +
               '</div>' +
+            '</div>' +
+            '<div class="mini-kpi-grid" style="margin-top:8px;">' +
+              '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--emerald);">' + ((byAngk['43'] && byAngk['43'].predikat && byAngk['43'].predikat['A+']) || 29) + '</div><div class="mini-kpi-lbl">Predikat A+</div></div>' +
+              '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--blue);">' + ((byAngk['43'] && byAngk['43'].predikat && byAngk['43'].predikat['A']) || 6) + '</div><div class="mini-kpi-lbl">Predikat A</div></div>' +
+              '<div class="mini-kpi-box" style="text-align:center;"><div class="mini-kpi-val" style="color:var(--gold);">' + ((byAngk['43'] && byAngk['43'].predikat && byAngk['43'].predikat['B+']) || 3) + '</div><div class="mini-kpi-lbl">Predikat B+</div></div>' +
             '</div>' +
             '<div style="background:var(--emerald-soft); border:1.5px solid #6EE7B7; border-radius:14px; padding:12px 14px; font-size:13px; color:#065F46;">' +
               '<strong>Evaluasi Rapor Akhir Akt 43:</strong> Tercatat <strong>' + lulus43 + ' siswa</strong> mengikuti sidang rapor &amp; dinyatakan <strong>LULUS 100%</strong> (termasuk 2 siswa yang sempat menyelesaikan semester sebelum pamit dengan hormat).' +
@@ -645,8 +739,15 @@ function buildSlideContent(idx) {
                 }).join('') +
               '</div>' +
             '</div>' +
-            '<div style="background:rgba(15,23,42,0.35); border-radius:14px; padding:10px 14px; font-size:12.5px; margin-top:10px;">' +
-              'Rata-rata nilai rapor Angkatan 41: <strong>' + ((byAngk['41'] && byAngk['41'].avgNilai) || 90.9) + '</strong> • Sebanyak <strong>9 dari 14</strong> meraih predikat <strong>A+</strong>.' +
+            '<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">' +
+              '<div class="mini-kpi-grid">' +
+                '<div class="mini-kpi-box" style="background:rgba(15,23,42,0.35); border-color:rgba(255,255,255,0.2);"><div class="mini-kpi-val" style="color:var(--lime);">' + f41.bertahanPct + '%</div><div class="mini-kpi-lbl" style="color:rgba(255,255,255,0.8);">0 Gugur</div></div>' +
+                '<div class="mini-kpi-box" style="background:rgba(15,23,42,0.35); border-color:rgba(255,255,255,0.2);"><div class="mini-kpi-val" style="color:#fff;">' + (kpi.totalDivisi || 16) + '</div><div class="mini-kpi-lbl" style="color:rgba(255,255,255,0.8);">Divisi Pengurus</div></div>' +
+                '<div class="mini-kpi-box" style="background:rgba(15,23,42,0.35); border-color:rgba(255,255,255,0.2);"><div class="mini-kpi-val" style="color:var(--lime);">' + ((topAtt['41'] && topAtt['41'][0] && topAtt['41'][0].pct) || 97) + '%</div><div class="mini-kpi-lbl" style="color:rgba(255,255,255,0.8);">Top Hadir</div></div>' +
+              '</div>' +
+              '<div style="background:rgba(15,23,42,0.35); border-radius:14px; padding:10px 14px; font-size:12.5px;">' +
+                'Rata-rata nilai rapor Angkatan 41: <strong>' + ((byAngk['41'] && byAngk['41'].avgNilai) || 90.9) + '</strong> • Sebanyak <strong>9 dari 14</strong> meraih predikat <strong>A+</strong>.' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="card brutal lime-wash" style="justify-content:space-between;">' +
@@ -659,12 +760,19 @@ function buildSlideContent(idx) {
               '<p style="font-size:13px; color:var(--muted); margin-top:4px; line-height:1.45;">Menjadi jembatan langsung membimbing adik kelas 7 setiap minggu, sekaligus mencetak <strong>rata-rata nilai rapor tertinggi: ' + ((byAngk['42'] && byAngk['42'].avgNilai) || 95.4) + '</strong>!</p>' +
               '<div class="name-chips" style="margin-top:12px;">' +
                 a42.map(function (s) {
-                  return '<span class="name-chip" style="background:#fff; border-color:#0F172A;">' + esc(s.nama) + ' <span style="color:var(--blue); font-weight:600;">(' + esc(s.jabatan) + ')</span></span>';
+                  return '<span class="name-chip">' + esc(s.nama) + ' <span style="color:var(--blue); font-weight:600;">(' + esc(s.jabatan) + ')</span></span>';
                 }).join('') +
               '</div>' +
             '</div>' +
-            '<div style="background:#FFFFFF; border:1.5px solid var(--border-dark); border-radius:14px; padding:10px 14px; font-size:12.5px; margin-top:10px;">' +
-              'Capaian Angkatan 42: <strong>10/10 Lulus Rapor</strong> (9 meraih <strong>A+</strong>, 1 meraih <strong>A</strong>) — siap menerima estafet kepemimpinan 2027.' +
+            '<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">' +
+              '<div class="mini-kpi-grid">' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">10/10</div><div class="mini-kpi-lbl">Lulus Rapor</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + ((byAngk['42'] && byAngk['42'].avgNilai) || 95.4) + '</div><div class="mini-kpi-lbl">Avg Rapor (#1)</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">' + ((topAtt['42'] && topAtt['42'][0] && topAtt['42'][0].pct) || 97) + '%</div><div class="mini-kpi-lbl">Top Hadir</div></div>' +
+              '</div>' +
+              '<div class="soft-callout">' +
+                'Capaian Angkatan 42: <strong>10/10 Lulus Rapor</strong> (9 meraih <strong>A+</strong>, 1 meraih <strong>A</strong>) — siap menerima estafet kepemimpinan 2027.' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>'

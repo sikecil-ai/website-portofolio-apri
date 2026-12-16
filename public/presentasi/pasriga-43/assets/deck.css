@@ -869,6 +869,188 @@ body.dark-mode .name-chip {
 }
 
 /* =========================================================================
+   [MOD-02C] TELEMETRY & PROPORTIONAL SLIDE UTILITIES
+   ========================================================================= */
+.mini-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+
+.mini-kpi-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.mini-kpi-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.milestone-ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.milestone-step {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.milestone-step strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  margin-bottom: 2px;
+}
+
+.date-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.date-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.22);
+  gap: 2px;
+}
+
+.stacked-bar-seg {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.stacked-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.soft-callout {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+body.dark-mode .mini-kpi-box,
+body.dark-mode .date-chip,
+body.dark-mode .soft-callout {
+  background: #0F172A;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+body.dark-mode .milestone-step {
+  background: #1E293B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+body.dark-mode .milestone-step strong {
+  color: #60A5FA;
+}
+
+body.dark-mode .blue-hero .mini-kpi-box,
+body.dark-mode .blue-hero .soft-callout {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* [MOD-02D] RESPONSIVE VIEWPORT (MOBILE & TABLET) */
+@media (max-width: 920px) {
+  .slides-viewport {
+    overflow-y: auto;
+    padding: 14px 12px 92px;
+    align-items: flex-start;
+  }
+
+  .slide-stage {
+    height: auto;
+    min-height: auto;
+  }
+
+  .cover-grid,
+  .bento-2,
+  .bento-3,
+  .bento-4,
+  .bento-asymmetric,
+  .bento-asymmetric-rev,
+  .donut-layout,
+  .milestone-ribbon {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cover-hero-title {
+    font-size: 28px;
+  }
+
+  .big-num {
+    font-size: 38px;
+  }
+
+  .hud-dock {
+    width: calc(100% - 20px);
+    bottom: 10px;
+    padding: 6px 10px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .hud-label {
+    display: none;
+  }
+}
+
+/* =========================================================================
    [MOD-04] PRINT TO PDF (16:9 LANDSCAPE)
    ========================================================================= */
 @media print {
