@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemanggilan Sertifikat — Pelantikan Angkatan 43 PASRIGA SMPN 3 Cimahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/panggilan.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- [MOD-01] HEADER STABIL (STAY DI ATAS) -->
+    <header class="top-header">
+      <div class="brand-group">
+        <img id="headerLogo" class="brand-logo" src="assets/logo-pasriga.jpg" alt="Logo PASRIGA" onerror="this.style.display='none'" />
+        <div class="brand-texts">
+          <div id="headerTitle" class="brand-title">PROSESI PEMANGGILAN &amp; PENYERAHAN SERTIFIKAT</div>
+          <div id="headerSubtitle" class="brand-subtitle">Pelantikan Angkatan 43 • Paskibra SMPN 3 Cimahi (PASRIGA)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="cohort-tabs" role="tablist" aria-label="Filter Angkatan">
+          <button type="button" class="cohort-tab" id="tab43" data-angkatan="43" title="Lompat ke Angkatan 43 (Tombol 1)">Akt 43 <span class="tab-count" id="cnt43">36</span></button>
+          <button type="button" class="cohort-tab" id="tab42" data-angkatan="42" title="Lompat ke Angkatan 42 (Tombol 2)">Akt 42 <span class="tab-count" id="cnt42">10</span></button>
+          <button type="button" class="cohort-tab" id="tab41" data-angkatan="41" title="Lompat ke Angkatan 41 (Tombol 3)">Akt 41 <span class="tab-count" id="cnt41">14</span></button>
+        </div>
+        <div class="counter-pill mono" id="counterPill">STANDBY</div>
+      </div>
+    </header>
+
+    <!-- [MOD-02] SPLIT STAGE: 3/4 SPOTLIGHT + 1/4 WATERFALL QUEUE -->
+    <main class="split-stage">
+      <section class="spotlight-pane" id="spotlightPane" aria-live="polite"></section>
+
+      <aside class="queue-pane" aria-label="Antrean Berikutnya">
+        <div class="queue-head">
+          <div>
+            <div class="queue-kicker">ANTREAN WATERFALL</div>
+            <h2 class="queue-title">Bersiap Dipanggil</h2>
+          </div>
+          <span class="pill-mini mono" id="queueRemBadge">60 Sisa</span>
+        </div>
+
+        <div class="queue-list" id="queueList"></div>
+
+        <div class="queue-foot">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <div class="queue-progress-text mono" id="queueProgressText">Sudah Dipanggil: 0 / 60</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- [MOD-03] FLOATING OPERATOR HUD -->
+    <nav class="operator-hud" aria-label="Kontrol Operator">
+      <button type="button" class="hud-btn" id="btnHome" title="Layar Standby (Home)">🏠 <span class="hud-txt">Standby</span></button>
+      <button type="button" class="hud-btn" id="btnPrev" title="Sebelumnya (← / Backspace)">◀</button>
+      <button type="button" class="hud-btn hud-primary" id="btnNext" title="Panggil Berikutnya (Spasi / → / Enter)">
+        <span id="btnNextLabel">Mulai Panggil #01</span> ▶
+      </button>
+      <div class="hud-sep"></div>
+      <button type="button" class="hud-btn hud-toggle active" id="btnHideToggle" title="Sembunyikan Nilai di Bawah A (Tombol H)">
+        🔒 <span id="hideStatusText">Hide &lt; A: ON</span>
+      </button>
+      <button type="button" class="hud-btn" id="btnSearch" title="Cari Siswa Cepat (/ atau K)">🔍 <span class="hud-txt">Cari</span></button>
+      <button type="button" class="hud-btn" id="btnConfetti" title="Confetti Selebrasi (Tombol C)">🎉</button>
+      <button type="button" class="hud-btn" id="btnTheme" title="Mode Terang / Gelap (Tombol T)">🌙</button>
+      <button type="button" class="hud-btn" id="btnFullscreen" title="Layar Penuh (F)">⛶</button>
+    </nav>
+  </div>
+
+  <!-- [MOD-04] MODAL PENCARIAN CEPAT -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-card">
+      <div class="search-head">
+        <div>
+          <div class="queue-kicker">NAVIGASI CEPAT OPERATOR</div>
+          <h3 id="searchTitle" style="font-family:var(--font-display); font-size:20px; margin-top:2px;">Cari &amp; Panggil Langsung</h3>
+        </div>
+        <button type="button" class="hud-btn" id="btnCloseSearch">✕ Esc</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Ketik nama siswa, kelas, atau angkatan (43/42/41)..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="data/panggilan-data.js"></script>
+  <script src="assets/panggilan.js"></script>
+</body>
+</html>
