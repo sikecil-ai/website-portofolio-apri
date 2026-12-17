@@ -6,7 +6,7 @@ window.PASRIGA_REPORT_DATA = {
     "presenter": "M. Apriyanto Wijaya",
     "presenterRole": "Pelatih & Pengembang Sistem KOMANDO",
     "periodLabel": "Juli – Desember 2026",
-    "generatedAt": "2026-12-16T14:58:58.490Z",
+    "generatedAt": "2026-12-17T02:33:13.854Z",
     "logoSrc": "assets/logo-pasriga.jpg"
   },
   "kpi": {
@@ -97,7 +97,7 @@ window.PASRIGA_REPORT_DATA = {
         "kelas": "9D"
       },
       {
-        "nama": "Nyoman",
+        "nama": "Nyoman Kartika Chandra Devi",
         "jabatan": "Presiden",
         "kelas": "9J"
       },
@@ -164,7 +164,7 @@ window.PASRIGA_REPORT_DATA = {
         "kelas": "8E"
       },
       {
-        "nama": "Syahfira Adienaya",
+        "nama": "Syahfira Adienaya Zahra",
         "jabatan": "Komisi Disiplin",
         "kelas": "8J"
       },
@@ -408,7 +408,7 @@ window.PASRIGA_REPORT_DATA = {
     ],
     "42": [
       {
-        "nama": "Syahfira Adienaya",
+        "nama": "Syahfira Adienaya Zahra",
         "kelas": "8J",
         "hadir": 35,
         "total": 36,
@@ -452,7 +452,7 @@ window.PASRIGA_REPORT_DATA = {
         "pct": 100
       },
       {
-        "nama": "Faqih Khairy R",
+        "nama": "Khairy Faqih Rahman",
         "kelas": "7A",
         "hadir": 36,
         "total": 37,
@@ -466,7 +466,7 @@ window.PASRIGA_REPORT_DATA = {
         "pct": 97
       },
       {
-        "nama": "Shevina Kamila P",
+        "nama": "Shevina Kamila Putri",
         "kelas": "7J",
         "hadir": 35,
         "total": 37,
@@ -491,7 +491,7 @@ window.PASRIGA_REPORT_DATA = {
     "maxSitUp": 47,
     "topPutra": [
       {
-        "nama": "Besar Syurahbil W",
+        "nama": "Besar Syurahbil Wahyu",
         "angkatan": "43",
         "gender": "Putra",
         "lari": 2200,
@@ -529,7 +529,7 @@ window.PASRIGA_REPORT_DATA = {
         "score": 96
       },
       {
-        "nama": "Delisha Shadrina P",
+        "nama": "Delisha Shadrina Putri",
         "angkatan": "43",
         "gender": "Putri",
         "lari": 1650,
@@ -587,37 +587,57 @@ window.PASRIGA_REPORT_DATA = {
         "nama": "Khaira Permata Handayani",
         "kelas": "7K",
         "nilai": 100,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 1
       },
       {
         "nama": "Aqyla Putri Guntari",
         "kelas": "7D",
         "nilai": 98,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 2
       },
       {
         "nama": "Melody Arcayla N.A",
         "kelas": "7B",
         "nilai": 98,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 2
       },
       {
-        "nama": "Naura Khairinniswa A",
+        "nama": "Naura Khairinniswa Aviandra",
         "kelas": "7G",
         "nilai": 98,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 2
       },
       {
-        "nama": "Qaireen Azzalea H",
+        "nama": "Qaireen Azzalea Hasya",
         "kelas": "7K",
         "nilai": 98,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 2
       },
       {
         "nama": "Riani Azzahra N.R",
         "kelas": "7L",
         "nilai": 98,
-        "predikat": "A+"
+        "predikat": "A+",
+        "rank": 2
+      },
+      {
+        "nama": "Sabrina Puteri Nugraha",
+        "kelas": "7A",
+        "nilai": 98,
+        "predikat": "A+",
+        "rank": 2
+      },
+      {
+        "nama": "Shevina Kamila Putri",
+        "kelas": "7J",
+        "nilai": 98,
+        "predikat": "A+",
+        "rank": 2
       }
     ],
     "kurikulumGroups": [

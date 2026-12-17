@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pemanggilan Sertifikat — Pelantikan Angkatan 43 PASRIGA SMPN 3 Cimahi</title>
+  <title>Pelantikan &amp; Pengukuhan Anggota Paskibra SMPN 3 Cimahi Angkatan 43</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,8 +18,8 @@
       <div class="brand-group">
         <img id="headerLogo" class="brand-logo" src="assets/logo-pasriga.jpg" alt="Logo PASRIGA" onerror="this.style.display='none'" />
         <div class="brand-texts">
-          <div id="headerTitle" class="brand-title">PROSESI PEMANGGILAN &amp; PENYERAHAN SERTIFIKAT</div>
-          <div id="headerSubtitle" class="brand-subtitle">Pelantikan Angkatan 43 • Paskibra SMPN 3 Cimahi (PASRIGA)</div>
+          <div id="headerTitle" class="brand-title">PELANTIKAN &amp; PENGUKUHAN ANGGOTA PASKIBRA</div>
+          <div id="headerSubtitle" class="brand-subtitle">SMPN 3 Cimahi (PASRIGA) Angkatan 43 • Minggu, 20 Desember 2026</div>
         </div>
       </div>
 
@@ -27,7 +27,7 @@
         <div class="cohort-tabs" role="tablist" aria-label="Filter Angkatan">
           <button type="button" class="cohort-tab" id="tab43" data-angkatan="43" title="Lompat ke Angkatan 43 (Tombol 1)">Akt 43 <span class="tab-count" id="cnt43">36</span></button>
           <button type="button" class="cohort-tab" id="tab42" data-angkatan="42" title="Lompat ke Angkatan 42 (Tombol 2)">Akt 42 <span class="tab-count" id="cnt42">10</span></button>
-          <button type="button" class="cohort-tab" id="tab41" data-angkatan="41" title="Lompat ke Angkatan 41 (Tombol 3)">Akt 41 <span class="tab-count" id="cnt41">14</span></button>
+          <button type="button" class="cohort-tab" id="tab41" data-angkatan="41" title="Lompat ke Angkatan 41 (Tombol 3)">Akt 41 <span class="tab-count" id="cnt41">13</span></button>
         </div>
         <div class="counter-pill mono" id="counterPill">STANDBY</div>
       </div>
@@ -43,7 +43,7 @@
             <div class="queue-kicker">ANTREAN WATERFALL</div>
             <h2 class="queue-title">Bersiap Dipanggil</h2>
           </div>
-          <span class="pill-mini mono" id="queueRemBadge">60 Sisa</span>
+          <span class="pill-mini mono" id="queueRemBadge">59 Sisa</span>
         </div>
 
         <div class="queue-list" id="queueList"></div>
@@ -52,7 +52,7 @@
           <div class="progress-track">
             <div class="progress-fill" id="progressFill" style="width:0%"></div>
           </div>
-          <div class="queue-progress-text mono" id="queueProgressText">Sudah Dipanggil: 0 / 60</div>
+          <div class="queue-progress-text mono" id="queueProgressText">Sudah Dipanggil: 0 / 59</div>
         </div>
       </aside>
     </main>
@@ -65,9 +65,7 @@
         <span id="btnNextLabel">Mulai Panggil #01</span> ▶
       </button>
       <div class="hud-sep"></div>
-      <button type="button" class="hud-btn hud-toggle active" id="btnHideToggle" title="Sembunyikan Nilai di Bawah A (Tombol H)">
-        🔒 <span id="hideStatusText">Hide &lt; A: ON</span>
-      </button>
+      <button type="button" class="hud-btn hud-toggle active" id="btnHideToggle" title="Mode Tampilan (H)">✦</button>
       <button type="button" class="hud-btn" id="btnSearch" title="Cari Siswa Cepat (/ atau K)">🔍 <span class="hud-txt">Cari</span></button>
       <button type="button" class="hud-btn" id="btnConfetti" title="Confetti Selebrasi (Tombol C)">🎉</button>
       <button type="button" class="hud-btn" id="btnTheme" title="Mode Terang / Gelap (Tombol T)">🌙</button>

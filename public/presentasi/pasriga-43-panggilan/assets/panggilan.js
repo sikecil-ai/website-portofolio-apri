@@ -33,24 +33,23 @@ window.onerror = function (msg, src, line, col, err) {
      ========================================================================= */
   function buildStandbyHtml() {
     var m = D.meta || {};
-    var c = m.counts || { '43': 36, '42': 10, '41': 14 };
+    var c = m.counts || { '43': 36, '42': 10, '41': 13 };
     var logo = m.logoSrc
-      ? '<img src="' + esc(m.logoSrc) + '" alt="Logo PASRIGA" style="width:82px; height:82px; border-radius:20px; border:2.5px solid var(--border-dark); background:#fff; padding:4px; object-fit:contain;" />'
+      ? '<img src="' + esc(m.logoSrc) + '" alt="Logo PASRIGA" style="width:86px; height:86px; border-radius:20px; border:2.5px solid var(--border-dark); background:#fff; padding:4px; object-fit:contain;" />'
       : '';
     return (
       '<div class="hero-state-card">' +
         logo +
-        '<span class="pill-tag pill-blue">PROSESI PELANTIKAN &amp; APRESIASI SERTIFIKAT</span>' +
-        '<h1 class="hero-state-title">Siap Memulai Pemanggilan Anggota <span style="color:var(--blue);">PASRIGA</span></h1>' +
-        '<p class="hero-state-sub">' +
-          'Sebanyak <strong>' + total + ' anggota aktif</strong> (Angkatan 43: <strong>' + (c['43'] || 0) + '</strong> • Angkatan 42: <strong>' + (c['42'] || 0) + '</strong> • Angkatan 41: <strong>' + (c['41'] || 0) + '</strong>) akan dipanggil satu per satu dengan antrean langsung di panel kanan.' +
-        '</p>' +
-        '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:4px;">' +
-          '<span class="pill-tag">⌨️ Spasi / → : Panggil Berikutnya</span>' +
-          '<span class="pill-tag">🔒 Hide Nilai &lt; A : ' + (state.hideBelowA ? 'AKTIF' : 'NONAKTIF') + '</span>' +
-          '<span class="pill-tag">🔍 / : Cari Nama Siswa</span>' +
+        '<span class="pill-tag pill-blue">PROSESI PEMANGGILAN &amp; PENYERAHAN SERTIFIKAT</span>' +
+        '<h1 class="hero-state-title">Pelantikan &amp; Pengukuhan Anggota Paskibra <span style="color:var(--blue);">SMPN 3 Cimahi</span></h1>' +
+        '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">' +
+          '<span class="pill-tag pill-gold">🎖️ Angkatan 43</span>' +
+          '<span class="pill-tag">📅 Minggu, 20 Desember 2026</span>' +
         '</div>' +
-        '<button type="button" class="cta-start-btn" onclick="window.__PANGGILAN__.next()">Mulai Panggil #01 — ' + esc((students[0] && students[0].nama) || 'Siswa Pertama') + ' ▶</button>' +
+        '<p class="hero-state-sub">' +
+          'Prosesi pemanggilan <strong>' + total + ' peserta</strong> (Angkatan 43: <strong>' + (c['43'] || 36) + '</strong> • Angkatan 42: <strong>' + (c['42'] || 10) + '</strong> • Angkatan 41: <strong>' + (c['41'] || 13) + '</strong>) untuk penyerahan sertifikat, rapor evaluasi Semester 1, serta apresiasi prestasi.' +
+        '</p>' +
+        '<button type="button" class="cta-start-btn" onclick="window.__PANGGILAN__.next()">Mulai Prosesi Pemanggilan ▶</button>' +
       '</div>'
     );
   }
@@ -58,10 +57,10 @@ window.onerror = function (msg, src, line, col, err) {
   function buildClosingHtml() {
     return (
       '<div class="hero-state-card">' +
-        '<span class="pill-tag pill-gold">PROSESI PENYERAHAN SERTIFIKAT SELESAI</span>' +
+        '<span class="pill-tag pill-gold">PELANTIKAN &amp; PENGUKUHAN ANGKATAN 43 • MINGGU, 20 DESEMBER 2026</span>' +
         '<h1 class="hero-state-title">Selamat Mengemban Amanah, <span style="color:var(--emerald);">PASRIGA SMPN 3 Cimahi!</span></h1>' +
         '<p class="hero-state-sub">' +
-          'Seluruh <strong>' + total + ' anggota terlantik &amp; pengurus aktif</strong> telah dipanggil. Terima kasih kepada orang tua, pembina, dan pelatih atas doa serta dukungannya selama 6 bulan perjalanan ini.' +
+          'Seluruh <strong>' + total + ' peserta</strong> telah dipanggil ke panggung kehormatan. Terima kasih kepada orang tua, pembina, dan pelatih atas doa serta dukungannya selama 6 bulan perjalanan ini.' +
         '</p>' +
         '<div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">' +
           '<button type="button" class="cta-start-btn" onclick="window.__PANGGILAN__.confetti()">🎉 Rayakan Sekarang</button>' +
@@ -230,7 +229,6 @@ window.onerror = function (msg, src, line, col, err) {
     var btnNextLabel = document.getElementById('btnNextLabel');
     var btnPrev = document.getElementById('btnPrev');
     var btnHide = document.getElementById('btnHideToggle');
-    var hideTxt = document.getElementById('hideStatusText');
     var btnTheme = document.getElementById('btnTheme');
 
     if (spot) {
@@ -274,7 +272,6 @@ window.onerror = function (msg, src, line, col, err) {
     if (btnPrev) btnPrev.disabled = state.currentIdx < 0;
 
     if (btnHide) btnHide.classList.toggle('active', state.hideBelowA);
-    if (hideTxt) hideTxt.textContent = 'Hide < A: ' + (state.hideBelowA ? 'ON' : 'OFF');
     if (btnTheme) btnTheme.textContent = state.darkMode ? '☀️' : '🌙';
 
     renderQueue();

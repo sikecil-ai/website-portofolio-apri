@@ -1,20 +1,20 @@
 window.PASRIGA_PANGGILAN_DATA = {
   "meta": {
-    "title": "PROSESI PEMANGGILAN & PENYERAHAN SERTIFIKAT",
-    "subtitle": "Pelantikan Angkatan 43 • Paskibra SMPN 3 Cimahi (PASRIGA)",
+    "title": "PELANTIKAN & PENGUKUHAN ANGGOTA PASKIBRA",
+    "subtitle": "SMPN 3 Cimahi (PASRIGA) Angkatan 43 • Minggu, 20 Desember 2026",
     "school": "SMPN 3 Cimahi",
     "org": "PASRIGA",
     "periodLabel": "Semester 1 • 2026/2027",
     "logoSrc": "assets/logo-pasriga.jpg",
-    "generatedAt": "2026-12-17T01:40:16.451Z",
-    "totalStudents": 60,
+    "generatedAt": "2026-12-17T02:31:47.041Z",
+    "totalStudents": 59,
     "counts": {
-      "41": 14,
+      "41": 13,
       "42": 10,
       "43": 36
     },
     "photosDownloaded": 51,
-    "hiddenByDefaultCount": 6
+    "hiddenByDefaultCount": 5
   },
   "predikatMap": {
     "A+": "Luar Biasa",
@@ -47,7 +47,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 29,
       "totalSesi": 37,
       "hadirPct": 78,
-      "rankInAngkatan": 28,
+      "rankInAngkatan": 26,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -101,7 +101,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 25,
       "totalSesi": 37,
       "hadirPct": 68,
-      "rankInAngkatan": 31,
+      "rankInAngkatan": 30,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -302,7 +302,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 30,
       "totalSesi": 37,
       "hadirPct": 81,
-      "rankInAngkatan": 27,
+      "rankInAngkatan": 26,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -390,13 +390,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 7
     },
     {
-      "nama": "Asael Floresiano U",
+      "nama": "Asael Floresiano Untayana",
       "username": "asael",
       "angkatan": "43",
       "kelas": "7E",
       "jabatan": "",
       "initials": "AU",
-      "photoSrc": "assets/avatars/43-asael-floresiano-u.jpg",
+      "photoSrc": "assets/avatars/43-asael-floresiano-untayana.jpg",
       "nilaiAkhir": 97,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -410,7 +410,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 10,
+      "rankInAngkatan": 9,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -459,7 +459,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 11,
+      "rankInAngkatan": 9,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -552,7 +552,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 33,
       "totalSesi": 36,
       "hadirPct": 92,
-      "rankInAngkatan": 15,
+      "rankInAngkatan": 14,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -586,13 +586,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 11
     },
     {
-      "nama": "Besar Syurahbil W",
+      "nama": "Besar Syurahbil Wahyu",
       "username": "besar",
       "angkatan": "43",
       "kelas": "7I",
       "jabatan": "anggota",
       "initials": "BW",
-      "photoSrc": "assets/avatars/43-besar-syurahbil-w.webp",
+      "photoSrc": "assets/avatars/43-besar-syurahbil-wahyu.webp",
       "nilaiAkhir": 96,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -606,7 +606,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 34,
       "totalSesi": 37,
       "hadirPct": 92,
-      "rankInAngkatan": 16,
+      "rankInAngkatan": 14,
       "jasmaniRank": 1,
       "jasmaniGender": "Putra",
       "hideGradeDefault": false,
@@ -684,13 +684,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 13
     },
     {
-      "nama": "Delisha Shadrina P",
+      "nama": "Delisha Shadrina Putri",
       "username": "delisha",
       "angkatan": "43",
       "kelas": "7J",
       "jabatan": "",
       "initials": "DP",
-      "photoSrc": "assets/avatars/43-delisha-shadrina-p.jpg",
+      "photoSrc": "assets/avatars/43-delisha-shadrina-putri.jpg",
       "nilaiAkhir": 91,
       "predikat": "A",
       "kualifikasi": "Sangat Baik",
@@ -753,7 +753,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 31,
       "totalSesi": 36,
       "hadirPct": 86,
-      "rankInAngkatan": 23,
+      "rankInAngkatan": 22,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -785,60 +785,6 @@ window.PASRIGA_PANGGILAN_DATA = {
         }
       ],
       "order": 15
-    },
-    {
-      "nama": "Faqih Khairy R",
-      "username": "faqih",
-      "angkatan": "43",
-      "kelas": "7A",
-      "jabatan": "",
-      "initials": "FR",
-      "photoSrc": "assets/avatars/43-faqih-khairy-r.jpg",
-      "nilaiAkhir": 97,
-      "predikat": "A+",
-      "kualifikasi": "Luar Biasa",
-      "statusLulus": "LULUS",
-      "pilar": {
-        "absen": 100,
-        "komdis": 100,
-        "fisik": 85,
-        "akademik": 100
-      },
-      "hadir": 36,
-      "totalSesi": 37,
-      "hadirPct": 97,
-      "rankInAngkatan": 9,
-      "jasmaniRank": null,
-      "jasmaniGender": "",
-      "hideGradeDefault": false,
-      "awards": [
-        {
-          "icon": "📜",
-          "kind": "cert",
-          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
-        },
-        {
-          "icon": "⭐",
-          "kind": "grade",
-          "text": "Predikat Luar Biasa (A+)"
-        },
-        {
-          "icon": "📅",
-          "kind": "att",
-          "text": "Kehadiran 100% (36/37 Sesi)"
-        },
-        {
-          "icon": "⚖️",
-          "kind": "komdis",
-          "text": "Kedisiplinan Poin Bersih (100)"
-        },
-        {
-          "icon": "🧠",
-          "kind": "acad",
-          "text": "Akademik & Materi LMS Sempurna (100)"
-        }
-      ],
-      "order": 16
     },
     {
       "nama": "Khaira Permata Handayani",
@@ -902,6 +848,60 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Akademik & Materi LMS Sempurna (100)"
         }
       ],
+      "order": 16
+    },
+    {
+      "nama": "Khairy Faqih Rahman",
+      "username": "faqih",
+      "angkatan": "43",
+      "kelas": "7A",
+      "jabatan": "",
+      "initials": "KR",
+      "photoSrc": "assets/avatars/43-khairy-faqih-rahman.jpg",
+      "nilaiAkhir": 97,
+      "predikat": "A+",
+      "kualifikasi": "Luar Biasa",
+      "statusLulus": "LULUS",
+      "pilar": {
+        "absen": 100,
+        "komdis": 100,
+        "fisik": 85,
+        "akademik": 100
+      },
+      "hadir": 36,
+      "totalSesi": 37,
+      "hadirPct": 97,
+      "rankInAngkatan": 9,
+      "jasmaniRank": null,
+      "jasmaniGender": "",
+      "hideGradeDefault": false,
+      "awards": [
+        {
+          "icon": "📜",
+          "kind": "cert",
+          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "⭐",
+          "kind": "grade",
+          "text": "Predikat Luar Biasa (A+)"
+        },
+        {
+          "icon": "📅",
+          "kind": "att",
+          "text": "Kehadiran 100% (36/37 Sesi)"
+        },
+        {
+          "icon": "⚖️",
+          "kind": "komdis",
+          "text": "Kedisiplinan Poin Bersih (100)"
+        },
+        {
+          "icon": "🧠",
+          "kind": "acad",
+          "text": "Akademik & Materi LMS Sempurna (100)"
+        }
+      ],
       "order": 17
     },
     {
@@ -925,7 +925,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 32,
       "totalSesi": 36,
       "hadirPct": 89,
-      "rankInAngkatan": 19,
+      "rankInAngkatan": 18,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -959,13 +959,170 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 18
     },
     {
-      "nama": "M. Al Fatih Akbar",
+      "nama": "M. Ardian Syah Putra",
+      "username": "ardian",
+      "angkatan": "43",
+      "kelas": "7D",
+      "jabatan": "",
+      "initials": "MP",
+      "photoSrc": "assets/avatars/43-m-ardian-syah-putra.webp",
+      "nilaiAkhir": 96,
+      "predikat": "A+",
+      "kualifikasi": "Luar Biasa",
+      "statusLulus": "LULUS",
+      "pilar": {
+        "absen": 90,
+        "komdis": 100,
+        "fisik": 99,
+        "akademik": 100
+      },
+      "hadir": 34,
+      "totalSesi": 37,
+      "hadirPct": 92,
+      "rankInAngkatan": 14,
+      "jasmaniRank": null,
+      "jasmaniGender": "",
+      "hideGradeDefault": false,
+      "awards": [
+        {
+          "icon": "📜",
+          "kind": "cert",
+          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "⭐",
+          "kind": "grade",
+          "text": "Predikat Luar Biasa (A+)"
+        },
+        {
+          "icon": "⚖️",
+          "kind": "komdis",
+          "text": "Kedisiplinan Poin Bersih (100)"
+        },
+        {
+          "icon": "🧠",
+          "kind": "acad",
+          "text": "Akademik & Materi LMS Sempurna (100)"
+        }
+      ],
+      "order": 19
+    },
+    {
+      "nama": "M. Aydin Khalfani R",
+      "username": "aydin",
+      "angkatan": "43",
+      "kelas": "7D",
+      "jabatan": "anggota",
+      "initials": "MR",
+      "photoSrc": "assets/avatars/43-m-aydin-khalfani-r.jpg",
+      "nilaiAkhir": 97,
+      "predikat": "A+",
+      "kualifikasi": "Luar Biasa",
+      "statusLulus": "LULUS",
+      "pilar": {
+        "absen": 94,
+        "komdis": 100,
+        "fisik": 97,
+        "akademik": 100
+      },
+      "hadir": 35,
+      "totalSesi": 37,
+      "hadirPct": 95,
+      "rankInAngkatan": 9,
+      "jasmaniRank": null,
+      "jasmaniGender": "",
+      "hideGradeDefault": false,
+      "awards": [
+        {
+          "icon": "📜",
+          "kind": "cert",
+          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "⭐",
+          "kind": "grade",
+          "text": "Predikat Luar Biasa (A+)"
+        },
+        {
+          "icon": "⚖️",
+          "kind": "komdis",
+          "text": "Kedisiplinan Poin Bersih (100)"
+        },
+        {
+          "icon": "🧠",
+          "kind": "acad",
+          "text": "Akademik & Materi LMS Sempurna (100)"
+        }
+      ],
+      "order": 20
+    },
+    {
+      "nama": "Melody Arcayla N.A",
+      "username": "melody",
+      "angkatan": "43",
+      "kelas": "7B",
+      "jabatan": "",
+      "initials": "MN",
+      "photoSrc": "assets/avatars/43-melody-arcayla-n-a.jpg",
+      "nilaiAkhir": 98,
+      "predikat": "A+",
+      "kualifikasi": "Luar Biasa",
+      "statusLulus": "LULUS",
+      "pilar": {
+        "absen": 94,
+        "komdis": 100,
+        "fisik": 100,
+        "akademik": 100
+      },
+      "hadir": 34,
+      "totalSesi": 37,
+      "hadirPct": 92,
+      "rankInAngkatan": 2,
+      "jasmaniRank": null,
+      "jasmaniGender": "",
+      "hideGradeDefault": false,
+      "awards": [
+        {
+          "icon": "📜",
+          "kind": "cert",
+          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "🥈",
+          "kind": "rank",
+          "text": "Peringkat 2 Se-Angkatan 43"
+        },
+        {
+          "icon": "⭐",
+          "kind": "grade",
+          "text": "Predikat Luar Biasa (A+)"
+        },
+        {
+          "icon": "💪",
+          "kind": "phys",
+          "text": "Kesamaptaan Jasmani Sempurna (100)"
+        },
+        {
+          "icon": "⚖️",
+          "kind": "komdis",
+          "text": "Kedisiplinan Poin Bersih (100)"
+        },
+        {
+          "icon": "🧠",
+          "kind": "acad",
+          "text": "Akademik & Materi LMS Sempurna (100)"
+        }
+      ],
+      "order": 21
+    },
+    {
+      "nama": "Muhammad Al Fatih Akbar",
       "username": "al",
       "angkatan": "43",
       "kelas": "7L",
       "jabatan": "",
       "initials": "MA",
-      "photoSrc": "assets/avatars/43-m-al-fatih-akbar.jpg",
+      "photoSrc": "assets/avatars/43-muhammad-al-fatih-akbar.jpg",
       "nilaiAkhir": 93,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1005,168 +1162,16 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Akademik & Materi LMS Sempurna (100)"
         }
       ],
-      "order": 19
-    },
-    {
-      "nama": "M. Ardian Syah Putra",
-      "username": "ardian",
-      "angkatan": "43",
-      "kelas": "7D",
-      "jabatan": "",
-      "initials": "MP",
-      "photoSrc": "assets/avatars/43-m-ardian-syah-putra.webp",
-      "nilaiAkhir": 96,
-      "predikat": "A+",
-      "kualifikasi": "Luar Biasa",
-      "statusLulus": "LULUS",
-      "pilar": {
-        "absen": 90,
-        "komdis": 100,
-        "fisik": 99,
-        "akademik": 100
-      },
-      "hadir": 34,
-      "totalSesi": 37,
-      "hadirPct": 92,
-      "rankInAngkatan": 17,
-      "jasmaniRank": null,
-      "jasmaniGender": "",
-      "hideGradeDefault": false,
-      "awards": [
-        {
-          "icon": "📜",
-          "kind": "cert",
-          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
-        },
-        {
-          "icon": "⭐",
-          "kind": "grade",
-          "text": "Predikat Luar Biasa (A+)"
-        },
-        {
-          "icon": "⚖️",
-          "kind": "komdis",
-          "text": "Kedisiplinan Poin Bersih (100)"
-        },
-        {
-          "icon": "🧠",
-          "kind": "acad",
-          "text": "Akademik & Materi LMS Sempurna (100)"
-        }
-      ],
-      "order": 20
-    },
-    {
-      "nama": "M. Aydin Khalfani R",
-      "username": "aydin",
-      "angkatan": "43",
-      "kelas": "7D",
-      "jabatan": "anggota",
-      "initials": "MR",
-      "photoSrc": "assets/avatars/43-m-aydin-khalfani-r.jpg",
-      "nilaiAkhir": 97,
-      "predikat": "A+",
-      "kualifikasi": "Luar Biasa",
-      "statusLulus": "LULUS",
-      "pilar": {
-        "absen": 94,
-        "komdis": 100,
-        "fisik": 97,
-        "akademik": 100
-      },
-      "hadir": 35,
-      "totalSesi": 37,
-      "hadirPct": 95,
-      "rankInAngkatan": 12,
-      "jasmaniRank": null,
-      "jasmaniGender": "",
-      "hideGradeDefault": false,
-      "awards": [
-        {
-          "icon": "📜",
-          "kind": "cert",
-          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
-        },
-        {
-          "icon": "⭐",
-          "kind": "grade",
-          "text": "Predikat Luar Biasa (A+)"
-        },
-        {
-          "icon": "⚖️",
-          "kind": "komdis",
-          "text": "Kedisiplinan Poin Bersih (100)"
-        },
-        {
-          "icon": "🧠",
-          "kind": "acad",
-          "text": "Akademik & Materi LMS Sempurna (100)"
-        }
-      ],
-      "order": 21
-    },
-    {
-      "nama": "Melody Arcayla N.A",
-      "username": "melody",
-      "angkatan": "43",
-      "kelas": "7B",
-      "jabatan": "",
-      "initials": "MN",
-      "photoSrc": "assets/avatars/43-melody-arcayla-n-a.jpg",
-      "nilaiAkhir": 98,
-      "predikat": "A+",
-      "kualifikasi": "Luar Biasa",
-      "statusLulus": "LULUS",
-      "pilar": {
-        "absen": 94,
-        "komdis": 100,
-        "fisik": 100,
-        "akademik": 100
-      },
-      "hadir": 34,
-      "totalSesi": 37,
-      "hadirPct": 92,
-      "rankInAngkatan": 8,
-      "jasmaniRank": null,
-      "jasmaniGender": "",
-      "hideGradeDefault": false,
-      "awards": [
-        {
-          "icon": "📜",
-          "kind": "cert",
-          "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
-        },
-        {
-          "icon": "⭐",
-          "kind": "grade",
-          "text": "Predikat Luar Biasa (A+)"
-        },
-        {
-          "icon": "💪",
-          "kind": "phys",
-          "text": "Kesamaptaan Jasmani Sempurna (100)"
-        },
-        {
-          "icon": "⚖️",
-          "kind": "komdis",
-          "text": "Kedisiplinan Poin Bersih (100)"
-        },
-        {
-          "icon": "🧠",
-          "kind": "acad",
-          "text": "Akademik & Materi LMS Sempurna (100)"
-        }
-      ],
       "order": 22
     },
     {
-      "nama": "Narra Zellya S",
+      "nama": "Narra Zellya Syaikah",
       "username": "narra",
       "angkatan": "43",
       "kelas": "7F",
       "jabatan": "",
       "initials": "NS",
-      "photoSrc": "assets/avatars/43-narra-zellya-s.jpg",
+      "photoSrc": "assets/avatars/43-narra-zellya-syaikah.jpg",
       "nilaiAkhir": 95,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1180,7 +1185,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 33,
       "totalSesi": 37,
       "hadirPct": 89,
-      "rankInAngkatan": 20,
+      "rankInAngkatan": 18,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1234,7 +1239,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 33,
       "totalSesi": 37,
       "hadirPct": 89,
-      "rankInAngkatan": 21,
+      "rankInAngkatan": 18,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1268,13 +1273,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 24
     },
     {
-      "nama": "Naura Khairinniswa A",
+      "nama": "Naura Khairinniswa Aviandra",
       "username": "naura",
       "angkatan": "43",
       "kelas": "7G",
       "jabatan": "",
       "initials": "NA",
-      "photoSrc": "assets/avatars/43-naura-khairinniswa-a.jpg",
+      "photoSrc": "assets/avatars/43-naura-khairinniswa-aviandra.jpg",
       "nilaiAkhir": 98,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1288,7 +1293,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 3,
+      "rankInAngkatan": 2,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1299,9 +1304,9 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
         },
         {
-          "icon": "🥉",
+          "icon": "🥈",
           "kind": "rank",
-          "text": "Peringkat 3 Se-Angkatan 43"
+          "text": "Peringkat 2 Se-Angkatan 43"
         },
         {
           "icon": "⭐",
@@ -1376,13 +1381,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 26
     },
     {
-      "nama": "Qaireen Azzalea H",
+      "nama": "Qaireen Azzalea Hasya",
       "username": "qaireen",
       "angkatan": "43",
       "kelas": "7K",
       "jabatan": "",
       "initials": "QH",
-      "photoSrc": "assets/avatars/43-qaireen-azzalea-h.jpg",
+      "photoSrc": "assets/avatars/43-qaireen-azzalea-hasya.jpg",
       "nilaiAkhir": 98,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1396,7 +1401,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 4,
+      "rankInAngkatan": 2,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1405,6 +1410,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "🥈",
+          "kind": "rank",
+          "text": "Peringkat 2 Se-Angkatan 43"
         },
         {
           "icon": "⭐",
@@ -1450,7 +1460,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 5,
+      "rankInAngkatan": 2,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1459,6 +1469,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "🥈",
+          "kind": "rank",
+          "text": "Peringkat 2 Se-Angkatan 43"
         },
         {
           "icon": "⭐",
@@ -1504,7 +1519,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 34,
       "totalSesi": 36,
       "hadirPct": 94,
-      "rankInAngkatan": 7,
+      "rankInAngkatan": 2,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1513,6 +1528,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "🥈",
+          "kind": "rank",
+          "text": "Peringkat 2 Se-Angkatan 43"
         },
         {
           "icon": "⭐",
@@ -1582,13 +1602,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 30
     },
     {
-      "nama": "Shevina Kamila P",
+      "nama": "Shevina Kamila Putri",
       "username": "shevina",
       "angkatan": "43",
       "kelas": "7J",
       "jabatan": "",
       "initials": "SP",
-      "photoSrc": "assets/avatars/43-shevina-kamila-p.jpg",
+      "photoSrc": "assets/avatars/43-shevina-kamila-putri.jpg",
       "nilaiAkhir": 98,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1602,7 +1622,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 6,
+      "rankInAngkatan": 2,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1611,6 +1631,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Pelantikan Angkatan 43 & Rapor Semester 1"
+        },
+        {
+          "icon": "🥈",
+          "kind": "rank",
+          "text": "Peringkat 2 Se-Angkatan 43"
         },
         {
           "icon": "⭐",
@@ -1685,13 +1710,13 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 32
     },
     {
-      "nama": "Vania Hilman D",
+      "nama": "Vania Hilman Destriani",
       "username": "vania",
       "angkatan": "43",
       "kelas": "7A",
       "jabatan": "Anggota",
       "initials": "VD",
-      "photoSrc": "assets/avatars/43-vania-hilman-d.jpg",
+      "photoSrc": "assets/avatars/43-vania-hilman-destriani.jpg",
       "nilaiAkhir": 94,
       "predikat": "A+",
       "kualifikasi": "Luar Biasa",
@@ -1705,7 +1730,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 32,
       "totalSesi": 37,
       "hadirPct": 86,
-      "rankInAngkatan": 24,
+      "rankInAngkatan": 22,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -1857,7 +1882,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 34,
       "totalSesi": 36,
       "hadirPct": 94,
-      "rankInAngkatan": 13,
+      "rankInAngkatan": 9,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -2078,7 +2103,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 31,
       "totalSesi": 36,
       "hadirPct": 86,
-      "rankInAngkatan": 7,
+      "rankInAngkatan": 6,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -2270,7 +2295,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 34,
       "totalSesi": 36,
       "hadirPct": 94,
-      "rankInAngkatan": 4,
+      "rankInAngkatan": 3,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -2279,6 +2304,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Kenaikan Tingkat & Rapor Semester 1"
+        },
+        {
+          "icon": "🥉",
+          "kind": "rank",
+          "text": "Peringkat 3 Se-Angkatan 42"
         },
         {
           "icon": "⭐",
@@ -2388,7 +2418,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 36,
       "hadirPct": 97,
-      "rankInAngkatan": 2,
+      "rankInAngkatan": 1,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -2399,9 +2429,9 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Sertifikat Kenaikan Tingkat & Rapor Semester 1"
         },
         {
-          "icon": "🥈",
+          "icon": "🥇",
           "kind": "rank",
-          "text": "Peringkat 2 Se-Angkatan 42"
+          "text": "Peringkat 1 Se-Angkatan 42"
         },
         {
           "icon": "⭐",
@@ -2457,7 +2487,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 30,
       "totalSesi": 36,
       "hadirPct": 83,
-      "rankInAngkatan": 9,
+      "rankInAngkatan": 8,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -2776,55 +2806,6 @@ window.PASRIGA_PANGGILAN_DATA = {
       "order": 51
     },
     {
-      "nama": "Mas Agam",
-      "username": "mas",
-      "angkatan": "41",
-      "kelas": "9K",
-      "jabatan": "BRT",
-      "initials": "MA",
-      "photoSrc": "",
-      "nilaiAkhir": 68,
-      "predikat": "C",
-      "kualifikasi": "Cukup",
-      "statusLulus": "REMEDIAL",
-      "pilar": {
-        "absen": 19,
-        "komdis": 100,
-        "fisik": 80,
-        "akademik": 100
-      },
-      "hadir": 6,
-      "totalSesi": 37,
-      "hadirPct": 16,
-      "rankInAngkatan": 14,
-      "jasmaniRank": null,
-      "jasmaniGender": "",
-      "hideGradeDefault": true,
-      "awards": [
-        {
-          "icon": "📜",
-          "kind": "cert",
-          "text": "Sertifikat Pengabdian Pengurus & Rapor Semester 1"
-        },
-        {
-          "icon": "⚖️",
-          "kind": "komdis",
-          "text": "Kedisiplinan Poin Bersih (100)"
-        },
-        {
-          "icon": "🧠",
-          "kind": "acad",
-          "text": "Akademik & Materi LMS Sempurna (100)"
-        },
-        {
-          "icon": "🎖️",
-          "kind": "role",
-          "text": "Pengurus Aktif • BRT"
-        }
-      ],
-      "order": 52
-    },
-    {
       "nama": "Mikha Carolina Siahaan",
       "username": "mikha",
       "angkatan": "41",
@@ -2876,7 +2857,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Sekjen"
         }
       ],
-      "order": 53
+      "order": 52
     },
     {
       "nama": "Mutyara Sri Mulyani",
@@ -2899,7 +2880,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 33,
       "totalSesi": 37,
       "hadirPct": 89,
-      "rankInAngkatan": 7,
+      "rankInAngkatan": 6,
       "jasmaniRank": 3,
       "jasmaniGender": "Putri",
       "hideGradeDefault": false,
@@ -2935,7 +2916,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Ketua Komisi Disiplin"
         }
       ],
-      "order": 54
+      "order": 53
     },
     {
       "nama": "Nurul Aini Rahayuningtias",
@@ -2994,7 +2975,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Ketua Biro Keuangan"
         }
       ],
-      "order": 55
+      "order": 54
     },
     {
       "nama": "Nyoman Kartika Chandra Devi",
@@ -3017,7 +2998,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 32,
       "totalSesi": 37,
       "hadirPct": 86,
-      "rankInAngkatan": 9,
+      "rankInAngkatan": 8,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -3048,7 +3029,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Presiden"
         }
       ],
-      "order": 56
+      "order": 55
     },
     {
       "nama": "Prastio Julianto",
@@ -3071,7 +3052,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 2,
+      "rankInAngkatan": 1,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -3082,9 +3063,9 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Sertifikat Pengabdian Pengurus & Rapor Semester 1"
         },
         {
-          "icon": "🥈",
+          "icon": "🥇",
           "kind": "rank",
-          "text": "Peringkat 2 Se-Angkatan 41"
+          "text": "Peringkat 1 Se-Angkatan 41"
         },
         {
           "icon": "⭐",
@@ -3112,7 +3093,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Komdis"
         }
       ],
-      "order": 57
+      "order": 56
     },
     {
       "nama": "Riyani Ramadhani",
@@ -3161,7 +3142,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • pubdok"
         }
       ],
-      "order": 58
+      "order": 57
     },
     {
       "nama": "Siti Nurazizah",
@@ -3184,7 +3165,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 3,
+      "rankInAngkatan": 1,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -3195,9 +3176,9 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Sertifikat Pengabdian Pengurus & Rapor Semester 1"
         },
         {
-          "icon": "🥉",
+          "icon": "🥇",
           "kind": "rank",
-          "text": "Peringkat 3 Se-Angkatan 41"
+          "text": "Peringkat 1 Se-Angkatan 41"
         },
         {
           "icon": "⭐",
@@ -3225,7 +3206,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Divisi ketua brt"
         }
       ],
-      "order": 59
+      "order": 58
     },
     {
       "nama": "Taufal Hafidh Arya Aufa Azhar",
@@ -3248,7 +3229,7 @@ window.PASRIGA_PANGGILAN_DATA = {
       "hadir": 35,
       "totalSesi": 37,
       "hadirPct": 95,
-      "rankInAngkatan": 4,
+      "rankInAngkatan": 1,
       "jasmaniRank": null,
       "jasmaniGender": "",
       "hideGradeDefault": false,
@@ -3257,6 +3238,11 @@ window.PASRIGA_PANGGILAN_DATA = {
           "icon": "📜",
           "kind": "cert",
           "text": "Sertifikat Pengabdian Pengurus & Rapor Semester 1"
+        },
+        {
+          "icon": "🥇",
+          "kind": "rank",
+          "text": "Peringkat 1 Se-Angkatan 41"
         },
         {
           "icon": "⭐",
@@ -3279,7 +3265,7 @@ window.PASRIGA_PANGGILAN_DATA = {
           "text": "Pengurus Aktif • Ketua / Divisi Binlat"
         }
       ],
-      "order": 60
+      "order": 59
     }
   ]
 };
