@@ -50,8 +50,25 @@ function esc(s) {
 
 function cleanCaption(txt) {
   var s = String(txt || '').replace(/\s+/g, ' ').trim();
-  if (!s) return 'Dokumentasi Pembinaan PASRIGA SMPN 3 Cimahi';
+  if (!s) return 'Dokumentasi Pembinaan Paskibra SMPN 3 Cimahi';
   return s;
+}
+
+function renderSocialLinksHtml(isDark) {
+  var sm = D.sosmed || {};
+  var ig = sm.instagram || 'https://www.instagram.com/satriacakrawala3/';
+  var tt = sm.tiktok || 'https://www.tiktok.com/@satriacakrawala3';
+  var wa = sm.wa || 'https://whatsapp.com/channel/0029VagdjiKKmCPPNQOngt14';
+  var sty = isDark
+    ? 'background:rgba(15,23,42,0.45); border:1px solid rgba(255,255,255,0.28); color:#fff; text-decoration:none;'
+    : 'background:var(--surface-soft); border:1.5px solid var(--border-dark); color:var(--ink); text-decoration:none;';
+  return (
+    '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' +
+      '<a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer" class="pill mono" style="font-size:11px; padding:4px 10px; ' + sty + '">📸 IG @satriacakrawala3</a>' +
+      '<a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer" class="pill mono" style="font-size:11px; padding:4px 10px; ' + sty + '">🎵 TikTok @satriacakrawala3</a>' +
+      '<a href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer" class="pill mono" style="font-size:11px; padding:4px 10px; ' + sty + '">💬 Saluran WA</a>' +
+    '</div>'
+  );
 }
 
 function pickPhotos(ym, count) {
@@ -68,17 +85,17 @@ var SLIDE_META = [
     title: 'Laporan 6 Bulan Pembinaan & Pelantikan Angkatan 43',
     minutes: 1.5,
     script:
-      'Assalamualaikum warahmatullahi wabarakatuh, selamat pagi dan salam sejahtera untuk Bapak/Ibu Pihak Sekolah, Orang Tua/Wali Murid Angkatan 43, serta seluruh keluarga besar PASRIGA SMPN 3 Cimahi.\n\n' +
+      'Assalamualaikum warahmatullahi wabarakatuh, selamat pagi dan salam sejahtera untuk Bapak/Ibu Pihak Sekolah, Orang Tua/Wali Murid Angkatan 43, serta seluruh keluarga besar Paskibra SMPN 3 Cimahi.\n\n' +
       'Dalam 30 menit ke depan, saya M. Apriyanto Wijaya izin memaparkan laporan pertanggungjawaban 6 bulan pembinaan dari Juli hingga Desember 2026 — bukan sekadar angka, tapi cerita perjuangan Angkatan 43 yang bertahan dan pengorbanan senior Angkatan 41 serta 42 yang mengawal mereka sampai hari Pelantikan ini.'
   },
   {
     id: 'kpi-hero',
     chapter: 'Ringkasan 6 Bulan',
-    title: 'PASRIGA Dalam Angka (Juli – Desember 2026)',
+    title: 'Paskibra Dalam Angka (Juli – Desember 2026)',
     minutes: 1.5,
     script:
       'Bapak/Ibu, seluruh pembinaan selama 6 bulan ini tercatat real-time di sistem digital KOMANDO.\n\n' +
-      'Ada 43 agenda kegiatan terjadwal, 44 sesi absensi resmi dengan total 2.075 catatan hadir (rata-rata 81%), 67 catatan tes kebugaran jasmani, 21 materi kurikulum yang diajarkan, dan 62 rapor akhir semester yang terkunci. Tingkat kelulusan Angkatan 43 mencapai 100% dari seluruh peserta yang menyelesaikan program.'
+      'Ada 43 agenda kegiatan terjadwal, 36 sesi absensi latihan resmi dengan total 2.015 catatan hadir (rata-rata 80,2%), 67 catatan tes kebugaran jasmani, 21 materi kurikulum yang diajarkan, dan 62 rapor akhir semester yang terkunci. Tingkat kelulusan Angkatan 43 mencapai 100% dari seluruh peserta yang menyelesaikan program.'
   },
   {
     id: 'prolog-jul-agu',
@@ -87,7 +104,7 @@ var SLIDE_META = [
     minutes: 1.5,
     script:
       'Semua berawal di bulan Juli 2026 saat Demo Ekskul MPLS. Dari rasa penasaran melihat barisan kakak-kakaknya, terkumpul 49 anak Angkatan 43 yang mendaftar.\n\n' +
-      'Masuk Agustus, mereka langsung berhadapan dengan 6 kali latihan dasar: sikap sempurna, jalan di tempat, hingga penghormatan. Tingkat kehadiran di bulan Agustus langsung menyentuh 80% — tanda antusiasme awal yang luar biasa.'
+      'Masuk Agustus, mereka langsung berhadapan dengan 5 sesi absensi latihan resmi: sikap sempurna, jalan di tempat, hingga penghormatan. Tingkat kehadiran di bulan Agustus langsung menyentuh 80,2% — tanda antusiasme awal yang luar biasa.'
   },
   {
     id: 'funnel-43',
@@ -115,8 +132,8 @@ var SLIDE_META = [
     title: 'Grafik Ritme Pembinaan & Kehadiran Juli – Desember 2026',
     minutes: 1.5,
     script:
-      'Jika dilihat grafiknya per bulan: Agustus mulai di 80%, September sempat turun ke 72% karena fase penyesuaian tugas sekolah dan ujian tengah semester — di titik ini mental anak-anak paling diuji.\n\n' +
-      'Namun mulai Oktober naik ke 79%, November melonjak 85%, dan di Desember mencapai puncaknya 91% menjelang Pelantikan! Ini bukti pembinaan kita bertumbuh secara disiplin.'
+      'Jika dilihat grafiknya per bulan: Agustus mulai di 80,2%, September sempat turun ke 68,8% karena fase penyesuaian tugas sekolah dan ujian tengah semester — di titik ini mental anak-anak paling diuji.\n\n' +
+      'Namun mulai Oktober naik ke 79,3%, November melonjak 84,6%, dan di Desember mencapai puncaknya 91,3% menjelang Pelantikan! Ini bukti pembinaan kita bertumbuh secara disiplin.'
   },
   {
     id: 'babak-sep',
@@ -151,17 +168,17 @@ var SLIDE_META = [
     title: 'Pemantapan Mental, TC & Hari Pelantikan Angkatan 43',
     minutes: 2.0,
     script:
-      'Di Desember (9 giat, kehadiran tembus 91%), seluruh materi dikunci menuju Pelantikan.\n\n' +
+      'Di Desember (9 giat, kehadiran tembus 91,3%), seluruh materi dikunci menuju Pelantikan.\n\n' +
       'Anak-anak belajar kemandirian dari hal detail seperti melipat seragam pelantikan, persiapan TC, tes mental dan bakat, hingga evaluasi fisik akhir. Mereka yang dulu masih malu-malu saat apel Juli, kini berdiri dengan sorot mata penuh percaya diri.'
   },
   {
     id: 'absensi-audit',
     chapter: 'Audit Kedisiplinan',
-    title: 'Rekapitulasi Kehadiran 44 Sesi & Tren Disiplin Anggota',
+    title: 'Rekapitulasi Kehadiran 36 Sesi Resmi & Tren Disiplin Anggota',
     minutes: 2.0,
     script:
-      'Mari kita bedah angka absensi secara jujur dari 2.571 catatan kehadiran.\n\n' +
-      '2.075 tercatat Hadir (81%), 194 Izin (7,5% — mayoritas kegiatan keluarga/ekskul lain seperti silat/lomba), 118 Sakit (4,6%), dan 184 Alfa (7,1%) yang sebagian besar berasal dari anggota yang akhirnya gugur di seleksi alam. Untuk anak-anak yang bertahan hingga hari ini, tingkat kehadirannya di atas rata-rata.'
+      'Mari kita bedah angka absensi secara jujur dari 2.511 catatan kehadiran resmi.\n\n' +
+      '2.015 tercatat Hadir (80,2%), 194 Izin (7,7% — mayoritas kegiatan keluarga/ekskul lain seperti silat/lomba), 118 Sakit (4,7%), dan 184 Alfa (7,3%) yang sebagian besar berasal dari anggota yang akhirnya gugur di seleksi alam. Untuk anak-anak yang bertahan hingga hari ini, tingkat kehadirannya di atas rata-rata.'
   },
   {
     id: 'jasmani-rapor',
@@ -188,7 +205,7 @@ var SLIDE_META = [
     title: 'KOMANDO: Transparansi Pembinaan Modern di SMPN 3 Cimahi',
     minutes: 1.5,
     script:
-      'Seluruh grafik, foto, absensi, tes fisik, sampai rapor yang Bapak/Ibu lihat barusan bukan dikarang semalam — semuanya otomatis tersusun dari aplikasi KOMANDO yang dikembangkan khusus untuk PASRIGA.\n\n' +
+      'Seluruh grafik, foto, absensi, tes fisik, sampai rapor yang Bapak/Ibu lihat barusan bukan dikarang semalam — semuanya otomatis tersusun dari aplikasi KOMANDO yang dikembangkan khusus untuk Paskibra SMPN 3 Cimahi.\n\n' +
       'Dengan sistem ini, sekolah dan pelatih memiliki rekam jejak teraudit: jadwal selalu jelas, catatan latihan terekam per tanggal, dan perkembangan tiap siswa terpantau objektif tanpa pilih kasih.'
   },
   {
@@ -203,11 +220,11 @@ var SLIDE_META = [
   {
     id: 'penutup',
     chapter: 'Penutup',
-    title: 'Terima Kasih Orang Tua, Sekolah, Pelatih & Keluarga PASRIGA',
+    title: 'Terima Kasih Orang Tua, Sekolah, Pelatih & Keluarga Paskibra',
     minutes: 2.0,
     script:
       'Akhir kata, terima kasih setinggi-tingginya kepada Kepala Sekolah & Pembina SMPN 3 Cimahi atas kepercayaan dan fasilitasnya, kepada Ayah Bunda yang ikhlas mengizinkan, mengantar, dan mendoakan putra-putrinya di setiap latihan, serta kepada seluruh pengurus Angkatan 41 dan 42 atas pengorbanannya.\n\n' +
-      'Selamat bergabung secara resmi di korps PASRIGA untuk Angkatan 43. Jangan pernah berhenti berproses. Wassalamualaikum warahmatullahi wabarakatuh.'
+      'Selamat bergabung secara resmi di korps Paskibra SMPN 3 Cimahi untuk Angkatan 43. Jangan pernah berhenti berproses. Wassalamualaikum warahmatullahi wabarakatuh.'
   }
 ];
 
@@ -268,19 +285,26 @@ function renderComboMonthlyChartSvg(timeline) {
       '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH - 6) + '" text-anchor="middle" fill="#0056B3" font-size="10.5" font-weight="800">' + giatVal + ' giat</text>';
 
     var pct = Number(m.hadirPct) || 0;
+    var hasAbsen = (m.absenSessions || 0) > 0;
     var py = padT + plotH - (pct / 100) * plotH;
-    pts.push(cx.toFixed(1) + ',' + py.toFixed(1));
+    if (hasAbsen) {
+      pts.push(cx.toFixed(1) + ',' + py.toFixed(1));
+    }
 
     var isPeakPct = m.ym === '2026-12';
     dotsAndLabels +=
-      '<circle cx="' + cx.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isPeakPct ? 7 : 5.5) + '" fill="' + (isPeakPct ? '#CCFF00' : '#059669') + '" stroke="#0F172A" stroke-width="2"/>' +
-      '<rect x="' + (cx - 21).toFixed(1) + '" y="' + (py - 25).toFixed(1) + '" width="42" height="18" rx="6" fill="' + (isPeakPct ? '#0F172A' : '#FFFFFF') + '" stroke="#0F172A" stroke-width="1.2"/>' +
-      '<text x="' + cx.toFixed(1) + '" y="' + (py - 12.5).toFixed(1) + '" text-anchor="middle" fill="' + (isPeakPct ? '#CCFF00' : '#0F172A') + '" font-size="10.5" font-weight="800" font-family="monospace">' + pct + '%</text>' +
+      (hasAbsen
+        ? '<circle cx="' + cx.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isPeakPct ? 7 : 5.5) + '" fill="' + (isPeakPct ? '#CCFF00' : '#059669') + '" stroke="#0F172A" stroke-width="2"/>' +
+          '<rect x="' + (cx - 24).toFixed(1) + '" y="' + (py - 25).toFixed(1) + '" width="48" height="18" rx="6" fill="' + (isPeakPct ? '#0F172A' : '#FFFFFF') + '" stroke="#0F172A" stroke-width="1.2"/>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (py - 12.5).toFixed(1) + '" text-anchor="middle" fill="' + (isPeakPct ? '#CCFF00' : '#0F172A') + '" font-size="10.5" font-weight="800" font-family="monospace">' + pct + '%</text>'
+        : '<rect x="' + (cx - 24).toFixed(1) + '" y="' + (padT + plotH - 42).toFixed(1) + '" width="48" height="18" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH - 29.5).toFixed(1) + '" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="800">MPLS</text>') +
       '<text x="' + cx.toFixed(1) + '" y="' + (H - 20) + '" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">' + esc(m.short) + '</text>' +
-      '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#64748B" font-size="10">' + m.absenSessions + ' absen</text>';
+      '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#64748B" font-size="10">' + (hasAbsen ? (m.absenSessions + ' sesi') : 'Prolog') + '</text>';
   });
 
-  var areaPts = (padL + slotW / 2).toFixed(1) + ',' + (padT + plotH) + ' ' + pts.join(' ') + ' ' + (padL + slotW * (n - 0.5)).toFixed(1) + ',' + (padT + plotH);
+  var firstActiveX = (padL + slotW * 1.5).toFixed(1);
+  var areaPts = firstActiveX + ',' + (padT + plotH) + ' ' + pts.join(' ') + ' ' + (padL + slotW * (n - 0.5)).toFixed(1) + ',' + (padT + plotH);
 
   return (
     '<svg class="svg-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik Combo Giat dan Kehadiran">' +
@@ -295,9 +319,9 @@ function renderComboMonthlyChartSvg(timeline) {
 }
 
 function renderAttendanceDonutSvg(kpi) {
-  var tot = Math.max(1, kpi.totalRecAll || 2571);
+  var tot = Math.max(1, kpi.totalRecAll || 2511);
   var segs = [
-    { val: kpi.totalHadirAll || 2075, color: '#059669' },
+    { val: kpi.totalHadirAll || 2015, color: '#059669' },
     { val: kpi.totalIzinAll || 194, color: '#0056B3' },
     { val: kpi.totalSakitAll || 118, color: '#F59E0B' },
     { val: kpi.totalAlfaAll || 184, color: '#E11D48' },
@@ -310,7 +334,7 @@ function renderAttendanceDonutSvg(kpi) {
     offset += len;
     return el;
   }).join('');
-  return '<svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Donut Absensi"><circle cx="80" cy="80" r="' + r + '" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="22"/>' + circles + '</svg>';
+  return '<svg viewBox="0 0 160 160" style="width:100%; height:100%; display:block;" role="img" aria-label="Donut Absensi"><circle cx="80" cy="80" r="' + r + '" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="22"/>' + circles + '</svg>';
 }
 
 function renderFitnessGroupedSvg(keb) {
@@ -361,7 +385,7 @@ function renderRaporPredicateSvg(byAngk) {
 }
 function renderHeader(meta, idx) {
   var logoHtml = D.meta && D.meta.logoSrc
-    ? '<img src="' + esc(D.meta.logoSrc) + '" alt="Logo PASRIGA">'
+    ? '<img src="' + esc(D.meta.logoSrc) + '" alt="Logo Paskibra SMPN 3 Cimahi">'
     : '';
   var pillClass = idx % 3 === 1 ? 'blue' : (idx % 3 === 2 ? 'gold' : '');
   return (
@@ -373,7 +397,7 @@ function renderHeader(meta, idx) {
       '<div class="slide-badge-right">' +
         logoHtml +
         '<div style="text-align:right; line-height:1.25;">' +
-          '<div style="font-size:12px; font-weight:800; color:var(--ink);">PASRIGA • SMPN 3 Cimahi</div>' +
+          '<div style="font-size:12px; font-weight:800; color:var(--ink);">Paskibra SMPN 3 Cimahi</div>' +
           '<div class="mono" style="font-size:11px; color:var(--muted);">Slide ' + String(idx + 1).padStart(2, '0') + ' / ' + SLIDE_META.length + '</div>' +
         '</div>' +
       '</div>' +
@@ -428,7 +452,7 @@ function buildSlideContent(idx) {
                 logoCover +
                 '<div>' +
                   '<span class="chapter-pill">LAPORAN 6 BULAN &amp; PELANTIKAN</span>' +
-                  '<div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:5px;">Paskibra SMPN 3 Cimahi (PASRIGA) • ' + esc((D.meta && D.meta.periodLabel) || 'Juli – Desember 2026') + '</div>' +
+                  '<div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:5px;">Paskibra SMPN 3 Cimahi • ' + esc((D.meta && D.meta.periodLabel) || 'Juli – Desember 2026') + '</div>' +
                 '</div>' +
               '</div>' +
               '<h1 class="cover-hero-title">6 Bulan Tempaan,<br/>Lahirnya <span class="cover-highlight">Angkatan 43</span></h1>' +
@@ -439,34 +463,37 @@ function buildSlideContent(idx) {
             '<div style="display:flex; flex-direction:column; gap:10px;">' +
               '<div class="mini-kpi-grid">' +
                 '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + (f43.total || 49) + '→' + (f43.aktif || 36) + '</div><div class="mini-kpi-lbl">Kader Aktif Akt 43</div></div>' +
-                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">' + (kpi.totalAbsenSessions || 44) + ' Sesi</div><div class="mini-kpi-lbl">' + (kpi.avgHadirPct || 81) + '% Rata Hadir</div></div>' +
+                '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--emerald);">' + (kpi.totalAbsenSessions || 36) + ' Sesi</div><div class="mini-kpi-lbl">' + (kpi.avgHadirPct || 80.2) + '% Rata Hadir</div></div>' +
                 '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--gold);">' + (kpi.totalKebugaranTes || 67) + ' Tes</div><div class="mini-kpi-lbl">Uji Fisik Jasmani</div></div>' +
                 '<div class="mini-kpi-box"><div class="mini-kpi-val" style="color:var(--blue);">' + (kpi.avgNilaiRapor || 93.2) + '</div><div class="mini-kpi-lbl">Avg ' + (kpi.totalRaporLocked || 62) + ' Rapor</div></div>' +
               '</div>' +
               '<div class="milestone-ribbon">' +
                 '<div class="milestone-step"><strong>Jul • MPLS</strong>' + (f43.total || 49) + ' pendaftar perdana</div>' +
                 '<div class="milestone-step"><strong>Agu–Nov • Gembleng</strong>' + (kpi.totalJadwal || 43) + ' giat &amp; 21 materi</div>' +
-                '<div class="milestone-step"><strong>Des • Pelantikan</strong>' + ((timeline[5] && timeline[5].hadirPct) || 91) + '% puncak hadir</div>' +
+                '<div class="milestone-step"><strong>Des • Pelantikan</strong>' + ((timeline[5] && timeline[5].hadirPct) || 91.3) + '% puncak hadir</div>' +
               '</div>' +
             '</div>' +
-            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1.5px dashed var(--border);">' +
-              '<div>' +
-                '<div class="card-kicker">Disampaikan Oleh</div>' +
-                '<div style="font-size:16px; font-weight:800; margin-top:2px;">' + esc((D.meta && D.meta.presenter) || 'M. Apriyanto Wijaya') + '</div>' +
-                '<div style="font-size:12px; color:var(--muted);">' + esc((D.meta && D.meta.presenterRole) || 'Pelatih & Pengembang Sistem KOMANDO') + '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px; padding-top:12px; border-top:1.5px dashed var(--border);">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
+                '<div>' +
+                  '<div class="card-kicker">Disampaikan Oleh</div>' +
+                  '<div style="font-size:16px; font-weight:800; margin-top:2px;">' + esc((D.meta && D.meta.presenter) || 'M. Apriyanto Wijaya') + '</div>' +
+                  '<div style="font-size:12px; color:var(--muted);">' + esc((D.meta && D.meta.presenterRole) || 'Pelatih & Pengembang Sistem KOMANDO') + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                  '<span class="pill pill-blue">👥 Ortu • Sekolah • Anggota</span>' +
+                  '<span class="pill pill-dark mono">⏱️ 30 Menit</span>' +
+                '</div>' +
               '</div>' +
-              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                '<span class="pill pill-blue">👥 Ortu • Sekolah • Anggota</span>' +
-                '<span class="pill pill-dark mono">⏱️ 30 Menit</span>' +
-              '</div>' +
+              renderSocialLinksHtml(false) +
             '</div>' +
           '</div>' +
           '<div class="cover-collage">' +
             coverPics.map(function (c, i) {
               return (
                 '<div class="cover-photo">' +
-                  '<img src="' + esc(c.src) + '" alt="PASRIGA">' +
-                  '<span class="photo-date-tag">#' + (i + 1) + ' PASRIGA</span>' +
+                  '<img src="' + esc(c.src) + '" alt="Paskibra SMPN 3 Cimahi">' +
+                  '<span class="photo-date-tag">#' + (i + 1) + ' Paskibra</span>' +
                 '</div>'
               );
             }).join('') +
@@ -477,11 +504,15 @@ function buildSlideContent(idx) {
 
     // SLIDE 2: KPI HERO BENTO
     case 1: {
-      var totRec = kpi.totalRecAll || 2571;
-      var pctH = Math.round(((kpi.totalHadirAll || 2075) / totRec) * 100);
-      var pctI = Math.round(((kpi.totalIzinAll || 194) / totRec) * 100);
-      var pctS = Math.round(((kpi.totalSakitAll || 118) / totRec) * 100);
-      var pctA = Math.max(1, 100 - pctH - pctI - pctS);
+      var totRec = kpi.totalRecAll || 2511;
+      var hVal = kpi.totalHadirAll || 2015;
+      var pctH = ((hVal / totRec) * 100).toFixed(1);
+      var pctI = (((kpi.totalIzinAll || 194) / totRec) * 100).toFixed(1);
+      var pctS = (((kpi.totalSakitAll || 118) / totRec) * 100).toFixed(1);
+      var pctA = Math.max(0, 100 - parseFloat(pctH) - parseFloat(pctI) - parseFloat(pctS)).toFixed(1);
+      var sepPct = (timeline[2] && timeline[2].hadirPct) || 68.8;
+      var desPct = (timeline[5] && timeline[5].hadirPct) || 91.3;
+      var deltaPct = (Math.round((desPct - sepPct) * 10) / 10).toFixed(1);
       var a43R = byAngk['43'] || {};
       var a42R = byAngk['42'] || {};
       var a41R = byAngk['41'] || {};
@@ -556,8 +587,8 @@ function buildSlideContent(idx) {
             '<div class="card brutal lime-wash" style="justify-content:space-between;">' +
               '<div>' +
                 '<div class="card-kicker">Rekam Kehadiran Digital</div>' +
-                '<div class="big-num" style="margin-top:6px; color:var(--blue);" data-count="' + (kpi.avgHadirPct || 81) + '" data-suffix="%">' + (kpi.avgHadirPct || 81) + '%</div>' +
-                '<div style="font-size:14px; font-weight:700; margin-top:4px;">' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + ' Hadir dari ' + (kpi.totalAbsenSessions || 44) + ' Sesi</div>' +
+                '<div class="big-num" style="margin-top:6px; color:var(--blue);">' + pctH + '%</div>' +
+                '<div style="font-size:14px; font-weight:700; margin-top:4px;">' + hVal.toLocaleString('id-ID') + ' Hadir dari ' + (kpi.totalAbsenSessions || 36) + ' Sesi</div>' +
                 '<p style="font-size:12px; color:var(--muted); margin-top:5px;">Tercatat real-time per siswa &amp; per angkatan di database KOMANDO.</p>' +
               '</div>' +
               '<div class="soft-callout" style="padding:8px 10px;">' +
@@ -572,13 +603,13 @@ function buildSlideContent(idx) {
                   '<div class="stacked-bar-seg" style="width:' + pctA + '%; background:var(--rose);"></div>' +
                 '</div>' +
                 '<div class="stacked-legend">' +
-                  '<span style="color:var(--emerald);">H: ' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + '</span>' +
+                  '<span style="color:var(--emerald);">H: ' + hVal.toLocaleString('id-ID') + '</span>' +
                   '<span style="color:var(--blue);">I: ' + (kpi.totalIzinAll || 194) + '</span>' +
                   '<span style="color:var(--gold);">S: ' + (kpi.totalSakitAll || 118) + '</span>' +
                   '<span style="color:var(--rose);">A: ' + (kpi.totalAlfaAll || 184) + '</span>' +
                 '</div>' +
                 '<div class="soft-callout" style="padding:7px 10px; font-size:11.5px; display:flex; justify-content:space-between;">' +
-                  '<span>Tren Disiplin</span><strong class="mono" style="color:var(--emerald);">72% → 91% (+19%)</strong>' +
+                  '<span>Sep → Des</span><strong class="mono" style="color:var(--emerald);">' + sepPct + '% → ' + desPct + '% (+' + deltaPct + '%)</strong>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -663,7 +694,7 @@ function buildSlideContent(idx) {
                 '<span class="sticker-tag">' + (f43.total || 49) + ' Pendaftar Awal!</span>' +
               '</div>' +
               '<h2 style="font-family:var(--font-display); font-size:24px; font-weight:800; margin-top:12px;">Prolog MPLS &amp; Daya Tarik Barisan</h2>' +
-              '<p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Titik awal perkenalan siswa baru kelas 7 dengan disiplin PASRIGA SMPN 3 Cimahi.</p>' +
+              '<p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Titik awal perkenalan siswa baru kelas 7 dengan disiplin Paskibra SMPN 3 Cimahi.</p>' +
               '<ul class="bullet-list" style="flex:1; justify-content:space-evenly; margin:10px 0;">' +
                 (mJul.highlights || []).map(function (h, i) {
                   return '<li><span class="bullet-dot">' + (i + 1) + '</span><span>' + esc(h) + '</span></li>';
@@ -860,7 +891,7 @@ function buildSlideContent(idx) {
               '<div class="chart-legend">' +
                 '<span><i class="legend-dot" style="background:rgba(0,86,179,0.35); border:1px solid #0056B3;"></i>Jumlah Giat</span>' +
                 '<span><i class="legend-dot" style="background:#059669;"></i>Tren Hadir (%)</span>' +
-                '<span class="sticker-tag">Puncak Des: 91%!</span>' +
+                '<span class="sticker-tag">Puncak Des: ' + ((timeline[5] && timeline[5].hadirPct) || 91.3) + '%!</span>' +
               '</div>' +
             '</div>' +
             '<div class="svg-chart-wrap" style="margin-top:6px;">' +
@@ -986,7 +1017,7 @@ function buildSlideContent(idx) {
             '</div>' +
             '<div style="background:rgba(15,23,42,0.35); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">' +
               '<span style="font-size:12.5px;">Disiplin Tertinggi 6 Bulan</span>' +
-              '<span class="mid-num" style="color:var(--lime);">' + (mDes.hadirPct || 91) + '% Hadir</span>' +
+              '<span class="mid-num" style="color:var(--lime);">' + (mDes.hadirPct || 91.3) + '% Hadir</span>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -995,35 +1026,43 @@ function buildSlideContent(idx) {
 
     // SLIDE 11: AUDIT ABSENSI 6 BULAN (DONUT CHART + STACKED BAR)
     case 10: {
-      var tot = kpi.totalRecAll || 2571;
-      var pctH = Math.round(((kpi.totalHadirAll || 2075) / tot) * 100);
-      var pctI = Math.round(((kpi.totalIzinAll || 194) / tot) * 1000) / 10;
-      var pctS = Math.round(((kpi.totalSakitAll || 118) / tot) * 1000) / 10;
-      var pctA = Math.round(((kpi.totalAlfaAll || 184) / tot) * 1000) / 10;
+      var tot = kpi.totalRecAll || 2511;
+      var hCount = kpi.totalHadirAll || 2015;
+      var iCount = kpi.totalIzinAll || 194;
+      var sCount = kpi.totalSakitAll || 118;
+      var aCount = kpi.totalAlfaAll || 184;
+      var pctH = ((hCount / tot) * 100).toFixed(1);
+      var pctI = ((iCount / tot) * 100).toFixed(1);
+      var pctS = ((sCount / tot) * 100).toFixed(1);
+      var pctA = Math.max(0, 100 - parseFloat(pctH) - parseFloat(pctI) - parseFloat(pctS)).toFixed(1);
+      var sepP = (timeline[2] && timeline[2].hadirPct) || 68.8;
+      var desP = (timeline[5] && timeline[5].hadirPct) || 91.3;
+      var diffP = (Math.round((desP - sepP) * 10) / 10).toFixed(1);
+      var activeMonths = timeline.filter(function (m) { return (m.absenSessions || 0) > 0; });
       return (
         '<div class="bento-asymmetric">' +
           '<div class="card brutal" style="justify-content:space-between;">' +
             '<div>' +
-              '<div class="card-kicker">Audit Presensi ' + (kpi.totalAbsenSessions || 44) + ' Sesi • ' + tot.toLocaleString('id-ID') + ' Catatan</div>' +
+              '<div class="card-kicker">Audit Presensi ' + (kpi.totalAbsenSessions || 36) + ' Sesi Resmi • ' + tot.toLocaleString('id-ID') + ' Catatan</div>' +
               '<h2 style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-top:4px;">Grafik Komposisi Kehadiran Pasukan</h2>' +
             '</div>' +
             '<div class="donut-layout" style="flex:1; align-items:center;">' +
               '<div class="donut-wrap">' +
                 renderAttendanceDonutSvg(kpi) +
                 '<div class="donut-center">' +
-                  '<div class="big-num" style="font-size:40px; color:var(--emerald);">' + pctH + '%</div>' +
+                  '<div class="big-num" style="font-size:36px; color:var(--emerald);">' + pctH + '%</div>' +
                   '<div style="font-size:12px; font-weight:800; color:var(--muted);">HADIR</div>' +
                 '</div>' +
               '</div>' +
               '<div class="bento-2" style="height:auto; gap:10px;">' +
-                '<div class="card lime-wash" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Hadir</div><div class="mid-num" style="font-size:30px; color:var(--emerald);">' + (kpi.totalHadirAll || 2075).toLocaleString('id-ID') + '</div><div style="height:6px; border-radius:999px; background:rgba(5,150,105,0.2); overflow:hidden;"><div style="width:' + pctH + '%; height:100%; background:var(--emerald);"></div></div><div class="mono" style="font-size:11.5px; font-weight:700;">' + pctH + '% dari ' + (kpi.totalRecAll || 2571).toLocaleString('id-ID') + '</div></div>' +
-                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Izin</div><div class="mid-num" style="font-size:30px; color:var(--blue);">' + (kpi.totalIzinAll || 194) + '</div><div style="height:6px; border-radius:999px; background:rgba(0,86,179,0.16); overflow:hidden;"><div style="width:' + pctI + '%; height:100%; background:var(--blue);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctI + '% tercatat Danlap</div></div>' +
-                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Sakit</div><div class="mid-num" style="font-size:30px; color:var(--gold);">' + (kpi.totalSakitAll || 118) + '</div><div style="height:6px; border-radius:999px; background:rgba(245,158,11,0.16); overflow:hidden;"><div style="width:' + pctS + '%; height:100%; background:var(--gold);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctS + '% izin kesehatan</div></div>' +
-                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Alfa</div><div class="mid-num" style="font-size:30px; color:var(--rose);">' + (kpi.totalAlfaAll || 184) + '</div><div style="height:6px; border-radius:999px; background:rgba(225,29,72,0.16); overflow:hidden;"><div style="width:' + pctA + '%; height:100%; background:var(--rose);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctA + '% tanpa ket.</div></div>' +
+                '<div class="card lime-wash" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Hadir</div><div class="mid-num" style="font-size:30px; color:var(--emerald);">' + hCount.toLocaleString('id-ID') + '</div><div style="height:6px; border-radius:999px; background:rgba(5,150,105,0.2); overflow:hidden;"><div style="width:' + pctH + '%; height:100%; background:var(--emerald);"></div></div><div class="mono" style="font-size:11.5px; font-weight:700;">' + pctH + '% dari ' + tot.toLocaleString('id-ID') + '</div></div>' +
+                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Izin</div><div class="mid-num" style="font-size:30px; color:var(--blue);">' + iCount + '</div><div style="height:6px; border-radius:999px; background:rgba(0,86,179,0.16); overflow:hidden;"><div style="width:' + pctI + '%; height:100%; background:var(--blue);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctI + '% tercatat Danlap</div></div>' +
+                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Sakit</div><div class="mid-num" style="font-size:30px; color:var(--gold);">' + sCount + '</div><div style="height:6px; border-radius:999px; background:rgba(245,158,11,0.16); overflow:hidden;"><div style="width:' + pctS + '%; height:100%; background:var(--gold);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctS + '% izin kesehatan</div></div>' +
+                '<div class="card" style="padding:14px 16px; gap:6px;"><div class="card-kicker">Alfa</div><div class="mid-num" style="font-size:30px; color:var(--rose);">' + aCount + '</div><div style="height:6px; border-radius:999px; background:rgba(225,29,72,0.16); overflow:hidden;"><div style="width:' + pctA + '%; height:100%; background:var(--rose);"></div></div><div class="mono" style="font-size:11.5px; color:var(--muted);">' + pctA + '% tanpa ket.</div></div>' +
               '</div>' +
             '</div>' +
             '<div style="font-size:12.5px; color:var(--muted); background:var(--surface-soft); padding:11px 14px; border-radius:12px;">' +
-              '<strong>Transparansi Sehat:</strong> Izin/sakit tercatat resmi lewat Danlap; mayoritas Alfa berasal dari anggota yang akhirnya gugur seleksi.' +
+              '<strong>Transparansi Sehat:</strong> Hanya menghitung ' + (kpi.totalAbsenSessions || 36) + ' sesi latihan resmi terjadwal; mayoritas Alfa berasal dari anggota yang gugur seleksi.' +
             '</div>' +
           '</div>' +
           '<div class="card" style="justify-content:space-between;">' +
@@ -1040,7 +1079,8 @@ function buildSlideContent(idx) {
               '</div>' +
             '</div>' +
             '<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:8px; margin-top:10px;">' +
-              timeline.map(function (m) {
+              '<div class="rank-row" style="padding:7px 12px; opacity:0.85;"><span><strong>Juli 2026</strong> <span style="font-size:11px; color:var(--muted);">(Prolog MPLS &amp; Penjaringan)</span></span><span class="mono" style="font-size:11px;">49 Pendaftar • Tanpa absen rutin</span></div>' +
+              activeMonths.map(function (m) {
                 var t = Math.max(1, m.totalRec || 1);
                 var wH = (m.hadir / t) * 100;
                 var wI = (m.izin / t) * 100;
@@ -1063,7 +1103,7 @@ function buildSlideContent(idx) {
               }).join('') +
             '</div>' +
             '<div style="background:var(--emerald-soft); border:1.5px solid #6EE7B7; border-radius:12px; padding:10px 14px; font-size:12.5px; color:#065F46; margin-top:10px;">' +
-              '📈 <strong>Lonjakan Disiplin +19%:</strong> dari fase adaptasi <strong>72% (Sep)</strong> naik konsisten menuju puncak <strong>91% (Des)</strong> jelang pelantikan.' +
+              '📈 <strong>Lonjakan Disiplin +' + diffP + '%:</strong> dari fase adaptasi <strong>' + sepP + '% (Sep)</strong> naik konsisten menuju puncak <strong>' + desP + '% (Des)</strong> jelang pelantikan.' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -1194,7 +1234,7 @@ function buildSlideContent(idx) {
         '<div class="bento-asymmetric">' +
           '<div class="card dark-ink" style="justify-content:space-between;">' +
             '<div>' +
-              '<span class="sticker-tag">EKOSISTEM DIGITAL PASRIGA</span>' +
+              '<span class="sticker-tag">EKOSISTEM DIGITAL PASKIBRA</span>' +
               '<h2 style="font-family:var(--font-display); font-size:28px; font-weight:800; margin-top:12px;">Sistem KOMANDO: Pembinaan Modern &amp; Terukur</h2>' +
               '<p style="font-size:13.5px; color:#CBD5E1; margin-top:6px; line-height:1.5;">Seluruh data yang tampil dalam laporan hari ini dipanen langsung dari sistem KOMANDO — tanpa rekayasa manual.</p>' +
               '<ul class="bullet-list" style="margin-top:16px;">' +
@@ -1203,8 +1243,9 @@ function buildSlideContent(idx) {
                 '<li style="color:#F8FAFC;"><span class="bullet-dot" style="background:var(--lime); color:#0F172A;">✓</span><span><strong>Tata Kelola 16 Divisi:</strong> Siswa belajar administrasi, persuratan, logistik, dan publikasi digital sejak SMP.</span></li>' +
               '</ul>' +
             '</div>' +
-            '<div style="border-top:1px solid #334155; padding-top:10px; font-size:12px; color:#94A3B8;">' +
-              'Publikasi resmi SATRIA CAKRAWALA • Instagram &amp; TikTok @satriacakrawala3' +
+            '<div style="border-top:1px solid #334155; padding-top:10px; display:flex; flex-direction:column; gap:7px; font-size:12px; color:#94A3B8;">' +
+              '<span>Publikasi Resmi SATRIA CAKRAWALA — Paskibra SMPN 3 Cimahi:</span>' +
+              renderSocialLinksHtml(true) +
             '</div>' +
           '</div>' +
           '<div class="bento-2" style="grid-template-columns:1fr; gap:10px;">' +
@@ -1253,7 +1294,7 @@ function buildSlideContent(idx) {
               '<li><span class="bullet-dot">2</span><span>Pelantikan &amp; serah terima jabatan pengurus baru ke Angkatan 42.</span></li>' +
               '<li><span class="bullet-dot">3</span><span>Uji tanding / keikutsertaan LKBB tingkat SMP se-Bandung Raya.</span></li>' +
             '</ul>' +
-            '<div class="soft-callout" style="font-size:12px;"><strong>Target Fase 2:</strong> Transisi kepemimpinan rapi &amp; debut tim lomba PASRIGA.</div>' +
+            '<div class="soft-callout" style="font-size:12px;"><strong>Target Fase 2:</strong> Transisi kepemimpinan rapi &amp; debut tim lomba Paskibra SMPN 3 Cimahi.</div>' +
           '</div>' +
           '<div class="card brutal" style="justify-content:space-between;">' +
             '<div>' +
@@ -1265,7 +1306,7 @@ function buildSlideContent(idx) {
               '<li><span class="bullet-dot">2</span><span>Angkatan 43 naik menjadi kakak kelas yang siap membimbing calon Angkatan 44.</span></li>' +
               '<li><span class="bullet-dot">3</span><span>Persiapan Demo Ekskul MPLS Juli 2027 bersama tim Satria Cakrawala.</span></li>' +
             '</ul>' +
-            '<div class="soft-callout" style="font-size:12px;"><strong>Target Fase 3:</strong> Siklus kaderisasi berlanjut dengan tradisi unggul PASRIGA.</div>' +
+            '<div class="soft-callout" style="font-size:12px;"><strong>Target Fase 3:</strong> Siklus kaderisasi berlanjut dengan tradisi unggul Paskibra SMPN 3 Cimahi.</div>' +
           '</div>' +
         '</div>'
       );
@@ -1273,32 +1314,37 @@ function buildSlideContent(idx) {
     // SLIDE 16: PENUTUP & TERIMA KASIH
     default: {
       var closingPhotos = (D.korsol && D.korsol.length >= 2) ? D.korsol.slice(4, 6) : (D.gallery || []).slice(-2);
+      var sm = D.sosmed || {};
       return (
         '<div class="bento-asymmetric">' +
-          '<div class="card blue-hero" style="justify-content:space-between; padding:26px;">' +
+          '<div class="card blue-hero" style="justify-content:space-between; padding:24px;">' +
             '<div>' +
               '<span class="sticker-tag">TERIMA KASIH &amp; SELAMAT DILANTIK</span>' +
-              '<h2 style="font-family:var(--font-display); font-size:clamp(28px,3.2vw,44px); font-weight:800; line-height:1.1; margin-top:16px;">' +
-                'Selamat Datang di Korps PASRIGA,<br/><span style="color:var(--lime);">Angkatan 43!</span>' +
+              '<h2 style="font-family:var(--font-display); font-size:clamp(28px,3.1vw,42px); font-weight:800; line-height:1.1; margin-top:14px;">' +
+                'Selamat Datang di Paskibra SMPN 3 Cimahi,<br/><span style="color:var(--lime);">Angkatan 43!</span>' +
               '</h2>' +
-              '<p style="font-size:14.5px; opacity:0.92; margin-top:14px; line-height:1.6;">' +
+              '<p style="font-size:14px; opacity:0.92; margin-top:12px; line-height:1.55;">' +
                 'Terima kasih tak terhingga kepada Kepala Sekolah &amp; Pembina SMPN 3 Cimahi, seluruh Orang Tua/Wali Murid atas doa dan kepercayaannya, serta seluruh jajaran pelatih dan pengurus <strong>Angkatan 41 &amp; 42</strong>.' +
               '</p>' +
             '</div>' +
-            '<div style="background:rgba(15,23,42,0.35); border-radius:16px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
+            '<div style="background:rgba(15,23,42,0.38); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;">' +
+              '<div style="font-size:11.5px; font-weight:800; color:var(--lime); letter-spacing:0.04em; text-transform:uppercase;">Ikuti Sosial Media Resmi Paskibra SMPN 3 Cimahi (Satria Cakrawala)</div>' +
+              renderSocialLinksHtml(true) +
+            '</div>' +
+            '<div style="background:rgba(15,23,42,0.35); border-radius:14px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
               '<div>' +
                 '<div style="font-size:11px; opacity:0.8; text-transform:uppercase;">Laporan Pertanggungjawaban</div>' +
                 '<div style="font-size:15px; font-weight:800;">' + esc((D.meta && D.meta.presenter) || 'M. Apriyanto Wijaya') + '</div>' +
               '</div>' +
-              '<span class="pill" style="background:var(--lime); color:#0F172A; font-weight:800;">Instagram &amp; TikTok: @satriacakrawala3</span>' +
+              '<span class="pill" style="background:var(--lime); color:#0F172A; font-weight:800;">@satriacakrawala3</span>' +
             '</div>' +
           '</div>' +
           '<div style="display:grid; grid-template-rows:1fr 1fr; gap:12px; height:100%; min-height:0;">' +
             closingPhotos.map(function (c, i) {
               return (
-                '<div class="photo-tile" style="height:100%;" onclick="openLightbox(\'' + esc(c.src) + '\', \'PASRIGA\', \'Kebersamaan Keluarga Besar Paskibra SMPN 3 Cimahi\')">' +
-                  '<img src="' + esc(c.src) + '" alt="PASRIGA">' +
-                  '<div class="photo-cap">' + (i === 0 ? 'Kebersamaan Lintas Angkatan PASRIGA SMPN 3 Cimahi' : 'Siap Mengabdi &amp; Berprestasi • SATRIA CAKRAWALA') + '</div>' +
+                '<div class="photo-tile" style="height:100%;" onclick="openLightbox(\'' + esc(c.src) + '\', \'Paskibra SMPN 3 Cimahi\', \'Kebersamaan Keluarga Besar Paskibra SMPN 3 Cimahi\')">' +
+                  '<img src="' + esc(c.src) + '" alt="Paskibra SMPN 3 Cimahi">' +
+                  '<div class="photo-cap">' + (i === 0 ? 'Kebersamaan Lintas Angkatan Paskibra SMPN 3 Cimahi' : 'Siap Mengabdi &amp; Berprestasi • SATRIA CAKRAWALA') + '</div>' +
                 '</div>'
               );
             }).join('') +
@@ -1464,7 +1510,7 @@ function openPopoutPresenter() {
   var metaJson = JSON.stringify(SLIDE_META);
   w.document.open();
   w.document.write(
-    '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Presenter PASRIGA 30 Menit</title>' +
+    '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Presenter Paskibra SMPN 3 Cimahi 30 Menit</title>' +
     '<style>body{margin:0;padding:18px;background:#0F172A;color:#F8FAFC;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;height:100vh;box-sizing:border-box;}' +
     '.box{background:#1E293B;border:1px solid #334155;border-radius:14px;padding:14px;}' +
     '.btn{border:none;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;background:#CCFF00;color:#0F172A;}' +
@@ -1489,7 +1535,7 @@ function openPopoutPresenter() {
    ========================================================================= */
 function openLightbox(src, dateLabel, caption) {
   document.getElementById('lightboxImg').src = src;
-  document.getElementById('lightboxDate').textContent = dateLabel || 'PASRIGA';
+  document.getElementById('lightboxDate').textContent = dateLabel || 'Paskibra SMPN 3 Cimahi';
   document.getElementById('lightboxCaption').textContent = caption || '';
   document.getElementById('lightboxModal').classList.add('open');
 }

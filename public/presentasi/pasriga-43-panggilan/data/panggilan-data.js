@@ -1,12 +1,12 @@
 window.PASRIGA_PANGGILAN_DATA = {
   "meta": {
     "title": "PELANTIKAN & PENGUKUHAN ANGGOTA PASKIBRA",
-    "subtitle": "SMPN 3 Cimahi (PASRIGA) Angkatan 43 • Minggu, 20 Desember 2026",
+    "subtitle": "Paskibra SMPN 3 Cimahi Angkatan 43 • Minggu, 20 Desember 2026",
     "school": "SMPN 3 Cimahi",
-    "org": "PASRIGA",
+    "org": "Paskibra SMPN 3 Cimahi",
     "periodLabel": "Semester 1 • 2026/2027",
     "logoSrc": "assets/logo-pasriga.jpg",
-    "generatedAt": "2026-12-17T02:31:47.041Z",
+    "generatedAt": "2026-12-17T03:14:57.386Z",
     "totalStudents": 59,
     "counts": {
       "41": 13,
@@ -24,6 +24,13 @@ window.PASRIGA_PANGGILAN_DATA = {
     "C": "Cukup",
     "D": "Kurang",
     "E": "Sangat Kurang"
+  },
+  "sosmed": {
+    "nama": "SATRIA CAKRAWALA",
+    "instagram": "https://www.instagram.com/satriacakrawala3/",
+    "tiktok": "https://www.tiktok.com/@satriacakrawala3",
+    "wa": "https://whatsapp.com/channel/0029VagdjiKKmCPPNQOngt14",
+    "g7kaih": ""
   },
   "students": [
     {

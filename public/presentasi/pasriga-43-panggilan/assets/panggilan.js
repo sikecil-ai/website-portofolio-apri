@@ -31,11 +31,25 @@ window.onerror = function (msg, src, line, col, err) {
   /* =========================================================================
      [MOD-01] RENDER SPOTLIGHT (3/4 LAYAR UTAMA)
      ========================================================================= */
+  function buildSocialStripHtml(isDarkCard) {
+    var sm = D.sosmed || {};
+    var ig = sm.instagram || 'https://www.instagram.com/satriacakrawala3/';
+    var tt = sm.tiktok || 'https://www.tiktok.com/@satriacakrawala3';
+    var wa = sm.wa || 'https://whatsapp.com/channel/0029VagdjiKKmCPPNQOngt14';
+    return (
+      '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:4px;">' +
+        '<a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer" class="pill-tag" style="text-decoration:none;">📸 IG @satriacakrawala3</a>' +
+        '<a href="' + esc(tt) + '" target="_blank" rel="noopener noreferrer" class="pill-tag" style="text-decoration:none;">🎵 TikTok @satriacakrawala3</a>' +
+        '<a href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer" class="pill-tag" style="text-decoration:none;">💬 Saluran WA Satria Cakrawala</a>' +
+      '</div>'
+    );
+  }
+
   function buildStandbyHtml() {
     var m = D.meta || {};
     var c = m.counts || { '43': 36, '42': 10, '41': 13 };
     var logo = m.logoSrc
-      ? '<img src="' + esc(m.logoSrc) + '" alt="Logo PASRIGA" style="width:86px; height:86px; border-radius:20px; border:2.5px solid var(--border-dark); background:#fff; padding:4px; object-fit:contain;" />'
+      ? '<img src="' + esc(m.logoSrc) + '" alt="Logo Paskibra SMPN 3 Cimahi" style="width:86px; height:86px; border-radius:20px; border:2.5px solid var(--border-dark); background:#fff; padding:4px; object-fit:contain;" />'
       : '';
     return (
       '<div class="hero-state-card">' +
@@ -49,6 +63,7 @@ window.onerror = function (msg, src, line, col, err) {
         '<p class="hero-state-sub">' +
           'Prosesi pemanggilan <strong>' + total + ' peserta</strong> (Angkatan 43: <strong>' + (c['43'] || 36) + '</strong> • Angkatan 42: <strong>' + (c['42'] || 10) + '</strong> • Angkatan 41: <strong>' + (c['41'] || 13) + '</strong>) untuk penyerahan sertifikat, rapor evaluasi Semester 1, serta apresiasi prestasi.' +
         '</p>' +
+        buildSocialStripHtml() +
         '<button type="button" class="cta-start-btn" onclick="window.__PANGGILAN__.next()">Mulai Prosesi Pemanggilan ▶</button>' +
       '</div>'
     );
@@ -58,10 +73,11 @@ window.onerror = function (msg, src, line, col, err) {
     return (
       '<div class="hero-state-card">' +
         '<span class="pill-tag pill-gold">PELANTIKAN &amp; PENGUKUHAN ANGKATAN 43 • MINGGU, 20 DESEMBER 2026</span>' +
-        '<h1 class="hero-state-title">Selamat Mengemban Amanah, <span style="color:var(--emerald);">PASRIGA SMPN 3 Cimahi!</span></h1>' +
+        '<h1 class="hero-state-title">Selamat Mengemban Amanah, <span style="color:var(--emerald);">Paskibra SMPN 3 Cimahi!</span></h1>' +
         '<p class="hero-state-sub">' +
           'Seluruh <strong>' + total + ' peserta</strong> telah dipanggil ke panggung kehormatan. Terima kasih kepada orang tua, pembina, dan pelatih atas doa serta dukungannya selama 6 bulan perjalanan ini.' +
         '</p>' +
+        buildSocialStripHtml() +
         '<div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">' +
           '<button type="button" class="cta-start-btn" onclick="window.__PANGGILAN__.confetti()">🎉 Rayakan Sekarang</button>' +
           '<button type="button" class="cta-start-btn" style="background:var(--surface-soft); color:var(--ink);" onclick="window.__PANGGILAN__.go(-1)">🏠 Kembali ke Standby</button>' +
@@ -77,7 +93,7 @@ window.onerror = function (msg, src, line, col, err) {
         '<div class="grade-hidden-box" data-grade-mode="hidden">' +
           '<div>' +
             '<div class="awards-kicker" style="color:var(--emerald);">STATUS KELULUSAN &amp; PELANTIKAN</div>' +
-            '<div style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-top:3px;">Memenuhi Standar Kecakapan PASRIGA</div>' +
+            '<div style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-top:3px;">Memenuhi Standar Kecakapan Paskibra</div>' +
             '<div style="font-size:13px; color:var(--muted); margin-top:3px;">Resmi dinyatakan lulus evaluasi pembinaan Semester 1 &amp; berhak menerima sertifikat pelantikan.</div>' +
           '</div>' +
           '<div class="lulus-badge">✓ LULUS • TERLANTIK</div>' +
@@ -124,8 +140,8 @@ window.onerror = function (msg, src, line, col, err) {
     var ordStr = '#' + String(s.order).padStart(2, '0');
     var photoHtml = s.photoSrc
       ? '<img src="' + esc(s.photoSrc) + '" alt="' + esc(s.nama) + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
-        '<div class="portrait-fallback" style="display:none;"><div class="fallback-initials">' + esc(s.initials) + '</div><div style="font-size:12px; font-weight:700; color:var(--muted);">PASRIGA SMPN 3 CIMAHI</div></div>'
-      : '<div class="portrait-fallback"><div class="fallback-initials">' + esc(s.initials) + '</div><div style="font-size:12px; font-weight:700; color:var(--muted);">PASRIGA SMPN 3 CIMAHI</div></div>';
+        '<div class="portrait-fallback" style="display:none;"><div class="fallback-initials">' + esc(s.initials) + '</div><div style="font-size:12px; font-weight:700; color:var(--muted);">PASKIBRA SMPN 3 CIMAHI</div></div>'
+      : '<div class="portrait-fallback"><div class="fallback-initials">' + esc(s.initials) + '</div><div style="font-size:12px; font-weight:700; color:var(--muted);">PASKIBRA SMPN 3 CIMAHI</div></div>';
 
     var rankRibbon = (s.rankInAngkatan && s.rankInAngkatan <= 3)
       ? '<div class="rank-ribbon">🏆 PERINGKAT #' + s.rankInAngkatan + ' TERBAIK ANGKATAN ' + esc(s.angkatan) + '</div>'
