@@ -1,0 +1,287 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MobileBottomBar from '../components/MobileBottomBar.astro';
+
+const DEMO_WEBAPP_SISWA =
+  'https://script.google.com/macros/s/AKfycbyXii-bUsrBffulF7W0m0nKsm8JmUOvu_zIvx_aqjtlG9RjFVWcd4KE3ZwH-1Y6gjD4FA/exec?sekolah=smpn-demo-1-cimahi';
+const DEMO_DASHBOARD_ADMIN =
+  'https://script.google.com/macros/s/AKfycbyXii-bUsrBffulF7W0m0nKsm8JmUOvu_zIvx_aqjtlG9RjFVWcd4KE3ZwH-1Y6gjD4FA/exec?page=dashboard&sekolah=smpn-demo-1-cimahi';
+const DEMO_SHEET_VIEW_ONLY =
+  'https://docs.google.com/spreadsheets/d/1vxHBK2sd5r9hwkrxXa8oHcHX9m9i7Qq2xOarlHctIkY/edit?usp=sharing';
+const WA_DEMO_CTA =
+  'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20coba%20sandbox%20demo%20di%20madebyaapri.vercel.app/demo%20dan%20tertarik%20konsultasi%20untuk%20kebutuhan%20di%20tempat%20saya.';
+
+const seo = {
+  title: 'Sandbox Demo Live (871 Siswa) | INKARSA by Kang Apri',
+  description:
+    'Coba langsung Web App & Google Sheets View-Only G-7KAIH SMPN Demo 1 Cimahi dengan 871 data siswa simulasi. Tanpa daftar, tanpa biaya sewa server bulanan.',
+  ogImage: '/images/og-g7kaih.png',
+};
+
+const otherSystems = [
+  {
+    name: 'KOMANDO',
+    tag: 'Organisasi & Ekskul',
+    stat: '147 anggota · SPJ 5 menit',
+    desc: 'Presensi QR, kas/iuran transparan, dan laporan pertanggungjawaban otomatis.',
+    href: '/sistem/komando-sistem-manajemen-paskibra',
+  },
+  {
+    name: 'Si Paling Rekap',
+    tag: 'Event & Kejuaraan',
+    stat: '1.600+ peserta · Delay 0 detik',
+    desc: 'Tabulasi skor juri real-time dengan validasi input ketat, teruji di Kejurcab FORBASI 2026.',
+    href: '/sistem/si-paling-rekap-tabulasi-kejuaraan',
+  },
+  {
+    name: 'Si Paling Kasir',
+    tag: 'UMKM & Kuliner',
+    stat: 'Hemat 1-2 jam rekap/hari',
+    desc: 'Kasir HP + hitung HPP dan stok bahan baku otomatis tanpa biaya langganan bulanan.',
+    href: '/sistem/si-paling-kasir-fnb-pos-inventory',
+  },
+];
+---
+
+<Layout seo={seo}>
+  <section class="relative pt-24 pb-20 sm:pt-28 md:pt-32 overflow-hidden">
+    <div class="ambient-glow bg-emerald-500/15 top-16 -left-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow"></div>
+    <div class="ambient-glow bg-cyan-500/10 top-48 -right-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+      <!-- Top Badge & Headline -->
+      <div class="text-left sm:text-center mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-4">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>SANDBOX DEMO LIVE • TANPA REGISTRASI</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+          Coba Langsung Sistem <span class="text-gradient-cyan">Google Sheets + Apps Script</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed">
+          Tidak perlu percaya janji di atas kertas. Uji langsung kecepatan input 1 menit, dashboard rekap real-time, dan database Google Sheets dengan <strong class="text-slate-900 dark:text-white">871 data siswa simulasi</strong> — berjalan dengan biaya sewa server <strong class="text-emerald-600 dark:text-emerald-400">Rp 0/bulan</strong>.
+        </p>
+      </div>
+
+      <!-- Main Demo Card: SMPN Demo 1 Cimahi -->
+      <div class="rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-xl overflow-hidden mb-8">
+        <!-- Card Header -->
+        <div class="p-5 sm:p-7 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-emerald-950/5 via-teal-950/5 to-cyan-950/5 dark:from-emerald-950/40 dark:via-slate-900 dark:to-cyan-950/30">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">
+              Demo Utama · G-7KAIH
+            </span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              871 Siswa • 27 Kelas • 6 Agama
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            SMPN Demo 1 Cimahi (Akun Sandbox Publik)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Database terpisah 100% dari sekolah produksi. Semua nama siswa dan NISN adalah data simulasi acak.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- 3 Primary Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <a
+              href={DEMO_WEBAPP_SISWA}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center text-center px-4 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md shadow-emerald-600/20 transition-all active:scale-[0.98]"
+            >
+              <span class="text-lg mb-1">📱</span>
+              <span class="text-sm">1. Web App Siswa</span>
+              <span class="text-[11px] font-normal text-emerald-100 mt-0.5">Uji Input Jurnal 1 Menit</span>
+            </a>
+
+            <a
+              href={DEMO_DASHBOARD_ADMIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center text-center px-4 py-4 rounded-2xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold shadow-md transition-all active:scale-[0.98]"
+            >
+              <span class="text-lg mb-1">📊</span>
+              <span class="text-sm">2. Dashboard Admin</span>
+              <span class="text-[11px] font-normal text-slate-300 dark:text-slate-600 mt-0.5">Rekap, Grafik &amp; Laporan</span>
+            </a>
+
+            <a
+              href={DEMO_SHEET_VIEW_ONLY}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center text-center px-4 py-4 rounded-2xl border-2 border-emerald-600/40 dark:border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold transition-all active:scale-[0.98]"
+            >
+              <span class="text-lg mb-1">📄</span>
+              <span class="text-sm">3. Google Sheets Live</span>
+              <span class="text-[11px] font-normal text-emerald-700 dark:text-emerald-400 mt-0.5">View-Only (Real-Time)</span>
+            </a>
+          </div>
+
+          <!-- Demo Credentials Box with 1-Click Copy -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                🔑 Kredensial Dashboard Admin
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                  <div>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Username: </span>
+                    <code class="font-bold text-emerald-700 dark:text-emerald-400">demo</code>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="demo"
+                    class="copy-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    Salin
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                  <div>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Password: </span>
+                    <code class="font-bold text-emerald-700 dark:text-emerald-400">demo123</code>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="demo123"
+                    class="copy-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    Salin
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                🎓 Contoh Akun Uji Web App Siswa
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <div class="bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                  <span class="text-slate-500 dark:text-slate-400">Kelas: </span>
+                  <strong class="text-slate-900 dark:text-white">VII-A</strong>
+                  <span class="mx-1.5 text-slate-300 dark:text-slate-600">|</span>
+                  <span class="text-slate-500 dark:text-slate-400">Nama: </span>
+                  <strong class="text-slate-900 dark:text-white">Alif Ramadhan</strong>
+                </div>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Atau pilih bebas dari <strong>871 siswa simulasi</strong> yang tersebar di 27 kelas (<code class="text-slate-700 dark:text-slate-300">VII-A</code> s/d <code class="text-slate-700 dark:text-slate-300">IX-I</code>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 60-Second Guided Walkthrough -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/60 dark:bg-cyan-950/20 border border-cyan-200/70 dark:border-cyan-800/50">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-800 dark:text-cyan-300 mb-3">
+              ⚡ Cara Menguji Alurnya dalam 60 Detik
+            </div>
+            <ol class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside">
+              <li>
+                Buka <strong>Web App Siswa</strong>, pilih kelas <code class="font-semibold">VII-A</code> &amp; nama <code class="font-semibold">Alif Ramadhan</code>, isi jurnal harian lalu klik <strong>Kirim</strong>.
+              </li>
+              <li>
+                Buka <strong>Google Sheets Live (View-Only)</strong> lalu cek tab <code class="font-semibold">Jurnal_7KAIH</code> — data yang baru Anda kirim langsung masuk real-time di baris paling bawah.
+              </li>
+              <li>
+                Buka <strong>Dashboard Admin</strong> (<code class="font-semibold">demo</code> / <code class="font-semibold">demo123</code>) untuk melihat grafik, statistik harian, dan leaderboard kelas otomatis ter-update.
+              </li>
+            </ol>
+          </div>
+
+          <!-- Guardrail Notice -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <span>✓ 100% Data Simulasi Acak</span>
+            <span>✓ Spreadsheet View-Only (Apps Script Privat)</span>
+            <span>✓ Bebas Biaya Server Bulanan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Flagship Systems -->
+      <div class="mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            Lihat Arsitektur Sistem Lainnya
+          </h2>
+          <a href="/#proyek" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+            Semua Portofolio →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {otherSystems.map((sys) => (
+            <a
+              href={sys.href}
+              class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm"
+            >
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+                {sys.tag}
+              </div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                {sys.name}
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 mb-2">
+                {sys.stat}
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {sys.desc}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Direct WhatsApp Closing CTA -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 shadow-xl text-center">
+        <h2 class="text-lg sm:text-2xl font-extrabold mb-2">
+          Mau Sistem Seperti Ini untuk Sekolah, Organisasi, atau Usaha Anda?
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-6 leading-relaxed">
+          Pemasangan rapi selesai dalam 3 hari kerja, data 100% milik Anda di Google Drive sendiri, dan tanpa biaya sewa server bulanan.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={WA_DEMO_CTA}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all"
+          >
+            <span>💬 Diskusi via WhatsApp</span>
+          </a>
+          <a
+            href="/"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 font-semibold text-sm transition-colors"
+          >
+            <span>Lihat Profil Lengkap INKARSA</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MobileBottomBar />
+</Layout>
+
+<script is:inline>
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(val);
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch (e) {}
+    });
+  });
+</script>
