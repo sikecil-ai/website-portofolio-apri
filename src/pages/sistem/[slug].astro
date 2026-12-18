@@ -136,6 +136,15 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
                 <span>{project.slug === 'komando-sistem-manajemen-paskibra' ? '📝 Portal Pangkalan (Live)' : project.slug === 'g7kaih-sistem-kebiasaan-anak-hebat' ? '🚀 Buka Portal & Registrasi (Live)' : '🚀 Buka Portal Demo (Live)'}</span>
               </a>
 
+              {project.slug === 'g7kaih-sistem-kebiasaan-anak-hebat' && (
+                <a
+                  href="/presentasi/g7kaih"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-[0_3px_0_#047857] transition-transform active:translate-y-[1px] active:shadow-none cursor-pointer text-center whitespace-nowrap"
+                >
+                  <span>🎯 Slide Presentasi &amp; Onboarding</span>
+                </a>
+              )}
+
               {project.onboardingGuide && (
                 <a
                   href="#panduan-setup"
@@ -670,7 +679,7 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
               rel={project.onboardingGuide.guideDocUrl.startsWith('/') ? undefined : 'noopener noreferrer'}
               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs sm:text-sm shadow-[0_4px_0_#0891b2] transition-transform active:translate-y-[1px] active:shadow-none cursor-pointer text-center shrink-0"
             >
-              <span>{project.onboardingGuide.guideDocUrl.startsWith('/') ? '📖 Buka Dokumentasi Interaktif & Panduan' : '📖 Buka SOP Lengkap di Google Docs'}</span>
+              <span>{project.onboardingGuide.guideDocUrl.startsWith('/presentasi') ? '🎯 Buka Slide Presentasi & Onboarding' : project.onboardingGuide.guideDocUrl.startsWith('/') ? '📖 Buka Dokumentasi Interaktif & Panduan' : '📖 Buka SOP Lengkap di Google Docs'}</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -729,7 +738,7 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
               rel={project.onboardingGuide.guideDocUrl.startsWith('/') ? undefined : 'noopener noreferrer'}
               class="px-4 py-2 rounded-xl text-xs font-bold text-cyan-700 dark:text-cyan-300 bg-white dark:bg-slate-800 border border-cyan-300 dark:border-cyan-700 hover:bg-cyan-100 dark:hover:bg-slate-700 transition-colors shrink-0 shadow-xs text-center"
             >
-              {project.onboardingGuide.guideDocUrl.startsWith('/') ? 'Buka Dokumentasi Web →' : 'Baca SOP Lengkap →'}
+              {project.onboardingGuide.guideDocUrl.startsWith('/presentasi') ? 'Buka Slide Presentasi →' : project.onboardingGuide.guideDocUrl.startsWith('/') ? 'Buka Dokumentasi Web →' : 'Baca SOP Lengkap →'}
             </a>
           </div>
         </section>
