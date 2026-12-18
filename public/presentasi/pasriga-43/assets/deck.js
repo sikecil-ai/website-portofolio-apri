@@ -91,7 +91,7 @@ var SLIDE_META = [
   {
     id: 'kilas-balik-proker',
     chapter: 'Kilas Balik • Program Kerja Awal',
-    title: 'Janji Awal Kepada Orang Tua & Tim Pelatih 2026–2027',
+    title: 'Rencana Awal Pertemuan Orang Tua & Tim Pelatih 2026–2027',
     minutes: 2.0,
     script:
       'Sebelum masuk ke angka capaian, izinkan kami menyegarkan ingatan Bapak/Ibu tentang rencana Program Kerja 2026–2027 yang pernah kami presentasikan di hadapan orang tua di awal tahun ajaran.\n\n' +
@@ -220,7 +220,7 @@ var SLIDE_META = [
   },
   {
     id: 'evaluasi-roadmap-awal',
-    chapter: 'Audit Janji Awal vs Realisasi',
+    chapter: 'Evaluasi Rencana Awal vs Realisasi',
     title: 'Roadmap Kurikulum 7 Bulan & Target Prestasi FORBASI 2027',
     minutes: 2.0,
     script:
@@ -561,7 +561,7 @@ function buildSlideContent(idx) {
           '<div style="display:flex; flex-direction:column; gap:12px; height:100%; min-height:0;">' +
             '<div class="card brutal lime-wash" style="flex:1; justify-content:space-between;">' +
               '<div>' +
-                '<div class="card-kicker">Fondasi Sistem Latihan (Janji Awal → Terbukti)</div>' +
+                '<div class="card-kicker">Fondasi Sistem Latihan (Rencana Awal → Terlaksana)</div>' +
                 '<h3 style="font-family:var(--font-display); font-size:19px; font-weight:800; margin-top:4px;">Latihan Terstruktur &amp; Semua Tugas Dilaporkan</h3>' +
               '</div>' +
               '<ul class="bullet-list" style="margin-top:8px;">' +
@@ -1361,7 +1361,7 @@ function buildSlideContent(idx) {
         '</div>'
       );
 
-    // SLIDE 16 (BARU): AUDIT JANJI AWAL VS REALISASI (ROADMAP 7 BULAN & TARGET FORBASI 2027)
+    // SLIDE 16 (BARU): EVALUASI RENCANA AWAL VS REALISASI (ROADMAP 7 BULAN & TARGET FORBASI 2027)
     case 'evaluasi-roadmap-awal': {
       var stages = [
         { bln: 'Bulan 1–2', fase: 'Jul – Agu 2026', judul: 'Materi Dasar & Sikap', status: 'TUNTAS ✓', done: true, ket: 'MPLS, 49 pendaftar awal, sikap sempurna & adaptasi Protap' },
@@ -1374,7 +1374,7 @@ function buildSlideContent(idx) {
         '<div class="bento-asymmetric">' +
           '<div class="card brutal" style="justify-content:space-between; padding:20px 22px;">' +
             '<div>' +
-              '<span class="pill pill-emerald">AUDIT JANJI AWAL • KURIKULUM KELAS 7</span>' +
+              '<span class="pill pill-emerald">RENCANA AWAL PERTEMUAN ORTU • KURIKULUM KELAS 7</span>' +
               '<h3 style="font-family:var(--font-display); font-size:21px; font-weight:800; margin-top:8px;">Dari 0 Hingga Siap Lomba dalam 7 Bulan</h3>' +
             '</div>' +
             '<div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; flex:1; justify-content:space-evenly;">' +
