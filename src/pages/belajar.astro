@@ -1,0 +1,541 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MobileBottomBar from '../components/MobileBottomBar.astro';
+import { BELAJAR_CONFIG, BELAJAR_MODULES } from '../data/belajarModules';
+
+const seo = {
+  title: 'Portal Belajar: 1 Data Google Sheets Melahirkan Segalanya | INKARSA',
+  description:
+    'Portal materi interaktif bergambar, diagram alur, video tutorial per segmen, Starter Kit, dan Prompt AI (Gemini/Antigravity) untuk membangun Web App Rp 0 server dari Google Sheets.',
+  ogImage: '/images/og-g7kaih.png',
+};
+
+const outputBadges = [
+  '📱 Web App 1 Menit',
+  '📊 Dashboard Live',
+  '📄 Rapor & Sertifikat PDF',
+  '🧾 SPJ 5 Menit',
+  '🎞️ Slide Presentasi',
+  '🎬 Video & Lirik',
+  '🧵 Konten Sharing',
+];
+---
+
+<Layout seo={seo}>
+  <section class="relative pt-24 pb-20 sm:pt-28 md:pt-32 overflow-hidden">
+    <div class="ambient-glow bg-emerald-500/15 top-14 -left-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow"></div>
+    <div class="ambient-glow bg-cyan-500/15 top-44 -right-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+      <!-- Top Hero -->
+      <div class="text-left sm:text-center mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-4">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>PORTAL MATERI INTERAKTIF • KODE AKSES UNIK PER PEMBELI</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+          1 Database Google Sheets, <span class="text-gradient-cyan">Melahirkan Segalanya</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed mb-6">
+          Bukan sekadar PDF statis. Pelajari alur membangun <strong class="text-slate-900 dark:text-white">Web App Rp 0 server + AI (Gemini &amp; Antigravity)</strong> dengan diagram visual, video tutorial per segmen, dan Starter Kit siap copy — dari 1 data murni menjadi banyak produk nyata.
+        </p>
+
+        <!-- Visual Master Architecture Diagram (1 Data -> 7 Outputs) -->
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-lg mb-7 text-left">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4 sm:text-center">
+            Peta Alur Utama yang Akan Anda Kuasai
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+            <!-- Node 1 -->
+            <div class="md:col-span-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-center">
+              <div class="text-lg mb-1">🗂️</div>
+              <div class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">1 Data Murni</div>
+              <div class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">Google Sheets Privat</div>
+            </div>
+
+            <!-- Connector Arrow -->
+            <div class="md:col-span-1 flex justify-center text-cyan-500 font-black text-lg">
+              <span class="hidden md:inline">→</span>
+              <span class="md:hidden">↓</span>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="md:col-span-3 p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/70 text-center">
+              <div class="text-lg mb-1">⚡</div>
+              <div class="text-xs font-extrabold text-cyan-900 dark:text-cyan-200">Apps Script + AI</div>
+              <div class="text-[11px] text-cyan-700 dark:text-cyan-400 mt-0.5">LockService • SHA-256 • Gemini</div>
+            </div>
+
+            <!-- Connector Arrow -->
+            <div class="md:col-span-1 flex justify-center text-cyan-500 font-black text-lg">
+              <span class="hidden md:inline">→</span>
+              <span class="md:hidden">↓</span>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="md:col-span-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-slate-900 dark:text-white text-center mb-2">7+ Output Otomatis</div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                {outputBadges.map((b) => (
+                  <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Dual Action -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="#checkout-scalev"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all"
+          >
+            <span>🚀 Ambil Akses Penuh ({BELAJAR_CONFIG.pricePromo})</span>
+          </a>
+          <a
+            href="#akses-member"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
+          >
+            <span>🔑 Sudah Punya Kode Akses? Masuk</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Unique License Access Bar -->
+      <div
+        id="akses-member"
+        class="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-10 shadow-sm"
+      >
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="portal-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60">
+                🔒 Mode Preview (Modul 1 Terbuka)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Setiap pembeli Scalev mendapat <strong>kode akses unik pribadi</strong> (<code class="text-emerald-700 dark:text-emerald-400">INK-XXXX-XXXX</code>). Masukkan di sini untuk membuka seluruh Modul 1–7 &amp; Starter Kit.
+            </p>
+          </div>
+
+          <form id="unlock-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto shrink-0">
+            <input
+              id="license-code-input"
+              type="text"
+              placeholder="Masukkan kode unik (INK-XXXX-XXXX)"
+              autocomplete="off"
+              class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 sm:w-64"
+            />
+            <button
+              id="unlock-submit-btn"
+              type="submit"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Buka Akses 🔓
+            </button>
+            <button
+              id="logout-license-btn"
+              type="button"
+              class="hidden px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              Kunci Lagi
+            </button>
+          </form>
+        </div>
+        <p id="unlock-feedback" class="text-xs mt-2.5 hidden"></p>
+      </div>
+
+      <!-- Curriculum List (7 Modules) -->
+      <div class="space-y-6 mb-12">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+              Kurikulum 7 Modul (End-to-End)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Modul 1 terbuka gratis sebagai contoh kualitas materi. Modul 2–7 terbuka otomatis dengan kode akses unik Anda.
+            </p>
+          </div>
+          <a href="/demo" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Coba Sandbox Demo 871 Siswa →
+          </a>
+        </div>
+
+        {BELAJAR_MODULES.map((mod) => (
+          <article
+            class="module-card rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden"
+            data-module-id={mod.id}
+            data-free={mod.freePreview ? 'true' : 'false'}
+          >
+            <!-- Module Header -->
+            <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-extrabold tracking-wider">
+                    {mod.code}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">{mod.duration}</span>
+                  {mod.freePreview ? (
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                      ✓ GRATIS PREVIEW
+                    </span>
+                  ) : (
+                    <span class="module-lock-badge px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
+                      🔒 TERKUNCI
+                    </span>
+                  )}
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  {mod.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {mod.summary}
+                </p>
+              </div>
+            </div>
+
+            <!-- Outcomes (Always Visible) -->
+            <div class="px-5 sm:px-6 pt-4 pb-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Yang Anda Kuasai di Modul Ini:
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                {mod.outcomes.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Locked Placeholder (shown for locked modules when not unlocked) -->
+            {!mod.freePreview && (
+              <div class="module-locked-gate px-5 sm:px-6 pb-5 pt-3">
+                <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-950/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🔐</span>
+                    <div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                        Diagram Alur, Video Tutorial &amp; Kode Siap Copy Terkunci
+                      </div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                        Masukkan kode akses unik dari Scalev untuk membuka penuh modul ini.
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    href="#checkout-scalev"
+                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center whitespace-nowrap transition-colors"
+                  >
+                    Buka Semua Modul ({BELAJAR_CONFIG.pricePromo})
+                  </a>
+                </div>
+              </div>
+            )}
+
+            <!-- Unlocked Interactive Content -->
+            <div class={`module-content px-5 sm:px-6 pb-6 pt-4 space-y-5 ${mod.freePreview ? '' : 'hidden'}`}>
+              <!-- Visual Diagram Steps -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-3">
+                  📐 Diagram Alur Segmen
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  {mod.diagramSteps.map((step, idx) => (
+                    <>
+                      <div class="flex-1 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+                        <div class="text-xs font-extrabold text-slate-900 dark:text-white">{step.label}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{step.sub}</div>
+                      </div>
+                      {idx < mod.diagramSteps.length - 1 && (
+                        <div class="text-center text-cyan-500 font-black text-sm shrink-0">
+                          <span class="hidden sm:inline">→</span>
+                          <span class="sm:hidden">↓</span>
+                        </div>
+                      )}
+                    </>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Video Tutorial Slot -->
+              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-white">
+                {mod.videoEmbedUrl ? (
+                  <div class="aspect-video w-full">
+                    <iframe
+                      src={mod.videoEmbedUrl}
+                      title={mod.videoLabel}
+                      class="w-full h-full"
+                      loading="lazy"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                ) : (
+                  <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl shrink-0">
+                        ▶️
+                      </div>
+                      <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                          Video Tutorial Per Segmen
+                        </div>
+                        <div class="text-xs sm:text-sm font-bold text-white">{mod.videoLabel}</div>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200 whitespace-nowrap">
+                      Video sedang diunggah berkala
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <!-- AI Prompt Box -->
+              {mod.promptAi && (
+                <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-300">
+                      ✨ {mod.promptAi.title}
+                    </span>
+                    <button
+                      type="button"
+                      data-copy-text={mod.promptAi.content}
+                      class="copy-snippet-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                    >
+                      Salin Prompt
+                    </button>
+                  </div>
+                  <pre class="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-mono leading-relaxed bg-white/80 dark:bg-slate-950/70 p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-900/60 overflow-x-auto">{mod.promptAi.content}</pre>
+                </div>
+              )}
+
+              <!-- Code Snippet Box -->
+              {mod.codeSnippet && (
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-slate-100">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-bold text-cyan-300">💻 {mod.codeSnippet.title}</span>
+                    <button
+                      type="button"
+                      data-copy-text={mod.codeSnippet.content}
+                      class="copy-snippet-btn px-3 py-1 rounded-lg bg-slate-700 hover:bg-cyan-600 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                    >
+                      Salin Kode
+                    </button>
+                  </div>
+                  <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto">{mod.codeSnippet.content}</pre>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Checkout Scalev Card -->
+      <div
+        id="checkout-scalev"
+        class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 p-6 sm:p-9 shadow-2xl"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+              Akses Launch • Bayar Sekali, Update Selamanya
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black leading-tight">
+              Belajar Rapi Dari Awal Sampai Jadi 1 Aplikasi End-to-End
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Di Threads saya tetap berbagi ilmu gratis secara bertahap. Portal <strong>/belajar</strong> ini dibuat khusus bagi Anda yang ingin jalur runtut, lengkap dengan diagram visual, video per segmen, Starter Kit siap copy, dan Prompt AI — dengan <strong>kode akses unik pribadi</strong>.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 pt-1">
+              <li>✓ Akses Penuh 7 Modul Interaktif</li>
+              <li>✓ Kode Akses Unik Per Pembeli</li>
+              <li>✓ Starter Kit Mini-App + LockService</li>
+              <li>✓ Koleksi Prompt Gemini &amp; Antigravity</li>
+              <li>✓ Update Video &amp; Studi Kasus Gratis</li>
+              <li>✓ Akses Grup Diskusi Komunitas</li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-6 text-center">
+            <div class="text-xs text-slate-400 line-through">{BELAJAR_CONFIG.priceNormal}</div>
+            <div class="text-3xl sm:text-4xl font-black text-emerald-400 my-1">{BELAJAR_CONFIG.pricePromo}</div>
+            <div class="text-[11px] text-slate-300 mb-5">Sekali bayar via QRIS Scalev · Tanpa langganan</div>
+
+            <a
+              href={BELAJAR_CONFIG.scalevCheckoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all mb-3"
+            >
+              <span>🛒 Beli Akses via Scalev</span>
+            </a>
+            <div class="text-[11px] text-slate-400">
+              Butuh dipasangkan langsung (Done-For-You)?{' '}
+              <a
+                href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20butuh%20jasa%20pasang%20sistem%20custom%20untuk%20instansi/usaha%20saya."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-cyan-400 hover:underline font-semibold"
+              >
+                Chat WA Kang Apri
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MobileBottomBar />
+</Layout>
+
+<script is:inline define:vars={{ licenseVerifyApiUrl: BELAJAR_CONFIG.licenseVerifyApiUrl }}>
+  const STORAGE_KEY = 'inkarsa_belajar_license_v1';
+
+  const statusPill = document.getElementById('portal-status-pill');
+  const unlockForm = document.getElementById('unlock-form');
+  const codeInput = document.getElementById('license-code-input');
+  const submitBtn = document.getElementById('unlock-submit-btn');
+  const logoutBtn = document.getElementById('logout-license-btn');
+  const feedbackEl = document.getElementById('unlock-feedback');
+
+  function setFeedback(msg, isError) {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = msg;
+    feedbackEl.className = 'text-xs mt-2.5 font-semibold ' + (isError ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400');
+  }
+
+  function applyUnlockState(unlocked, label) {
+    document.querySelectorAll('.module-card[data-free="false"]').forEach((card) => {
+      const gate = card.querySelector('.module-locked-gate');
+      const content = card.querySelector('.module-content');
+      const badge = card.querySelector('.module-lock-badge');
+      if (unlocked) {
+        if (gate) gate.classList.add('hidden');
+        if (content) content.classList.remove('hidden');
+        if (badge) {
+          badge.textContent = '✓ TERBUKA';
+          badge.className = 'module-lock-badge px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold';
+        }
+      } else {
+        if (gate) gate.classList.remove('hidden');
+        if (content) content.classList.add('hidden');
+        if (badge) {
+          badge.textContent = '🔒 TERKUNCI';
+          badge.className = 'module-lock-badge px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold';
+        }
+      }
+    });
+
+    if (statusPill) {
+      if (unlocked) {
+        statusPill.textContent = '🔓 Akses Penuh Aktif' + (label ? ' · ' + label : '');
+        statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-400/60';
+      } else {
+        statusPill.textContent = '🔒 Mode Preview (Modul 1 Terbuka)';
+        statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60';
+      }
+    }
+
+    if (logoutBtn) logoutBtn.classList.toggle('hidden', !unlocked);
+  }
+
+  async function verifyCode(rawCode) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) {
+      setFeedback('Masukkan kode akses unik terlebih dahulu.', true);
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memeriksa...';
+    }
+
+    try {
+      if (licenseVerifyApiUrl) {
+        const res = await fetch(`${licenseVerifyApiUrl}?action=verify&code=${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (data && data.valid) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '' }));
+          applyUnlockState(true, data.buyerName || code);
+          setFeedback(data.message || 'Akses penuh berhasil dibuka!', false);
+        } else {
+          setFeedback((data && data.message) || 'Kode akses tidak valid.', true);
+        }
+      } else {
+        // Fallback sementara sebelum URL GAS License API dipasang (khusus tes Kang Apri)
+        if (code === 'INK-DEMO-2026') {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ code, name: 'Preview Owner' }));
+          applyUnlockState(true, 'Preview Owner');
+          setFeedback('Mode preview owner aktif (pasang URL GAS License API di belajarModules.ts untuk validasi kode unik live).', false);
+        } else {
+          setFeedback('Kode akses belum terhubung ke server lisensi live atau kode salah.', true);
+        }
+      }
+    } catch (err) {
+      setFeedback('Gagal menghubungi server verifikasi. Coba lagi sebentar.', true);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Buka Akses 🔓';
+      }
+    }
+  }
+
+  if (unlockForm) {
+    unlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      verifyCode(codeInput ? codeInput.value : '');
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      if (codeInput) codeInput.value = '';
+      applyUnlockState(false);
+      setFeedback('Akses dikunci kembali.', false);
+    });
+  }
+
+  // Auto-restore saved license or ?kode=... query param from Scalev email/WA link
+  (function initAccess() {
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get('kode') || params.get('code');
+    if (urlCode) {
+      if (codeInput) codeInput.value = urlCode.toUpperCase();
+      verifyCode(urlCode);
+      return;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && saved.code) {
+        if (codeInput) codeInput.value = saved.code;
+        applyUnlockState(true, saved.name || saved.code);
+      }
+    } catch (e) {}
+  })();
+
+  // 1-Click Copy for Code & AI Prompts
+  document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-text') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch (e) {}
+    });
+  });
+</script>

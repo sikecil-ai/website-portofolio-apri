@@ -78,6 +78,7 @@ export const siteConfig: SiteConfig = {
     },
     { name: 'Sistem', href: '/#proyek' },
     { name: 'Demo Live', href: '/demo' },
+    { name: 'Belajar', href: '/belajar' },
     { name: 'Layanan', href: '/#layanan' },
     { name: 'Artikel', href: '/#artikel' },
   ],
