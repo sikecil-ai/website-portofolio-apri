@@ -77,7 +77,7 @@ function pickPhotos(ym, count) {
   return list.slice(0, count);
 }
 
-// 16 Slide = tepat 30.0 menit (1.5 + 1.5 + 1.5 + 2.5 + 2.5 + 1.5 + 2.0 + 2.0 + 2.0 + 2.0 + 2.0 + 2.0 + 2.0 + 1.5 + 1.5 + 1.5 = 30.0)
+// 18 Slide = ±30.5 menit (sinkron Program Kerja Awal 2026-2027 -> Realisasi 6 Bulan -> Target FORBASI 2027, ZERO Keuangan)
 var SLIDE_META = [
   {
     id: 'cover',
@@ -86,7 +86,17 @@ var SLIDE_META = [
     minutes: 1.5,
     script:
       'Assalamualaikum warahmatullahi wabarakatuh, selamat pagi dan salam sejahtera untuk Bapak/Ibu Pihak Sekolah, Orang Tua/Wali Murid Angkatan 43, serta seluruh keluarga besar Paskibra SMPN 3 Cimahi.\n\n' +
-      'Dalam 30 menit ke depan, saya M. Apriyanto Wijaya izin memaparkan laporan pertanggungjawaban 6 bulan pembinaan dari Juli hingga Desember 2026 — bukan sekadar angka, tapi cerita perjuangan Angkatan 43 yang bertahan dan pengorbanan senior Angkatan 41 serta 42 yang mengawal mereka sampai hari Pelantikan ini.'
+      'Dalam 30 menit ke depan, saya M. Apriyanto Wijaya bersama jajaran Tim Pelatih izin memaparkan laporan pertanggungjawaban 6 bulan pembinaan dari Juli hingga Desember 2026 — mengulas kembali rencana Program Kerja yang pernah kami paparkan di awal tahun ajaran, membuktikan realisasinya lewat data KOMANDO, dan mengantar Angkatan 43 menuju hari Pelantikan.'
+  },
+  {
+    id: 'kilas-balik-proker',
+    chapter: 'Kilas Balik • Program Kerja Awal',
+    title: 'Janji Awal Kepada Orang Tua & Tim Pelatih 2026–2027',
+    minutes: 2.0,
+    script:
+      'Sebelum masuk ke angka capaian, izinkan kami menyegarkan ingatan Bapak/Ibu tentang rencana Program Kerja 2026–2027 yang pernah kami presentasikan di hadapan orang tua di awal tahun ajaran.\n\n' +
+      'Program ini dikawal langsung oleh jajaran Tim Pelatih: saya sendiri M. Apriyanto Wijaya, S.Tr. sebagai Head Coach, Kang Marvirwan (Kang Iwan) sebagai Mastermind Protap, serta Assisten Coach M. Raditya Al R dan Thamer Avsanu F — bersinergi dengan Kepala Sekolah dan Kesiswaan SMPN 3 Cimahi.\n\n' +
+      'Tahun 2026 ini adalah tahun ke-2 penerapan sistem kepelatihan berbasis Prosedur Tetap (Protap/SOP), pengawasan melekat Komisi Disiplin, evaluasi mingguan, dan aplikasi digital KOMANDO — dengan siklus regenerasi yang jelas: Kelas 9 menjadi pengurus, Kelas 8 fokus kejuaraan & mentor, dan Kelas 7 menjalani Diklatsar.'
   },
   {
     id: 'kpi-hero',
@@ -209,22 +219,32 @@ var SLIDE_META = [
       'Dengan sistem ini, sekolah dan pelatih memiliki rekam jejak teraudit: jadwal selalu jelas, catatan latihan terekam per tanggal, dan perkembangan tiap siswa terpantau objektif tanpa pilih kasih.'
   },
   {
+    id: 'evaluasi-roadmap-awal',
+    chapter: 'Audit Janji Awal vs Realisasi',
+    title: 'Roadmap Kurikulum 7 Bulan & Target Prestasi FORBASI 2027',
+    minutes: 2.0,
+    script:
+      'Di awal tahun ajaran, kami memaparkan Roadmap Kurikulum Kelas 7: "Dari 0 hingga Siap Lomba dalam 7 Bulan". Mari kita audit bersama hari ini.\n\n' +
+      'Bulan 1–2 Materi Dasar & Sikap: Tuntas. Bulan 3–4 PBB & Tes Jasmani: Tuntas. Bulan 5 Pengibaran Bendera: Tuntas. Bulan 6 Persiapan Pelantikan: Tuntas dan hari ini Angkatan 43 resmi dilantik!\n\n' +
+      'Berarti mulai Bulan 7 di Semester 2 nanti, kita langsung masuk fase lomba berbasis evaluasi SOP — menuju target besar yang sudah kita sepakati sejak awal: Juara Kejurcab Cimahi, Kejurda Jawa Barat, dan melaju ke Kejuaraan Nasional FORBASI 2027/2028 sekaligus menjadi poin besar jalur prestasi SPMB anak-anak.'
+  },
+  {
     id: 'roadmap-2027',
     chapter: 'Langkah Berikutnya',
     title: 'Roadmap 6 Bulan Ke Depan (Januari – Juni 2027)',
     minutes: 1.5,
     script:
       'Pelantikan bukan garis finis, melainkan titik nol pengabdian resmi Angkatan 43.\n\n' +
-      'Mulai Januari–Juni 2027, fokus kita adalah: (1) Angkatan 43 mulai dipercaya menjadi petugas upacara rutin sekolah & tim lomba LKBB pemula, (2) Pengkaderan estafet kepemimpinan dari Angkatan 41 ke Angkatan 42, serta (3) Persiapan regenerasi untuk MPLS 2027.'
+      'Mulai Januari–Juni 2027, fokus kita adalah: (1) Angkatan 43 mulai dipercaya menjadi petugas upacara rutin sekolah & tim lomba LKBB pemula (Bulan 7 Roadmap), (2) Pengkaderan estafet kepemimpinan dari Angkatan 41 ke Angkatan 42, serta (3) Persiapan regenerasi untuk MPLS 2027 menuju target FORBASI.'
   },
   {
     id: 'penutup',
     chapter: 'Penutup',
-    title: 'Terima Kasih Orang Tua, Sekolah, Pelatih & Keluarga Paskibra',
+    title: 'Terima Kasih Orang Tua, Sekolah, Tim Pelatih & Keluarga Paskibra',
     minutes: 2.0,
     script:
-      'Akhir kata, terima kasih setinggi-tingginya kepada Kepala Sekolah & Pembina SMPN 3 Cimahi atas kepercayaan dan fasilitasnya, kepada Ayah Bunda yang ikhlas mengizinkan, mengantar, dan mendoakan putra-putrinya di setiap latihan, serta kepada seluruh pengurus Angkatan 41 dan 42 atas pengorbanannya.\n\n' +
-      'Selamat bergabung secara resmi di korps Paskibra SMPN 3 Cimahi untuk Angkatan 43. Jangan pernah berhenti berproses. Wassalamualaikum warahmatullahi wabarakatuh.'
+      'Akhir kata, terima kasih setinggi-tingginya kepada Kepala Sekolah & Kesiswaan/Pembina SMPN 3 Cimahi atas kepercayaan dan fasilitasnya, kepada Ayah Bunda yang ikhlas mengizinkan, mengantar, dan mendoakan putra-putrinya, kepada rekan-rekan Tim Pelatih — Kang Marvirwan, M. Raditya Al R, dan Thamer Avsanu F — serta seluruh pengurus Angkatan 41 dan 42 atas pengorbanannya.\n\n' +
+      'Apa yang kita rencanakan di awal bersama orang tua, Alhamdulillah hari ini terbukti nyata di hadapan kita semua. Selamat bergabung secara resmi di korps Paskibra SMPN 3 Cimahi untuk Angkatan 43. Wassalamualaikum warahmatullahi wabarakatuh.'
   }
 ];
 
@@ -437,9 +457,10 @@ function buildSlideContent(idx) {
   var rap = D.rapor || {};
   var byAngk = rap.byAngkatan || {};
 
-  switch (idx) {
+  var slideId = (SLIDE_META[idx] && SLIDE_META[idx].id) || 'penutup';
+  switch (slideId) {
     // SLIDE 1: COVER
-    case 0: {
+    case 'cover': {
       var coverPics = (D.korsol && D.korsol.length >= 4) ? D.korsol.slice(0, 4) : (D.gallery || []).slice(0, 4);
       var logoCover = D.meta && D.meta.logoSrc
         ? '<img src="' + esc(D.meta.logoSrc) + '" alt="Logo" style="width:54px; height:54px; object-fit:contain; border-radius:12px; border:2px solid var(--border-dark); background:#fff; padding:4px;">'
@@ -502,8 +523,80 @@ function buildSlideContent(idx) {
       );
     }
 
-    // SLIDE 2: KPI HERO BENTO
-    case 1: {
+    // SLIDE 2 (BARU): KILAS BALIK PROGRAM KERJA AWAL & TIM PELATIH (ZERO KEUANGAN)
+    case 'kilas-balik-proker': {
+      return (
+        '<div class="bento-asymmetric">' +
+          '<div class="card blue-hero" style="justify-content:space-between; padding:22px 24px;">' +
+            '<div>' +
+              '<span class="sticker-tag">TIM PELATIH • PROGRAM KERJA 2026–2027</span>' +
+              '<h2 style="font-family:var(--font-display); font-size:25px; font-weight:800; line-height:1.15; margin-top:12px;">' +
+                'Tahun Ajaran Baru, Semangat Baru,<br/><span style="color:var(--lime);">SMPN 3 Cimahi Kembali Berjaya</span>' +
+              '</h2>' +
+              '<p style="font-size:12.5px; opacity:0.9; margin-top:7px; line-height:1.45;">' +
+                'Tahun ke-2 penerapan sistem kepelatihan berbasis <strong>Prosedur Tetap (Protap / SOP)</strong> bersinergi bersama Kepala Sekolah &amp; Kesiswaan SMPN 3 Cimahi.' +
+              '</p>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">' +
+              '<div style="background:rgba(15,23,42,0.42); border:1.5px solid rgba(204,255,0,0.45); border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+                '<div><div style="font-size:10.5px; font-weight:800; color:var(--lime); letter-spacing:0.05em; text-transform:uppercase;">Head Coach</div><div style="font-size:16px; font-weight:800; color:#fff;">M. Apriyanto Wijaya, S.Tr.</div></div>' +
+                '<span class="pill" style="background:rgba(255,255,255,0.14); color:#fff; font-size:11px;">Pengarah &amp; KOMANDO</span>' +
+              '</div>' +
+              '<div style="background:rgba(15,23,42,0.36); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+                '<div><div style="font-size:10.5px; font-weight:800; color:#38BDF8; letter-spacing:0.05em; text-transform:uppercase;">Mastermind Protap</div><div style="font-size:16px; font-weight:800; color:#fff;">Marvirwan <span style="font-size:12px; opacity:0.8;">(Kang Iwan)</span></div></div>' +
+                '<span class="pill" style="background:rgba(255,255,255,0.14); color:#fff; font-size:11px;">Arsitek SOP &amp; Karakter</span>' +
+              '</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                '<div style="background:rgba(15,23,42,0.32); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:9px 12px;">' +
+                  '<div style="font-size:10px; font-weight:800; color:#FDE68A; text-transform:uppercase;">Assisten Coach</div>' +
+                  '<div style="font-size:14px; font-weight:800; color:#fff; margin-top:2px;">M. Raditya Al R</div>' +
+                '</div>' +
+                '<div style="background:rgba(15,23,42,0.32); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:9px 12px;">' +
+                  '<div style="font-size:10px; font-weight:800; color:#FDE68A; text-transform:uppercase;">Assisten Coach</div>' +
+                  '<div style="font-size:14px; font-weight:800; color:#fff; margin-top:2px;">Thamer Avsanu F</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:12px; height:100%; min-height:0;">' +
+            '<div class="card brutal lime-wash" style="flex:1; justify-content:space-between;">' +
+              '<div>' +
+                '<div class="card-kicker">Fondasi Sistem Latihan (Janji Awal → Terbukti)</div>' +
+                '<h3 style="font-family:var(--font-display); font-size:19px; font-weight:800; margin-top:4px;">Latihan Terstruktur &amp; Semua Tugas Dilaporkan</h3>' +
+              '</div>' +
+              '<ul class="bullet-list" style="margin-top:8px;">' +
+                '<li><span class="bullet-dot" style="background:var(--emerald); color:#fff;">✓</span><span><strong>Latihan berbasis SOP / Protap:</strong> Mengatur cara bersikap, adab, dan standar disiplin.</span></li>' +
+                '<li><span class="bullet-dot" style="background:var(--emerald); color:#fff;">✓</span><span><strong>Pengawasan melekat &amp; evaluasi mingguan:</strong> Dikawal Komisi Disiplin setiap pekan.</span></li>' +
+                '<li><span class="bullet-dot" style="background:var(--emerald); color:#fff;">✓</span><span><strong>Aplikasi digital KOMANDO:</strong> 43 giat, 36 absen, 67 tes fisik, &amp; 62 rapor terekam otomatis.</span></li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="card brutal" style="justify-content:space-between;">' +
+              '<div class="card-kicker">Kekuatan Paskibra &amp; Siklus Regenerasi 3 Angkatan</div>' +
+              '<div class="mini-kpi-grid" style="margin-top:8px;">' +
+                '<div class="mini-kpi-box" style="text-align:left; padding:9px 11px;">' +
+                  '<div style="font-size:11px; font-weight:800; color:var(--blue);">KELAS 9 • AKT 41</div>' +
+                  '<div style="font-size:12.5px; font-weight:700; margin-top:2px;">Pengurus Organisasi</div>' +
+                  '<div style="font-size:11px; color:var(--muted);">14 kader (100% utuh) • 16 divisi</div>' +
+                '</div>' +
+                '<div class="mini-kpi-box" style="text-align:left; padding:9px 11px;">' +
+                  '<div style="font-size:11px; font-weight:800; color:var(--emerald);">KELAS 8 • AKT 42</div>' +
+                  '<div style="font-size:12.5px; font-weight:700; margin-top:2px;">Fokus Kejuaraan &amp; Mentor</div>' +
+                  '<div style="font-size:11px; color:var(--muted);">10 kader • Avg rapor 95,4</div>' +
+                '</div>' +
+                '<div class="mini-kpi-box" style="text-align:left; padding:9px 11px;">' +
+                  '<div style="font-size:11px; font-weight:800; color:var(--gold);">KELAS 7 • AKT 43</div>' +
+                  '<div style="font-size:12.5px; font-weight:700; margin-top:2px;">Diklatsar 6–7 Bulan</div>' +
+                  '<div style="font-size:11px; color:var(--muted);">36 kader lulus &amp; dilantik hari ini</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // SLIDE 3: KPI HERO BENTO
+    case 'kpi-hero': {
       var totRec = kpi.totalRecAll || 2511;
       var hVal = kpi.totalHadirAll || 2015;
       var pctH = ((hVal / totRec) * 100).toFixed(1);
@@ -677,7 +770,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 3: PROLOG JULI - AGUSTUS 2026
-    case 2: {
+    case 'prolog-jul-agu': {
       var mJul = timeline[0] || {};
       var mAgu = timeline[1] || {};
       var aguTot = mAgu.totalRec || 381;
@@ -749,7 +842,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 4: FUNNEL PERJUANGAN ANGKATAN 43
-    case 3: {
+    case 'funnel-43': {
       var lulus43 = (byAngk['43'] && byAngk['43'].lulus) || 38;
       var pctAktif = Math.round((f43.aktif / f43.total) * 100);
       var pctHormat = Math.round((f43.keluarHormat / f43.total) * 100);
@@ -819,7 +912,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 5: PENGORBANAN SENIOR (ANGKATAN 41 & 42)
-    case 4: {
+    case 'senior-41-42': {
       var a41 = seniors.angkatan41 || [];
       var a42 = seniors.angkatan42 || [];
       return (
@@ -879,7 +972,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 6: TIMELINE 6 BULAN & GRAFIK COMBO SVG
-    case 5: {
+    case 'timeline-6bulan': {
       return (
         '<div style="display:flex; flex-direction:column; gap:12px; height:100%;">' +
           '<div class="card brutal" style="padding:14px 20px; flex:1.35;">' +
@@ -916,7 +1009,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 7: BABAK I SEPTEMBER + 4 FOTO
-    case 6: {
+    case 'babak-sep': {
       var photosSep = pickPhotos('2026-09', 4);
       var mSep = timeline[2] || {};
       return (
@@ -943,7 +1036,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 8: BABAK II OKTOBER + 4 FOTO
-    case 7: {
+    case 'babak-okt': {
       var photosOkt = pickPhotos('2026-10', 4);
       var mOkt = timeline[3] || {};
       return (
@@ -970,7 +1063,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 9: BABAK III NOVEMBER + 4 FOTO
-    case 8: {
+    case 'babak-nov': {
       var photosNov = pickPhotos('2026-11', 4);
       var mNov = timeline[4] || {};
       return (
@@ -997,7 +1090,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 10: BABAK IV DESEMBER + FOTO PELANTIKAN
-    case 9: {
+    case 'babak-des': {
       var photosDes = pickPhotos('2026-12', 4);
       var mDes = timeline[5] || {};
       return (
@@ -1025,7 +1118,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 11: AUDIT ABSENSI 6 BULAN (DONUT CHART + STACKED BAR)
-    case 10: {
+    case 'absensi-audit': {
       var tot = kpi.totalRecAll || 2511;
       var hCount = kpi.totalHadirAll || 2015;
       var iCount = kpi.totalIzinAll || 194;
@@ -1111,7 +1204,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 12: TRANSFORMASI FISIK & RAPOR 21 KURIKULUM (GROUPED & STACKED CHARTS)
-    case 11: {
+    case 'jasmani-rapor': {
       var groups = rap.kurikulumGroups || [];
       return (
         '<div class="bento-2">' +
@@ -1170,7 +1263,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 13: HALL OF FAME / AWARDS POSITIF
-    case 12: {
+    case 'hall-of-fame': {
       var top43 = topAtt['43'] || [];
       var top42 = topAtt['42'] || [];
       var top41 = topAtt['41'] || [];
@@ -1229,7 +1322,7 @@ function buildSlideContent(idx) {
     }
 
     // SLIDE 14: SHOWCASE SISTEM DIGITAL KOMANDO
-    case 13:
+    case 'komando-showcase':
       return (
         '<div class="bento-asymmetric">' +
           '<div class="card dark-ink" style="justify-content:space-between;">' +
@@ -1268,8 +1361,77 @@ function buildSlideContent(idx) {
         '</div>'
       );
 
-    // SLIDE 15: ROADMAP 6 BULAN KE DEPAN
-    case 14:
+    // SLIDE 16 (BARU): AUDIT JANJI AWAL VS REALISASI (ROADMAP 7 BULAN & TARGET FORBASI 2027)
+    case 'evaluasi-roadmap-awal': {
+      var stages = [
+        { bln: 'Bulan 1–2', fase: 'Jul – Agu 2026', judul: 'Materi Dasar & Sikap', status: 'TUNTAS ✓', done: true, ket: 'MPLS, 49 pendaftar awal, sikap sempurna & adaptasi Protap' },
+        { bln: 'Bulan 3–4', fase: 'Sep – Okt 2026', judul: 'PBB Dasar & Dinamis', status: 'TUNTAS ✓', done: true, ket: 'Buku Merah Putih, Tes Jasmani Arhanud & Etika Table Manner' },
+        { bln: 'Bulan 5', fase: 'Nov 2026', judul: 'Pengibaran Bendera', status: 'TUNTAS ✓', done: true, ket: 'Tata upacara, 3-langkah lipat bentang, Hari Pahlawan & Guru' },
+        { bln: 'Bulan 6', fase: 'Des 2026', judul: 'Persiapan Pelantikan', status: 'TUNTAS ✓', done: true, ket: 'TC, mental & bakat, puncak hadir 91,3% → Dilantik Hari Ini!' },
+        { bln: 'Bulan 7', fase: 'Semester 2 • 2027', judul: 'Mulai Ikut Lomba (SOP)', status: 'BERIKUTNYA →', done: false, ket: 'Debut LKBB pemula & evaluasi performa berbasis SOP' },
+      ];
+      return (
+        '<div class="bento-asymmetric">' +
+          '<div class="card brutal" style="justify-content:space-between; padding:20px 22px;">' +
+            '<div>' +
+              '<span class="pill pill-emerald">AUDIT JANJI AWAL • KURIKULUM KELAS 7</span>' +
+              '<h3 style="font-family:var(--font-display); font-size:21px; font-weight:800; margin-top:8px;">Dari 0 Hingga Siap Lomba dalam 7 Bulan</h3>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; flex:1; justify-content:space-evenly;">' +
+              stages.map(function (st) {
+                return (
+                  '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; border:1.5px solid ' + (st.done ? 'rgba(5,150,105,0.35)' : 'var(--border-dark)') + '; background:' + (st.done ? 'rgba(16,185,129,0.08)' : 'var(--lime-soft, rgba(204,255,0,0.22))') + ';">' +
+                    '<div style="min-width:0;">' +
+                      '<div style="font-size:13px; font-weight:800; color:var(--ink);">' + esc(st.bln) + ' • ' + esc(st.judul) + ' <span style="font-size:11px; font-weight:600; color:var(--muted);">(' + esc(st.fase) + ')</span></div>' +
+                      '<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">' + esc(st.ket) + '</div>' +
+                    '</div>' +
+                    '<span class="pill ' + (st.done ? 'pill-emerald' : 'pill-dark') + ' mono" style="flex-shrink:0; font-size:10.5px;">' + esc(st.status) + '</span>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:12px; height:100%; min-height:0;">' +
+            '<div class="card dark-ink" style="flex:1; justify-content:space-between; padding:20px 22px;">' +
+              '<div>' +
+                '<span class="sticker-tag">TARGET PRESTASI • AGUSTUS 2027</span>' +
+                '<h3 style="font-family:var(--font-display); font-size:21px; font-weight:800; margin-top:10px; color:#fff;">Menuju Kejuaraan Nasional <span style="color:var(--lime);">FORBASI</span></h3>' +
+                '<p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Jalur prestasi berjenjang 2027/2028 sebagai komitmen besar sejak awal tahun ajaran:</p>' +
+              '</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">' +
+                '<div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:10px; text-align:center;">' +
+                  '<div class="mono" style="font-size:10px; color:#38BDF8; font-weight:800;">TAHAP 1</div>' +
+                  '<div style="font-size:13.5px; font-weight:800; color:#fff; margin-top:3px;">Kejurcab Cimahi</div>' +
+                  '<div style="font-size:10.5px; color:#94A3B8; margin-top:2px;">Tingkat Kota</div>' +
+                '</div>' +
+                '<div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:10px; text-align:center;">' +
+                  '<div class="mono" style="font-size:10px; color:#FDE68A; font-weight:800;">TAHAP 2</div>' +
+                  '<div style="font-size:13.5px; font-weight:800; color:#fff; margin-top:3px;">Kejurda Jabar</div>' +
+                  '<div style="font-size:10.5px; color:#94A3B8; margin-top:2px;">Tingkat Provinsi</div>' +
+                '</div>' +
+                '<div style="background:rgba(204,255,0,0.16); border:1.5px solid var(--lime); border-radius:12px; padding:10px; text-align:center;">' +
+                  '<div class="mono" style="font-size:10px; color:var(--lime); font-weight:800;">PUNCAK</div>' +
+                  '<div style="font-size:13.5px; font-weight:800; color:#fff; margin-top:3px;">Kejurnas FORBASI</div>' +
+                  '<div style="font-size:10.5px; color:#E2E8F0; margin-top:2px;">Tingkat Nasional</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.45); border-radius:10px; padding:8px 12px; font-size:12px; color:#ECFDF5; margin-top:8px;">' +
+                '🎓 <strong>Dampak Nyata Bagi Siswa:</strong> Sertifikat kejuaraan berjenjang menjadi <strong>poin besar jalur prestasi SPMB</strong> jenjang berikutnya.' +
+              '</div>' +
+            '</div>' +
+            '<div class="card blue-wash" style="padding:14px 18px; justify-content:center;">' +
+              '<div class="card-kicker">Sinergi &amp; Solusi Lapangan (Non-Keuangan)</div>' +
+              '<p style="font-size:12px; color:var(--ink); margin-top:4px; line-height:1.45;">' +
+                'Kendala jadwal sekolah sore, koordinasi lapangan/aula antar-ekskul, hingga rotasi bendera &amp; atribut latihan terus diatasi melalui musyawarah lintas pelatih, penyesuaian jadwal akhir pekan, dan dukungan penuh pihak sekolah.' +
+              '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // SLIDE 17: ROADMAP 6 BULAN KE DEPAN
+    case 'roadmap-2027':
       return (
         '<div class="bento-3">' +
           '<div class="card brutal lime-wash" style="justify-content:space-between;">' +
@@ -1323,8 +1485,8 @@ function buildSlideContent(idx) {
               '<h2 style="font-family:var(--font-display); font-size:clamp(28px,3.1vw,42px); font-weight:800; line-height:1.1; margin-top:14px;">' +
                 'Selamat Datang di Paskibra SMPN 3 Cimahi,<br/><span style="color:var(--lime);">Angkatan 43!</span>' +
               '</h2>' +
-              '<p style="font-size:14px; opacity:0.92; margin-top:12px; line-height:1.55;">' +
-                'Terima kasih tak terhingga kepada Kepala Sekolah &amp; Pembina SMPN 3 Cimahi, seluruh Orang Tua/Wali Murid atas doa dan kepercayaannya, serta seluruh jajaran pelatih dan pengurus <strong>Angkatan 41 &amp; 42</strong>.' +
+              '<p style="font-size:13.5px; opacity:0.92; margin-top:12px; line-height:1.55;">' +
+                'Terima kasih tak terhingga kepada Kepala Sekolah &amp; Kesiswaan/Pembina SMPN 3 Cimahi, seluruh Orang Tua/Wali Murid atas doa dan kepercayaannya, jajaran <strong>Tim Pelatih</strong> (<strong>M. Apriyanto Wijaya, S.Tr., Marvirwan, M. Raditya Al R, &amp; Thamer Avsanu F</strong>), serta seluruh pengurus <strong>Angkatan 41 &amp; 42</strong>.' +
               '</p>' +
             '</div>' +
             '<div style="background:rgba(15,23,42,0.38); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;">' +
