@@ -1,0 +1,466 @@
+---
+export interface Props {
+  moduleId: number;
+}
+
+const { moduleId } = Astro.props;
+---
+
+<div class="space-y-4">
+  {moduleId === 1 && (
+    <div class="space-y-4">
+      <!-- Visual 1: Arsitektur 1 Data Murni -> Multi Output -->
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            🖼️ Panduan Visual 1 — Cara Kerja Arsitektur Rp 0 Server
+          </span>
+          <span class="text-[10px] text-slate-400 font-mono">1 Database → Banyak Produk</span>
+        </div>
+        <svg viewBox="0 0 820 260" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Arsitektur 1 Data Murni Google Sheets ke Multi Output">
+          <defs>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+            <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+            </marker>
+          </defs>
+
+          <!-- Box 1: Pengguna HP -->
+          <rect x="14" y="70" width="150" height="118" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+          <text x="89" y="96" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">① WAJAH (FRONTEND)</text>
+          <text x="89" y="122" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">Web App di HP</text>
+          <text x="89" y="142" text-anchor="middle" fill="#cbd5e1" font-size="11">Input cepat 1 menit</text>
+          <text x="89" y="160" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">Tanpa Install APK</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="166" y1="129" x2="212" y2="129" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)" />
+
+          <!-- Box 2: Apps Script Gate -->
+          <rect x="218" y="60" width="166" height="138" rx="14" fill="#082f49" stroke="#06b6d4" stroke-width="1.8" />
+          <text x="301" y="85" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="700">② GERBANG SERVER</text>
+          <text x="301" y="110" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Apps Script</text>
+          <rect x="234" y="122" width="134" height="22" rx="6" fill="#0f172a" />
+          <text x="301" y="137" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">LockService + Upsert</text>
+          <rect x="234" y="150" width="134" height="22" rx="6" fill="#0f172a" />
+          <text x="301" y="165" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">Execute as: Owner</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="386" y1="129" x2="432" y2="129" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-emerald)" />
+
+          <!-- Box 3: 1 Data Murni -->
+          <rect x="438" y="60" width="154" height="138" rx="14" fill="#052e16" stroke="#10b981" stroke-width="2" />
+          <text x="515" y="85" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">③ GUDANG PRIVAT</text>
+          <text x="515" y="110" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">1 Data Murni</text>
+          <text x="515" y="130" text-anchor="middle" fill="#a7f3d0" font-size="11">Google Sheets</text>
+          <rect x="454" y="144" width="122" height="36" rx="8" fill="#064e3b" />
+          <text x="515" y="160" text-anchor="middle" fill="#ecfdf5" font-size="10" font-weight="700">Rp 0 Sewa Server</text>
+          <text x="515" y="173" text-anchor="middle" fill="#6ee7b7" font-size="9">100% Milik Anda</text>
+
+          <!-- Branching arrows to Outputs -->
+          <path d="M 594 105 C 618 105, 616 42, 638 42" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)" />
+          <line x1="594" y1="129" x2="638" y2="129" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+          <path d="M 594 155 C 618 155, 616 214, 638 214" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)" />
+
+          <!-- Outputs -->
+          <rect x="644" y="18" width="162" height="48" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.4" />
+          <text x="725" y="39" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">📊 Dashboard Live</text>
+          <text x="725" y="54" text-anchor="middle" fill="#94a3b8" font-size="9.5">Statistik &amp; Leaderboard</text>
+
+          <rect x="644" y="105" width="162" height="48" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="1.4" />
+          <text x="725" y="126" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">📄 Rapor, Sertifikat, SPJ</text>
+          <text x="725" y="141" text-anchor="middle" fill="#94a3b8" font-size="9.5">Cetak PDF 1-Klik (5 Menit)</text>
+
+          <rect x="644" y="190" width="162" height="48" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.4" />
+          <text x="725" y="211" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">✨ Slide, Video &amp; Konten</text>
+          <text x="725" y="226" text-anchor="middle" fill="#c084fc" font-size="9.5">Diolah Gemini / Antigravity</text>
+        </svg>
+      </div>
+
+      <!-- Real Proof Screenshots -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png"
+            alt="Contoh nyata Dashboard G-7KAIH berbasis Google Sheets + Apps Script"
+            loading="lazy"
+            class="w-full h-44 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-emerald-400">Bukti Nyata #1:</strong> Dashboard G-7KAIH (871 siswa MAN Kota Cimahi) — 100% Google Sheets + Apps Script.
+          </figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/komando/komando-desktop-cockpit.png"
+            alt="Contoh nyata Sistem KOMANDO Paskibra berbasis Google Sheets + Apps Script"
+            loading="lazy"
+            class="w-full h-44 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-cyan-400">Bukti Nyata #2:</strong> Cockpit KOMANDO (147 anggota) — dari 1 Sheet lahir Rapor, Sertifikat &amp; SPJ 5 menit.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  )}
+
+  {moduleId === 2 && (
+    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          🖼️ Panduan Visual 2 — Anatomi 3 Tab Google Sheets Anti-Lemot
+        </span>
+        <span class="text-[10px] text-rose-400 font-mono">❌ NO Merge Cell • ❌ NO VLOOKUP di Transaksi</span>
+      </div>
+      <svg viewBox="0 0 820 270" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomi 3 Tab Google Sheets Standar Produksi">
+        <!-- Tab 1: Master_Data -->
+        <rect x="12" y="16" width="245" height="190" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" />
+        <rect x="12" y="16" width="245" height="32" rx="12" fill="#065f46" />
+        <text x="134" y="36" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Tab 1: Master_Data</text>
+        <rect x="24" y="58" width="221" height="24" rx="4" fill="#1e293b" />
+        <text x="34" y="74" fill="#6ee7b7" font-size="9.5" font-weight="700">No | Nama | Kategori_Kelas | Status</text>
+        <text x="34" y="102" fill="#cbd5e1" font-size="10">1 | Aditya Pratama | VII-A | Aktif</text>
+        <text x="34" y="122" fill="#cbd5e1" font-size="10">2 | Nabila Azzahra | VII-A | Aktif</text>
+        <text x="34" y="142" fill="#cbd5e1" font-size="10">3 | Rafi Fauzan | VIII-B | Aktif</text>
+        <text x="34" y="164" fill="#64748b" font-size="9.5">... hingga 871+ baris referensi</text>
+        <rect x="24" y="176" width="221" height="20" rx="5" fill="#022c22" />
+        <text x="134" y="189" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700">✓ Freeze Baris 1 • Di-cache 10 Menit</text>
+
+        <!-- Tab 2: Transaksi -->
+        <rect x="275" y="16" width="275" height="190" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="1.8" />
+        <rect x="275" y="16" width="275" height="32" rx="12" fill="#0e7490" />
+        <text x="412" y="36" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Tab 2: Transaksi (Append-Only)</text>
+        <rect x="287" y="58" width="251" height="24" rx="4" fill="#1e293b" />
+        <text x="295" y="74" fill="#67e8f9" font-size="9" font-weight="700">Timestamp | Tanggal | Kelas | Nama | Catatan</text>
+        <text x="295" y="102" fill="#cbd5e1" font-size="9.5">2026-12-19 07:15 | 2026-12-19 | VII-A | Aditya</text>
+        <text x="295" y="122" fill="#cbd5e1" font-size="9.5">2026-12-19 07:16 | 2026-12-19 | VII-A | Nabila</text>
+        <text x="295" y="142" fill="#cbd5e1" font-size="9.5">2026-12-19 07:18 | 2026-12-19 | VIII-B | Rafi</text>
+        <rect x="287" y="156" width="251" height="40" rx="6" fill="#082f49" />
+        <text x="412" y="172" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">✓ Format Tanggal WAJIB YYYY-MM-DD</text>
+        <text x="412" y="187" text-anchor="middle" fill="#94a3b8" font-size="9">Plain values saja (0 rumus berat di sel)</text>
+
+        <!-- Tab 3: Users_Admin -->
+        <rect x="568" y="16" width="240" height="190" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6" />
+        <rect x="568" y="16" width="240" height="32" rx="12" fill="#92400e" />
+        <text x="688" y="36" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Tab 3: Users_Admin</text>
+        <rect x="580" y="58" width="216" height="24" rx="4" fill="#1e293b" />
+        <text x="590" y="74" fill="#fcd34d" font-size="9.5" font-weight="700">User | Hash_SHA256 | Role | Status</text>
+        <text x="590" y="102" fill="#cbd5e1" font-size="9.5">admin | 8c6976e5b5... | Utama | Aktif</text>
+        <text x="590" y="122" fill="#cbd5e1" font-size="9.5">guru1 | 4a8d10f92c... | Wali | Aktif</text>
+        <rect x="580" y="148" width="216" height="48" rx="6" fill="#451a03" />
+        <text x="688" y="167" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">🔒 File Sheets 100% PRIVAT</text>
+        <text x="688" y="183" text-anchor="middle" fill="#fcd34d" font-size="9">Siswa/publik tidak pernah buka file ini</text>
+
+        <!-- Bottom Archive Bar -->
+        <rect x="12" y="220" width="796" height="38" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
+        <text x="410" y="243" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">
+          📦 Strategi Ganti Tahun Ajaran: Duplikat Tab Transaksi → "Transaksi_2025" → Kosongkan Tab Aktif → Performa Tetap &lt; 1 Detik!
+        </text>
+      </svg>
+    </div>
+  )}
+
+  {moduleId === 3 && (
+    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          🖼️ Panduan Visual 3 — Peta Klik Deploy Web App yang Benar (Anti Salah Klik!)
+        </span>
+        <span class="text-[10px] text-cyan-400 font-mono">Extensions → Apps Script → Deploy</span>
+      </div>
+      <svg viewBox="0 0 820 275" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mockup Dialog Deploy Web App Google Apps Script">
+        <!-- Left: Apps Script Editor Sidebar -->
+        <rect x="14" y="16" width="220" height="244" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+        <text x="30" y="42" fill="#94a3b8" font-size="10" font-weight="700">① STRUKTUR FILE EDITOR</text>
+        <rect x="28" y="56" width="192" height="30" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2" />
+        <text x="42" y="75" fill="#67e8f9" font-size="11" font-weight="700">📄 00_Router.gs (Server)</text>
+        <rect x="28" y="96" width="192" height="30" rx="7" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+        <text x="42" y="115" fill="#6ee7b7" font-size="11" font-weight="700">🌐 Index.html (Tampilan HP)</text>
+        <rect x="28" y="136" width="192" height="30" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="1" />
+        <text x="42" y="155" fill="#cbd5e1" font-size="11">📊 Dashboard.html (Opsional)</text>
+        <rect x="28" y="184" width="192" height="58" rx="8" fill="#052e16" stroke="#10b981" stroke-width="1" />
+        <text x="124" y="205" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">Klik tombol biru kanan atas:</text>
+        <text x="124" y="226" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">[ Deploy ▾ ] → New deployment</text>
+
+        <!-- Arrow -->
+        <line x1="238" y1="138" x2="274" y2="138" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)" />
+
+        <!-- Right: Deploy Dialog Mockup -->
+        <rect x="280" y="16" width="526" height="244" rx="14" fill="#111827" stroke="#475569" stroke-width="1.6" />
+        <rect x="280" y="16" width="526" height="36" rx="14" fill="#1e293b" />
+        <text x="300" y="39" fill="#f8fafc" font-size="12" font-weight="800">② DIALOG NEW DEPLOYMENT (SETTINGAN WAJIB)</text>
+
+        <!-- Setting 1: Type -->
+        <text x="302" y="76" fill="#94a3b8" font-size="10" font-weight="700">Select type</text>
+        <rect x="302" y="83" width="210" height="32" rx="7" fill="#0f172a" stroke="#475569" />
+        <text x="316" y="103" fill="#ffffff" font-size="11.5" font-weight="700">⚙️ Web app</text>
+
+        <!-- Setting 2: Execute as (HIGHLIGHTED GREEN) -->
+        <text x="302" y="136" fill="#6ee7b7" font-size="10" font-weight="800">Execute as (WAJIB PILIH INI ✓)</text>
+        <rect x="302" y="143" width="245" height="34" rx="7" fill="#052e16" stroke="#10b981" stroke-width="2" />
+        <text x="316" y="164" fill="#ecfdf5" font-size="11.5" font-weight="800">Me (email-anda@gmail.com)</text>
+        <text x="562" y="157" fill="#34d399" font-size="10" font-weight="700">← Google Sheets tetap</text>
+        <text x="562" y="171" fill="#34d399" font-size="10" font-weight="700">   100% PRIVAT!</text>
+
+        <!-- Setting 3: Who has access (HIGHLIGHTED CYAN) -->
+        <text x="302" y="198" fill="#67e8f9" font-size="10" font-weight="800">Who has access (WAJIB PILIH INI ✓)</text>
+        <rect x="302" y="205" width="245" height="34" rx="7" fill="#082f49" stroke="#06b6d4" stroke-width="2" />
+        <text x="316" y="226" fill="#ecfeff" font-size="11.5" font-weight="800">Anyone (Siapa saja)</text>
+        <text x="562" y="219" fill="#38bdf8" font-size="10" font-weight="700">← Pengguna bisa buka</text>
+        <text x="562" y="233" fill="#38bdf8" font-size="10" font-weight="700">   di HP tanpa login Google</text>
+      </svg>
+    </div>
+  )}
+
+  {moduleId === 4 && (
+    <div class="space-y-4">
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            🖼️ Panduan Visual 4 — Perbedaan Kecepatan: Loop Sel vs Batch getValues()
+          </span>
+          <span class="text-[10px] text-emerald-400 font-mono">100x Lebih Cepat!</span>
+        </div>
+        <svg viewBox="0 0 820 215" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan Performa Loop getRange vs Batch getValues">
+          <!-- Slow Row -->
+          <rect x="14" y="18" width="792" height="80" rx="12" fill="#1f1215" stroke="#e11d48" stroke-width="1.5" />
+          <text x="34" y="44" fill="#fda4af" font-size="12" font-weight="800">❌ CARA SALAH (Pemula): Loop getRange(i, 1).getValue() untuk 871 baris</text>
+          <rect x="34" y="56" width="620" height="24" rx="6" fill="#e11d48" />
+          <text x="344" y="72" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">871x bolak-balik server Google → Loading 28 – 40 detik (Timeout / Lemot!)</text>
+          <text x="675" y="73" fill="#fb7185" font-size="13" font-weight="900">~35 detik</text>
+
+          <!-- Fast Row -->
+          <rect x="14" y="114" width="792" height="84" rx="12" fill="#052e16" stroke="#10b981" stroke-width="1.8" />
+          <text x="34" y="140" fill="#6ee7b7" font-size="12" font-weight="800">✅ CARA PRODUKSI: 1x Batch getRange(2, 1, lastRow-1, 6).getValues() → Filter di Memori</text>
+          <rect x="34" y="154" width="74" height="24" rx="6" fill="#10b981" />
+          <text x="122" y="170" fill="#ecfdf5" font-size="11" font-weight="700">1x tarik seluruh array → hitung di RAM JavaScript → kirim JSON kecil ke HP</text>
+          <text x="675" y="171" fill="#34d399" font-size="14" font-weight="900">0,3 detik ⚡</text>
+        </svg>
+      </div>
+
+      <!-- Real Mobile Input + Dashboard Screenshots -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/g7kaih/g7kaih-05-mobile-form-jurnal.jpg"
+            alt="Contoh tampilan Form Input Mobile 1 Menit di HP"
+            loading="lazy"
+            class="w-full h-52 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-emerald-400">Contoh Form HP:</strong> Nyaman disentuh jempol, kirim via <code class="text-cyan-300">google.script.run</code>.
+          </figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png"
+            alt="Contoh tampilan Rekap Partisipasi Kelas hasil Batch Read"
+            loading="lazy"
+            class="w-full h-52 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-cyan-400">Contoh Rekap Real-Time:</strong> Hasil agregasi 1x <code class="text-emerald-300">getValues()</code> langsung tampil per kelas.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  )}
+
+  {moduleId === 5 && (
+    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          🖼️ Panduan Visual 5 — Alur Proteksi Race Condition, Anti-Duplikat &amp; SHA-256
+        </span>
+        <span class="text-[10px] text-amber-400 font-mono">Standar Produksi</span>
+      </div>
+      <svg viewBox="0 0 820 250" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram LockService, Idempotent Upsert, dan SHA-256">
+        <!-- 3 Simultaneous Users -->
+        <rect x="14" y="24" width="124" height="44" rx="8" fill="#1e293b" stroke="#64748b" />
+        <text x="76" y="50" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">👤 Siswa A (07:15:01)</text>
+        <rect x="14" y="84" width="124" height="44" rx="8" fill="#1e293b" stroke="#64748b" />
+        <text x="76" y="110" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">👤 Siswa B (07:15:01)</text>
+        <rect x="14" y="144" width="124" height="44" rx="8" fill="#1e293b" stroke="#64748b" />
+        <text x="76" y="170" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">👤 Siswa C (07:15:01)</text>
+
+        <!-- Arrows into ScriptLock -->
+        <line x1="140" y1="46" x2="188" y2="96" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+        <line x1="140" y1="106" x2="188" y2="106" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+        <line x1="140" y1="166" x2="188" y2="116" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+
+        <!-- ScriptLock Gate -->
+        <rect x="194" y="42" width="166" height="128" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="2" />
+        <text x="277" y="68" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="800">① ANTI-BENTROK</text>
+        <text x="277" y="92" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">ScriptLock</text>
+        <text x="277" y="112" text-anchor="middle" fill="#fde68a" font-size="10">Antre 1-per-1 (15 dtk)</text>
+        <rect x="210" y="128" width="134" height="24" rx="6" fill="#78350f" />
+        <text x="277" y="144" text-anchor="middle" fill="#fef3c7" font-size="9.5" font-weight="700">finally: releaseLock()</text>
+
+        <!-- Arrow to Upsert -->
+        <line x1="362" y1="106" x2="404" y2="106" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr-cyan)" />
+
+        <!-- Upsert Decision -->
+        <rect x="410" y="42" width="178" height="128" rx="12" fill="#082f49" stroke="#06b6d4" stroke-width="1.8" />
+        <text x="499" y="68" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="800">② ANTI-DUPLIKAT</text>
+        <text x="499" y="90" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Idempotent Upsert</text>
+        <text x="499" y="110" text-anchor="middle" fill="#bae6fd" font-size="9.5">Cek: Tanggal + Kelas + Nama</text>
+        <text x="499" y="132" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700">Ada? → Update baris lama</text>
+        <text x="499" y="150" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">Belum? → Append baris baru</text>
+
+        <!-- Arrow to Sheet -->
+        <line x1="590" y1="106" x2="630" y2="106" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)" />
+
+        <!-- Clean Sheet -->
+        <rect x="636" y="42" width="168" height="128" rx="12" fill="#052e16" stroke="#10b981" stroke-width="1.8" />
+        <text x="720" y="68" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">③ DATABASE AMAN</text>
+        <text x="720" y="94" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Google Sheets</text>
+        <text x="720" y="116" text-anchor="middle" fill="#a7f3d0" font-size="10">✓ 0 Baris Tumpang Tindih</text>
+        <text x="720" y="136" text-anchor="middle" fill="#a7f3d0" font-size="10">✓ 0 Data Duplikat</text>
+        <text x="720" y="156" text-anchor="middle" fill="#a7f3d0" font-size="10">✓ CacheService 10 Menit</text>
+
+        <!-- Bottom SHA-256 Strip -->
+        <rect x="14" y="196" width="790" height="40" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.4" />
+        <text x="409" y="220" text-anchor="middle" fill="#e0e7ff" font-size="11" font-weight="700">
+          🔐 Jalur Login Admin: "salt + password" → Utilities.computeDigest(SHA_256) → 64 Karakter Hex (Tanpa Library Luar!)
+        </text>
+      </svg>
+    </div>
+  )}
+
+  {moduleId === 6 && (
+    <div class="space-y-4">
+      <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            🖼️ Panduan Visual 6 — The AI Multiplier: 1 Database KOMANDO → 6+ Produk
+          </span>
+          <span class="text-[10px] text-purple-400 font-mono">Studi Kasus Nyata</span>
+        </div>
+        <svg viewBox="0 0 820 225" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram 1 Data Murni Menjadi Rapor, Sertifikat, SPJ, Slide, dan Video">
+          <rect x="14" y="55" width="176" height="114" rx="14" fill="#052e16" stroke="#10b981" stroke-width="2" />
+          <text x="102" y="84" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">1 SUMBER DATA MURNI</text>
+          <text x="102" y="110" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Google Sheets</text>
+          <text x="102" y="132" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Presensi • Nilai • Kas</text>
+          <text x="102" y="152" text-anchor="middle" fill="#34d399" font-size="9.5">Input sekali saja!</text>
+
+          <line x1="192" y1="112" x2="236" y2="112" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)" />
+
+          <rect x="242" y="45" width="194" height="134" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8" />
+          <text x="339" y="72" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="800">MESIN PENGOLAH OTOMATIS</text>
+          <text x="339" y="96" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">GAS + Gemini / Antigravity</text>
+          <rect x="258" y="110" width="162" height="24" rx="6" fill="#0f172a" />
+          <text x="339" y="126" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="700">replaceText() → saveAndClose()</text>
+          <rect x="258" y="140" width="162" height="24" rx="6" fill="#0f172a" />
+          <text x="339" y="156" text-anchor="middle" fill="#c084fc" font-size="9.5" font-weight="700">Prompt Ringkasan &amp; Narasi AI</text>
+
+          <path d="M 438 82 L 486 42" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)" />
+          <line x1="438" y1="112" x2="486" y2="112" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+          <path d="M 438 142 L 486 182" stroke="#a855f7" stroke-width="1.8" marker-end="url(#arr-cyan)" />
+
+          <rect x="492" y="16" width="312" height="52" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.4" />
+          <text x="510" y="39" fill="#ffffff" font-size="11.5" font-weight="800">📄 Rapor Evaluasi &amp; Sertifikat PDF</text>
+          <text x="510" y="56" fill="#94a3b8" font-size="10">Cetak otomatis per anggota langsung ke Google Drive</text>
+
+          <rect x="492" y="86" width="312" height="52" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="1.4" />
+          <text x="510" y="109" fill="#ffffff" font-size="11.5" font-weight="800">🧾 Laporan SPJ &amp; Pertanggungjawaban (5 Menit)</text>
+          <text x="510" y="126" fill="#94a3b8" font-size="10">Rekap honor, kas, dan bukti kegiatan siap tanda tangan</text>
+
+          <rect x="492" y="156" width="312" height="52" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.4" />
+          <text x="510" y="179" fill="#ffffff" font-size="11.5" font-weight="800">🎬 Slide Presentasi, Video &amp; Lirik Persembahan</text>
+          <text x="510" y="196" fill="#c084fc" font-size="10">Langsung jadi bahan rapat, dokumentasi &amp; konten sharing</text>
+        </svg>
+      </div>
+
+      <!-- Real KOMANDO Database -> Rapor Proof -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/komando/komando-08-database-anggota.jpg"
+            alt="Database Anggota KOMANDO sebagai 1 data murni"
+            loading="lazy"
+            class="w-full h-52 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-emerald-400">Input (1 Data Murni):</strong> Daftar anggota &amp; riwayat aktivitas tersimpan rapi.
+          </figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img
+            src="/images/screenshots/komando/komando-09-rapor-profil-selina.jpg"
+            alt="Output Rapor Profil Anggota otomatis dari 1 data murni"
+            loading="lazy"
+            class="w-full h-52 object-cover object-top"
+          />
+          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
+            <strong class="text-cyan-400">Output Otomatis:</strong> Rapor profil &amp; evaluasi siap cetak tanpa rekap manual.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  )}
+
+  {moduleId === 7 && (
+    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          🖼️ Panduan Visual 7 — Preview Aplikasi "Si Paling Lapor" &amp; 3 Langkah Go-Live (10 Menit)
+        </span>
+        <span class="text-[10px] text-emerald-300 font-mono">Hasil Akhir di HP Anda</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <!-- Phone UI Mockup of Starter Kit -->
+        <div class="md:col-span-5 flex justify-center">
+          <div class="w-60 rounded-[28px] bg-slate-900 border-4 border-slate-700 p-3.5 shadow-2xl">
+            <div class="w-16 h-1.5 bg-slate-700 rounded-full mx-auto mb-3"></div>
+            <div class="rounded-2xl bg-slate-950 border border-slate-800 p-3 space-y-2.5 text-left">
+              <div class="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">Starter Kit Rp 0 Server</div>
+              <div class="text-sm font-black text-white leading-none">Si Paling Lapor</div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[9px] text-slate-400">Hari Ini</div>
+                  <div class="text-lg font-black text-emerald-400">12</div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[9px] text-slate-400">Anggota</div>
+                  <div class="text-lg font-black text-cyan-400">35</div>
+                </div>
+              </div>
+              <div class="space-y-1.5 pt-1">
+                <div class="h-6 rounded-lg bg-slate-900 border border-slate-700 px-2 flex items-center text-[9px] text-slate-300">Aditya Pratama (Operasional) ▾</div>
+                <div class="h-10 rounded-lg bg-slate-900 border border-slate-700 p-1.5 text-[9px] text-slate-400">Selesai cek stok &amp; rekap harian...</div>
+                <div class="h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px] flex items-center justify-center">Kirim Laporan →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Visual Launch Roadmap -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <div class="text-xs font-extrabold text-white">Salin 2 File di Bawah ke Apps Script Anda</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Tempel <code class="text-emerald-300">Code.gs</code> dan buat file HTML bernama <code class="text-cyan-300">Index</code> lalu tempel <code class="text-cyan-300">Index.html</code>.</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <div class="text-xs font-extrabold text-white">Jalankan <code class="text-cyan-300">setupDatabaseAwal()</code> 1 Kali</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Tab <code class="text-slate-200">Master_Data</code> &amp; <code class="text-slate-200">Transaksi</code> otomatis dibuat beserta 3 contoh anggota.</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 font-black text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <div class="text-xs font-extrabold text-white">Deploy Web App (Execute as: Me, Access: Anyone)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Buka link <code class="text-amber-300">/exec</code> di HP Anda — selamat, Web App Rp 0 server pertama Anda resmi mengudara!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+</div>

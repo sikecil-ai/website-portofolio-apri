@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MobileBottomBar from '../components/MobileBottomBar.astro';
+import BelajarVisualGuide from '../components/BelajarVisualGuide.astro';
 import { BELAJAR_CONFIG, BELAJAR_MODULES } from '../data/belajarModules';
 
 const seo = {
@@ -151,6 +152,41 @@ const outputBadges = [
         <p id="unlock-feedback" class="text-xs mt-2.5 hidden"></p>
       </div>
 
+      <!-- Sticky Quick Navigation & Progress Bar -->
+      <div class="sticky top-20 z-30 mb-8 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-md backdrop-blur-md print:hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+            <span>🧭 Navigasi Cepat</span>
+            <span id="progress-label" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
+              0/7 Selesai
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-24 sm:w-32 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="progress-bar-fill" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button
+              type="button"
+              id="print-pdf-btn"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              🖨️ Cetak PDF
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          {BELAJAR_MODULES.map((m) => (
+            <a
+              href={`#modul-${m.id}`}
+              data-toc-id={m.id}
+              class="toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors"
+            >
+              M{m.id}{m.freePreview ? ' ★' : ''}
+            </a>
+          ))}
+        </div>
+      </div>
+
       <!-- Curriculum List (7 Modules) -->
       <div class="space-y-6 mb-12">
         <div class="flex flex-wrap items-end justify-between gap-2">
@@ -169,7 +205,8 @@ const outputBadges = [
 
         {BELAJAR_MODULES.map((mod) => (
           <article
-            class="module-card rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden"
+            id={`modul-${mod.id}`}
+            class="module-card scroll-mt-40 rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden"
             data-module-id={mod.id}
             data-free={mod.freePreview ? 'true' : 'false'}
           >
@@ -242,6 +279,9 @@ const outputBadges = [
 
             <!-- Unlocked Interactive Content -->
             <div class={`module-content px-5 sm:px-6 pb-6 pt-4 space-y-5 ${mod.freePreview ? '' : 'hidden'}`}>
+              <!-- Rich Visual Guide & Real Screenshots -->
+              <BelajarVisualGuide moduleId={mod.id} />
+
               <!-- Visual Diagram Steps -->
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-3">
@@ -357,6 +397,25 @@ const outputBadges = [
                   <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto max-h-[420px]">{snippet.content}</pre>
                 </div>
               ))}
+
+              <!-- Module Completion Toggle -->
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-complete-id={mod.id}
+                  class="complete-module-btn px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  ☐ Tandai Modul {mod.id} Selesai
+                </button>
+                {mod.id < 7 && (
+                  <a
+                    href={`#modul-${mod.id + 1}`}
+                    class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
+                  >
+                    Lanjut ke Modul {mod.id + 1} ↓
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}
@@ -563,4 +622,60 @@ const outputBadges = [
       } catch (e) {}
     });
   });
+
+  // Module Progress Tracker (localStorage) + Print PDF
+  const PROGRESS_KEY = 'inkarsa_belajar_progress_v1';
+  const progressLabel = document.getElementById('progress-label');
+  const progressFill = document.getElementById('progress-bar-fill');
+  const printBtn = document.getElementById('print-pdf-btn');
+
+  function getDoneSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function renderProgress() {
+    const done = getDoneSet();
+    const count = done.size;
+    if (progressLabel) progressLabel.textContent = `${count}/7 Selesai`;
+    if (progressFill) progressFill.style.width = `${Math.round((count / 7) * 100)}%`;
+
+    document.querySelectorAll('.complete-module-btn').forEach((btn) => {
+      const id = Number(btn.getAttribute('data-complete-id'));
+      const isDone = done.has(id);
+      btn.textContent = isDone ? `✓ Modul ${id} Selesai` : `☐ Tandai Modul ${id} Selesai`;
+      btn.className = isDone
+        ? 'complete-module-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold transition-colors cursor-pointer'
+        : 'complete-module-btn px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors cursor-pointer';
+    });
+
+    document.querySelectorAll('.toc-pill').forEach((pill) => {
+      const id = Number(pill.getAttribute('data-toc-id'));
+      const isDone = done.has(id);
+      pill.className = isDone
+        ? 'toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white transition-colors'
+        : 'toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors';
+    });
+  }
+
+  document.querySelectorAll('.complete-module-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.getAttribute('data-complete-id'));
+      const done = getDoneSet();
+      if (done.has(id)) done.delete(id);
+      else done.add(id);
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(done)));
+      renderProgress();
+    });
+  });
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  renderProgress();
 </script>
