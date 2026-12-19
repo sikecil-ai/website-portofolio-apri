@@ -265,6 +265,31 @@ const outputBadges = [
                 </div>
               </div>
 
+              <!-- Step-by-Step Practical Guide -->
+              <div class="space-y-3">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  📘 Panduan Praktik Langkah Demi Langkah
+                </div>
+                {mod.guideSteps.map((g) => (
+                  <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mb-1">
+                      {g.title}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {g.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Field Tip Callout -->
+              <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
+                <span class="text-lg shrink-0">💡</span>
+                <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+                  <strong class="font-extrabold">Catatan Lapangan Kang Apri:</strong> {mod.pitfallTip}
+                </div>
+              </div>
+
               <!-- Video Tutorial Slot -->
               <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-white">
                 {mod.videoEmbedUrl ? (
@@ -285,13 +310,13 @@ const outputBadges = [
                       </div>
                       <div>
                         <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                          Video Tutorial Per Segmen
+                          Video Pendamping Per Segmen
                         </div>
                         <div class="text-xs sm:text-sm font-bold text-white">{mod.videoLabel}</div>
                       </div>
                     </div>
                     <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200 whitespace-nowrap">
-                      Video sedang diunggah berkala
+                      Bonus Update Berkala (Gratis)
                     </span>
                   </div>
                 )}
@@ -316,22 +341,22 @@ const outputBadges = [
                 </div>
               )}
 
-              <!-- Code Snippet Box -->
-              {mod.codeSnippet && (
+              <!-- Code Snippet Boxes -->
+              {mod.codeSnippets && mod.codeSnippets.map((snippet) => (
                 <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-slate-100">
                   <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-bold text-cyan-300">💻 {mod.codeSnippet.title}</span>
+                    <span class="text-xs font-bold text-cyan-300">💻 {snippet.title}</span>
                     <button
                       type="button"
-                      data-copy-text={mod.codeSnippet.content}
+                      data-copy-text={snippet.content}
                       class="copy-snippet-btn px-3 py-1 rounded-lg bg-slate-700 hover:bg-cyan-600 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                     >
                       Salin Kode
                     </button>
                   </div>
-                  <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto">{mod.codeSnippet.content}</pre>
+                  <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto max-h-[420px]">{snippet.content}</pre>
                 </div>
-              )}
+              ))}
             </div>
           </article>
         ))}
@@ -461,7 +486,7 @@ const outputBadges = [
 
     try {
       if (licenseVerifyApiUrl) {
-        const res = await fetch(`${licenseVerifyApiUrl}?action=verify&code=${encodeURIComponent(code)}`);
+        const res = await fetch(`${licenseVerifyApiUrl}?action=verify_belajar&code=${encodeURIComponent(code)}`);
         const data = await res.json();
         if (data && data.valid) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '' }));
