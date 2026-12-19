@@ -507,7 +507,51 @@ const outputBadges = [
         })}
       </div>
 
-      <!-- Checkout Scalev Card -->
+      <!-- Member Active Hub Banner (Shown ONLY when license is unlocked, replaces sales banner) -->
+      <div
+        id="member-hub-banner"
+        class="hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-900 text-white border border-emerald-500/30 p-6 sm:p-8 shadow-2xl print:hidden"
+      >
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+                ✅ Member Terverifikasi • Akses Selamanya
+              </span>
+              <span id="member-code-badge" class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-[11px] font-bold text-cyan-300">
+                INK-XXXX-XXXX
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black leading-tight">
+              Akses Penuh 7 Pos &amp; Update Materi Gratis Sudah Aktif!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Terima kasih sudah mendukung karya INKARSA. Simpan link akses unikmu agar bisa lanjut belajar kapan saja. Kalau ada kendala saat praktik atau ingin diskusi kasus sekolah/usahamu, langsung gabung ke jalur diskusi member.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <a
+              href={BELAJAR_CONFIG.communityGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all whitespace-nowrap"
+            >
+              <span>💬 Grup Diskusi &amp; Bantuan Member</span>
+            </a>
+            <a
+              href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20member%20Portal%20Belajar%20dan%20tertarik%20konsultasi%20jasa%20pasang%20sistem%20custom%20untuk%20instansi/usaha%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
+            >
+              <span>🚀 Konsultasi Pasang Sistem Custom</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Scalev Card (Hidden when license is active) -->
       <div
         id="checkout-scalev"
         class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 p-6 sm:p-9 shadow-2xl print:hidden"
@@ -825,6 +869,19 @@ const outputBadges = [
     }
 
     if (logoutBtn) logoutBtn.classList.toggle('hidden', !unlocked);
+
+    const checkoutCard = document.getElementById('checkout-scalev');
+    const memberBanner = document.getElementById('member-hub-banner');
+    const memberCodeBadge = document.getElementById('member-code-badge');
+    if (checkoutCard) checkoutCard.classList.toggle('hidden', !!unlocked);
+    if (memberBanner) memberBanner.classList.toggle('hidden', !unlocked);
+    if (memberCodeBadge && unlocked) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LICENSE_KEY) || 'null');
+        memberCodeBadge.textContent = (saved && saved.code) ? saved.code : (codeInput ? codeInput.value.trim().toUpperCase() : 'AKTIF');
+      } catch (e) {}
+    }
+
     renderStepperAndProgress();
   }
 
