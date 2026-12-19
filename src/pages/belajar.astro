@@ -3,11 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import MobileBottomBar from '../components/MobileBottomBar.astro';
 import BelajarVisualGuide from '../components/BelajarVisualGuide.astro';
 import { BELAJAR_CONFIG, BELAJAR_MODULES } from '../data/belajarModules';
+import { MODULE_ASSESSMENTS } from '../data/belajarAssessments';
 
 const seo = {
   title: 'Portal Belajar: 1 Data Google Sheets Melahirkan Segalanya | INKARSA',
   description:
-    'Portal materi interaktif bergambar, diagram alur, video tutorial per segmen, Starter Kit, dan Prompt AI (Gemini/Antigravity) untuk membangun Web App Rp 0 server dari Google Sheets.',
+    'Portal belajar interaktif berbasis pos (Modul 1–7) dengan kompetensi jelas, diagram visual, panduan praktik, kuis evaluasi, Starter Kit, dan Prompt AI untuk membangun Web App Rp 0 server.',
   ogImage: '/images/og-g7kaih.png',
 };
 
@@ -23,105 +24,99 @@ const outputBadges = [
 ---
 
 <Layout seo={seo}>
+  <style is:inline>
+    @keyframes slideInFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .animate-slide-next {
+      animation: slideInFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .animate-slide-prev {
+      animation: slideInFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media print {
+      .module-slide {
+        display: block !important;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+
   <section class="relative pt-24 pb-20 sm:pt-28 md:pt-32 overflow-hidden">
     <div class="ambient-glow bg-emerald-500/15 top-14 -left-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow"></div>
     <div class="ambient-glow bg-cyan-500/15 top-44 -right-24 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow" style="animation-delay: 1.5s;"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
       <!-- Top Hero -->
-      <div class="text-left sm:text-center mb-8 sm:mb-10">
+      <div class="text-left sm:text-center mb-7 sm:mb-9">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-4">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>PORTAL MATERI INTERAKTIF • KODE AKSES UNIK PER PEMBELI</span>
+          <span>PORTAL BELAJAR INTERAKTIF • BERTAHAP PER POS (MODUL 1–7)</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
           1 Database Google Sheets, <span class="text-gradient-cyan">Melahirkan Segalanya</span>
         </h1>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed mb-6">
-          Bukan sekadar PDF statis. Pelajari alur membangun <strong class="text-slate-900 dark:text-white">Web App Rp 0 server + AI (Gemini &amp; Antigravity)</strong> dengan diagram visual, video tutorial per segmen, dan Starter Kit siap copy — dari 1 data murni menjadi banyak produk nyata.
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed mb-5">
+          Pelajari langkah demi langkah membangun <strong class="text-slate-900 dark:text-white">Web App Rp 0 server + AI</strong>. Selesaikan materi, kuis singkat, dan tugas praktik di tiap pos untuk membuka modul berikutnya sampai aplikasimu benar-benar tayang di HP!
         </p>
 
-        <!-- Visual Master Architecture Diagram (1 Data -> 7 Outputs) -->
-        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-lg mb-7 text-left">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4 sm:text-center">
-            Peta Alur Utama yang Akan Anda Kuasai
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
-            <!-- Node 1 -->
-            <div class="md:col-span-3 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-center">
-              <div class="text-lg mb-1">🗂️</div>
-              <div class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">1 Data Murni</div>
-              <div class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">Google Sheets Privat</div>
-            </div>
-
-            <!-- Connector Arrow -->
-            <div class="md:col-span-1 flex justify-center text-cyan-500 font-black text-lg">
-              <span class="hidden md:inline">→</span>
-              <span class="md:hidden">↓</span>
-            </div>
-
-            <!-- Node 2 -->
-            <div class="md:col-span-3 p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/70 text-center">
-              <div class="text-lg mb-1">⚡</div>
-              <div class="text-xs font-extrabold text-cyan-900 dark:text-cyan-200">Apps Script + AI</div>
-              <div class="text-[11px] text-cyan-700 dark:text-cyan-400 mt-0.5">LockService • SHA-256 • Gemini</div>
-            </div>
-
-            <!-- Connector Arrow -->
-            <div class="md:col-span-1 flex justify-center text-cyan-500 font-black text-lg">
-              <span class="hidden md:inline">→</span>
-              <span class="md:hidden">↓</span>
-            </div>
-
-            <!-- Node 3 -->
-            <div class="md:col-span-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-              <div class="text-xs font-extrabold text-slate-900 dark:text-white text-center mb-2">7+ Output Otomatis</div>
-              <div class="flex flex-wrap gap-1.5 justify-center">
-                {outputBadges.map((b) => (
-                  <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
-                    {b}
-                  </span>
-                ))}
-              </div>
+        <!-- Compact Master Flow Strip -->
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 shadow-md mb-6 text-left">
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 font-extrabold text-emerald-800 dark:text-emerald-300">
+              🗂️ 1 Data Murni (Sheets)
+            </span>
+            <span class="text-cyan-500 font-black">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800 font-extrabold text-cyan-800 dark:text-cyan-300">
+              ⚡ Apps Script + Gemini AI
+            </span>
+            <span class="text-cyan-500 font-black">→</span>
+            <div class="flex flex-wrap gap-1.5 justify-center">
+              {outputBadges.map((b) => (
+                <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                  {b}
+                </span>
+              ))}
             </div>
           </div>
-        </div>
-
-        <!-- Quick Dual Action -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="#checkout-scalev"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all"
-          >
-            <span>🚀 Ambil Akses Penuh ({BELAJAR_CONFIG.pricePromo})</span>
-          </a>
-          <a
-            href="#akses-member"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
-          >
-            <span>🔑 Sudah Punya Kode Akses? Masuk</span>
-          </a>
         </div>
       </div>
 
       <!-- Unique License Access Bar -->
       <div
         id="akses-member"
-        class="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-10 shadow-sm"
+        class="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-6 shadow-sm print:hidden"
       >
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span id="portal-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60">
-                🔒 Mode Preview (Modul 1 Terbuka)
+                🔒 Mode Preview (Modul 1 Gratis)
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Setiap pembeli Scalev mendapat <strong>kode akses unik pribadi</strong> (<code class="text-emerald-700 dark:text-emerald-400">INK-XXXX-XXXX</code>). Masukkan di sini untuk membuka seluruh Modul 1–7 &amp; Starter Kit.
+              Setiap pembeli mendapat <strong>kode akses unik pribadi</strong> (<code class="text-emerald-700 dark:text-emerald-400">INK-XXXX-XXXX</code>). Masukkan di sini untuk membuka akses penuh Modul 1–7.
             </p>
           </div>
 
@@ -129,9 +124,9 @@ const outputBadges = [
             <input
               id="license-code-input"
               type="text"
-              placeholder="Masukkan kode unik (INK-XXXX-XXXX)"
+              placeholder="Kode unik (INK-XXXX-XXXX)"
               autocomplete="off"
-              class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 sm:w-64"
+              class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 sm:w-60"
             />
             <button
               id="unlock-submit-btn"
@@ -152,17 +147,20 @@ const outputBadges = [
         <p id="unlock-feedback" class="text-xs mt-2.5 hidden"></p>
       </div>
 
-      <!-- Sticky Quick Navigation & Progress Bar -->
-      <div class="sticky top-20 z-30 mb-8 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-md backdrop-blur-md print:hidden">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <!-- Sticky Stepper Navigation & Progress Bar -->
+      <div
+        id="stepper-bar"
+        class="sticky top-20 z-30 mb-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-md backdrop-blur-md print:hidden"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
-            <span>🧭 Navigasi Cepat</span>
-            <span id="progress-label" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
-              0/7 Selesai
+            <span>🧭 Jalur Belajar (7 Pos)</span>
+            <span id="progress-label" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
+              0/7 Pos Lulus
             </span>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="w-24 sm:w-32 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div class="flex items-center gap-2.5">
+            <div class="w-24 sm:w-36 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div id="progress-bar-fill" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
             </div>
             <button
@@ -170,261 +168,349 @@ const outputBadges = [
               id="print-pdf-btn"
               class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
             >
-              🖨️ Cetak PDF
+              🖨️ PDF
             </button>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+
+        <!-- Horizontal Stepper Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
           {BELAJAR_MODULES.map((m) => (
-            <a
-              href={`#modul-${m.id}`}
-              data-toc-id={m.id}
-              class="toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors"
+            <button
+              type="button"
+              data-step-id={m.id}
+              class="step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer"
             >
-              M{m.id}{m.freePreview ? ' ★' : ''}
-            </a>
+              <span class="step-icon text-[11px]">{m.id === 1 ? '▶' : '🔒'}</span>
+              <span>Pos {m.id}</span>
+            </button>
           ))}
         </div>
+        <p id="stepper-notice" class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-2 hidden"></p>
       </div>
 
-      <!-- Curriculum List (7 Modules) -->
-      <div class="space-y-6 mb-12">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-              Kurikulum 7 Modul (End-to-End)
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Modul 1 terbuka gratis sebagai contoh kualitas materi. Modul 2–7 terbuka otomatis dengan kode akses unik Anda.
-            </p>
-          </div>
-          <a href="/demo" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
-            Coba Sandbox Demo 871 Siswa →
-          </a>
-        </div>
-
-        {BELAJAR_MODULES.map((mod) => (
-          <article
-            id={`modul-${mod.id}`}
-            class="module-card scroll-mt-40 rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden"
-            data-module-id={mod.id}
-            data-free={mod.freePreview ? 'true' : 'false'}
-          >
-            <!-- Module Header -->
-            <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1.5 max-w-2xl">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-extrabold tracking-wider">
-                    {mod.code}
+      <!-- Focused Single-Module Stage (Slide-Left LMS Viewport) -->
+      <div id="module-stage" class="scroll-mt-44 mb-12 overflow-hidden">
+        {BELAJAR_MODULES.map((mod) => {
+          const assess = MODULE_ASSESSMENTS[mod.id];
+          return (
+            <article
+              id={`modul-${mod.id}`}
+              class={`module-slide rounded-3xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden ${mod.id === 1 ? '' : 'hidden'}`}
+              data-module-id={mod.id}
+              data-free={mod.freePreview ? 'true' : 'false'}
+              data-quiz-count={assess ? assess.quiz.length : 0}
+            >
+              <!-- Module Header -->
+              <div class="p-5 sm:p-7 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-slate-50 via-white to-emerald-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-[10px] font-extrabold tracking-wider">
+                      POS {mod.id} / 7 · {mod.code}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">{mod.duration}</span>
+                    {mod.freePreview ? (
+                      <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                        ✓ GRATIS PREVIEW
+                      </span>
+                    ) : (
+                      <span class="module-lock-badge px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
+                        🔒 PERLU KODE AKSES
+                      </span>
+                    )}
+                  </div>
+                  <span class="module-passed-pill hidden px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
+                    ✓ POS LULUS
                   </span>
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">{mod.duration}</span>
-                  {mod.freePreview ? (
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
-                      ✓ GRATIS PREVIEW
-                    </span>
-                  ) : (
-                    <span class="module-lock-badge px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                      🔒 TERKUNCI
-                    </span>
-                  )}
                 </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-snug mb-2">
                   {mod.title}
-                </h3>
+                </h2>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {mod.summary}
                 </p>
-              </div>
-            </div>
 
-            <!-- Outcomes (Always Visible) -->
-            <div class="px-5 sm:px-6 pt-4 pb-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                Yang Anda Kuasai di Modul Ini:
-              </div>
-              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                {mod.outcomes.map((item) => (
-                  <li class="flex items-start gap-2">
-                    <span class="text-emerald-500 font-bold mt-0.5">✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <!-- Locked Placeholder (shown for locked modules when not unlocked) -->
-            {!mod.freePreview && (
-              <div class="module-locked-gate px-5 sm:px-6 pb-5 pt-3">
-                <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-950/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="text-2xl">🔐</span>
+                <!-- Clear Pos Learning Goal & Competencies -->
+                {assess && (
+                  <div class="mt-4 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
                     <div>
-                      <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-                        Diagram Alur, Video Tutorial &amp; Kode Siap Copy Terkunci
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
+                        🎯 Di Pos {mod.id} Ini Kamu Akan Belajar:
                       </div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                        Masukkan kode akses unik dari Scalev untuk membuka penuh modul ini.
-                      </div>
+                      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        {assess.learningGoal}
+                      </p>
                     </div>
-                  </div>
-                  <a
-                    href="#checkout-scalev"
-                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center whitespace-nowrap transition-colors"
-                  >
-                    Buka Semua Modul ({BELAJAR_CONFIG.pricePromo})
-                  </a>
-                </div>
-              </div>
-            )}
-
-            <!-- Unlocked Interactive Content -->
-            <div class={`module-content px-5 sm:px-6 pb-6 pt-4 space-y-5 ${mod.freePreview ? '' : 'hidden'}`}>
-              <!-- Rich Visual Guide & Real Screenshots -->
-              <BelajarVisualGuide moduleId={mod.id} />
-
-              <!-- Visual Diagram Steps -->
-              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-3">
-                  📐 Diagram Alur Segmen
-                </div>
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                  {mod.diagramSteps.map((step, idx) => (
-                    <>
-                      <div class="flex-1 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
-                        <div class="text-xs font-extrabold text-slate-900 dark:text-white">{step.label}</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{step.sub}</div>
+                    <div class="pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/50">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-800 dark:text-cyan-300 mb-1.5">
+                        🏅 Kompetensi yang Dikuasai Setelah Selesai:
                       </div>
-                      {idx < mod.diagramSteps.length - 1 && (
-                        <div class="text-center text-cyan-500 font-black text-sm shrink-0">
-                          <span class="hidden sm:inline">→</span>
-                          <span class="sm:hidden">↓</span>
-                        </div>
-                      )}
-                    </>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Step-by-Step Practical Guide -->
-              <div class="space-y-3">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  📘 Panduan Praktik Langkah Demi Langkah
-                </div>
-                {mod.guideSteps.map((g) => (
-                  <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
-                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mb-1">
-                      {g.title}
+                      <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                        {assess.competencies.map((c) => (
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-600 dark:text-emerald-400 font-black mt-0.5">✓</span>
+                            <span>{c}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {g.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <!-- Field Tip Callout -->
-              <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
-                <span class="text-lg shrink-0">💡</span>
-                <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
-                  <strong class="font-extrabold">Catatan Lapangan Kang Apri:</strong> {mod.pitfallTip}
-                </div>
-              </div>
-
-              <!-- Video Tutorial Slot -->
-              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-white">
-                {mod.videoEmbedUrl ? (
-                  <div class="aspect-video w-full">
-                    <iframe
-                      src={mod.videoEmbedUrl}
-                      title={mod.videoLabel}
-                      class="w-full h-full"
-                      loading="lazy"
-                      allowfullscreen
-                    ></iframe>
-                  </div>
-                ) : (
-                  <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950">
-                    <div class="flex items-center gap-3">
-                      <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl shrink-0">
-                        ▶️
-                      </div>
-                      <div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                          Video Pendamping Per Segmen
-                        </div>
-                        <div class="text-xs sm:text-sm font-bold text-white">{mod.videoLabel}</div>
-                      </div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200 whitespace-nowrap">
-                      Bonus Update Berkala (Gratis)
-                    </span>
                   </div>
                 )}
               </div>
 
-              <!-- AI Prompt Box -->
-              {mod.promptAi && (
-                <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60 p-4">
-                  <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-300">
-                      ✨ {mod.promptAi.title}
-                    </span>
-                    <button
-                      type="button"
-                      data-copy-text={mod.promptAi.content}
-                      class="copy-snippet-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
-                    >
-                      Salin Prompt
-                    </button>
+              <!-- License Gate (shown on Modul 2-7 when no valid license code entered yet) -->
+              {!mod.freePreview && (
+                <div class="module-locked-gate p-6 sm:p-8 text-center space-y-4">
+                  <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-300/60 dark:border-amber-800 flex items-center justify-center text-3xl">
+                    🔐
                   </div>
-                  <pre class="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-mono leading-relaxed bg-white/80 dark:bg-slate-950/70 p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-900/60 overflow-x-auto">{mod.promptAi.content}</pre>
+                  <div class="max-w-lg mx-auto space-y-1.5">
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                      Pos {mod.id} Khusus Pemilik Kode Akses Unik
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Anda sudah menyelesaikan preview gratis! Dapatkan kode akses unik Anda untuk membuka panduan visual, kode produksi, kuis evaluasi, dan Starter Kit lengkap sampai Web App Anda live di HP.
+                    </p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                    <a
+                      href="#checkout-scalev"
+                      class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition-all"
+                    >
+                      🛒 Beli Akses Penuh ({BELAJAR_CONFIG.pricePromo})
+                    </a>
+                    <a
+                      href="#akses-member"
+                      class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      🔑 Masukkan Kode Akses
+                    </a>
+                  </div>
                 </div>
               )}
 
-              <!-- Code Snippet Boxes -->
-              {mod.codeSnippets && mod.codeSnippets.map((snippet) => (
-                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-slate-100">
-                  <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-bold text-cyan-300">💻 {snippet.title}</span>
-                    <button
-                      type="button"
-                      data-copy-text={snippet.content}
-                      class="copy-snippet-btn px-3 py-1 rounded-lg bg-slate-700 hover:bg-cyan-600 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
-                    >
-                      Salin Kode
-                    </button>
-                  </div>
-                  <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto max-h-[420px]">{snippet.content}</pre>
-                </div>
-              ))}
+              <!-- Full Scrollable Module Body (Visible for Modul 1, and Modul 2-7 when license active) -->
+              <div class={`module-content p-5 sm:p-7 space-y-6 ${mod.freePreview ? '' : 'hidden'}`}>
+                <!-- Rich Visual Guide & Real Screenshots -->
+                <BelajarVisualGuide moduleId={mod.id} />
 
-              <!-- Module Completion Toggle -->
-              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  data-complete-id={mod.id}
-                  class="complete-module-btn px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors cursor-pointer"
-                >
-                  ☐ Tandai Modul {mod.id} Selesai
-                </button>
-                {mod.id < 7 && (
-                  <a
-                    href={`#modul-${mod.id + 1}`}
-                    class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
+                <!-- Step-by-Step Practical Guide -->
+                <div class="space-y-3">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    📘 Materi Lengkap Langkah Demi Langkah
+                  </div>
+                  {mod.guideSteps.map((g) => (
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+                      <div class="text-sm font-extrabold text-slate-900 dark:text-white mb-1.5">
+                        {g.title}
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {g.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <!-- Field Tip Callout -->
+                <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
+                  <span class="text-lg shrink-0">💡</span>
+                  <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+                    <strong class="font-extrabold">Catatan Lapangan Kang Apri:</strong> {mod.pitfallTip}
+                  </div>
+                </div>
+
+                <!-- Video Tutorial Slot -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-white">
+                  {mod.videoEmbedUrl ? (
+                    <div class="aspect-video w-full">
+                      <iframe
+                        src={mod.videoEmbedUrl}
+                        title={mod.videoLabel}
+                        class="w-full h-full"
+                        loading="lazy"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  ) : (
+                    <div class="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-lg shrink-0">
+                          ▶️
+                        </div>
+                        <div>
+                          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                            Video Pendamping Per Segmen
+                          </div>
+                          <div class="text-xs sm:text-sm font-bold text-white">{mod.videoLabel}</div>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200 whitespace-nowrap">
+                        Bonus Update Berkala
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <!-- AI Prompt Box -->
+                {mod.promptAi && (
+                  <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/60 p-4">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-300">
+                        ✨ {mod.promptAi.title}
+                      </span>
+                      <button
+                        type="button"
+                        data-copy-text={mod.promptAi.content}
+                        class="copy-snippet-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                      >
+                        Salin Prompt
+                      </button>
+                    </div>
+                    <pre class="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-mono leading-relaxed bg-white/80 dark:bg-slate-950/70 p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-900/60 overflow-x-auto">{mod.promptAi.content}</pre>
+                  </div>
+                )}
+
+                <!-- Code Snippet Boxes -->
+                {mod.codeSnippets && mod.codeSnippets.map((snippet) => (
+                  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-slate-100">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-xs font-bold text-cyan-300">💻 {snippet.title}</span>
+                      <button
+                        type="button"
+                        data-copy-text={snippet.content}
+                        class="copy-snippet-btn px-3 py-1 rounded-lg bg-slate-700 hover:bg-cyan-600 text-white text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                      >
+                        Salin Kode
+                      </button>
+                    </div>
+                    <pre class="text-xs text-emerald-300 whitespace-pre font-mono leading-relaxed overflow-x-auto max-h-[420px]">{snippet.content}</pre>
+                  </div>
+                ))}
+
+                <!-- MANDATORY QUIZ & PRACTICE TASK GATE BEFORE NEXT MODULE -->
+                {assess && (
+                  <div
+                    class="assessment-gate rounded-2xl border-2 border-cyan-500/40 dark:border-cyan-500/30 bg-cyan-50/40 dark:bg-slate-950/80 p-5 sm:p-6 space-y-5 print:hidden"
+                    data-gate-module={mod.id}
                   >
-                    Lanjut ke Modul {mod.id + 1} ↓
-                  </a>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                          📝 Evaluasi &amp; Tugas Pos {mod.id} (Syarat Lanjut)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                          Jawab pilihan ganda dengan benar &amp; centang tugas praktik untuk membuka {mod.id < 7 ? `Pos ${mod.id + 1}` : 'kelulusan kelas'}.
+                        </p>
+                      </div>
+                      <span class="gate-status-badge px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        Belum Lulus
+                      </span>
+                    </div>
+
+                    <!-- Quiz Questions -->
+                    <div class="space-y-4">
+                      {assess.quiz.map((q, qIdx) => (
+                        <div
+                          class="quiz-question rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5"
+                          data-module-id={mod.id}
+                          data-qid={q.id}
+                          data-correct={q.correctIndex}
+                          data-explanation={q.explanation}
+                        >
+                          <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                            {qIdx + 1}. {q.question}
+                          </div>
+                          <div class="space-y-2">
+                            {q.options.map((opt, oIdx) => (
+                              <button
+                                type="button"
+                                data-option-idx={oIdx}
+                                class="quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-cyan-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition-all cursor-pointer flex items-start gap-2.5"
+                              >
+                                <span class="font-mono font-bold text-slate-400 shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
+                                <span>{opt}</span>
+                              </button>
+                            ))}
+                          </div>
+                          <p class="quiz-feedback text-xs font-semibold hidden pt-1"></p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <!-- Practice Task Checkbox -->
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-emerald-500/60 transition-colors">
+                      <input
+                        type="checkbox"
+                        class="practice-task-checkbox mt-1 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0"
+                        data-module-id={mod.id}
+                      />
+                      <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        <strong class="text-emerald-700 dark:text-emerald-400">Tugas Praktik:</strong> {assess.practiceTask}
+                      </span>
+                    </label>
+
+                    <!-- Slide Navigation Footer -->
+                    <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                      {mod.id > 1 ? (
+                        <button
+                          type="button"
+                          data-go-prev={mod.id - 1}
+                          class="go-prev-btn px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                        >
+                          ← Kembali ke Pos {mod.id - 1}
+                        </button>
+                      ) : (
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                          Pos awal perjalanan belajar Anda
+                        </div>
+                      )}
+
+                      {mod.id < 7 ? (
+                        <button
+                          type="button"
+                          disabled
+                          data-go-next={mod.id + 1}
+                          data-from-module={mod.id}
+                          class="go-next-btn px-5 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-500 font-extrabold text-xs sm:text-sm transition-all cursor-not-allowed"
+                        >
+                          🔒 Selesaikan Kuis &amp; Tugas untuk Lanjut ke Pos {mod.id + 1} →
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          data-finish-course="true"
+                          data-from-module={mod.id}
+                          class="go-next-btn px-5 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-500 font-extrabold text-xs sm:text-sm transition-all cursor-not-allowed"
+                        >
+                          🔒 Selesaikan Kuis &amp; Tugas Terakhir
+                        </button>
+                      )}
+                    </div>
+
+                    <!-- Final Graduation Banner (Modul 7 Only) -->
+                    {mod.id === 7 && (
+                      <div id="graduation-banner" class="hidden p-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-center space-y-2 shadow-lg">
+                        <div class="text-3xl">🎉🏆🚀</div>
+                        <div class="text-lg font-black">Selamat! Semua 7 Pos Selesai &amp; Web App Siap Mengudara!</div>
+                        <p class="text-xs sm:text-sm text-emerald-50 max-w-xl mx-auto">
+                          Kamu sudah menguasai arsitektur 1 Data Murni, keamanan produksi (LockService + SHA-256), AI Multiplier, dan menayangkan Starter Kit "Si Paling Lapor". Bagikan hasil aplikasimu ke grup diskusi!
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <!-- Checkout Scalev Card -->
       <div
         id="checkout-scalev"
-        class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 p-6 sm:p-9 shadow-2xl"
+        class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 p-6 sm:p-9 shadow-2xl print:hidden"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-3">
@@ -435,15 +521,15 @@ const outputBadges = [
               Belajar Rapi Dari Awal Sampai Jadi 1 Aplikasi End-to-End
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Di Threads saya tetap berbagi ilmu gratis secara bertahap. Portal <strong>/belajar</strong> ini dibuat khusus bagi Anda yang ingin jalur runtut, lengkap dengan diagram visual, video per segmen, Starter Kit siap copy, dan Prompt AI — dengan <strong>kode akses unik pribadi</strong>.
+              Di Threads saya tetap berbagi ilmu gratis secara bertahap. Portal <strong>/belajar</strong> ini dirancang bertahap per pos (kompetensi jelas + diagram visual + kuis evaluasi + Starter Kit siap copy) agar siapa pun yang beli minimal langsung bisa bikin Web App sendiri di HP!
             </p>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 pt-1">
-              <li>✓ Akses Penuh 7 Modul Interaktif</li>
+              <li>✓ 7 Pos Interaktif + Kuis Evaluasi</li>
               <li>✓ Kode Akses Unik Per Pembeli</li>
-              <li>✓ Starter Kit Mini-App + LockService</li>
+              <li>✓ Starter Kit Mini-App (Code.gs + Index.html)</li>
+              <li>✓ 7 Diagram Visual + Screenshot Nyata</li>
               <li>✓ Koleksi Prompt Gemini &amp; Antigravity</li>
-              <li>✓ Update Video &amp; Studi Kasus Gratis</li>
-              <li>✓ Akses Grup Diskusi Komunitas</li>
+              <li>✓ Bonus Update Video Tutorial Berkala</li>
             </ul>
           </div>
 
@@ -461,14 +547,9 @@ const outputBadges = [
               <span>🛒 Beli Akses via Scalev</span>
             </a>
             <div class="text-[11px] text-slate-400">
-              Butuh dipasangkan langsung (Done-For-You)?{' '}
-              <a
-                href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20butuh%20jasa%20pasang%20sistem%20custom%20untuk%20instansi/usaha%20saya."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-cyan-400 hover:underline font-semibold"
-              >
-                Chat WA Kang Apri
+              Mau coba dulu hasil akhirnya?{' '}
+              <a href="/demo" class="text-cyan-400 hover:underline font-semibold">
+                Buka Sandbox Demo 871 Siswa →
               </a>
             </div>
           </div>
@@ -481,7 +562,33 @@ const outputBadges = [
 </Layout>
 
 <script is:inline define:vars={{ licenseVerifyApiUrl: BELAJAR_CONFIG.licenseVerifyApiUrl }}>
-  const STORAGE_KEY = 'inkarsa_belajar_license_v1';
+  const LICENSE_KEY = 'inkarsa_belajar_license_v1';
+  const PROGRESS_KEY = 'inkarsa_belajar_lms_v2';
+
+  let hasLicense = false;
+  let activeModuleId = 1;
+
+  // Persistent state: { passedModules: number[], answers: { [qid]: number }, tasks: { [modId]: boolean } }
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+      return {
+        passedModules: Array.isArray(raw.passedModules) ? raw.passedModules.map(Number) : [],
+        answers: raw.answers && typeof raw.answers === 'object' ? raw.answers : {},
+        tasks: raw.tasks && typeof raw.tasks === 'object' ? raw.tasks : {},
+      };
+    } catch (e) {
+      return { passedModules: [], answers: {}, tasks: {} };
+    }
+  }
+
+  let lmsState = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(lmsState));
+    } catch (e) {}
+  }
 
   const statusPill = document.getElementById('portal-status-pill');
   const unlockForm = document.getElementById('unlock-form');
@@ -489,6 +596,11 @@ const outputBadges = [
   const submitBtn = document.getElementById('unlock-submit-btn');
   const logoutBtn = document.getElementById('logout-license-btn');
   const feedbackEl = document.getElementById('unlock-feedback');
+  const progressLabel = document.getElementById('progress-label');
+  const progressFill = document.getElementById('progress-bar-fill');
+  const stepperNotice = document.getElementById('stepper-notice');
+  const moduleStage = document.getElementById('module-stage');
+  const printBtn = document.getElementById('print-pdf-btn');
 
   function setFeedback(msg, isError) {
     if (!feedbackEl) return;
@@ -496,8 +608,192 @@ const outputBadges = [
     feedbackEl.className = 'text-xs mt-2.5 font-semibold ' + (isError ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400');
   }
 
+  function showStepperNotice(msg) {
+    if (!stepperNotice) return;
+    if (!msg) {
+      stepperNotice.classList.add('hidden');
+      return;
+    }
+    stepperNotice.textContent = msg;
+    stepperNotice.classList.remove('hidden');
+    setTimeout(() => stepperNotice.classList.add('hidden'), 3500);
+  }
+
+  function isModulePassed(modId) {
+    return lmsState.passedModules.includes(modId);
+  }
+
+  function getMaxReachableModule() {
+    let max = 1;
+    for (let i = 1; i <= 6; i++) {
+      if (isModulePassed(i)) max = i + 1;
+      else break;
+    }
+    return max;
+  }
+
+  function evaluateModuleGate(modId) {
+    const slide = document.querySelector(`.module-slide[data-module-id="${modId}"]`);
+    if (!slide) return false;
+
+    const questions = Array.from(slide.querySelectorAll('.quiz-question'));
+    let allCorrect = questions.length > 0;
+    questions.forEach((qEl) => {
+      const qid = qEl.getAttribute('data-qid');
+      const correctIdx = Number(qEl.getAttribute('data-correct'));
+      const chosen = lmsState.answers[qid];
+      if (chosen !== correctIdx) allCorrect = false;
+    });
+
+    const taskChecked = !!lmsState.tasks[String(modId)];
+    const passed = allCorrect && taskChecked;
+
+    if (passed && !lmsState.passedModules.includes(modId)) {
+      lmsState.passedModules.push(modId);
+      saveState();
+    }
+
+    const badge = slide.querySelector('.gate-status-badge');
+    const passedPill = slide.querySelector('.module-passed-pill');
+    const nextBtn = slide.querySelector('.go-next-btn');
+
+    if (passed || isModulePassed(modId)) {
+      if (badge) {
+        badge.textContent = '✓ Lulus! Siap Lanjut';
+        badge.className = 'gate-status-badge px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300';
+      }
+      if (passedPill) passedPill.classList.remove('hidden');
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.className = 'go-next-btn px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer';
+        nextBtn.textContent = modId < 7 ? `Lanjut ke Pos ${modId + 1} →` : '🎉 Klaim Kelulusan Kelas';
+      }
+    } else {
+      if (badge) {
+        badge.textContent = 'Belum Lulus';
+        badge.className = 'gate-status-badge px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.className = 'go-next-btn px-5 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-500 font-extrabold text-xs sm:text-sm transition-all cursor-not-allowed';
+        nextBtn.textContent = modId < 7
+          ? `🔒 Selesaikan Kuis & Tugas untuk Lanjut ke Pos ${modId + 1} →`
+          : '🔒 Selesaikan Kuis & Tugas Terakhir';
+      }
+    }
+
+    return passed || isModulePassed(modId);
+  }
+
+  function renderQuizUI() {
+    document.querySelectorAll('.quiz-question').forEach((qEl) => {
+      const qid = qEl.getAttribute('data-qid');
+      const correctIdx = Number(qEl.getAttribute('data-correct'));
+      const explanation = qEl.getAttribute('data-explanation') || '';
+      const chosen = lmsState.answers[qid];
+      const fb = qEl.querySelector('.quiz-feedback');
+
+      qEl.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-option-idx'));
+        if (chosen === idx) {
+          if (idx === correctIdx) {
+            btn.className = 'quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200 transition-all cursor-pointer flex items-start gap-2.5';
+          } else {
+            btn.className = 'quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-xs sm:text-sm font-semibold text-rose-900 dark:text-rose-200 transition-all cursor-pointer flex items-start gap-2.5';
+          }
+        } else {
+          btn.className = 'quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-cyan-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition-all cursor-pointer flex items-start gap-2.5';
+        }
+      });
+
+      if (fb) {
+        if (chosen === undefined) {
+          fb.classList.add('hidden');
+        } else if (chosen === correctIdx) {
+          fb.textContent = '✓ Benar! ' + explanation;
+          fb.className = 'quiz-feedback text-xs font-semibold text-emerald-700 dark:text-emerald-400 pt-1';
+        } else {
+          fb.textContent = '✗ Belum tepat, coba pilih jawaban yang lain ya.';
+          fb.className = 'quiz-feedback text-xs font-semibold text-rose-600 dark:text-rose-400 pt-1';
+        }
+      }
+    });
+
+    document.querySelectorAll('.practice-task-checkbox').forEach((cb) => {
+      const mId = cb.getAttribute('data-module-id');
+      cb.checked = !!lmsState.tasks[String(mId)];
+    });
+
+    for (let i = 1; i <= 7; i++) evaluateModuleGate(i);
+  }
+
+  function renderStepperAndProgress() {
+    const count = lmsState.passedModules.length;
+    const maxReachable = getMaxReachableModule();
+
+    if (progressLabel) progressLabel.textContent = `${count}/7 Pos Lulus`;
+    if (progressFill) progressFill.style.width = `${Math.round((count / 7) * 100)}%`;
+
+    document.querySelectorAll('.step-pill').forEach((pill) => {
+      const id = Number(pill.getAttribute('data-step-id'));
+      const iconEl = pill.querySelector('.step-icon');
+      const isCurrent = id === activeModuleId;
+      const passed = isModulePassed(id);
+      const reachable = id <= maxReachable;
+      const needsLicense = id > 1 && !hasLicense;
+
+      if (iconEl) {
+        if (passed) iconEl.textContent = '✓';
+        else if (isCurrent) iconEl.textContent = '▶';
+        else if (needsLicense && reachable) iconEl.textContent = '🔑';
+        else if (reachable) iconEl.textContent = '○';
+        else iconEl.textContent = '🔒';
+      }
+
+      if (isCurrent) {
+        pill.className = 'step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border-2 border-emerald-500 bg-emerald-600 text-white shadow-sm transition-all cursor-pointer';
+      } else if (passed) {
+        pill.className = 'step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all cursor-pointer';
+      } else if (reachable) {
+        pill.className = 'step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-cyan-400/50 bg-cyan-50/70 dark:bg-cyan-950/30 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/50 transition-all cursor-pointer';
+      } else {
+        pill.className = 'step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-400 dark:text-slate-500 transition-all cursor-pointer';
+      }
+    });
+  }
+
+  function goToModule(targetId, direction) {
+    const maxReachable = getMaxReachableModule();
+    if (targetId > maxReachable) {
+      showStepperNotice(`Selesaikan kuis & tugas di Pos ${maxReachable} dulu ya untuk membuka Pos ${targetId}.`);
+      return;
+    }
+
+    const dir = direction || (targetId >= activeModuleId ? 'next' : 'prev');
+    activeModuleId = targetId;
+
+    document.querySelectorAll('.module-slide').forEach((slide) => {
+      const id = Number(slide.getAttribute('data-module-id'));
+      slide.classList.remove('animate-slide-next', 'animate-slide-prev');
+      if (id === activeModuleId) {
+        slide.classList.remove('hidden');
+        // Force reflow for smooth re-triggering of slide animation
+        void slide.offsetWidth;
+        slide.classList.add(dir === 'next' ? 'animate-slide-next' : 'animate-slide-prev');
+      } else {
+        slide.classList.add('hidden');
+      }
+    });
+
+    renderStepperAndProgress();
+    if (moduleStage) {
+      moduleStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function applyUnlockState(unlocked, label) {
-    document.querySelectorAll('.module-card[data-free="false"]').forEach((card) => {
+    hasLicense = !!unlocked;
+    document.querySelectorAll('.module-slide[data-free="false"]').forEach((card) => {
       const gate = card.querySelector('.module-locked-gate');
       const content = card.querySelector('.module-content');
       const badge = card.querySelector('.module-lock-badge');
@@ -505,14 +801,14 @@ const outputBadges = [
         if (gate) gate.classList.add('hidden');
         if (content) content.classList.remove('hidden');
         if (badge) {
-          badge.textContent = '✓ TERBUKA';
+          badge.textContent = '✓ AKSES TERBUKA';
           badge.className = 'module-lock-badge px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold';
         }
       } else {
         if (gate) gate.classList.remove('hidden');
         if (content) content.classList.add('hidden');
         if (badge) {
-          badge.textContent = '🔒 TERKUNCI';
+          badge.textContent = '🔒 PERLU KODE AKSES';
           badge.className = 'module-lock-badge px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold';
         }
       }
@@ -523,12 +819,13 @@ const outputBadges = [
         statusPill.textContent = '🔓 Akses Penuh Aktif' + (label ? ' · ' + label : '');
         statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-400/60';
       } else {
-        statusPill.textContent = '🔒 Mode Preview (Modul 1 Terbuka)';
+        statusPill.textContent = '🔒 Mode Preview (Modul 1 Gratis)';
         statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60';
       }
     }
 
     if (logoutBtn) logoutBtn.classList.toggle('hidden', !unlocked);
+    renderStepperAndProgress();
   }
 
   async function verifyCode(rawCode) {
@@ -548,20 +845,11 @@ const outputBadges = [
         const res = await fetch(`${licenseVerifyApiUrl}?action=verify_belajar&code=${encodeURIComponent(code)}`);
         const data = await res.json();
         if (data && data.valid) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '' }));
+          localStorage.setItem(LICENSE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '' }));
           applyUnlockState(true, data.buyerName || code);
           setFeedback(data.message || 'Akses penuh berhasil dibuka!', false);
         } else {
           setFeedback((data && data.message) || 'Kode akses tidak valid.', true);
-        }
-      } else {
-        // Fallback sementara sebelum URL GAS License API dipasang (khusus tes Kang Apri)
-        if (code === 'INK-DEMO-2026') {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ code, name: 'Preview Owner' }));
-          applyUnlockState(true, 'Preview Owner');
-          setFeedback('Mode preview owner aktif (pasang URL GAS License API di belajarModules.ts untuk validasi kode unik live).', false);
-        } else {
-          setFeedback('Kode akses belum terhubung ke server lisensi live atau kode salah.', true);
         }
       }
     } catch (err) {
@@ -574,6 +862,7 @@ const outputBadges = [
     }
   }
 
+  // Event Listeners: License Form
   if (unlockForm) {
     unlockForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -583,30 +872,70 @@ const outputBadges = [
 
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LICENSE_KEY);
       if (codeInput) codeInput.value = '';
       applyUnlockState(false);
       setFeedback('Akses dikunci kembali.', false);
     });
   }
 
-  // Auto-restore saved license or ?kode=... query param from Scalev email/WA link
-  (function initAccess() {
-    const params = new URLSearchParams(window.location.search);
-    const urlCode = params.get('kode') || params.get('code');
-    if (urlCode) {
-      if (codeInput) codeInput.value = urlCode.toUpperCase();
-      verifyCode(urlCode);
-      return;
-    }
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && saved.code) {
-        if (codeInput) codeInput.value = saved.code;
-        applyUnlockState(true, saved.name || saved.code);
+  // Event Listeners: Stepper Pills
+  document.querySelectorAll('.step-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const id = Number(pill.getAttribute('data-step-id'));
+      goToModule(id);
+    });
+  });
+
+  // Event Listeners: Quiz Options
+  document.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qEl = btn.closest('.quiz-question');
+      if (!qEl) return;
+      const qid = qEl.getAttribute('data-qid');
+      const idx = Number(btn.getAttribute('data-option-idx'));
+      lmsState.answers[qid] = idx;
+      saveState();
+      renderQuizUI();
+      renderStepperAndProgress();
+    });
+  });
+
+  // Event Listeners: Practice Task Checkboxes
+  document.querySelectorAll('.practice-task-checkbox').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const mId = Number(cb.getAttribute('data-module-id'));
+      lmsState.tasks[String(mId)] = cb.checked;
+      saveState();
+      evaluateModuleGate(mId);
+      renderStepperAndProgress();
+    });
+  });
+
+  // Event Listeners: Prev / Next Slide Buttons
+  document.querySelectorAll('.go-prev-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prevId = Number(btn.getAttribute('data-go-prev'));
+      goToModule(prevId, 'prev');
+    });
+  });
+
+  document.querySelectorAll('.go-next-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const finish = btn.getAttribute('data-finish-course') === 'true';
+      if (finish) {
+        const grad = document.getElementById('graduation-banner');
+        if (grad) {
+          grad.classList.remove('hidden');
+          grad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
       }
-    } catch (e) {}
-  })();
+      const nextId = Number(btn.getAttribute('data-go-next'));
+      goToModule(nextId, 'next');
+    });
+  });
 
   // 1-Click Copy for Code & AI Prompts
   document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
@@ -623,59 +952,28 @@ const outputBadges = [
     });
   });
 
-  // Module Progress Tracker (localStorage) + Print PDF
-  const PROGRESS_KEY = 'inkarsa_belajar_progress_v1';
-  const progressLabel = document.getElementById('progress-label');
-  const progressFill = document.getElementById('progress-bar-fill');
-  const printBtn = document.getElementById('print-pdf-btn');
-
-  function getDoneSet() {
-    try {
-      const arr = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
-      return new Set(Array.isArray(arr) ? arr.map(Number) : []);
-    } catch (e) {
-      return new Set();
-    }
-  }
-
-  function renderProgress() {
-    const done = getDoneSet();
-    const count = done.size;
-    if (progressLabel) progressLabel.textContent = `${count}/7 Selesai`;
-    if (progressFill) progressFill.style.width = `${Math.round((count / 7) * 100)}%`;
-
-    document.querySelectorAll('.complete-module-btn').forEach((btn) => {
-      const id = Number(btn.getAttribute('data-complete-id'));
-      const isDone = done.has(id);
-      btn.textContent = isDone ? `✓ Modul ${id} Selesai` : `☐ Tandai Modul ${id} Selesai`;
-      btn.className = isDone
-        ? 'complete-module-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold transition-colors cursor-pointer'
-        : 'complete-module-btn px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors cursor-pointer';
-    });
-
-    document.querySelectorAll('.toc-pill').forEach((pill) => {
-      const id = Number(pill.getAttribute('data-toc-id'));
-      const isDone = done.has(id);
-      pill.className = isDone
-        ? 'toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white transition-colors'
-        : 'toc-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors';
-    });
-  }
-
-  document.querySelectorAll('.complete-module-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = Number(btn.getAttribute('data-complete-id'));
-      const done = getDoneSet();
-      if (done.has(id)) done.delete(id);
-      else done.add(id);
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(done)));
-      renderProgress();
-    });
-  });
-
   if (printBtn) {
     printBtn.addEventListener('click', () => window.print());
   }
 
-  renderProgress();
+  // Init: Restore Quiz State + Saved License or ?kode=...
+  renderQuizUI();
+  renderStepperAndProgress();
+
+  (function initAccess() {
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get('kode') || params.get('code');
+    if (urlCode) {
+      if (codeInput) codeInput.value = urlCode.toUpperCase();
+      verifyCode(urlCode);
+      return;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(LICENSE_KEY) || 'null');
+      if (saved && saved.code) {
+        if (codeInput) codeInput.value = saved.code;
+        applyUnlockState(true, saved.name || saved.code);
+      }
+    } catch (e) {}
+  })();
 </script>
