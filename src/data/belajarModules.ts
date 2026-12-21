@@ -32,9 +32,10 @@ export interface BelajarModule {
 export const BELAJAR_CONFIG = {
   pricePromo: 'Rp 29.000',
   priceNormal: 'Rp 99.000',
-  // Ganti 1 baris ini dengan URL produk Scalev begitu halaman Scalev aktif
-  scalevCheckoutUrl:
-    'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20mau%20beli%20akses%20Portal%20Belajar%201%20Data%20Google%20Sheets%20(Rp%2029.000).',
+  // Halaman utama toko digital Lynk.id (ganti dengan URL produk spesifik begitu produk aktif di Lynk.id)
+  lynkCheckoutUrl: 'https://lynk.id/madebyaapri',
+  whatsappOrderUrl:
+    'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20mau%20tanya%20%2F%20beli%20akses%20Portal%20Belajar%201%20Data%20Google%20Sheets%20(Rp%2029.000).',
   // Endpoint Live Verifikasi Kode Akses Unik Per Pembeli (Database: tab BELAJAR_LICENSES)
   licenseVerifyApiUrl:
     'https://script.google.com/macros/s/AKfycbxQndJTNuQaJ3t4dpe7IG6dMUMynvvcU_smzx2KjREV2A_uZF0HlX57-6WgRbFTx2B7/exec',

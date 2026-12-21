@@ -275,7 +275,7 @@ const outputBadges = [
                   </div>
                   <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                     <a
-                      href="#checkout-scalev"
+                      href="#checkout-lynk"
                       class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition-all"
                     >
                       🛒 Beli Akses Penuh ({BELAJAR_CONFIG.pricePromo})
@@ -551,9 +551,9 @@ const outputBadges = [
         </div>
       </div>
 
-      <!-- Checkout Scalev Card (Hidden when license is active) -->
+      <!-- Checkout Lynk.id Card (Hidden when license is active) -->
       <div
-        id="checkout-scalev"
+        id="checkout-lynk"
         class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border border-slate-800 p-6 sm:p-9 shadow-2xl print:hidden"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -580,15 +580,23 @@ const outputBadges = [
           <div class="lg:col-span-5 rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-6 text-center">
             <div class="text-xs text-slate-400 line-through">{BELAJAR_CONFIG.priceNormal}</div>
             <div class="text-3xl sm:text-4xl font-black text-emerald-400 my-1">{BELAJAR_CONFIG.pricePromo}</div>
-            <div class="text-[11px] text-slate-300 mb-5">Sekali bayar via QRIS Scalev · Tanpa langganan</div>
+            <div class="text-[11px] text-slate-300 mb-5">Sekali bayar via QRIS Lynk.id · Tanpa langganan</div>
 
             <a
-              href={BELAJAR_CONFIG.scalevCheckoutUrl}
+              href={BELAJAR_CONFIG.lynkCheckoutUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all mb-3"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all mb-2.5"
             >
-              <span>🛒 Beli Akses via Scalev</span>
+              <span>🛒 Beli Akses via Lynk.id</span>
+            </a>
+            <a
+              href={BELAJAR_CONFIG.whatsappOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs sm:text-sm transition-all mb-3"
+            >
+              <span>💬 Tanya / Order Manual via WhatsApp</span>
             </a>
             <div class="text-[11px] text-slate-400">
               Mau coba dulu hasil akhirnya?{' '}
@@ -870,7 +878,7 @@ const outputBadges = [
 
     if (logoutBtn) logoutBtn.classList.toggle('hidden', !unlocked);
 
-    const checkoutCard = document.getElementById('checkout-scalev');
+    const checkoutCard = document.getElementById('checkout-lynk');
     const memberBanner = document.getElementById('member-hub-banner');
     const memberCodeBadge = document.getElementById('member-code-badge');
     if (checkoutCard) checkoutCard.classList.toggle('hidden', !!unlocked);
