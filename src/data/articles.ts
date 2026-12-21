@@ -1,5 +1,6 @@
 import type { Article } from '../types';
 import { articles18Apps } from './articles-18apps';
+import { articlesPelantikan43 } from './articles-pelantikan-43';
 
 const baseArticles: Article[] = [
   {
@@ -14,8 +15,8 @@ const baseArticles: Article[] = [
     projectRelation: 'Arsitektur Web Modern & Standar Produksi INKARSA',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
-    publishedDate: '31 Desember 2026',
-    publishDateISO: '2026-12-31',
+    publishedDate: '4 Februari 2027',
+    publishDateISO: '2027-02-04',
     updatedDate: '15 Desember 2026',
     excerpt: 'Sambut tahun baru 2027 dengan alur kerja tim yang terbebas dari kepusingan rumus error. Pelajari cara memanfaatkan jasa perapihan spreadsheet otomatis dan jasa ubah excel jadi aplikasi agar cara lihat omset usaha dari hp bisa dipantau santai tanpa sewa server.',
     tags: ['Resolusi Bisnis 2027', 'Jasa Perapihan Spreadsheet Otomatis', 'Jasa Ubah Excel Jadi Aplikasi', 'Cara Lihat Omset Usaha dari HP', 'Vibecoding', 'Zero Server Cost'],
@@ -95,8 +96,8 @@ Mari kita diskusikan alur kerja tim Anda yang ingin dirapikan lewat WhatsApp:
     projectRelation: 'Layanan Sistem Kustom INKARSA & Kang Apri',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
-    publishedDate: '28 Desember 2026',
-    publishDateISO: '2026-12-28',
+    publishedDate: '1 Februari 2027',
+    publishDateISO: '2027-02-01',
     updatedDate: '15 Desember 2026',
     excerpt: 'Punya alur kerja unik di sekolah atau kantor yang tidak cocok dengan software pabrikan? Manfaatkan jasa rancang sistem kustom berbasis Google Apps Script: jasa ubah excel jadi aplikasi yang 100% tailor-made, aman, dan tanpa biaya server bulanan seumur hidup.',
     tags: ['Jasa Rancang Sistem Kustom', 'Jasa Ubah Excel Jadi Aplikasi', 'Jasa Perapihan Spreadsheet Otomatis', 'Google Apps Script', 'Solopreneur Engineer', 'Zero Server Cost'],
@@ -179,8 +180,8 @@ Mari diskusikan alur unik di organisasi atau bisnis Anda lewat WhatsApp untuk me
     projectRelation: 'G-7KAIH: Sistem Monitoring Gerakan 7 Kebiasaan Anak Indonesia Hebat',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
-    publishedDate: '24 Desember 2026',
-    publishDateISO: '2026-12-24',
+    publishedDate: '28 Januari 2027',
+    publishDateISO: '2027-01-28',
     updatedDate: '15 Desember 2026',
     excerpt: 'Panduan resmi bagi kepala madrasah dan bendahara sekolah menyusun pos anggaran RKAS dan dana BOS untuk adopsi buku jurnal pembiasaan siswa digital G-7KAIH Rp 500 per siswa per bulan. Lengkap dengan bukti penghematan kas kertas dan format kuitansi resmi.',
     tags: ['Dana BOS', 'RKAS Sekolah', 'Buku Jurnal Pembiasaan Siswa Digital', 'G-7KAIH', 'Biaya Sistem Sekolah', 'Otomasi Madrasah'],
@@ -3411,6 +3412,7 @@ Yuk, kita ubah data tokomu menjadi tampilan grafik dashboard yang rapi dan mudah
 ];
 
 export const articles: Article[] = [
+  ...articlesPelantikan43,
   ...articles18Apps,
   ...baseArticles,
 ];
