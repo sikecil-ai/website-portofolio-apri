@@ -31,9 +31,9 @@ export const siteConfig: SiteConfig = {
     },
     {
       name: 'Threads',
-      url: 'https://www.threads.net/@madebyaapri',
+      url: 'https://www.threads.net/@kangaapri',
       icon: 'threads',
-      username: 'Kang Apri',
+      username: '@kangaapri',
     },
     {
       name: 'LinkedIn',
@@ -50,6 +50,8 @@ export const siteConfig: SiteConfig = {
   ],
   navLinks: [
     { name: 'Beranda', href: '/#beranda' },
+    { name: 'Paket', href: '/#layanan' },
+    { name: 'Sistem', href: '/#proyek' },
     {
       name: 'Tentang',
       href: '/inkarsa',
@@ -60,14 +62,14 @@ export const siteConfig: SiteConfig = {
           desc: 'Visi, Misi, Filosofi & Profil Kang Apri',
         },
         {
-          name: 'Testimoni Mitra',
-          href: '/#testimoni',
-          desc: 'Bukti Nyata Sekolah, Lomba & UMKM',
+          name: 'Demo Simulasi',
+          href: '/demo',
+          desc: 'Uji langsung sistem G-7KAIH (data simulasi)',
         },
         {
-          name: 'FAQ, Onboarding & Tutorial',
-          href: '/#faq',
-          desc: 'Panduan Setup, Video & Dokumentasi',
+          name: 'Portal Kelas /belajar',
+          href: '/belajar',
+          desc: 'Belajar membangun sistem & Starter Kit',
         },
         {
           name: 'Dokumentasi KOMANDO',
@@ -76,11 +78,7 @@ export const siteConfig: SiteConfig = {
         },
       ],
     },
-    { name: 'Sistem', href: '/#proyek' },
-    { name: 'Demo Live', href: '/demo' },
-    { name: 'Belajar', href: '/belajar' },
-    { name: 'Layanan', href: '/#layanan' },
-    { name: 'Artikel', href: '/#artikel' },
+    { name: 'Artikel', href: '/artikel' },
   ],
   keywords: [
     'INKARSA',

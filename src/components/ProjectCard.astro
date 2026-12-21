@@ -135,23 +135,36 @@ const { project, index = 0 } = Astro.props;
       </div>
     </div>
 
-    <!-- Dual Actions Footer -->
-    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-      <a
-        href={`/sistem/${project.slug}`}
-        class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
-      >
-        Detail Sistem →
-      </a>
+    <!-- Dual Actions Footer (Konsultasi WA always opens WhatsApp; external system link labeled clearly) -->
+    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-3">
+        <a
+          href={`/sistem/${project.slug}`}
+          class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+        >
+          Detail →
+        </a>
+        {project.demoUrl && !project.demoUrl.includes('wa.me') && (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline"
+            onclick="event.stopPropagation()"
+          >
+            Lihat Sistem ↗
+          </a>
+        )}
+      </div>
 
       <a
-        href={project.demoUrl}
+        href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya tertarik berkonsultasi mengenai sistem ${project.title} untuk kebutuhan kami.`)}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm transition-all"
+        class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm transition-all"
         onclick="event.stopPropagation()"
       >
-        <span>💬 Konsultasi</span>
+        <span>💬 Konsultasi WA</span>
       </a>
     </div>
   </div>

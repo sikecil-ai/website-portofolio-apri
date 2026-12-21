@@ -1,23 +1,11 @@
 ---
-import { articles, getPublishedArticles } from '../data/articles';
+import { getPublishedArticles } from '../data/articles';
 
 const publishedArticles = getPublishedArticles();
-const priorityCategories = [
-  'Otomasi Madrasah & Edukasi',
-  'Otomasi Google Sheets (GAS)',
-  'Otomasi Bisnis & F&B',
-  'Studi Kasus Paskibra',
-  'Vibecoding & AI',
-];
-const activeCategories = Array.from(new Set(publishedArticles.map((a) => a.category)));
-const orderedCategories = [
-  ...priorityCategories.filter((cat) => activeCategories.includes(cat)),
-  ...activeCategories.filter((cat) => !priorityCategories.includes(cat)),
-];
-const categories = ['Semua', ...orderedCategories];
+const featuredArticles = publishedArticles.slice(0, 3);
 ---
 
-<section id="artikel" class="relative py-24 sm:py-32 bg-white/60 dark:bg-[#070b14]/60 border-t border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
+<section id="artikel" class="relative py-20 sm:py-28 bg-white/60 dark:bg-[#070b14]/60 border-t border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     
     <!-- Section Header -->
@@ -28,42 +16,19 @@ const categories = ['Semua', ...orderedCategories];
       </div>
       
       <h2 class="type-h2 mb-4">
-        Di Balik Layar <span class="text-gradient-cyan">Otomasi &amp; Sistem Nyata</span>
+        Cerita Nyata dari <span class="text-gradient-cyan">Lapangan</span>
       </h2>
       
       <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-        Kisah nyata memecahkan masalah rekap, arsitektur tanpa server bulanan, dan disiplin rekayasa sistem terstruktur bersama Kang Apri.
+        Tiga tulisan terbaru tentang cara kami membereskan rekap manual di sekolah, pelantikan, lomba, dan usaha lokal.
       </p>
     </div>
 
-    <!-- Category Filter Bar (F&B Next to Semua) -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none justify-start md:justify-center" id="article-filters">
-      {categories.map((cat, idx) => (
-        <button
-          type="button"
-          class={`article-filter-btn px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer ${
-            idx === 0
-              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm'
-              : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-          }`}
-          data-category={cat}
-        >
-          {cat}
-        </button>
-      ))}
-    </div>
-
-    <!-- Articles Grid (6 Initial Cards, expand on click or filter) -->
-    <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-      {publishedArticles.map((article, idx) => (
-        <article
-          class={`article-card rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col justify-between group ${
-            idx >= 6 ? 'hidden-initial hidden' : ''
-          }`}
-          data-category={article.category}
-        >
+    <!-- Focused 3 Latest Articles Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+      {featuredArticles.map((article) => (
+        <article class="rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col justify-between group">
           <div>
-            <!-- Top Meta: Emoji Badge + Category & Reading Time -->
             <div class="flex items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2">
                 <span class="text-2xl">{article.coverEmoji}</span>
@@ -74,36 +39,24 @@ const categories = ['Semua', ...orderedCategories];
               <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">{article.readTime}</span>
             </div>
 
-            <!-- Title -->
             <a href={`/artikel/${article.slug}`}>
               <h3 class="type-h3 mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2">
                 {article.title}
               </h3>
             </a>
 
-            <!-- Excerpt -->
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 line-clamp-3">
               {article.excerpt}
             </p>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              {article.tags.slice(0, 3).map((tag) => (
-                <span class="px-2 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
-                  #{tag}
-                </span>
-              ))}
-            </div>
           </div>
 
-          <!-- Bottom Action Button -->
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">{article.projectRelation}</span>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">{article.publishedDate || article.date}</span>
             <a
               href={`/artikel/${article.slug}`}
-              class="inline-flex items-center gap-1 text-xs font-bold text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform"
+              class="inline-flex items-center gap-1 text-xs font-bold text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform shrink-0"
             >
-              <span>Baca Studi Kasus</span>
+              <span>Baca Selengkapnya</span>
               <span>→</span>
             </a>
           </div>
@@ -111,103 +64,15 @@ const categories = ['Semua', ...orderedCategories];
       ))}
     </div>
 
-    <!-- Show All Articles Toggle Button -->
-    {publishedArticles.length > 6 && (
-      <div id="show-more-articles-container" class="mt-10 text-center">
-        <button
-          type="button"
-          id="show-more-articles-btn"
-          class="px-6 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all"
-        >
-          Lihat Semua {publishedArticles.length} Cerita &amp; Studi Kasus ↓
-        </button>
-      </div>
-    )}
-
-    <!-- Bottom CTA Bridge -->
-    <div class="mt-14 p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-      <div>
-        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">
-          Tertarik Menerapkan Solusi Serupa untuk Bisnismu?
-        </h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          Dari tabulasi lomba, kasir F&amp;B, hingga otomasi konten, silakan diskusikan langsung alur yang Anda butuhkan.
-        </p>
-      </div>
-
+    <!-- Link to Dedicated /artikel Index Page -->
+    <div class="mt-10 text-center">
       <a
-        href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20mendiskusikan%20salah%20satu%20studi%20kasus%20di%20website%20INKARSA%20untuk%20bisnis%20saya."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="shrink-0 px-6 py-3 min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs sm:text-sm shadow-sm transition-all"
+        href="/artikel"
+        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all"
       >
-        <span>💬 Konsultasi bareng Kang Apri via WA →</span>
+        <span>Lihat Semua {publishedArticles.length} Artikel &amp; Studi Kasus →</span>
       </a>
     </div>
 
   </div>
 </section>
-
-<script>
-  const initArticlesFilter = () => {
-    const filterBtns = document.querySelectorAll('.article-filter-btn');
-    const cards = document.querySelectorAll('.article-card') as NodeListOf<HTMLElement>;
-    const showMoreBtn = document.getElementById('show-more-articles-btn');
-    const showMoreContainer = document.getElementById('show-more-articles-container');
-
-    let activeCategory = 'Semua';
-    let isExpanded = false;
-
-    const renderVisibility = () => {
-      cards.forEach((card, idx) => {
-        const category = card.dataset.category || '';
-        const matchesCategory = activeCategory === 'Semua' || category === activeCategory;
-
-        if (!matchesCategory) {
-          card.style.display = 'none';
-        } else {
-          if (activeCategory === 'Semua' && !isExpanded && idx >= 6) {
-            card.style.display = 'none';
-          } else {
-            card.style.display = 'flex';
-          }
-        }
-      });
-
-      if (showMoreContainer) {
-        if (activeCategory !== 'Semua' || isExpanded) {
-          showMoreContainer.style.display = 'none';
-        } else {
-          showMoreContainer.style.display = 'block';
-        }
-      }
-    };
-
-    if (showMoreBtn) {
-      showMoreBtn.addEventListener('click', () => {
-        isExpanded = true;
-        renderVisibility();
-      });
-    }
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900', 'shadow-sm');
-          b.classList.add('bg-white', 'dark:bg-slate-800', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
-        });
-
-        btn.classList.remove('bg-white', 'dark:bg-slate-800', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
-        btn.classList.add('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900', 'shadow-sm');
-
-        activeCategory = btn.getAttribute('data-category') || 'Semua';
-        renderVisibility();
-      });
-    });
-
-    renderVisibility();
-  };
-
-  initArticlesFilter();
-  document.addEventListener('astro:after-swap', initArticlesFilter);
-</script>

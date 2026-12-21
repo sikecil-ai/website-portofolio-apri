@@ -20,7 +20,7 @@ const categories = ['Semua', 'Otomasi Google Sheets (GAS)', 'Kasir & Operasional
       </h2>
       
       <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-        Dari manajemen organisasi 147 anggota, monitoring 871 siswa madrasah, sistem tabulasi kejuaraan 0 detik delay, hingga kasir F&amp;B zero server cost.
+        Lima sistem utama yang siap dipakai instansi dan bisnis Anda, bagian dari 18 aplikasi nyata yang dibangun Kang Apri bersama INKARSA tanpa biaya sewa server bulanan.
       </p>
     </div>
 
@@ -393,12 +393,9 @@ const categories = ['Semua', 'Otomasi Google Sheets (GAS)', 'Kasir & Operasional
         }
       }
       if (modalDemoBtn) {
-        if (project.demoUrl) {
-          modalDemoBtn.href = project.demoUrl;
-          modalDemoBtn.classList.remove('hidden');
-        } else {
-          modalDemoBtn.classList.add('hidden');
-        }
+        const waMsg = `Halo Kang Apri, saya tertarik berkonsultasi mengenai sistem ${project.title} untuk kebutuhan kami.`;
+        modalDemoBtn.href = `https://wa.me/6282118313655?text=${encodeURIComponent(waMsg)}`;
+        modalDemoBtn.classList.remove('hidden');
       }
 
       // Show modal

@@ -10,7 +10,7 @@ import { siteConfig } from '../data/siteConfig';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
       
-      <!-- Content Column (100% Full Width on Mobile, 7-Cols on Desktop) -->
+      <!-- Content Column -->
       <div class="lg:col-span-7 flex flex-col items-start text-left w-full">
         
         <!-- Status Indicator & Compact Profile Badge -->
@@ -28,76 +28,67 @@ import { siteConfig } from '../data/siteConfig';
             </span>
             <span class="text-slate-300 dark:text-slate-600 hidden xs:inline">•</span>
             <span class="text-[11px] sm:text-xs font-semibold text-[#315C50] dark:text-emerald-400 truncate">
-              Technology Studio by Kang Apri
+              oleh Kang Apri · Cimahi
             </span>
           </div>
         </div>
 
-        <!-- Main Headline -->
+        <!-- Main Headline: Clear in 10 Seconds -->
         <h1 class="type-h1 mb-4 w-full">
-          Sudah Punya Sistem Tapi <span class="text-gradient-cyan">Tampilannya Bikin Tim Malas Pakai?</span>
-          <span class="block mt-2 text-lg sm:text-2xl lg:text-3xl font-bold text-slate-700 dark:text-slate-300">
-            INKARSA Hadirkan Sistem Rapi, Cepat &amp; Menyenangkan.
-          </span>
+          Rekap Masih Manual di Kertas atau Excel? <span class="text-gradient-cyan">Kami Ubah Jadi Aplikasi di HP, Tanpa Sewa Server.</span>
         </h1>
 
-        <!-- Subtitle Description -->
+        <!-- Subtitle Description: Who it's for & What gets solved -->
         <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mb-8 leading-relaxed w-full">
-          <strong class="text-slate-900 dark:text-slate-100">INKARSA (Inovasi Karya Semesta Raya)</strong> adalah studio pengembang solusi teknologi yang diarsiteki langsung oleh <strong class="text-slate-900 dark:text-slate-100">Kang Apri</strong>. 
-          Kami membantu sekolah, organisasi, dan pemilik bisnis mengubah spreadsheet ribet menjadi <span class="font-semibold text-slate-900 dark:text-slate-100">aplikasi smartphone &amp; web yang rapi, cepat, dan membuat kerja tim jauh lebih ringan</span>, investasi cerdas tanpa biaya sewa server bulanan.
+          Untuk <strong class="text-slate-900 dark:text-slate-100">sekolah, panitia lomba, dan pemilik usaha</strong>. <strong class="text-slate-900 dark:text-slate-100">INKARSA</strong> bersama <strong class="text-slate-900 dark:text-slate-100">Kang Apri</strong> mengubah pencatatan kertas dan spreadsheet yang berantakan menjadi aplikasi HP yang rapi, cepat dipakai tim, dan datanya tersimpan di akun Google milik Anda sendiri.
         </p>
 
-        <!-- Concise Professional Action Buttons (100% Full-Width on Mobile) -->
+        <!-- Primary & Secondary CTA (Single Consistent Primary Action) -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8 w-full sm:w-auto">
           <a
-            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20berkonsultasi%20mengenai%20upgrade%20spreadsheet%20dan%20sistem%20bisnis."
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20ingin%20ambil%20sesi%20Diagnosa%20Gratis%2030%20Menit%20untuk%20merapikan%20alur%20kerja%20di%20tempat%20kami."
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs sm:text-sm hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm transition-all"
+            data-wa-package="hero-diagnosa"
+            class="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all"
           >
-            <span>💬 Konsultasi via WhatsApp</span>
+            <span>💬 Diagnosa Gratis 30 Menit</span>
           </a>
 
-          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-xl border border-emerald-500/40 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold text-xs sm:text-sm hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors flex items-center justify-center gap-2">
-            <span>⚡ Coba Demo Live (871 Siswa)</span>
-          </a>
-
-          <a href="#proyek" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
-            <span>Lihat 5 Mahakarya ↓</span>
+          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
+            <span>⚡ Coba Demo Interaktif (Data Simulasi)</span>
           </a>
         </div>
 
-        <!-- Outcome-Centric 3 Factual Stats Row (Responsive Full-Width Card) -->
+        <!-- Verifiable Factual Proof Row -->
         <div class="grid grid-cols-3 gap-2 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 w-full max-w-xl mb-3">
           <div class="text-center sm:text-left min-w-0">
-            <span class="block text-sm sm:text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 truncate">40+ Jam</span>
-            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Dihemat / Bulan</span>
+            <span class="block text-sm sm:text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 truncate">871 Siswa</span>
+            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Aktif di MAN Cimahi</span>
           </div>
           <div class="text-center sm:text-left min-w-0 border-x border-slate-200 dark:border-slate-800 px-1 sm:px-0 sm:border-x-0">
-            <span class="block text-sm sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 truncate">5 Sistem</span>
-            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Teruji Lapangan</span>
+            <span class="block text-sm sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 truncate">1.600+</span>
+            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Peserta FORBASI 2026</span>
           </div>
           <div class="text-center sm:text-left min-w-0">
-            <span class="block text-sm sm:text-2xl font-extrabold text-emerald-500 truncate">1-Klik</span>
-            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Siap Print PDF</span>
+            <span class="block text-sm sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 truncate">Rp 0</span>
+            <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Biaya Sewa Server*</span>
           </div>
         </div>
 
         <!-- Social Proof Trust Tagline -->
         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
           <span class="text-emerald-500 font-bold">✓</span>
-          <span>Teruji resmi di <strong>MAN Kota Cimahi (871 Siswa)</strong>, <strong>SMPN 3 Cimahi</strong>, &amp; <strong>FORBASI 2026</strong></span>
+          <span>Dipakai langsung di <strong>MAN Kota Cimahi</strong>, <strong>SMPN 3 Cimahi</strong>, &amp; <strong>Kejurcab FORBASI 2026</strong></span>
         </p>
 
       </div>
 
-      <!-- Right Visual Column (Desktop Only: Harmonic Pixel Card with Organic Zero-Gravity Floating Effects) -->
+      <!-- Right Visual Column (Desktop Only) -->
       <div class="hidden lg:flex lg:col-span-5 justify-center relative">
         <div class="relative w-72 sm:w-88 md:w-96 aspect-square">
-          <!-- Ambient Background Glow Ring -->
-          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/25 via-blue-500/15 to-purple-500/20 blur-2xl opacity-80"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/25 via-blue-500/15 to-emerald-500/20 blur-2xl opacity-80"></div>
 
-          <!-- Avatar Main Container with subtle float -->
           <div class="relative w-full h-full rounded-3xl p-4 bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xl backdrop-blur-xl flex items-center justify-center animate-float-gentle">
             <img
               src="/images/avatar.svg"
@@ -108,28 +99,19 @@ import { siteConfig } from '../data/siteConfig';
               loading="eager"
             />
 
-            <!-- Floating Badge 1: Modern UI/UX -->
-            <div
-              class="absolute -top-3 -left-2 sm:-left-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-1"
-            >
+            <div class="absolute -top-3 -left-2 sm:-left-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-1">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Modern UI/UX</span>
+              <span>Nyaman di Layar HP</span>
             </div>
 
-            <!-- Floating Badge 2: Google Apps Script -->
-            <div
-              class="absolute -bottom-3 -right-2 sm:-right-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-2"
-            >
+            <div class="absolute -bottom-3 -right-2 sm:-right-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-2">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-              <span>Google Apps Script</span>
+              <span>Data di Google Anda</span>
             </div>
 
-            <!-- Floating Badge 3: Looker Studio BI -->
-            <div
-              class="absolute top-1/2 -right-4 sm:-right-6 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-3"
-            >
+            <div class="absolute top-1/2 -right-4 sm:-right-6 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-3">
               <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-              <span>Looker Studio BI</span>
+              <span>Siap Cetak PDF</span>
             </div>
           </div>
         </div>
