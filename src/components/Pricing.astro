@@ -5,8 +5,8 @@ const pricingTiers = [
     name: 'G-7KAIH Sekolah & Madrasah',
     tagline: 'Buku Jurnal Pembiasaan 7 Karakter Siswa Digital',
     price: 'Rp 500',
-    type: 'Per Siswa / Bulan (atau Paket Tahunan + Setup)',
-    description: 'Solusi siap pakai yang sudah berjalan di MAN Kota Cimahi (871 siswa). Siswa mengisi jurnal dari HP dalam 1 menit, wali kelas dan guru BK memantau laporan otomatis.',
+    type: 'Per Siswa / Bulan + Setup Awal Rp 1.500.000 (Sekali Bayar)',
+    description: 'Solusi siap pakai yang sudah berjalan di MAN Kota Cimahi (871 siswa). Estimasi ±Rp 5,1 jt/tahun untuk 600 siswa (termasuk setup & onboarding awal 3 hari kerja).',
     features: [
       'Setup cepat 3 hari kerja langsung di akun Google sekolah Anda',
       'Mendukung 6 agama, daftar kelas, dan hak akses guru BK / wali kelas',
@@ -121,12 +121,12 @@ const pricingTiers = [
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
               {tier.description}
             </p>
 
             <!-- Feature list -->
-            <ul class="space-y-2.5 mb-7 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <ul class="space-y-2.5 mb-7 text-sm sm:text-base text-slate-700 dark:text-slate-200">
               {tier.features.map((feat) => (
                 <li class="flex items-start gap-2">
                   <span class="text-emerald-500 font-bold mt-0.5">✓</span>
@@ -143,18 +143,14 @@ const pricingTiers = [
               target="_blank"
               rel="noopener noreferrer"
               data-wa-package={tier.id}
-              class={`w-full py-3.5 px-4 min-h-[46px] rounded-xl font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-all ${
-                tier.highlight
-                  ? 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
-                  : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm'
-              }`}
+              class="w-full py-3.5 px-4 min-h-[46px] rounded-xl font-semibold text-sm text-center flex items-center justify-center gap-2 transition-all bg-emerald-700 hover:bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
             >
               <span>{tier.ctaText}</span>
             </a>
             {tier.secondaryLink && (
               <a
                 href={tier.secondaryLink}
-                class="text-center text-xs text-cyan-700 dark:text-cyan-400 font-semibold hover:underline py-1"
+                class="w-full py-2.5 px-4 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-center text-xs sm:text-sm text-slate-800 dark:text-slate-100 font-semibold transition-colors flex items-center justify-center"
               >
                 {tier.secondaryText}
               </a>
@@ -189,7 +185,7 @@ const pricingTiers = [
       </a>
     </div>
 
-    <p class="mt-4 text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+    <p class="mt-5 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-300">
       *Catatan jujur: Sistem tidak dikenakan biaya sewa server bulanan selama pemakaian berada dalam batas kuota harian standar Google Workspace / Google Drive milik akun Anda.
     </p>
 

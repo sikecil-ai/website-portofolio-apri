@@ -109,19 +109,22 @@ const { project, index = 0 } = Astro.props;
           {project.title}
         </h3>
       </a>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
         {project.description}
       </p>
 
-      <!-- Key Stats Badges (Clear & Wrap-friendly for Mobile) -->
+      <!-- Key Stats Badges: Clean max 2 verifiable metrics per card (no rating 5.0 or line-count clutter) -->
       {project.stats && (
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 mb-4">
-          {project.stats.map((stat) => (
-            <div class="flex sm:flex-col items-center sm:items-center justify-between sm:justify-center text-left sm:text-center gap-1">
-              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{stat.label}:</span>
-              <span class="text-xs font-bold text-slate-900 dark:text-slate-100">{stat.value}</span>
-            </div>
-          ))}
+        <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 mb-4">
+          {project.stats
+            .filter((s) => !/rating|arsitektur/i.test(s.label) && !/20\.000|5\.0/i.test(s.value))
+            .slice(0, 2)
+            .map((stat) => (
+              <div class="flex flex-col text-left">
+                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium">{stat.label}</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-slate-100">{stat.value}</span>
+              </div>
+            ))}
         </div>
       )}
 
@@ -161,7 +164,7 @@ const { project, index = 0 } = Astro.props;
         href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya tertarik berkonsultasi mengenai sistem ${project.title} untuk kebutuhan kami.`)}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm transition-all"
+        class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-600 shadow-sm transition-all"
         onclick="event.stopPropagation()"
       >
         <span>💬 Konsultasi WA</span>

@@ -8,7 +8,7 @@ export const articlesPelantikan43: Article[] = [
     category: 'Studi Kasus Paskibra',
     readTime: '8 Menit Baca',
     date: '2026',
-    coverEmoji: '🫡',
+    coverEmoji: '🎖️',
     coverImage: '/images/screenshots/komando/komando-desktop-cockpit.png',
     projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (1/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
