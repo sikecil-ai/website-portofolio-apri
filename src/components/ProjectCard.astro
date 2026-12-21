@@ -88,8 +88,8 @@ const { project, index = 0 } = Astro.props;
       </div>
     )}
 
-    <!-- Category & Status Badge -->
-    <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap z-10 pointer-events-none">
+    <!-- Category & Status Badge (placed at bottom-left on Desktop Browser cards so it never covers the URL bar) -->
+    <div class={`absolute ${project.heroDesktopImage ? 'bottom-2.5 left-2.5' : 'top-2.5 left-2.5'} flex items-center gap-1.5 flex-wrap z-10 pointer-events-none`}>
       <span class="px-2 py-0.5 text-[10px] font-bold rounded-lg bg-slate-900/90 text-cyan-300 border border-cyan-500/30 backdrop-blur-md shadow-sm">
         {project.category}
       </span>
