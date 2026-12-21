@@ -32,8 +32,8 @@ export interface BelajarModule {
 export const BELAJAR_CONFIG = {
   pricePromo: 'Rp 29.000',
   priceNormal: 'Rp 99.000',
-  // Halaman utama toko digital Lynk.id (ganti dengan URL produk spesifik begitu produk aktif di Lynk.id)
-  lynkCheckoutUrl: 'https://lynk.id/madebyaapri',
+  // Direct URL produk Portal Belajar di Lynk.id (Rp 99.000 -> Rp 29.000)
+  lynkCheckoutUrl: 'https://lynk.id/madebyaapri/28erj9d0ewxq',
   whatsappOrderUrl:
     'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20mau%20tanya%20%2F%20beli%20akses%20Portal%20Belajar%201%20Data%20Google%20Sheets%20(Rp%2029.000).',
   // Endpoint Live Verifikasi Kode Akses Unik Per Pembeli (Database: tab BELAJAR_LICENSES)
