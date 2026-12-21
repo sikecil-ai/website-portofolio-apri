@@ -5,7 +5,7 @@
 const DEFAULT_GAS_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbxQndJTNuQaJ3t4dpe7IG6dMUMynvvcU_smzx2KjREV2A_uZF0HlX57-6WgRbFTx2B7/exec?action=lynk_webhook';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method === 'GET' || req.method === 'HEAD') {
