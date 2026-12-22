@@ -728,7 +728,11 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
                   {project.onboardingGuide.guideDocUrl.startsWith('/') ? 'Pusat Dokumentasi Web Resmi Terintegrasi' : 'Dokumentasi Live Real-Time di Google Docs'}
                 </div>
                 <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
-                  {project.onboardingGuide.guideDocUrl.startsWith('/') ? 'Panduan teknis 16 modul, pendaftaran pangkalan, hak akses, hingga troubleshooting mandiri tersedia lengkap dengan fitur cetak PDF.' : 'Seluruh panduan teknis, tutorial per tombol, format kop surat, hingga video simulasi disatukan di Google Docs resmi yang selalu diperbarui oleh Kang Apri.'}
+                  {project.onboardingGuide.guideDocUrl === '/dokumentasi/g7kaih'
+                    ? 'Panduan onboarding sekolah 5 menit, peran guru & kepsek, panduan bergambar orang tua (PDF A4 Potret), fitur APK pengingat harian & OTA, serta troubleshooting mandiri.'
+                    : project.onboardingGuide.guideDocUrl.startsWith('/')
+                      ? 'Panduan teknis 16 modul, pendaftaran pangkalan, hak akses, hingga troubleshooting mandiri tersedia lengkap dengan fitur cetak PDF.'
+                      : 'Seluruh panduan teknis, tutorial per tombol, format kop surat, hingga video simulasi disatukan di Google Docs resmi yang selalu diperbarui oleh Kang Apri.'}
                 </div>
               </div>
             </div>

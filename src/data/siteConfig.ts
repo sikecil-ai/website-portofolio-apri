@@ -76,6 +76,11 @@ export const siteConfig: SiteConfig = {
           href: '/dokumentasi/komando',
           desc: 'Buku Manual Resmi 16 Modul Paskibra',
         },
+        {
+          name: 'Onboarding & Panduan G-7KAIH',
+          href: '/dokumentasi/g7kaih',
+          desc: 'Pusat Onboarding Sekolah, APK & Panduan Orang Tua',
+        },
       ],
     },
     { name: 'Artikel', href: '/artikel' },

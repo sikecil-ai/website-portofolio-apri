@@ -211,7 +211,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
     articleSlug: 'kisah-g7kaih-mankoci-sistem-kebiasaan-siswa',
     onboardingGuide: {
-      guideDocUrl: '/presentasi/g7kaih',
+      guideDocUrl: '/dokumentasi/g7kaih',
       steps: [
         {
           num: 1,

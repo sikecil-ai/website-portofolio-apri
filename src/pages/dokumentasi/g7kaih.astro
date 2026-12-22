@@ -1,0 +1,489 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const canonicalURL = `${siteConfig.url}/dokumentasi/g7kaih`;
+
+const seoProps = {
+  title: 'Pusat Onboarding & Dokumentasi Resmi G-7KAIH | INKARSA — Kang Apri',
+  description:
+    'Panduan lengkap onboarding sekolah G-7KAIH (Gerakan 7 Kebiasaan Anak Indonesia Hebat): setup awal 5 menit, peran admin/wali kelas/kepsek, panduan bergambar orang tua, APK pengingat harian & OTA, serta troubleshooting mandiri.',
+  image: '/images/og-g7kaih.png?v=2026',
+  canonicalURL,
+  type: 'article' as const,
+};
+
+const roles = [
+  {
+    badge: 'ADMIN / OPERATOR',
+    title: 'Admin Sekolah',
+    color: 'emerald',
+    icon: '🛡️',
+    access: 'Desktop (Terkunci Token + Audit Log)',
+    tasks: [
+      'Atur identitas sekolah, logo WebP, warna tema, dan Mode Agama (Khusus Islam / Multi-Agama 6 Keyakinan).',
+      'Import / tambah data siswa per kelas serta akun wali kelas & pimpinan.',
+      'Pasang link download APK Android (Google Drive), versi APK/OTA, dan jam pengingat default siswa.',
+    ],
+  },
+  {
+    badge: 'WALI KELAS & BK',
+    title: 'Wali Kelas & Guru BK',
+    color: 'teal',
+    icon: '👩‍🏫',
+    access: 'Desktop & HP (via menu Pengaturan → Dashboard)',
+    tasks: [
+      'Pantau absen laporan mingguan (MIN–SAB) dengan kode ✓ lengkap, ½ parsial, – belum lapor, dan tanda R rapel.',
+      'Salin daftar siswa belum lapor 1-klik untuk follow-up ramah ke grup orang tua WhatsApp.',
+      'Preview & cetak laporan kelas WYSIWYG A4 Potret (Hal. 1 statistik, Hal. 2+ daftar siswa).',
+    ],
+  },
+  {
+    badge: 'KEPALA SEKOLAH',
+    title: 'Kepala Sekolah / Madrasah',
+    color: 'amber',
+    icon: '🏫',
+    access: 'Desktop Executive Overview',
+    tasks: [
+      'Memantau persentase partisipasi seluruh rombel dan tren konsistensi harian secara real-time.',
+      'Mengirim pesan motivasi/sambutan & poster resmi yang langsung tampil di beranda HP siswa.',
+      'Mengunduh rekap PDF siap arsip akreditasi dan rapat orang tua.',
+    ],
+  },
+  {
+    badge: 'SISWA & ORANG TUA',
+    title: 'Siswa & Wali Murid',
+    color: 'cyan',
+    icon: '📱',
+    access: 'HP Browser / APK Android (Login 1× Otomatis Tersimpan)',
+    tasks: [
+      'Tanpa password! Cukup pilih kelas & nama lengkap 1×, lalu kunci agama (khusus login pertama).',
+      'Isi 7 kebiasaan boleh dicicil pagi–malam (parsial). Tanggal masa depan dikunci agar jujur.',
+      'Atur jam pengingat harian sendiri kapan saja & unduh APK Android bila tersedia dari sekolah.',
+    ],
+  },
+];
+
+const modules = [
+  {
+    code: 'MOD-01',
+    icon: '⚡',
+    title: 'Login 1× Persistent & Ganti Siswa',
+    desc: 'Setelah siswa memilih kelas & nama sekali, sesi otomatis tersimpan di HP & browser yang sama. Bila HP dipakai kakak–adik, tersedia tombol Ganti Siswa / Keluar Akun di tab Pengaturan.',
+    tags: ['Siswa', 'HP'],
+  },
+  {
+    code: 'MOD-02',
+    icon: '🕌',
+    title: 'Mode Agama Dinamis (6 Keyakinan)',
+    desc: 'Mendukung sekolah khusus (mis. Islam) maupun sekolah umum multi-agama (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu). Pop-up pemilihan agama muncul 1× lalu terkunci otomatis.',
+    tags: ['Multi-Agama', 'K2'],
+  },
+  {
+    code: 'MOD-03',
+    icon: '🧩',
+    title: 'Pengisian Parsial & Smart Merge',
+    desc: 'Siswa tidak wajib mengisi 7 kebiasaan sekaligus. Pagi isi bangun tidur & sarapan → kirim; sore/malam tinggal lengkapi sisanya tanpa menghapus data yang sudah masuk.',
+    tags: ['Fleksibel', 'K1–K7'],
+  },
+  {
+    code: 'MOD-04',
+    icon: '⏳',
+    title: 'Kunci Masa Depan & Mode Rapel',
+    desc: 'Tanggal besok/masa depan dikunci otomatis agar laporan tetap jujur. Laporan kemarin tetap bisa disusulkan (Mode Rapel), namun jam kirim asli (WIB) selalu tercatat.',
+    tags: ['Anti-Curang', 'WIB'],
+  },
+  {
+    code: 'MOD-05',
+    icon: '📊',
+    title: 'Rekap Kelas Visual & Ceklis Follow-Up',
+    desc: 'Grafik Doughnut/Pie & Bar Chart.js per kebiasaan (K1–K7), filter Belum/Parsial/Lengkap, dan tombol Salin Belum Lapor siap tempel ke WhatsApp.',
+    tags: ['Wali Kelas', 'Chart.js'],
+  },
+  {
+    code: 'MOD-06',
+    icon: '📅',
+    title: 'Matriks Absen Mingguan (MIN–SAB)',
+    desc: 'Tampilan absen per minggu kalender tetap (Minggu s.d. Sabtu) dengan navigasi minggu sebelumnya. Klik ikon siswa langsung membuka detail waktu & isi laporan.',
+    tags: ['Monitoring', 'Mingguan'],
+  },
+  {
+    code: 'MOD-07',
+    icon: '🖨️',
+    title: 'Preview & Export PDF A4 Potret',
+    desc: 'Sebelum mengunduh PDF, guru melihat pratinjau WYSIWYG A4 Potret: Halaman 1 menampilkan ringkasan & statistik kelas, Halaman 2+ daftar lengkap siswa yang melapor.',
+    tags: ['PDF', 'WYSIWYG'],
+  },
+  {
+    code: 'MOD-08',
+    icon: '📲',
+    title: 'APK Android, Pengingat Fleksibel & OTA',
+    desc: 'Tersedia tautan download APK langsung ke Google Drive sekolah/pusat, pengingat jam bebas di tab Pengaturan siswa, serta endpoint versi OTA siap update otomatis.',
+    tags: ['APK', 'Reminder', 'OTA'],
+  },
+];
+
+const setupSteps = [
+  {
+    step: '01',
+    title: 'Atur Profil, Logo & Mode Agama',
+    time: '±1 Menit',
+    desc: 'Masuk Dashboard Desktop → tab Profil & Setting Utama → klik Buka Kunci Pengaturan. Isi nama sekolah, NPSN, tahun ajaran, kepala sekolah, upload logo (auto WebP), warna tema, dan pilih Mode Agama.',
+  },
+  {
+    step: '02',
+    title: 'Pasang Link APK & Jam Pengingat',
+    time: '±30 Detik',
+    desc: 'Masih di Profil & Setting Utama, tempel link Google Drive file/folder APK Android, isi versi (contoh: v1.0.0), dan jam pengingat default siswa (contoh: 19:00). Semua otomatis tersimpan di Audit Log.',
+  },
+  {
+    step: '03',
+    title: 'Siapkan Data Siswa & Akun Wali Kelas',
+    time: '±2 Menit',
+    desc: 'Masukkan daftar siswa per kelas di tab Data Siswa (NISN aman format teks 10 digit). Tambahkan akun personal masing-masing Wali Kelas & Kepala Sekolah di Pengaturan Admin agar muncul sapaan personal.',
+  },
+  {
+    step: '04',
+    title: 'Bagikan Link / QR & Panduan Orang Tua',
+    time: '±1 Menit',
+    desc: 'Kirim link pendek/QR khusus siswa dan file PDF Panduan Bergambar 4 Halaman A4 Potret bertanda merah ke grup WhatsApp kelas agar siswa & orang tua bisa langsung mulai tanpa bingung.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Salah pilih agama atau nama saat login pertama?',
+    a: 'Buka tab Pengaturan di HP → ketuk "Buka Edit Profil" → perbaiki identitas/agama → simpan perubahan. Jika butuh koreksi massal, Wali Kelas atau Admin bisa mengubahnya langsung di tab Data Siswa.',
+  },
+  {
+    q: 'Bagaimana jika 1 HP dipakai bergantian oleh kakak & adik?',
+    a: 'Masuk ke tab Pengaturan → ketuk tombol merah "Ganti Siswa / Keluar Akun" → lalu pilih kelas dan nama anak berikutnya. Riwayat masing-masing anak tetap terpisah aman.',
+  },
+  {
+    q: 'Pengingat belum isi jurnal itu munculnya di mana?',
+    a: 'Di web app, banner pengingat muncul otomatis saat melewati jam yang diatur pengguna (bisa diubah kapan saja di Pengaturan) dan jurnal hari ini belum lengkap 7/7. Jika browser mengizinkan, notifikasi lokal juga aktif. Untuk pengingat latar belakang penuh walau HP terkunci, siswa cukup memasang versi APK Android.',
+  },
+  {
+    q: 'Bagaimana cara kerja Download APK & Update OTA?',
+    a: 'Admin cukup menyimpan file APK terbaru di Google Drive lalu mengisi tautan & nomor versi di Dashboard Desktop → Profil & Setting Utama. Tombol Download APK di tab Pengaturan HP siswa otomatis mengarah ke tautan Drive tersebut. Endpoint metadata ?action=apk_meta&sekolah=<slug> juga sudah aktif untuk mendukung pemeriksaan update OTA otomatis.',
+  },
+  {
+    q: 'Apakah orang tua perlu membuat akun atau menghafal password?',
+    a: 'Tidak perlu. Login siswa hanya memilih Kelas & Nama 1× lalu tersimpan otomatis di HP yang sama. Hanya Guru, Wali Kelas, Kepala Sekolah, dan Admin yang menggunakan username & password.',
+  },
+];
+---
+
+<Layout seo={seoProps}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <div class="onb-genz pt-20 sm:pt-24 pb-20 relative bg-[#f3f9f6] dark:bg-[#070d12] min-h-screen print:bg-white print:pt-0 print:pb-0">
+    <!-- Subtle ambient glows -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0 print:hidden" aria-hidden="true">
+      <div class="absolute top-16 -left-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-teal-400/15 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-4 flex-wrap print:hidden">
+        <a href="/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Beranda</a>
+        <span>/</span>
+        <a href="/sistem/g7kaih-sistem-kebiasaan-anak-hebat" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">G-7KAIH</a>
+        <span>/</span>
+        <span class="text-slate-900 dark:text-slate-100 font-bold">Pusat Onboarding &amp; Dokumentasi</span>
+      </nav>
+
+      <!-- Hero Card -->
+      <header class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-white dark:bg-slate-900/90 border-2 border-emerald-200/90 dark:border-emerald-900/60 shadow-sm mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="badge-mono px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                SaaS Multi-Tenant • v5.9
+              </span>
+              <span class="badge-mono px-3 py-1 rounded-full text-[11px] font-bold bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 border border-teal-300 dark:border-teal-800">
+                6 Agama Resmi
+              </span>
+              <span class="badge-mono px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                APK &amp; OTA Ready
+              </span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]">
+              Pusat Onboarding &amp; Panduan Resmi G-7KAIH
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Semua yang dibutuhkan sekolah, wali kelas, kepala sekolah, hingga orang tua untuk menjalankan Gerakan 7 Kebiasaan Anak Indonesia Hebat dalam hitungan menit — dari setup awal, panduan PDF bergambar, sampai pengingat harian &amp; update APK OTA.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2.5 shrink-0 print:hidden">
+            <a
+              href="/panduan/g7kaih"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm text-white bg-emerald-700 hover:bg-emerald-600 shadow-[0_4px_0_#064e3b] transition-transform active:translate-y-[1px] active:shadow-none"
+            >
+              <span>📘</span>
+              <span>Panduan Orang Tua (PDF 4 Hal.)</span>
+            </a>
+            <a
+              href="/presentasi/g7kaih"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
+            >
+              <span>🎯</span>
+              <span>Slide Presentasi Sekolah (9 Hal.)</span>
+            </a>
+            <a
+              href="/demo"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+            >
+              <span>🚀</span>
+              <span>Coba Demo Simulasi Live</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+          <div class="relative flex-1 max-w-xl">
+            <input
+              type="text"
+              id="g7-search"
+              placeholder="Cari panduan (contoh: 'rapel', 'agama', 'apk', 'ota', 'pengingat', 'wali kelas')..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">🔎</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+            <a href="#setup-5menit" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-950">Setup 5 Menit</a>
+            <a href="#peran" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-950">Peran &amp; Akses</a>
+            <a href="#modul" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-950">8 Modul</a>
+            <a href="#apk-ota" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-950">APK &amp; OTA</a>
+            <a href="#faq-g7" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-950">FAQ</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: Setup Awal 5 Menit -->
+      <section id="setup-5menit" class="mb-10">
+        <div class="mb-4">
+          <span class="badge-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Langkah 01–04</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Alur Onboarding Sekolah (5 Menit Siap Jalan)
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {setupSteps.map((s) => (
+            <article class="g7-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="badge-mono w-9 h-9 rounded-xl bg-emerald-700 text-white font-bold text-sm flex items-center justify-center">
+                    {s.step}
+                  </span>
+                  <span class="badge-mono px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    {s.time}
+                  </span>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1.5 leading-snug">{s.title}</h3>
+                <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">{s.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION 2: Peran & Hak Akses -->
+      <section id="peran" class="mb-10">
+        <div class="mb-4">
+          <span class="badge-mono text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">4 Tingkat Pengguna</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Peran &amp; Hak Akses Sistem
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {roles.map((r) => (
+            <article class="g7-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-2xl shrink-0">
+                    {r.icon}
+                  </div>
+                  <div>
+                    <span class="badge-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{r.badge}</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{r.title}</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                Akses: {r.access}
+              </div>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+                {r.tasks.map((t) => <li>{t}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION 3: 8 Modul Utama -->
+      <section id="modul" class="mb-10">
+        <div class="mb-4">
+          <span class="badge-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Fitur Lengkap</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            8 Modul Utama G-7KAIH
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {modules.map((m) => (
+            <article class="g7-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-2xl">{m.icon}</span>
+                  <span class="badge-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    {m.code}
+                  </span>
+                </div>
+                <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-white mb-1.5 leading-snug">{m.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{m.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                {m.tags.map((tg) => (
+                  <span class="badge-mono text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    {tg}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION 4: Download APK Android, Reminder Fleksibel & Update OTA -->
+      <section id="apk-ota" class="mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#0f766e] text-white shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="badge-mono inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 border border-white/25">
+              <span>📲</span>
+              <span>Distribusi Android via Google Drive + OTA</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Aplikasi Android (APK), Pengingat Harian &amp; Update OTA
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+              Setiap sekolah dapat menautkan <strong>link Google Drive APK</strong> sendiri melalui Dashboard Desktop (<em>Profil &amp; Setting Utama</em>). Siswa cukup membuka tab <strong>Pengaturan</strong> di web app untuk mengunduh APK sekaligus mengatur <strong>jam pengingat belum isi jurnal</strong> secara bebas.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-white/10 border border-white/20">
+                <div class="text-lg mb-1">⏰</div>
+                <div class="text-xs font-extrabold">Reminder Bebas Set</div>
+                <div class="text-[11px] text-emerald-50/85 mt-0.5">Orang tua/siswa bisa ganti jam pengingat kapan saja per perangkat.</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10 border border-white/20">
+                <div class="text-lg mb-1">📁</div>
+                <div class="text-xs font-extrabold">Link Google Drive</div>
+                <div class="text-[11px] text-emerald-50/85 mt-0.5">File APK tersimpan rapi di Drive tanpa sewa Play Store/server berbayar.</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10 border border-white/20">
+                <div class="text-lg mb-1">🔄</div>
+                <div class="text-xs font-extrabold">Siap Update OTA</div>
+                <div class="text-[11px] text-emerald-50/85 mt-0.5">Endpoint JSON <code>?action=apk_meta</code> otomatis membaca versi &amp; link terbaru.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-950/35 border border-white/20 space-y-3">
+            <h3 class="text-sm font-extrabold">Alur Setup Admin untuk APK &amp; OTA:</h3>
+            <ol class="space-y-2 text-xs text-emerald-50/90 list-decimal pl-5 leading-relaxed">
+              <li>Unggah file <strong>G-7KAIH.apk</strong> ke folder Google Drive (akses: <em>Siapa saja yang memiliki link dapat melihat</em>).</li>
+              <li>Salin link file/folder Drive tersebut.</li>
+              <li>Buka <strong>Dashboard Desktop → Profil &amp; Setting Utama</strong> → isi kolom <em>Link Download APK (Google Drive)</em>, <em>Versi APK</em> (mis. <code>v1.0.0</code>), dan <em>Jam Pengingat Default</em>.</li>
+              <li>Saat rilis versi baru, cukup unggah APK baru, perbarui nomor versi di Dashboard — tombol download siswa &amp; metadata OTA otomatis ikut ter-update!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FAQ & Troubleshooting -->
+      <section id="faq-g7" class="mb-10">
+        <div class="mb-4">
+          <span class="badge-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Solusi Mandiri</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Tanya Jawab &amp; Troubleshooting
+          </h2>
+        </div>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="g7-card group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <summary class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-3 list-none">
+                <span>{f.q}</span>
+                <span class="text-emerald-600 font-black group-open:rotate-45 transition-transform shrink-0">+</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {f.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Bottom Quick Links -->
+      <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden">
+        <div>
+          <div class="text-base font-extrabold text-slate-900 dark:text-white">Butuh bantuan onboarding sekolah Anda?</div>
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Hubungi Kang Apri (INKARSA) — setup tenant, import siswa, dan branding siap dibantu.</div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href="/panduan/g7kaih"
+            class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white"
+          >
+            📘 Buka PDF Orang Tua (4 Hal.)
+          </a>
+          <a
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri%2C%20saya%20mau%20diskusi%20onboarding%20G-7KAIH%20untuk%20sekolah%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90"
+          >
+            💬 Chat WhatsApp Kang Apri
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .onb-genz {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .onb-genz h1,
+  .onb-genz h2,
+  .onb-genz h3 {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .badge-mono {
+    font-family: 'Space Grotesk', ui-monospace, sans-serif;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('g7-search');
+    const cards = Array.from(document.querySelectorAll('.g7-card'));
+    if (!input) return;
+    input.addEventListener('input', function () {
+      const q = (input.value || '').toLowerCase().trim();
+      cards.forEach((c) => {
+        const hit = !q || (c.textContent || '').toLowerCase().includes(q);
+        c.style.display = hit ? '' : 'none';
+      });
+    });
+  })();
+</script>
