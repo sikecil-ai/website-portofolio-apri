@@ -45,7 +45,7 @@ const steps = [
     points: [
       'Khusus masuk pertama kali, pilih sesuai keyakinan anak dari <strong>6 agama resmi</strong> (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu).',
       'Agenda ibadah pada <strong>Kebiasaan 2</strong> otomatis menyesuaikan agama anak.',
-      'Ketuk <strong>Simpan &amp; Kunci Agama Saya</strong>. *(Jika salah tekan, bisa diperbaiki lewat menu Pengaturan.)*',
+      'Ketuk <strong>Simpan &amp; Kunci Agama Saya</strong>. <em>(Jika salah tekan, bisa diperbaiki lewat menu Pengaturan.)</em>',
     ],
   },
   {
@@ -174,7 +174,7 @@ const steps = [
           </div>
 
           <!-- 2×2 Grid: Steps 1–4 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
             {steps.slice(0, 4).map((st) => (
               <article class="step-card rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden flex flex-col">
                 <div class="px-3 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
@@ -225,7 +225,7 @@ const steps = [
 
         <div class="p-5 sm:p-6">
           <!-- 2×2 Grid: Steps 5–7 + Aturan Penting Box -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
             {steps.slice(4, 7).map((st) => (
               <article class="step-card rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden flex flex-col">
                 <div class="px-3 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
@@ -306,28 +306,60 @@ const steps = [
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 6mm;
       }
       html, body {
         background: #ffffff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .guide-shell {
+        min-height: 0 !important;
+        background: #ffffff !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
       }
       .a4-sheet {
         width: 100% !important;
         margin: 0 !important;
-        page-break-inside: avoid;
+        border: 1px solid #d1fae5 !important;
+        border-radius: 6px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
       .page-break {
-        page-break-before: always;
-        break-before: page;
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .a4-sheet .p-5,
+      .a4-sheet .sm\:p-6 {
+        padding: 12px 14px !important;
+      }
+      .steps-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
       }
       .step-img {
-        max-width: 168px !important;
-        height: 245px !important;
+        max-width: 148px !important;
+        height: 222px !important;
       }
       .step-card {
-        break-inside: avoid;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .step-card ul {
+        padding: 8px 10px 8px 22px !important;
+        font-size: 9.2px !important;
+        line-height: 1.32 !important;
+      }
+      .step-card li {
+        margin-bottom: 2px !important;
       }
     }
   </style>
