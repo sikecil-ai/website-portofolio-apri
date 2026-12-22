@@ -25,13 +25,14 @@ const seoProps = {
 
 const slideTitles = [
   '1. Sampul & Masalah',
-  '2. Ekosistem Mobile & Desktop',
-  '3. Fitur Siswa (Mobile UX)',
-  '4. Fitur Guru & Kepsek (Desktop)',
-  '5. Cara Awal Memulai',
-  '6. Kemampuan & Keamanan',
-  '7. Demo Live SMPN 11 Cimahi',
-  '8. Adopsi & Langkah Lanjut',
+  '2. INKARSA & Kang Apri',
+  '3. Ekosistem Mobile & Desktop',
+  '4. Fitur Siswa (Mobile UX)',
+  '5. Fitur Guru & Kepsek (Desktop)',
+  '6. Cara Awal Memulai',
+  '7. Kemampuan & Keamanan',
+  '8. Demo Live SMPN 11 Cimahi',
+  '9. Adopsi & Langkah Lanjut',
 ];
 ---
 
@@ -69,7 +70,7 @@ const slideTitles = [
       <!-- Slide Counter & Tools -->
       <div class="flex items-center gap-2 shrink-0">
         <span id="slide-counter" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-          1 / 8
+          1 / 9
         </span>
         <button
           type="button"
@@ -168,9 +169,124 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 2: EKOSISTEM DUAL-DEVICE (MOBILE & DESKTOP)          -->
+        <!-- SLIDE 2: PERKENALAN INKARSA & KANG APRI                    -->
         <!-- ========================================================== -->
         <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="1">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Kenalan Dulu 👋</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                Di Balik Sistem Ini: <span class="text-emerald-600 dark:text-emerald-400">INKARSA</span> &amp; Kang Apri
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              📍 Studio Lokal • Cibeber, Kota Cimahi
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Kiri: Profil Kang Apri -->
+            <div class="lg:col-span-6 rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 dark:from-slate-800 dark:to-slate-900 border border-emerald-200/80 dark:border-slate-700 p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                <img
+                  src="/images/avatar.svg"
+                  alt="Kang Apri — M. Apriyanto Wijaya, S.Tr."
+                  class="w-24 h-24 rounded-2xl object-cover bg-white border-2 border-emerald-300 dark:border-emerald-700 shadow-md shrink-0"
+                />
+                <div class="space-y-1.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white">
+                    Founder &amp; Arsitek Sistem
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">
+                    M. Apriyanto Wijaya, S.Tr.
+                  </h3>
+                  <p class="text-xs sm:text-sm font-bold text-teal-700 dark:text-teal-300">
+                    Sapaan: <strong>Kang Apri</strong>
+                  </p>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                    Praktisi otomasi alur kerja &amp; pembina organisasi asal <strong>Kota Cimahi</strong>. Berpengalaman di industri CRM serta <strong>17 tahun</strong> mengabdi sebagai pelatih &amp; pembina Paskibra (MAN Kota Cimahi &amp; SMPN 3 Cimahi sejak 2009).
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700">
+                  <div class="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400">17 Thn</div>
+                  <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Pembina Pelajar</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700">
+                  <div class="text-lg sm:text-xl font-black text-teal-700 dark:text-teal-400">18 App</div>
+                  <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Sistem Terbangun</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700">
+                  <div class="text-lg sm:text-xl font-black text-sky-700 dark:text-sky-400">Rp 0</div>
+                  <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">Sewa Server/Bln</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-3 border-t border-emerald-200/70 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>📱 WA: <strong>0821-1831-3655</strong></span>
+                <span>🌐 <strong>madebyaapri.vercel.app</strong></span>
+                <span>IG: <strong>@madebyaapri</strong></span>
+              </div>
+            </div>
+
+            <!-- Kanan: Profil INKARSA -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+              <div class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+                <img
+                  src="/images/logo-inkarsa.svg"
+                  alt="Logo INKARSA — Inovasi Karya Semesta Raya"
+                  class="w-16 h-16 rounded-2xl object-contain bg-white p-1.5 border border-slate-200 dark:border-slate-600 shadow-sm shrink-0"
+                />
+                <div class="min-w-0">
+                  <div class="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">INKARSA</div>
+                  <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-tight">
+                    Inovasi Karya Semesta Raya
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 italic">
+                    “Menumbuhkan Potensi. Menghadirkan Manfaat.”
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-3 flex-1">
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                  <span class="text-xl shrink-0">💡</span>
+                  <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Inovasi yang Membumi</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                      Teknologi tidak harus mahal dan rumit. Kami menyulap Google Workspace yang sudah akrab menjadi aplikasi web cepat &amp; nyaman di HP maupun laptop.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                  <span class="text-xl shrink-0">🛠️</span>
+                  <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Karya Nyata Lapangan</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                      Lahir dari kebutuhan nyata di ruang BK, meja lomba, hingga kasir UMKM — antara lain <strong>G-7KAIH</strong>, <strong>KOMANDO Paskibra</strong>, <strong>Si Paling Rekap</strong>, dan <strong>Tahfidz Pro</strong>.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                  <span class="text-xl shrink-0">🤝</span>
+                  <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Pendampingan Dekat di Cimahi</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                      Berbasis di <strong>Cibeber, Kota Cimahi</strong> — siap mendampingi operator, wali kelas, dan guru BK langsung hingga seluruh tim mandiri &amp; nyaman memakai sistem.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SLIDE 3: EKOSISTEM DUAL-DEVICE (MOBILE & DESKTOP)          -->
+        <!-- ========================================================== -->
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="2">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Dual-Device Architecture</span>
@@ -241,9 +357,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 3: FITUR UNGGULAN MOBILE (SISI SISWA)                -->
+        <!-- SLIDE 4: FITUR UNGGULAN MOBILE (SISI SISWA)                -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="2">
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="3">
           <div class="mb-6">
             <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Mobile Experience</span>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -291,9 +407,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 4: FITUR UNGGULAN DESKTOP (GURU, BK & KEPSEK)        -->
+        <!-- SLIDE 5: FITUR UNGGULAN DESKTOP (GURU, BK & KEPSEK)        -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="3">
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="4">
           <div class="mb-6">
             <span class="text-xs font-black uppercase tracking-widest text-sky-600 dark:text-sky-400">Desktop Command Center</span>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -360,9 +476,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 5: CARA AWAL MEMULAI (ONBOARDING 4 LANGKAH)          -->
+        <!-- SLIDE 6: CARA AWAL MEMULAI (ONBOARDING 4 LANGKAH)          -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="4">
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="5">
           <div class="mb-7">
             <span class="text-xs font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">Onboarding Sekolah</span>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -441,9 +557,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 6: KEMAMPUAN TEKNIS, SKALABILITAS & KEAMANAN         -->
+        <!-- SLIDE 7: KEMAMPUAN TEKNIS, SKALABILITAS & KEAMANAN         -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="5">
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="6">
           <div class="mb-6">
             <span class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Arsitektur &amp; Keamanan</span>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -495,9 +611,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 7: DEMO LIVE SMPN 11 CIMAHI (SIAP UJI PRESENTASI)    -->
+        <!-- SLIDE 8: DEMO LIVE SMPN 11 CIMAHI (SIAP UJI PRESENTASI)    -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="6">
+        <section class="deck-slide hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-6 sm:p-10" data-slide="7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>
               <span class="text-xs font-black uppercase tracking-widest text-teal-600 dark:text-teal-400">Live Playground</span>
@@ -623,9 +739,9 @@ const slideTitles = [
         </section>
 
         <!-- ========================================================== -->
-        <!-- SLIDE 8: PENUTUP, INVESTASI & LANGKAH ADOPSI               -->
+        <!-- SLIDE 9: PENUTUP, INVESTASI & LANGKAH ADOPSI               -->
         <!-- ========================================================== -->
-        <section class="deck-slide hidden bg-gradient-to-br from-[#0e2a25] via-[#0f1f2e] to-[#09121e] text-white rounded-3xl border border-emerald-500/30 shadow-xl p-6 sm:p-10 lg:p-12" data-slide="7">
+        <section class="deck-slide hidden bg-gradient-to-br from-[#0e2a25] via-[#0f1f2e] to-[#09121e] text-white rounded-3xl border border-emerald-500/30 shadow-xl p-6 sm:p-10 lg:p-12" data-slide="8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-4">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
