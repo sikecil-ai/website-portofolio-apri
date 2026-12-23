@@ -44,21 +44,24 @@ import { siteConfig } from '../data/siteConfig';
         </p>
 
         <!-- Primary & Secondary CTA (Single Consistent Primary Action) -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8 w-full sm:w-auto">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-4 w-full sm:w-auto">
           <a
-            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20ingin%20ambil%20sesi%20Diagnosa%20Gratis%2030%20Menit%20untuk%20merapikan%20alur%20kerja%20di%20tempat%20kami."
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20ingin%20ambil%20Audit%20Alur%20Kerja%20Gratis%20(Peta%20Solusi%201%20Lembar)%20untuk%20instansi/bisnis%20kami."
             target="_blank"
             rel="noopener noreferrer"
             data-wa-package="hero-diagnosa"
             class="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all"
           >
-            <span>💬 Diagnosa Gratis 30 Menit</span>
+            <span>💬 Audit Alur Kerja Gratis</span>
           </a>
 
-          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
+          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
             <span>⚡ Coba Demo Interaktif (Data Simulasi)</span>
           </a>
         </div>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-7">
+          Selesai dalam 1 hari kerja · Pulang membawa <strong>Peta Solusi 1 Lembar</strong> · Tanpa biaya &amp; tanpa kewajiban lanjut.
+        </p>
 
         <!-- Verifiable Factual Proof Row -->
         <div class="grid grid-cols-3 gap-2 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 w-full max-w-xl mb-3">
@@ -117,6 +120,30 @@ import { siteConfig } from '../data/siteConfig';
         </div>
       </div>
 
+    </div>
+
+    <!-- Institutional Trust Strip (Dipercaya & Teruji di Lapangan) -->
+    <div class="mt-14 pt-8 border-t border-slate-200/70 dark:border-slate-800/70">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 text-center mb-4">
+        Dipercaya &amp; Teruji Langsung di Lapangan Oleh
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        {[
+          { icon: '🏫', name: 'MAN Kota Cimahi', sub: '871 Siswa · G-7KAIH' },
+          { icon: '🎖️', name: 'SMPN 3 Cimahi', sub: 'PASRIGA 43 · KOMANDO & Iuran' },
+          { icon: '🏆', name: 'FORBASI Kota Cimahi', sub: '1.600+ Peserta · Kejurcab 2026' },
+          { icon: '📖', name: "Ma'had Mush'ab Klaten", sub: 'Tahfidz Pro Digital' },
+          { icon: '🍜', name: 'Megumi Hotplate', sub: 'Kasir & HPP Harian' },
+        ].map((org) => (
+          <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <span class="text-lg" aria-hidden="true">{org.icon}</span>
+            <div class="text-left leading-tight">
+              <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">{org.name}</span>
+              <span class="block text-[11px] text-slate-600 dark:text-slate-300">{org.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
