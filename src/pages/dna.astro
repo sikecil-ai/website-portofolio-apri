@@ -1,0 +1,388 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const dnaPillars = [
+  {
+    code: 'DNA-01',
+    title: 'Arsitektur SSOT & Isolasi Data Ketat',
+    badge: 'Zero Data Leak',
+    clientDesc:
+      'Setiap sekolah atau bisnis punya database terisolasi sendiri di Google Workspace miliknya. Tidak ada risiko data klien tertukar, dan biaya sewa server bulanan Rp 0.',
+    techSpec:
+      'Single Source of Truth (SSOT) via Master Control Registry + anti-silent-fallback (dilarang diam-diam fallback ke getActiveSpreadsheet), Dual-Book Mirroring read-only untuk transparansi orang tua/publik, serta Dual-Viewport (Mobile SPA + Desktop Command Cockpit).',
+    goldRef: 'KOMANDO • Iuran 43 • INKARSA Web Studio',
+  },
+  {
+    code: 'DNA-02',
+    title: 'UI/UX Modern Gen-Z & Tipografi Presisi',
+    badge: 'Anti-AI-Slop',
+    clientDesc:
+      'Tampilan bersih, ringan, dan ramah jempol ala aplikasi mobile banking & startup modern — bukan form kaku yang bikin siswa atau staf malas membuka aplikasi.',
+    techSpec:
+      'Palet brand terkalibrasi (Material You Flat Pastel / Obsidian-Mint-Lime / blu BCA), font heading Bricolage Grotesque + body Plus Jakarta Sans, font-variant-numeric: tabular-nums pada semua nominal/skor, 1-tap chips min-height 44px, dan overflow-x: hidden.',
+    goldRef: 'G-7KAIH • INKARSA Web Studio • Portofolio',
+  },
+  {
+    code: 'DNA-03',
+    title: 'Loading Bertahap, Skeleton & Cache-First (<1s)',
+    badge: 'Zero Blocking',
+    clientDesc:
+      'Begitu aplikasi dibuka, data terakhir langsung muncul dalam kurang dari 1 detik tanpa layar putih muter-muter yang bikin pengguna mengira aplikasi hang.',
+    techSpec:
+      'Menghapus total blocking splash-screen dan overlay penuh. Menggabungkan localStorage Cache-First + Shimmer Skeleton + Non-Blocking Top Progress Bar saat sinkronisasi latar belakang.',
+    goldRef: 'G-7KAIH • Pelantikan 43 • SaaS Hub',
+  },
+  {
+    code: 'DNA-04',
+    title: 'Optimistic UI 0ms + Persistent Outbox',
+    badge: 'Anti-Sinyal Putus',
+    clientDesc:
+      'Saat tombol Simpan ditekan, transaksi langsung terekam seketika. Kalau sinyal di sekolah/lapangan mendadak hilang, data disimpan aman di HP dan otomatis terkirim saat sinyal kembali.',
+    techSpec:
+      'State lokal di-commit 0ms + payload masuk antrean Persistent Outbox di localStorage + Network Sentinel (online/offline listener) + auto-flush saat koneksi pulih atau aplikasi dibuka kembali.',
+    goldRef: 'Iuran 43 • Pelantikan 43 • INKARSA Web Studio',
+  },
+  {
+    code: 'DNA-05',
+    title: 'Hybrid Android APK & Dual-Layer OTA Otomatis',
+    badge: 'Auto-Update',
+    clientDesc:
+      'Aplikasi Android resmi tanpa banner browser yang mengganggu. Setiap ada fitur baru atau perbaikan, aplikasi memperbarui dirinya sendiri otomatis tanpa repot kirim file APK lewat grup WA.',
+    techSpec:
+      'Capacitor Android APK dengan Local Bundle / Iframe Shell bebas banner GAS, OTA Lapis 1 (HTML bundle via setServerBasePath) + OTA Lapis 2 (direct binary Drive APK updater), captureInput: false untuk keyboard native 100%, serta staging build anti-OneDrive di %LOCALAPPDATA%.',
+    goldRef: 'KOMANDO • Iuran 43 • G-7KAIH • Web Studio',
+  },
+  {
+    code: 'DNA-06',
+    title: 'Integrasi Hardware Native & Branded Notification',
+    badge: 'Native Experience',
+    clientDesc:
+      'Login keuangan aman dengan sidik jari HP, dan pengingat harian tetap berbunyi tepat waktu walau aplikasi ditutup — lengkap dengan logo aplikasi dan tombol aksi cepat.',
+    techSpec:
+      'Android BiometricPrompt untuk akses admin/bendahara, AlarmManager + BootReceiver (BOOT_COMPLETED & MY_PACKAGE_REPLACED), Branded Notification (monochrome ic_stat + color ic_launcher + BigTextStyle + Action Button), dan hardware back berjenjang.',
+    goldRef: 'G-7KAIH • Iuran 43 • Pelantikan 43',
+  },
+  {
+    code: 'DNA-07',
+    title: 'Landing Page Resmi & Direct Download APK',
+    badge: 'Ready to Adopt',
+    clientDesc:
+      'Setiap produk punya halaman informasi, dokumentasi panduan, demo simulasi, dan tombol download APK langsung yang transparan untuk membangun kepercayaan pimpinan & orang tua.',
+    techSpec:
+      'Terdaftar mandiri di direktori /inkarsa (Astro 5 Static SSG, SEO 100/100, JSON-LD) dengan tautan direct binary APK, badge versi aktif, dan rujukan standar DNA INKARSA.',
+    goldRef: 'G-7KAIH • Website Portofolio INKARSA',
+  },
+  {
+    code: 'DNA-08',
+    title: 'Arsitektur Modular [MOD-XX.YY] & Telemetry [MOD-00]',
+    badge: 'Inspectable',
+    clientDesc:
+      'Jika terjadi gangguan jaringan atau error, pengguna hanya melihat notifikasi halus tanpa pop-up kaku — sementara tim teknis mendapat koordinat bug yang akurat dalam hitungan detik.',
+    techSpec:
+      'Penomoran modul 00–99 lintas layer, tag jangkar [MOD-XX.YY], dan [MOD-00] Global Error Telemetry (window.onerror + unhandledrejection + window.__APP_ERRORS__ + toast non-blocking + structured JSON error backend). Zero alert() error.',
+    goldRef: 'INKARSA Web Studio • Iuran 43',
+  },
+  {
+    code: 'DNA-09',
+    title: 'Keamanan Produksi (SHA-256 & RBAC Ketat)',
+    badge: 'Zero Plaintext',
+    clientDesc:
+      'Tidak ada password polos yang bisa diintip di spreadsheet maupun di dalam kode aplikasi. Hak akses Admin, Guru, Bendahara, dan Siswa dipisah ketat di layar maupun server.',
+    techSpec:
+      'Progressive SHA-256 auto-upgrade di database, pembersihan total secret/password hardcoded ke ScriptProperties, RBAC server-side tanpa shortcut bypass, auto-lock inaktivitas, dan penguncian seluruh endpoint maintenance.',
+    goldRef: 'Pelantikan 43 • KOMANDO • G-7KAIH V68',
+  },
+  {
+    code: 'DNA-10',
+    title: 'Concurrency Mutex (withLock) & 3-Layer Cache',
+    badge: 'Anti-Tabrakan',
+    clientDesc:
+      'Aman dipakai puluhan hingga ratusan siswa atau panitia di detik yang sama tanpa data saling timpa, korup, atau kehabisan kuota baca database.',
+    techSpec:
+      'Seluruh operasi tulis dibungkus withLock() (LockService.getScriptLock().tryLock(30000)) + invalidasi cache di blok finally; operasi baca memakai 3-layer cache (_SS_CACHE, _ROWS_CACHE, CacheService <95KB guard, localStorage).',
+    goldRef: 'Iuran 43 • Pelantikan 43 • INKARSA Web Studio',
+  },
+];
+
+const ecosystemMatrix = [
+  {
+    name: 'G-7KAIH Karakter',
+    stack: 'GAS + Sheets + Capacitor APK',
+    version: 'GAS V68 • APK v1.2.0',
+    certified: true,
+    highlights: 'Material You Pastel, Multi-Agama + Opsi Haid, Branded AlarmManager, Outbox Sentinel, SHA-256, [MOD-00]',
+    pageUrl: '/sistem/g7kaih-sistem-kebiasaan-anak-hebat',
+    apkUrl: 'https://drive.usercontent.google.com/download?id=1pJB5LDXj4kGnd9hVU1klFi99i0BpsWA0&export=download&confirm=t',
+  },
+  {
+    name: 'KOMANDO Paskibra',
+    stack: 'GAS + Sheets + Capacitor APK/AAB',
+    version: '19 Modul • Play Store Ready',
+    certified: true,
+    highlights: 'Multi-Tenant Cockpit, Dual-Layer OTA, SHA-256 + API Key Lockdown, Bricolage + Plus Jakarta, [MOD-00]',
+    pageUrl: '/sistem/komando-sistem-manajemen-paskibra',
+    apkUrl: '',
+  },
+  {
+    name: 'Iuran Paskibra 43',
+    stack: 'GAS + Mirror Sheets + Capacitor APK',
+    version: 'Dual-Layer OTA • Biometric',
+    certified: true,
+    highlights: 'blu BCA UI, Outbox 0ms, BiometricPrompt, Strict RBAC Server-Side, 3-Layer Cache, [MOD-00] + tabular-nums',
+    pageUrl: '/sistem/iuran-kas-digital-pelantikan-43',
+    apkUrl: '',
+  },
+  {
+    name: 'Pelantikan 43',
+    stack: 'GAS + Mirror Sheets + Capacitor APK',
+    version: '3-Wallet Split • Biometric',
+    certified: true,
+    highlights: 'Sage Green UI, 2-Pengelola SHA-256 RBAC, Outbox 0ms, Dual OTA, [MOD-00] Telemetry + Shimmer Skeleton',
+    pageUrl: '/artikel/pelantikan-43-aplikasi-keuangan-acara-paskibra-3-dompet',
+    apkUrl: '',
+  },
+  {
+    name: 'INKARSA Web Studio (17 Salesman)',
+    stack: 'Astro 5 + GAS + Capacitor APK',
+    version: 'Growth OS • APK v1.1.0',
+    certified: true,
+    highlights: 'Obsidian-Mint-Lime Dual Mode, [MOD-00] 3-Layer (Web+APK+GAS), Outbox 0ms, OTA HTML, 3-Layer Cache',
+    pageUrl: 'https://inkarsa-web.vercel.app',
+    apkUrl: '',
+  },
+  {
+    name: 'SaaS Portal Hub',
+    stack: 'GAS Master Super Admin + CRM',
+    version: 'Multi-Tenant Control',
+    certified: true,
+    highlights: 'Master Registry 18+ App, SHA-256 Progressive Auth, Plus Jakarta + Bricolage, [MOD-00] Telemetry',
+    pageUrl: '/inkarsa',
+    apkUrl: '',
+  },
+];
+
+const canonicalURL = `${siteConfig.url}/dna`;
+
+const dnaPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalURL}/#webpage`,
+  url: canonicalURL,
+  name: 'DNA INKARSA 2027 — Standar Rekayasa Aplikasi & UI/UX Ekosistem INKARSA',
+  description:
+    '10 pilar standar baku rekayasa aplikasi, desain UI/UX Gen-Z, keamanan SHA-256, Optimistic UI 0ms Outbox, dan Hybrid APK OTA otomatis pada seluruh produk INKARSA.',
+  inLanguage: 'id-ID',
+};
+---
+
+<Layout
+  seo={{
+    title: 'DNA INKARSA 2027 — 10 Standar Rekayasa Aplikasi & UI/UX Modern',
+    description:
+      'Kenali 10 pilar DNA INKARSA 2027: standar UI/UX Gen-Z, loading bertahap <1 detik, Outbox 0ms anti-sinyal putus, Hybrid APK OTA otomatis, dan keamanan SHA-256 di seluruh produk INKARSA.',
+    canonicalURL,
+    schema: dnaPageSchema,
+  }}
+>
+  <div class="relative z-10 pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <section class="text-center max-w-4xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold tracking-wide uppercase mb-5">
+        <span>🧬</span>
+        <span>Standar Produksi INKARSA 2027 • 10 Pilar Bintang</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+        Satu Identitas, Satu Standar:<br />
+        <span class="bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-500 bg-clip-text text-transparent">
+          DNA Rekayasa &amp; UI/UX INKARSA
+        </span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto mb-7">
+        Bukan aplikasi template sekali jadi. Setiap produk dalam ekosistem <strong>INKARSA</strong> dibangun di atas 10 standar baku agar terasa cepat seperti aplikasi startup, aman untuk data sekolah &amp; keuangan, serta mudah dikembangkan oleh kolaborator developer mana pun.
+      </p>
+
+      <!-- Dual Audience Mode Switcher -->
+      <div class="inline-flex items-center p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <button
+          type="button"
+          id="btnModeClient"
+          class="dna-mode-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition-all cursor-pointer"
+          data-mode="client"
+        >
+          🏫 Untuk Klien &amp; Pimpinan
+        </button>
+        <button
+          type="button"
+          id="btnModeDev"
+          class="dna-mode-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
+          data-mode="dev"
+        >
+          💻 Untuk Developer &amp; Tech Bro
+        </button>
+      </div>
+    </section>
+
+    <!-- 10 Pilar DNA Grid -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        {dnaPillars.map((p) => (
+          <article class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-extrabold text-emerald-700 dark:text-emerald-400">
+                  {p.code}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  ⭐ {p.badge}
+                </span>
+              </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-2">
+                {p.title}
+              </h2>
+              <p class="dna-client-copy text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {p.clientDesc}
+              </p>
+              <p class="dna-dev-copy hidden text-xs sm:text-sm text-cyan-900 dark:text-cyan-100/90 bg-cyan-50/70 dark:bg-cyan-950/40 border border-cyan-200/70 dark:border-cyan-800/60 rounded-xl p-3.5 leading-relaxed font-mono">
+                {p.techSpec}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Referensi Gold Standard:</span>
+              <span class="font-bold text-slate-700 dark:text-slate-200">{p.goldRef}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Live Compliance Matrix -->
+    <section class="mb-16 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">
+            ✅ Transparansi Kepatuhan Ekosistem
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            Status DNA INKARSA di Seluruh Aplikasi Produksi
+          </h2>
+        </div>
+        <a
+          href="/inkarsa"
+          class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+        >
+          Lihat Semua 18+ Aplikasi di Hub INKARSA →
+        </a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
+              <th class="py-3 pr-4">Aplikasi</th>
+              <th class="py-3 px-3">Stack &amp; Versi</th>
+              <th class="py-3 px-3">Pilar DNA Utama</th>
+              <th class="py-3 pl-3 text-right">Akses / APK</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            {ecosystemMatrix.map((app) => (
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 align-top">
+                  <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <span>{app.name}</span>
+                    {app.certified && (
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">
+                        DNA ⭐
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{app.stack}</div>
+                </td>
+                <td class="py-4 px-3 align-top font-mono text-[11px] text-slate-700 dark:text-slate-300 whitespace-nowrap tabular-nums">
+                  {app.version}
+                </td>
+                <td class="py-4 px-3 align-top text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md">
+                  {app.highlights}
+                </td>
+                <td class="py-4 pl-3 align-top text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a
+                      href={app.pageUrl}
+                      target={app.pageUrl.startsWith('http') ? '_blank' : undefined}
+                      rel={app.pageUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors"
+                    >
+                      Detail
+                    </a>
+                    {app.apkUrl && (
+                      <a
+                        href={app.apkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
+                      >
+                        ⬇ APK
+                      </a>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CTA Kolaborasi Klien & Developer -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 border border-emerald-800/60 p-7 sm:p-10 text-center text-white shadow-xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">
+        Ingin Aplikasi Sekolah/Bisnis Berstandar DNA INKARSA?
+      </h2>
+      <p class="text-xs sm:text-sm text-emerald-100/80 max-w-2xl mx-auto mb-6 leading-relaxed">
+        Baik Anda kepala sekolah, pengurus organisasi, pemilik UMKM, maupun sesama developer yang ingin mengadopsi arsitektur Zero Server Cost + Hybrid APK OTA ini — mari berdiskusi langsung bersama Kang Apri.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={`https://wa.me/6282118313655?text=${encodeURIComponent('Halo Kang Apri, saya baru membaca halaman DNA INKARSA 2027 dan ingin konsultasi sistem / kolaborasi.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20"
+        >
+          💬 Konsultasi via WhatsApp
+        </a>
+        <a
+          href="/inkarsa"
+          class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition-all"
+        >
+          🚀 Jelajahi Hub Aplikasi INKARSA
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('.dna-mode-btn');
+      const clientCopies = document.querySelectorAll('.dna-client-copy');
+      const devCopies = document.querySelectorAll('.dna-dev-copy');
+
+      function setMode(mode) {
+        btns.forEach((b) => {
+          const active = b.getAttribute('data-mode') === mode;
+          b.classList.toggle('bg-emerald-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow', active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('dark:text-slate-300', !active);
+        });
+        clientCopies.forEach((el) => el.classList.toggle('hidden', mode === 'dev'));
+        devCopies.forEach((el) => el.classList.toggle('hidden', mode !== 'dev'));
+      }
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => setMode(b.getAttribute('data-mode') || 'client'));
+      });
+    })();
+  </script>
+</Layout>

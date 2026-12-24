@@ -62,6 +62,11 @@ export const siteConfig: SiteConfig = {
           desc: 'Visi, Misi, Filosofi & Profil Kang Apri',
         },
         {
+          name: 'DNA INKARSA 2027 ⭐',
+          href: '/dna',
+          desc: '10 Standar Baku UI/UX Gen-Z, Outbox 0ms, OTA & SHA-256',
+        },
+        {
           name: 'Demo Simulasi',
           href: '/demo',
           desc: 'Uji langsung sistem G-7KAIH (data simulasi)',

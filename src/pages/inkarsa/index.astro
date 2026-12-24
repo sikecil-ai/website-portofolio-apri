@@ -1,0 +1,733 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../data/siteConfig';
+import { projects } from '../../data/projects';
+import { getPublishedArticles } from '../../data/articles';
+
+const publishedSlugs = new Set(getPublishedArticles().map((a) => a.slug));
+
+const eighteenAiApps = [
+  {
+    num: '01',
+    name: 'KOMANDO Paskibra',
+    domain: 'Pendidikan & Organisasi',
+    platform: 'android',
+    platformLabel: 'Android APK • Play Store Ready',
+    appId: 'com.komandopaskibra.app',
+    summary: 'Manajemen 147+ anggota, Desktop Command Cockpit, Pelantikan A4, Smart Scan OMR, Survey Transparan & APK Android OTA.',
+    slug: 'kisah-komando-sistem-manajemen-paskibra',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '02',
+    name: 'G-7KAIH Karakter',
+    domain: 'Madrasah & Sekolah',
+    platform: 'android',
+    platformLabel: 'Android APK • Multi-Tenant',
+    appId: 'id.inkarsa.g7kaih',
+    apkUrl: 'https://drive.usercontent.google.com/download?id=1pJB5LDXj4kGnd9hVU1klFi99i0BpsWA0&export=download&confirm=t',
+    summary: 'Jurnal 7 kebiasaan untuk 871+ siswa, mode Multi-Agama 6 keyakinan + Opsi Haid, pengingat harian native, & rapor PDF.',
+    slug: 'kisah-g7kaih-mankoci-sistem-kebiasaan-siswa',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '03',
+    name: 'Si Paling Rekap',
+    domain: 'Event & Kejuaraan',
+    platform: 'saas',
+    platformLabel: 'Web SaaS • GAS',
+    appId: '',
+    summary: 'Tabulasi lomba LKBB 0 detik jeda, tie-break otomatis, klasemen live, & Berita Acara A4 sah.',
+    slug: 'kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '04',
+    name: 'Tahfidz Pro',
+    domain: "Ma'had & Tahfidz",
+    platform: 'saas',
+    platformLabel: 'Web SaaS • Multi-Role',
+    appId: '',
+    summary: "Mutabaah setoran Ziyadah/Muraja'ah, live ujian hafalan, rekap per juz, & cetak Syahadah A4.",
+    slug: 'tahfidz-pro-sistem-hafalan-quran-mahad-digital',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '05',
+    name: 'Apex Node OS',
+    domain: 'Komando Eksekutif',
+    platform: 'saas',
+    platformLabel: 'Web App • Cognitive OS',
+    appId: '',
+    summary: 'Executive Command Center pribadi bergaya Sunlit Warm dengan aturan sprint < 2 jam.',
+    slug: 'apex-node-executive-command-center-cognitive-os',
+    scheduleLabel: 'Tayang 7 Jan 2027',
+  },
+  {
+    num: '06',
+    name: 'FacelessTube Studio US',
+    domain: 'Media & YouTube',
+    platform: 'ai',
+    platformLabel: 'AI Studio • Automation',
+    appId: '',
+    summary: 'Pipeline 5 engine AI untuk Shorts market US lengkap dengan subtitle & GAS sync.',
+    slug: 'facelesstube-komando-studio-us-youtube-shorts-otomatis',
+    scheduleLabel: 'Tayang 11 Jan 2027',
+  },
+  {
+    num: '07',
+    name: 'Trah Nusantara',
+    domain: 'Komunitas & Nasab',
+    platform: 'saas',
+    platformLabel: 'Web App • GAS',
+    appId: '',
+    summary: 'Pohon silsilah keluarga besar 7 generasi, kalkulator mahram, & agenda haul.',
+    slug: 'trah-nusantara-aplikasi-silsilah-keluarga-digital',
+    scheduleLabel: 'Tayang 14 Jan 2027',
+  },
+  {
+    num: '08',
+    name: 'AI Content Factory v6.0',
+    domain: 'Kurikulum & LMS',
+    platform: 'ai',
+    platformLabel: 'AI Factory • LMS',
+    appId: '',
+    summary: 'Robot pembuat materi ajar siswa bebas bocor kunci, panduan pelatih, & soal CBT.',
+    slug: 'ai-content-factory-robot-pembuat-materi-lms-komando',
+    scheduleLabel: 'Tayang 18 Jan 2027',
+  },
+  {
+    num: '09',
+    name: 'Noviar & Partners Web',
+    domain: 'Korporasi & Hukum',
+    platform: 'web',
+    platformLabel: 'Astro 5 • Static Web',
+    appId: '',
+    summary: 'Website firma hukum Midnight Gold berbasis Astro 5 cepat dengan biaya server Rp 0.',
+    slug: 'website-firma-hukum-noviar-partners-astro-zero-cost',
+    scheduleLabel: 'Tayang 21 Jan 2027',
+  },
+  {
+    num: '10',
+    name: 'KaryaPulse HR & Payroll',
+    domain: 'HR & Operasional',
+    platform: 'saas',
+    platformLabel: 'Desktop Web • HR',
+    appId: '',
+    summary: 'Konsol desktop HR 50 pegawai: jadwal 3 shift, presensi, PPh 21, & slip gaji WA.',
+    slug: 'karyapulse-aplikasi-hr-presensi-shift-payroll-desktop',
+    scheduleLabel: 'Tayang 25 Jan 2027',
+  },
+  {
+    num: '11',
+    name: 'Panel Komando AI v7.5',
+    domain: 'Distribusi Konten',
+    platform: 'android',
+    platformLabel: 'Android APK • Threads AI',
+    appId: 'com.themepageapri.app',
+    summary: 'Widescreen Bento Studio Pro terhubung Meta Threads API & rotasi portofolio.',
+    slug: 'panel-komando-ai-v7-theme-page-threads-bento-studio',
+    scheduleLabel: 'Tayang 28 Jan 2027',
+  },
+  {
+    num: '12',
+    name: 'Iuran Paskibra 43 (APK)',
+    domain: 'Keuangan & Kas',
+    platform: 'android',
+    platformLabel: 'Android APK • Kas Digital',
+    appId: 'com.iuranpaskibra.app',
+    summary: 'Pembukuan kas bergaya blu BCA, BiometricPrompt, Outbox 0ms, kuitansi PNG, & tutup buku selisih Rp 0.',
+    slug: 'aplikasi-iuran-paskibra-blu-bca-digital-android-apk',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '12B',
+    name: 'Pelantikan 43 (APK)',
+    domain: 'Keuangan Acara & Vendor',
+    platform: 'android',
+    platformLabel: 'Android APK • 3-Wallet Split',
+    appId: 'com.pelantikanpaskibra.app',
+    summary: 'Aplikasi kas acara mandiri dengan 3-wallet split (Muara, Kas, Sisa Vendor), RBAC 2-pengelola SHA-256, & Outbox 0ms.',
+    slug: 'pelantikan-43-aplikasi-keuangan-acara-paskibra-3-dompet',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '13',
+    name: 'TAC-RUN Kompi 4',
+    domain: 'Kesatuan Taktis',
+    platform: 'saas',
+    platformLabel: 'Web App • GAS',
+    appId: '',
+    summary: 'Rekap performa lari personel Batalyon D Pelopor target 5,0 km & laporan A4.',
+    slug: 'tac-run-sistem-komando-lari-taktis-batalyon-pelopor',
+    scheduleLabel: 'Tayang 1 Feb 2027',
+  },
+  {
+    num: '14',
+    name: 'SaaS Portal Hub',
+    domain: 'Orkestrasi Pusat',
+    platform: 'saas',
+    platformLabel: 'Master Super Admin',
+    appId: '',
+    summary: 'Master Super Admin pengelola multi-tenant sekolah, skema tabel, & Sales CRM 2-arah.',
+    slug: 'saas-portal-hub-multi-tenant-crm-inkarsa',
+    scheduleLabel: 'Tayang 4 Jan 2027',
+  },
+  {
+    num: '15',
+    name: 'Stickman YouTube Studio',
+    domain: 'Edukasi Video',
+    platform: 'ai',
+    platformLabel: 'AI Video • Abadpedia',
+    appId: '',
+    summary: 'Otomasi produksi video dokumenter sejarah stickman hingga siap unggah YouTube.',
+    slug: 'stickman-youtube-faceless-studio-render-otomatis',
+    scheduleLabel: 'Tayang 4 Feb 2027',
+  },
+  {
+    num: '16',
+    name: 'Kantor Hub AI',
+    domain: 'Multi-Agent AI',
+    platform: 'ai',
+    platformLabel: 'Multi-Agent • Bridge',
+    appId: '',
+    summary: '3 kantor agen terisolasi di Google Antigravity dengan memori revisi & pagar ACC.',
+    slug: 'kantor-hub-ai-3-kantor-otonom-antigravity-pixel-office',
+    scheduleLabel: 'Sudah Tayang',
+  },
+  {
+    num: '17',
+    name: 'INKARSA Web Studio (Salesman)',
+    domain: 'Lead Gen & Web Studio',
+    platform: 'android',
+    platformLabel: 'Android APK • Growth OS',
+    appId: 'com.inkarsa.salesman',
+    liveUrl: 'https://inkarsa-web.vercel.app',
+    summary: 'Pemindai Google Maps & generator pratinjau web UMKM lokal Cimahi lengkap dengan APK OTA, Outbox 0ms, & AI Closer.',
+    slug: 'salesman-umkm-cibeber-google-maps-harvester-ai-closer',
+    scheduleLabel: 'Tayang 8 Feb 2027',
+  },
+  {
+    num: '18',
+    name: 'TikTok Affiliate AI Studio',
+    domain: 'Video Komersial',
+    platform: 'ai',
+    platformLabel: 'Next.js • Remotion AI',
+    appId: '',
+    summary: 'Next.js + Gemini + Edge TTS + Remotion render MP4 9:16 berjangkar foto produk asli.',
+    slug: 'tiktok-affiliate-ai-studio-gemini-remotion-otomatis',
+    scheduleLabel: 'Sudah Tayang',
+  },
+];
+
+const androidCount = eighteenAiApps.filter((a) => a.platform === 'android').length;
+const saasCount = eighteenAiApps.filter((a) => a.platform === 'saas' || a.platform === 'web').length;
+const aiCount = eighteenAiApps.filter((a) => a.platform === 'ai').length;
+
+const canonicalURL = `${siteConfig.url}/inkarsa`;
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${canonicalURL}/#aboutpage`,
+  url: canonicalURL,
+  name: 'INKARSA App Hub — 18 Aplikasi Android, SaaS & AI Karya Kang Apri',
+  description:
+    'Halaman resmi INKARSA (Inovasi Karya Semesta Raya) berisi seluruh 18 aplikasi Android APK, Google Play Store, SaaS Sekolah, dan AI Studio karya Kang Apri di Kota Cimahi.',
+  mainEntity: {
+    '@id': `${siteConfig.url}/#organization`,
+  },
+  inLanguage: 'id-ID',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Beranda',
+      item: siteConfig.url,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'INKARSA App Hub',
+      item: canonicalURL,
+    },
+  ],
+};
+
+const seoProps = {
+  title: 'INKARSA App Hub | 18 Aplikasi Android & SaaS oleh Kang Apri',
+  description:
+    'Katalog resmi 18 aplikasi INKARSA (KOMANDO, G-7KAIH, Iuran Paskibra, Si Paling Rekap, Tahfidz Pro, hingga AI Studio) karya Kang Apri + Kebijakan Privasi Play Store.',
+  canonicalURL,
+  type: 'website' as const,
+  extraSchemas: [aboutPageSchema, breadcrumbSchema],
+};
+
+const coreValues = [
+  {
+    icon: '💡',
+    title: 'Inovasi yang Membumi',
+    desc: 'Teknologi tidak harus mahal dan rumit. Kami mengubah alat yang sudah familiar seperti Google Workspace menjadi aplikasi Android & web yang cepat dan nyaman di smartphone.',
+  },
+  {
+    icon: '🛠️',
+    title: 'Karya Nyata Lapangan',
+    desc: 'Setiap fitur lahir dari masalah riil di ruang BK sekolah, meja panitia kejuaraan, hingga dapur UMKM. Teruji pada ratusan hingga ribuan pengguna aktif.',
+  },
+  {
+    icon: '🤝',
+    title: 'Semesta Raya (Memberdayakan)',
+    desc: 'Berlandaskan semangat kepemimpinan Ki Hadjar Dewantara: menumbuhkan potensi instansi dan tim agar mandiri secara digital tanpa ketergantungan sewa server.',
+  },
+];
+
+const architecturePillars = [
+  {
+    icon: '💰',
+    label: 'Zero Server Cost',
+    title: 'Rp 0 Biaya Sewa Server Seumur Hidup',
+    desc: 'Aplikasi berjalan di atas ekosistem Google Workspace dan Google Apps Script milik instansi atau bisnis Anda sendiri. Bebas tagihan VPS tahunan atau cloud bulanan.',
+  },
+  {
+    icon: '📱',
+    label: 'Android & Play Store Ready',
+    title: 'Hybrid Capacitor APK / AAB + OTA',
+    desc: 'Aplikasi lapangan dibungkus menjadi aplikasi Android native-feel (Capacitor) dengan target API 35, notifikasi branded, dan pembaruan antarmuka instan.',
+  },
+  {
+    icon: '⚡',
+    label: 'Real-Time Engine',
+    title: 'Rekap Otomatis & 1-Klik Siap Cetak PDF',
+    desc: 'Baik tabulasi nilai kejuaraan maupun jurnal harian ratusan siswa diproses tanpa jeda. Dokumen berita acara atau rapor siap dicetak dalam hitungan detik.',
+  },
+  {
+    icon: '📚',
+    label: 'Onboarding & SOP',
+    title: 'Panduan Lengkap, Video Tutorial & Pendampingan',
+    desc: 'Setiap serah terima sistem disertai dokumentasi langkah demi langkah, video tutorial per tombol, serta pendampingan langsung bersama Kang Apri hingga tim mahir.',
+  },
+];
+---
+
+<Layout seo={seoProps}>
+  <div class="pt-28 pb-24 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+        <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold">INKARSA App Hub</span>
+      </nav>
+
+      <!-- Hero Section INKARSA -->
+      <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-sm mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Portal Resmi Developer &amp; Ekosistem Aplikasi</span>
+            </div>
+
+            <h1 class="type-h1">
+              INKARSA: <span class="text-gradient-cyan">Inovasi Karya Semesta Raya</span>
+            </h1>
+
+            <p class="text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200">
+              1 Halaman Pusat untuk Seluruh <strong>18 Aplikasi Android, SaaS &amp; AI</strong> yang diarsiteki langsung oleh <strong class="text-cyan-700 dark:text-cyan-400">Kang Apri (M. Apriyanto Wijaya)</strong> di Kota Cimahi.
+            </p>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Dari aplikasi Android untuk sekolah &amp; Paskibra (KOMANDO, G-7KAIH, Iuran Paskibra), tabulasi kejuaraan real-time, hingga pabrik konten AI otomatis — semuanya dibangun dengan filosofi <strong>Zero Server Cost</strong> dan siap dipakai di lapangan.
+            </p>
+
+            <!-- Stat Strip -->
+            <div class="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-center">
+                <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">18</div>
+                <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Aplikasi</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-center">
+                <div class="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300">{androidCount}</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 dark:text-emerald-400">Android APK</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/40 border border-cyan-200/80 dark:border-cyan-800/60 text-center">
+                <div class="text-xl sm:text-2xl font-black text-cyan-700 dark:text-cyan-300">Rp 0</div>
+                <div class="text-[11px] font-semibold text-cyan-700/80 dark:text-cyan-400">Sewa Server</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#katalog-18-aplikasi"
+                class="px-6 py-3.5 min-h-[44px] rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs sm:text-sm hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm transition-all inline-flex items-center gap-2"
+              >
+                <span>🚀 Jelajahi 18 Aplikasi INKARSA</span>
+              </a>
+              <a
+                href="/inkarsa/privacy"
+                class="px-5 py-3.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors inline-flex items-center gap-2"
+              >
+                <span>🔒 Kebijakan Privasi</span>
+              </a>
+              <a
+                href="/inkarsa/hapus-akun"
+                class="px-5 py-3.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors inline-flex items-center gap-2"
+              >
+                <span>🗑️ Hapus Akun</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Brand Identity Card -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="w-24 h-24 rounded-2xl bg-[#142D43] border border-[#315C50]/50 p-3 shadow-lg mb-4 flex items-center justify-center">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+                <rect x="25" y="10" width="10" height="44" rx="5" fill="#F5F3EC"/>
+                <path d="M 22 40 C 10 40, 6 25, 12 14 C 22 14, 24 28, 22 40 Z" fill="#315C50"/>
+                <path d="M 38 40 C 50 40, 54 25, 48 14 C 38 14, 36 28, 38 40 Z" fill="#5C8980"/>
+                <circle cx="30" cy="6" r="4.5" fill="#B89A60"/>
+              </svg>
+            </div>
+            <div class="text-xl font-black tracking-widest text-[#142D43] dark:text-slate-100">INKARSA</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#315C50] dark:text-emerald-400 mt-0.5 mb-3">
+              Inovasi Karya Semesta Raya
+            </div>
+            <div class="w-full pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <div><strong>Developer:</strong> M. Apriyanto Wijaya</div>
+              <div><strong>Email:</strong> sohibwijaya@gmail.com</div>
+              <div><strong>Lokasi:</strong> Cibeber, Kota Cimahi</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KATALOG UTAMA: 18 APLIKASI INKARSA (INTERAKTIF FILTER & CARI) -->
+      <section id="katalog-18-aplikasi" class="mb-14 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+              <span>📱</span>
+              <span>Direktori Lengkap • 18 Aplikasi INKARSA</span>
+            </span>
+            <h2 class="type-h2 mb-2">
+              Semua Aplikasi <span class="text-gradient-cyan">Karya INKARSA</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Filter berdasarkan platform Android APK (Play Store), Web SaaS, atau AI &amp; Automation Studio.
+            </p>
+          </div>
+          <div class="w-full md:w-72">
+            <input
+              id="inkarsa-app-search"
+              type="search"
+              placeholder="Cari nama aplikasi atau fungsi..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 mb-6" role="tablist" aria-label="Filter Platform Aplikasi INKARSA">
+          <button type="button" data-filter="all" class="inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all cursor-pointer">
+            Semua (18)
+          </button>
+          <button type="button" data-filter="android" class="inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all cursor-pointer">
+            🤖 Android APK / Play Store ({androidCount})
+          </button>
+          <button type="button" data-filter="saas" class="inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-all cursor-pointer">
+            🌐 Web SaaS &amp; Korporasi ({saasCount})
+          </button>
+          <button type="button" data-filter="ai" class="inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-violet-500 transition-all cursor-pointer">
+            ⚡ AI &amp; Automation Studio ({aiCount})
+          </button>
+        </div>
+
+        <div id="inkarsa-apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {eighteenAiApps.map((item) => {
+            const isLive = publishedSlugs.has(item.slug);
+            const isAndroid = item.platform === 'android';
+            const filterGroup = item.platform === 'web' ? 'saas' : item.platform;
+            return (
+              <article
+                data-platform={filterGroup}
+                data-search={`${item.name} ${item.domain} ${item.summary} ${item.appId}`.toLowerCase()}
+                class="inkarsa-app-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 transition-all shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-mono font-extrabold text-cyan-700 dark:text-cyan-400">#{item.num}</span>
+                    <span class={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isAndroid ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
+                      {item.platformLabel}
+                    </span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
+                    {item.name}
+                  </h3>
+                  <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                    {item.domain}
+                    {item.appId && (
+                      <span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        {item.appId}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+                  {isLive ? (
+                    <a
+                      href={`/artikel/${item.slug}`}
+                      class="font-bold text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Studi Kasus</span>
+                      <span>→</span>
+                    </a>
+                  ) : (
+                    <span class="font-semibold text-slate-400 dark:text-slate-500">{item.scheduleLabel}</span>
+                  )}
+                  <div class="inline-flex items-center gap-1.5">
+                    {'apkUrl' in item && item.apkUrl && (
+                      <a
+                        href={item.apkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors"
+                      >
+                        ⬇ APK
+                      </a>
+                    )}
+                    {'liveUrl' in item && item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition-colors"
+                      >
+                        🌐 Web
+                      </a>
+                    )}
+                    <a
+                      href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya tertarik mencoba / memesan aplikasi ${item.name} dari INKARSA.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-700 dark:text-slate-200 font-bold transition-colors"
+                    >
+                      Demo / Tanya
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Pusat Legal Google Play Store -->
+      <section class="mb-14 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
+              🛡️ Kepatuhan Google Play Store
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+              Dokumen Legal &amp; Dukungan Resmi Aplikasi Android INKARSA
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Seluruh aplikasi Android besutan INKARSA mematuhi kebijakan perlindungan data pengguna Google Play, menyediakan transparansi privasi penuh, serta mekanisme permintaan penghapusan akun yang jelas.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href="/inkarsa/privacy"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm text-center transition-colors"
+            >
+              🔒 Baca Privacy Policy
+            </a>
+            <a
+              href="/inkarsa/hapus-akun"
+              class="px-5 py-3 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 font-bold text-xs sm:text-sm text-center transition-colors"
+            >
+              🗑️ Permintaan Hapus Akun
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Makna Nama & Filosofi Ki Hadjar Dewantara -->
+      <section class="mb-14">
+        <div class="max-w-3xl mb-8">
+          <h2 class="type-h2 mb-3">
+            Makna Nama &amp; <span class="text-gradient-cyan">Filosofi Kerja INKARSA</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Berlandaskan nilai kepemimpinan Ki Hadjar Dewantara (Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani), setiap baris kode di INKARSA dirancang untuk melayani pengguna di lapangan secara adil dan membumi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {coreValues.map((item) => (
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl mb-4">
+                {item.icon}
+              </div>
+              <h3 class="type-h3 mb-2">{item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4 Pilar Arsitektur -->
+      <section class="mb-14">
+        <div class="max-w-3xl mb-8">
+          <h2 class="type-h2 mb-3">
+            4 Pilar Standar Sistem <span class="text-gradient-cyan">INKARSA</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Fondasi teknis dan layanan purna jual yang membedakan INKARSA dari vendor perangkat lunak konvensional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {architecturePillars.map((p) => (
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl">
+                  {p.icon}
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 block">
+                    {p.label}
+                  </span>
+                  <h3 class="type-h3">{p.title}</h3>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {p.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Ekosistem Produk Utama -->
+      <section class="mb-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="type-h2 mb-2">
+              5 Mahakarya <span class="text-gradient-cyan">Sistem Unggulan</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Seluruh sistem di bawah ini sudah aktif dipakai oleh institusi pendidikan, panitia lomba, dan pelaku usaha.
+            </p>
+          </div>
+          <a href="/#faq" class="text-xs sm:text-sm font-bold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0">
+            Lihat FAQ, Onboarding &amp; Dokumentasi →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {projects.map((prj) => (
+            <a
+              href={`/sistem/${prj.slug}`}
+              class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm flex flex-col justify-between group"
+            >
+              <div>
+                <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold rounded-md bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-400 mb-2">
+                  {prj.category}
+                </span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-1.5">
+                  {prj.title}
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                  {prj.tagline}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+                <span>Pelajari Sistem &amp; Setup</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Closing Banner -->
+      <section class="p-8 sm:p-10 rounded-3xl bg-slate-900 dark:bg-slate-900/90 text-white border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2 text-center md:text-left">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Siap Merapikan Sistem Sekolah, Lomba, atau Bisnis Anda?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Kunjungi Studio INKARSA di Puri Fajar A5 No. 2, Cibeber, Kota Cimahi atau diskusikan kebutuhan Anda secara online bersama Kang Apri hari ini.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+          <a
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20ingin%20berkonsultasi%20dengan%20INKARSA%20mengenai%20sistem%20untuk%20instansi/bisnis%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <span>💬 Chat WhatsApp Kang Apri</span>
+          </a>
+          <a
+            href="/dokumentasi/komando"
+            class="px-5 py-3.5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-xs sm:text-sm text-center transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <span>📖 Dokumentasi Sistem</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.inkarsa-filter-btn');
+      var cards = document.querySelectorAll('.inkarsa-app-card');
+      var searchInput = document.getElementById('inkarsa-app-search');
+      var activeFilter = 'all';
+
+      function applyFilter() {
+        var q = (searchInput && searchInput.value ? searchInput.value : '').toLowerCase().trim();
+        cards.forEach(function (card) {
+          var plat = card.getAttribute('data-platform') || '';
+          var txt = card.getAttribute('data-search') || '';
+          var matchPlat = activeFilter === 'all' || plat === activeFilter;
+          var matchQ = !q || txt.indexOf(q) !== -1;
+          card.style.display = matchPlat && matchQ ? '' : 'none';
+        });
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          btns.forEach(function (b) {
+            var isAct = b === btn;
+            b.className = isAct
+              ? 'inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all cursor-pointer'
+              : 'inkarsa-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-all cursor-pointer';
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const canonicalURL = `${siteConfig.url}/inkarsa/hapus-akun`;
+
+const seoProps = {
+  title: 'Permintaan Penghapusan Akun & Data | INKARSA Apps',
+  description:
+    'Prosedur resmi penghapusan akun dan data pribadi pengguna untuk seluruh aplikasi Android INKARSA (KOMANDO, G-7KAIH, Iuran Paskibra 43, Inkarsa Salesman).',
+  canonicalURL,
+  type: 'website' as const,
+};
+---
+
+<Layout seo={seoProps}>
+  <div class="pt-28 pb-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+        <a href="/" class="hover:text-cyan-600">Beranda</a>
+        <span>/</span>
+        <a href="/inkarsa" class="hover:text-cyan-600">INKARSA</a>
+        <span>/</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold">Hapus Akun</span>
+      </nav>
+
+      <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+        <header class="border-b border-slate-200 dark:border-slate-800 pb-5 space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-bold uppercase tracking-wider">
+            Account &amp; Data Deletion — Google Play Policy
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            Permintaan Penghapusan Akun &amp; Data Pengguna
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Berlaku untuk seluruh aplikasi INKARSA (<strong>KOMANDO</strong>, <strong>G-7KAIH</strong>, <strong>Iuran Paskibra 43</strong>, <strong>Inkarsa Salesman</strong>, dan <strong>Panel Threads</strong>).
+          </p>
+        </header>
+
+        <section class="space-y-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">1. Cara Mengajukan Penghapusan Akun</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Kirimkan permintaan resmi melalui Email ke <strong>sohibwijaya@gmail.com</strong> (subjek: <code>HAPUS AKUN - [Nama Aplikasi]</code>) atau melalui tombol WhatsApp Resmi di bawah.</li>
+            <li>Sertakan: <strong>Nama Aplikasi</strong>, <strong>Nama Sekolah / Pangkalan</strong>, <strong>Username</strong>, dan <strong>Nama Lengkap</strong> akun yang ingin dihapus.</li>
+            <li>Tim Pengembang / Admin Sekolah akan memverifikasi kepemilikan akun dan memproses penghapusan permanen maksimal dalam <strong>3 x 24 jam kerja</strong>.</li>
+          </ol>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">2. Data yang Dihapus &amp; Retensi</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Dihapus Permanen:</strong> Akun login, password hash, biodata profil pribadi, nomor kontak/orang tua, dan seluruh file pas foto profil di Google Drive sekolah terkait.</li>
+            <li><strong>Data Rekapitulasi Instansi (Anonim/Agregat):</strong> Catatan transaksi kas resmi sekolah atau berita acara organisasi yang diwajibkan untuk audit pembukuan sekolah dapat dipertahankan dalam bentuk rekapitulasi teranonimisasi tanpa data pribadi sensitif.</li>
+          </ul>
+        </section>
+
+        <div class="pt-4 flex flex-col sm:flex-row gap-3">
+          <a
+            href="mailto:sohibwijaya@gmail.com?subject=HAPUS%20AKUN%20-%20Aplikasi%20INKARSA&body=Nama%20Aplikasi%3A%20%0ANama%20Sekolah%2FPangkalan%3A%20%0AUsername%3A%20%0ANama%20Lengkap%3A%20%0AAlasan%20(opsional)%3A%20"
+            class="flex-1 px-5 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm text-center transition-colors"
+          >
+            ✉️ Ajukan Hapus Akun via Email
+          </a>
+          <a
+            href="https://wa.me/6282118313655?text=Halo%20Admin%20INKARSA%2C%20saya%20ingin%20mengajukan%20penghapusan%20akun%20dan%20data%20saya%20di%20aplikasi%20INKARSA."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs sm:text-sm text-center transition-opacity hover:opacity-90"
+          >
+            💬 Ajukan via WhatsApp Resmi
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>
