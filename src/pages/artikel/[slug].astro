@@ -93,15 +93,107 @@ const seoProps = {
 // Convert markdown to clean semantic HTML & wrap tables in responsive breakout containers
 const rawParsed = marked.parse(article.content);
 const rawHtml = typeof rawParsed === 'string' ? rawParsed : String(rawParsed);
-const parsedContent = rawHtml
+let parsedContent = rawHtml
   .replace(
     /<table/g,
     '<div class="article-table-scroll-hint sm:hidden text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-1 flex items-center gap-1.5 pt-2"><span>👉</span> <span>Geser tabel ke samping untuk melihat seluruh tier &rarr;</span></div><div class="article-table-wrap"><table'
   )
   .replace(/<\/table>/g, '</table></div>');
 
-// Filter related articles
-const relatedArticles = getPublishedArticles().filter((a) => a.id !== article.id).slice(0, 3);
+// Smart Contextual Auto-Linker: turns first natural mention of related systems/articles in <p>/<li> into clickable internal backlinks
+const allPublished = getPublishedArticles();
+const publishedSlugSet = new Set(allPublished.map((a) => a.slug));
+
+const contextualLinkRules: { pattern: RegExp; href: string; targetSlug?: string; title: string }[] = [
+  { pattern: /\b(G-7KAIH|7 Kebiasaan Anak Indonesia Hebat)\b/i, href: '/artikel/kisah-g7kaih-mankoci-sistem-kebiasaan-siswa', targetSlug: 'kisah-g7kaih-mankoci-sistem-kebiasaan-siswa', title: 'Baca studi kasus G-7KAIH MAN Kota Cimahi' },
+  { pattern: /\b(KOMANDO)\b/, href: '/artikel/kisah-komando-sistem-manajemen-paskibra', targetSlug: 'kisah-komando-sistem-manajemen-paskibra', title: 'Baca kisah di balik sistem KOMANDO' },
+  { pattern: /\b(Si Paling Rekap|Kejurcab FORBASI)\b/i, href: '/artikel/kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi', targetSlug: 'kisah-si-paling-rekap-tabulasi-kejuaraan-forbasi', title: 'Baca studi kasus Si Paling Rekap FORBASI' },
+  { pattern: /\b(Si Paling Kasir|Megumi Hotplate)\b/i, href: '/artikel/arsitektur-zero-server-cost-megumi-hotplate', targetSlug: 'arsitektur-zero-server-cost-megumi-hotplate', title: 'Baca studi kasus Si Paling Kasir Megumi Hotplate' },
+  { pattern: /\b(Iuran Paskibra 43|Iuran Pelantikan)\b/i, href: '/artikel/aplikasi-iuran-paskibra-blu-bca-digital-android-apk', targetSlug: 'aplikasi-iuran-paskibra-blu-bca-digital-android-apk', title: 'Baca studi kasus Aplikasi Iuran Paskibra 43' },
+  { pattern: /\b(Tahfidz Pro|Ma'had Mush'ab)\b/i, href: '/artikel/tahfidz-pro-sistem-hafalan-quran-mahad-digital', targetSlug: 'tahfidz-pro-sistem-hafalan-quran-mahad-digital', title: 'Baca studi kasus Tahfidz Pro' },
+  { pattern: /\b(TikTok Affiliate AI Studio)\b/i, href: '/artikel/tiktok-affiliate-ai-studio-gemini-remotion-otomatis', targetSlug: 'tiktok-affiliate-ai-studio-gemini-remotion-otomatis', title: 'Baca studi kasus TikTok Affiliate AI Studio' },
+  { pattern: /\b(Kantor Hub AI)\b/i, href: '/artikel/kantor-hub-ai-3-kantor-otonom-antigravity-pixel-office', targetSlug: 'kantor-hub-ai-3-kantor-otonom-antigravity-pixel-office', title: 'Baca studi kasus Kantor Hub AI' },
+  { pattern: /\b(PASRIGA 43|Pelantikan 43)\b/i, href: '/artikel/absen-komando-36-sesi-pelantikan-pasriga-43-gemini-antigravity', targetSlug: 'absen-komando-36-sesi-pelantikan-pasriga-43-gemini-antigravity', title: 'Baca seri Pelantikan PASRIGA 43 bersama Gemini Antigravity' },
+  { pattern: /\b(18 aplikasi)\b/i, href: '/artikel/selebrasi-18-aplikasi-ai-kang-apri-inkarsa', targetSlug: 'selebrasi-18-aplikasi-ai-kang-apri-inkarsa', title: 'Baca peta lengkap 18 aplikasi AI INKARSA' },
+  { pattern: /\b(jasa ubah excel jadi aplikasi)\b/i, href: '/artikel/jasa-ubah-excel-jadi-aplikasi-spreadsheet-rapi-otomatis', targetSlug: 'jasa-ubah-excel-jadi-aplikasi-spreadsheet-rapi-otomatis', title: 'Baca panduan jasa ubah Excel jadi aplikasi' },
+  { pattern: /\b(jasa perapihan spreadsheet otomatis)\b/i, href: '/artikel/jasa-perapihan-spreadsheet-otomatis-tutup-buku-akhir-tahun', targetSlug: 'jasa-perapihan-spreadsheet-otomatis-tutup-buku-akhir-tahun', title: 'Baca panduan jasa perapihan spreadsheet otomatis' },
+  { pattern: /\b(aplikasi pencatat pelanggaran siswa)\b/i, href: '/artikel/aplikasi-pencatat-pelanggaran-siswa-poin-konseling-digital', targetSlug: 'aplikasi-pencatat-pelanggaran-siswa-poin-konseling-digital', title: 'Baca artikel aplikasi pencatat pelanggaran siswa' },
+  { pattern: /\b(cara hitung hpp makanan otomatis)\b/i, href: '/artikel/cara-hitung-hpp-makanan-otomatis-kasir-tanpa-langganan', targetSlug: 'cara-hitung-hpp-makanan-otomatis-kasir-tanpa-langganan', title: 'Baca cara hitung HPP makanan otomatis' },
+  { pattern: /\b(cara lihat omset usaha dari hp)\b/i, href: '/artikel/dashboard-looker-studio-monitoring-omset-hp', targetSlug: 'dashboard-looker-studio-monitoring-omset-hp', title: 'Baca cara lihat omset usaha dari HP' },
+  { pattern: /\b(jasa buat website cepat cimahi bandung)\b/i, href: '/artikel/jasa-buat-website-cepat-cimahi-bandung-order-langsung-whatsapp', targetSlug: 'jasa-buat-website-cepat-cimahi-bandung-order-langsung-whatsapp', title: 'Baca jasa buat website cepat Cimahi Bandung' },
+  { pattern: /\b(aplikasi rekap nilai lomba otomatis)\b/i, href: '/artikel/aplikasi-rekap-nilai-lomba-otomatis-skor-langsung-layar', targetSlug: 'aplikasi-rekap-nilai-lomba-otomatis-skor-langsung-layar', title: 'Baca artikel aplikasi rekap nilai lomba otomatis' },
+  { pattern: /\b(buku jurnal pembiasaan siswa digital)\b/i, href: '/artikel/cara-pasang-buku-jurnal-pembiasaan-siswa-digital-3-hari', targetSlug: 'cara-pasang-buku-jurnal-pembiasaan-siswa-digital-3-hari', title: 'Baca cara pasang buku jurnal pembiasaan siswa digital' },
+  { pattern: /\b(presentasi G-7KAIH)\b/i, href: '/presentasi/g7kaih', title: 'Buka presentasi & onboarding G-7KAIH' },
+  { pattern: /\b(presentasi laporan 6 bulan)\b/i, href: '/presentasi/pasriga-43/', title: 'Buka presentasi live laporan 6 bulan PASRIGA 43' },
+  { pattern: /\b(layar pemanggilan)\b/i, href: '/presentasi/pasriga-43-panggilan/', title: 'Buka layar pemanggilan panggung PASRIGA 43' },
+];
+
+function injectContextualLinks(html: string, currentSlug: string): string {
+  const usedHrefs = new Set<string>();
+  let injectedCount = 0;
+  const MAX_AUTO_LINKS = 6;
+
+  // Only inspect inside <p>...</p> and <li>...</li> blocks, skipping existing <a>...</a> and HTML tags
+  return html.replace(/(<(?:p|li)\b[^>]*>)([\s\S]*?)(<\/(?:p|li)>)/gi, (full, openTag, inner, closeTag) => {
+    if (injectedCount >= MAX_AUTO_LINKS) return full;
+    // Split inner HTML by existing anchor tags or any HTML tags so we only replace plain text nodes
+    const parts = inner.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/gi);
+    for (let i = 0; i < parts.length; i++) {
+      if (injectedCount >= MAX_AUTO_LINKS) break;
+      const part = parts[i];
+      if (!part || part.startsWith('<')) continue;
+
+      let updated = part;
+      for (const rule of contextualLinkRules) {
+        if (injectedCount >= MAX_AUTO_LINKS) break;
+        if (usedHrefs.has(rule.href)) continue;
+        if (rule.targetSlug && (rule.targetSlug === currentSlug || !publishedSlugSet.has(rule.targetSlug))) continue;
+        if (inner.includes(`href="${rule.href}"`)) {
+          usedHrefs.add(rule.href);
+          continue;
+        }
+        if (rule.pattern.test(updated)) {
+          updated = updated.replace(
+            rule.pattern,
+            `<a href="${rule.href}" title="${rule.title}" class="internal-contextual-link">$1</a>`
+          );
+          usedHrefs.add(rule.href);
+          injectedCount++;
+        }
+      }
+      parts[i] = updated;
+    }
+    return `${openTag}${parts.join('')}${closeTag}`;
+  });
+}
+
+parsedContent = injectContextualLinks(parsedContent, article.slug);
+
+// Series Navigation (Prev / Next within the same published series, e.g., Pelantikan PASRIGA 43)
+const isPelantikanSeries = (article.projectRelation || '').includes('Pelantikan PASRIGA 43');
+const seriesArticles = isPelantikanSeries
+  ? allPublished
+      .filter((a) => (a.projectRelation || '').includes('Pelantikan PASRIGA 43'))
+      .sort((a, b) => Number(a.id) - Number(b.id))
+  : [];
+const seriesIdx = seriesArticles.findIndex((a) => a.id === article.id);
+const prevSeriesArticle = seriesIdx > 0 ? seriesArticles[seriesIdx - 1] : null;
+const nextSeriesArticle = seriesIdx >= 0 && seriesIdx < seriesArticles.length - 1 ? seriesArticles[seriesIdx + 1] : null;
+
+// Smart Related Articles scored by matching category & overlapping tags
+const currentTags = new Set(article.tags.map((t) => t.toLowerCase()));
+const relatedArticles = allPublished
+  .filter((a) => a.id !== article.id)
+  .map((candidate) => {
+    let score = candidate.category === article.category ? 3 : 0;
+    for (const t of candidate.tags) {
+      if (currentTags.has(t.toLowerCase())) score += 2;
+    }
+    return { candidate, score };
+  })
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((item) => item.candidate);
 
 // Prepare share URLs
 const shareText = `${article.title}: Studi Kasus Praktisi Otomasi & Sistem Bisnis oleh Kang Apri (INKARSA)`;
@@ -124,12 +216,12 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
         <div class="flex items-center gap-2 truncate">
           <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors shrink-0">Beranda</a>
           <span>/</span>
-          <a href="/#artikel" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors shrink-0">Artikel</a>
+          <a href="/artikel" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors shrink-0">Artikel</a>
           <span>/</span>
           <span class="text-slate-800 dark:text-slate-200 truncate">{article.category}</span>
         </div>
         <a
-          href="/#artikel"
+          href="/artikel"
           class="shrink-0 text-xs font-semibold text-cyan-600 dark:hover:text-cyan-400 hover:underline"
         >
           Semua Artikel →
@@ -388,24 +480,92 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
         </div>
       )}
 
+      <!-- Pelantikan 43 Verifiable Evidence & Google Drive Request Access Vault -->
+      {isPelantikanSeries && (
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/80 border-2 border-emerald-500/30 mb-10 shadow-sm">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">
+            <span>📂</span>
+            <span>Arsip Bukti Nyata Pelantikan PASRIGA 43 (Live &amp; Izin Akses Drive)</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 mb-2">
+            Cek Langsung Semua Output Nyata Proyek Ini
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            Demi privasi data siswa SMPN 3 Cimahi, berkas internal (Rapor 60 Siswa, 59 Sertifikat, Database Iuran, dan Video) dibuka melalui mekanisme <strong>Minta Akses (Request Access)</strong> Google Drive langsung ke Kang Apri.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <a href="/presentasi/pasriga-43/" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>📊 Presentasi Laporan 6 Bulan (Live)</span>
+              <span class="text-emerald-600 dark:text-emerald-400">↗</span>
+            </a>
+            <a href="/presentasi/pasriga-43-panggilan/" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>🎤 Layar Pemanggilan Sertifikat (Live)</span>
+              <span class="text-emerald-600 dark:text-emerald-400">↗</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1I_TgaJxJxqfUK7dLXbgF1CuqN2oicSpp" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>📸 Folder Foto Asli 19–20 Des 2026 (Drive)</span>
+              <span class="text-emerald-600 dark:text-emerald-400">🔒</span>
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1WHZxEdatQJnz1GNbAPHbGgFu65TOsllwVuP2tY334q4/edit" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>💳 Database Iuran Pelantikan (Minta Izin)</span>
+              <span class="text-emerald-600 dark:text-emerald-400">🔒</span>
+            </a>
+            <a href="https://docs.google.com/document/d/1QgzFlsZcKMLpil-bybTDHjnpmtowk_9hob2bkRAAmXk/view" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>📋 Dokumen #13 Detail Renungan Malam</span>
+              <span class="text-emerald-600 dark:text-emerald-400">↗</span>
+            </a>
+            <a href="https://docs.google.com/document/d/1adgQJuh3NeO8QOFIJVotPalG_MokvGWuolpRFgHUYZU/view" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <span>🎖️ Dokumen #14 Upacara Pengukuhan</span>
+              <span class="text-emerald-600 dark:text-emerald-400">↗</span>
+            </a>
+          </div>
+          <a
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20ingin%20meminta%20izin%20melihat%20sampel%20Rapor%2060%20Siswa,%20Sertifikat%2059%20Peserta,%20dan%20Video%20Persembahan%20Pelantikan%20PASRIGA%2043."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+          >
+            <span>🔑 Minta Izin Akses Sampel Rapor, Sertifikat &amp; Video via WA</span>
+          </a>
+        </div>
+      )}
+
+      <!-- Series Prev / Next Navigation -->
+      {(prevSeriesArticle || nextSeriesArticle) && (
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+          {prevSeriesArticle ? (
+            <a href={`/artikel/${prevSeriesArticle.slug}`} class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-cyan-500/50 transition-all block">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">← Bagian Sebelumnya</span>
+              <span class="text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2">{prevSeriesArticle.title}</span>
+            </a>
+          ) : <div />}
+          {nextSeriesArticle && (
+            <a href={`/artikel/${nextSeriesArticle.slug}`} class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-cyan-500/50 transition-all block text-left sm:text-right">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">Bagian Selanjutnya →</span>
+              <span class="text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2">{nextSeriesArticle.title}</span>
+            </a>
+          )}
+        </div>
+      )}
+
       <!-- Bottom WhatsApp CTA Box -->
-      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-brand-600/15 via-purple-600/10 to-emerald-600/15 border border-brand-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left mb-16 shadow-xl">
+      <div class="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left mb-16 shadow-sm">
         <div>
           <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Ingin Menerapkan Solusi Ini di Bisnis / Organisasi Anda?
+            Ingin Menerapkan Solusi Ini di Sekolah, Acara, atau Bisnis Anda?
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Konsultasikan alur spreadsheet dan kebutuhan otomasi Anda langsung dengan Kang Apri. Bebas biaya sewa server seumur hidup.
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md">
+            Ambil Audit Alur Kerja Gratis bersama Kang Apri (M. Apriyanto Wijaya, S.Tr.)—selesai 1 hari kerja, dapat peta solusi 1 lembar tanpa komitmen.
           </p>
         </div>
         <a
-          href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya baru saja membaca artikel "${article.title}" dan tertarik berkonsultasi mengenai solusi ini.`)}`}
+          href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya baru saja membaca artikel "${article.title}" dan tertarik ambil Audit Alur Kerja Gratis.`)}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-primary py-3.5 px-6 whitespace-nowrap shadow-lg shadow-brand-500/25"
+          class="py-3.5 px-6 min-h-[46px] rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm whitespace-nowrap shadow-md shadow-emerald-600/20 inline-flex items-center justify-center gap-2 transition-all"
         >
           <span class="text-base">💬</span>
-          <span>Konsultasi via WhatsApp</span>
+          <span>Audit Alur Kerja Gratis</span>
         </a>
       </div>
 

@@ -25,9 +25,9 @@ export const siteConfig: SiteConfig = {
     },
     {
       name: 'Instagram',
-      url: 'https://instagram.com/madebyaapri',
+      url: 'https://instagram.com/kangaapri',
       icon: 'instagram',
-      username: 'Kang Apri',
+      username: '@kangaapri',
     },
     {
       name: 'Threads',
