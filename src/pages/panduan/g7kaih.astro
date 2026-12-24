@@ -5,35 +5,45 @@ import { siteConfig } from '../../data/siteConfig';
 const seoProps = {
   title: 'Panduan Pengisian Jurnal G-7KAIH (Orang Tua & Siswa) | INKARSA',
   description:
-    'Panduan visual bergambar 4 halaman A4 Potret dengan penanda merah untuk pengisian Jurnal Gerakan 7 Kebiasaan Anak Indonesia Hebat (G-7KAIH). Umum untuk semua sekolah.',
+    'Buku panduan visual bergambar 5 halaman A4 Potret (termasuk Halaman Judul) bergaya editorial INKARSA Pastel untuk pengisian Jurnal Gerakan 7 Kebiasaan Anak Indonesia Hebat (G-7KAIH). Umum untuk semua sekolah.',
   image: '/images/og-g7kaih.png?v=2026',
   canonicalURL: `${siteConfig.url}/panduan/g7kaih`,
   type: 'article' as const,
 };
 
+const quickSteps = [
+  { num: '1', label: 'Buka link resmi / scan <strong>QR Sekolah</strong>' },
+  { num: '2', label: 'Pilih <strong>Kelas</strong> &amp; <strong>Nama Siswa</strong> (1× saja)' },
+  { num: '3', label: 'Pilih &amp; kunci <strong>Agama</strong> saat login pertama' },
+  { num: '4', label: 'Cek <strong>Tanggal</strong> (atau pakai Mode Rapel)' },
+  { num: '5', label: 'Isi 7 kebiasaan (boleh <strong>dicicil</strong>) lalu kirim' },
+  { num: '6', label: 'Pantau <strong>Riwayat</strong>, skor &amp; jam kirim' },
+  { num: '7', label: 'Atur profil / ganti anak di <strong>Pengaturan</strong>' },
+];
+
 const steps = [
   {
     num: '1',
     title: 'Buka Link / Scan QR Sekolah',
-    badge: 'Beranda Utama',
+    badge: 'Beranda',
     img: '/images/panduan/01-beranda-ann.png',
     alt: 'Tampilan beranda aplikasi Jurnal G-7KAIH di HP dengan penanda merah di kartu Masuk Dulu Yuk',
     points: [
-      'Arahkan kamera HP ke <strong>QR Code</strong> dari Wali Kelas atau buka link resmi sekolah di browser (Chrome / Safari).',
-      '<strong>Tanpa install aplikasi</strong> di Play Store — ringan dan tidak memakan memori HP.',
-      '<span class="red-tag">1</span> Gulir ke bawah lalu temukan kartu <strong>Masuk Dulu, Yuk!</strong> sesuai kotak &amp; panah merah.',
+      'Scan <strong>QR Code</strong> dari Wali Kelas atau buka link resmi sekolah di <code class="doc-code">Chrome</code> / <code class="doc-code">Safari</code>.',
+      'Tanpa install dari Play Store, ringan, dan tidak memakan memori HP.',
+      '<span class="red-tag">1</span> Gulir ke bawah lalu ketuk kartu <code class="doc-code">Masuk Dulu, Yuk!</code> sesuai kotak merah.',
     ],
   },
   {
     num: '2',
     title: 'Pilih Kelas & Nama Anak',
-    badge: 'Login Cukup 1×',
+    badge: 'Login 1×',
     img: '/images/panduan/02-pilih-kelas-ann.png',
     alt: 'Tampilan dropdown Pilih Kelas pada aplikasi G-7KAIH dengan penanda merah 1 dan 2',
     points: [
-      '<span class="red-tag">1</span> Ketuk kolom <strong>Pilih Kelas</strong> untuk membuka daftar kelas sekolah.',
-      '<span class="red-tag">2</span> Pilih kelas anak (contoh: <strong>VII-A</strong>), lalu lanjut pilih <strong>Nama Lengkap Siswa</strong> sesuai absen dan ketuk <strong>Masuk ✨</strong>.',
-      '<strong>Otomatis tersimpan!</strong> Besok saat dibuka lagi di HP &amp; browser yang sama, langsung masuk tanpa login ulang.',
+      '<span class="red-tag">1</span> Ketuk kolom <code class="doc-code">Pilih Kelas</code> untuk membuka daftar rombel.',
+      '<span class="red-tag">2</span> Pilih kelas anak (mis. <code class="doc-code">VII-A</code>), pilih <strong>Nama Lengkap</strong>, lalu ketuk <code class="doc-code">Masuk</code>.',
+      'Sesi otomatis tersimpan. Besok dibuka lagi di HP yang sama langsung masuk tanpa login ulang.',
     ],
   },
   {
@@ -43,33 +53,33 @@ const steps = [
     img: '/images/panduan/03-pilih-agama-ann.png',
     alt: 'Pop-up pemilihan 6 agama resmi dengan penanda merah 1 dan tombol simpan 2',
     points: [
-      '<span class="red-tag">1</span> Khusus login pertama, pilih sesuai keyakinan anak dari <strong>6 agama resmi</strong> (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu).',
-      'Agenda ibadah pada <strong>Kebiasaan 2</strong> otomatis menyesuaikan agama yang dipilih.',
-      '<span class="red-tag">2</span> Pastikan nama &amp; agama sudah benar, lalu ketuk tombol hijau <strong>Simpan &amp; Kunci Agama Saya</strong>. <em>(Bila salah tekan, bisa diperbaiki lewat menu Pengaturan.)</em>',
+      '<span class="red-tag">1</span> Khusus login pertama, pilih keyakinan anak dari <strong>6 agama resmi</strong> (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu).',
+      'Daftar ibadah pada <strong>Kebiasaan 2</strong> otomatis menyesuaikan agama terpilih.',
+      '<span class="red-tag">2</span> Cek kembali lalu ketuk <code class="doc-code">Simpan &amp; Kunci Agama Saya</code>. Bila keliru, bisa diubah di <strong>Pengaturan</strong>.',
     ],
   },
   {
     num: '4',
     title: 'Isi Tanggal & Mode Rapel',
-    badge: 'Jujur & Transparan',
+    badge: 'Jujur & Akurat',
     img: '/images/panduan/04-jurnal-rapel-ann.png',
     alt: 'Tampilan tanggal lapor 1, banner Mode Rapel 2, dan pilihan jam bangun 3 pada G-7KAIH',
     points: [
-      '<span class="red-tag">1</span> Tanggal default adalah <strong>hari ini</strong>. <strong>Tanggal masa depan dikunci</strong> agar laporan tidak diisi sebelum waktunya.',
-      '<span class="red-tag">2</span> Lupa mengisi kemarin? Pilih tanggal kemarin — muncul peringatan <strong>⏳ Mode Rapel</strong> dan <strong>jam kirim asli</strong> dicatat otomatis untuk Wali Kelas.',
-      '<span class="red-tag">3</span> Pilih jawaban sesuai kegiatan nyata anak (contoh: <strong>04.00 – 05.00</strong>). Bila sedang sakit, pada K3 pilih <em>Tidak Olahraga</em>.',
+      '<span class="red-tag">1</span> Tanggal otomatis terisi <strong>hari ini</strong>. Tanggal masa depan terkunci agar pengisian tetap jujur.',
+      '<span class="red-tag">2</span> Lupa isi kemarin? Pilih tanggal kemarin hingga muncul <code class="doc-code">Mode Rapel</code>. Jam kirim asli tercatat otomatis untuk Wali Kelas.',
+      '<span class="red-tag">3</span> Pilih aktivitas nyata anak (mis. <code class="doc-code">04.00 - 05.00</code>). Jika sedang sakit, pilih <em>Tidak Olahraga</em> pada K3.',
     ],
   },
   {
     num: '5',
     title: 'Boleh Dicicil (Parsial) Lalu Kirim',
-    badge: 'Fleksibel Pagi–Malam',
+    badge: 'Pagi - Malam',
     img: '/images/panduan/05-jurnal-kirim-ann.png',
     alt: 'Tampilan banner tersimpan sebagian 1 dan kartu Kebiasaan 6 Bermasyarakat 2',
     points: [
-      '<span class="red-tag">1</span> Tidak wajib mengisi semua sekaligus! Pagi isi <strong>K1, Ibadah pagi &amp; Sarapan</strong> → klik <strong>Kirim Laporan 🚀</strong>. Muncul info hijau <strong>Tersimpan (3/7)</strong>.',
-      '<span class="red-tag">2</span> Sore/malam saat dibuka kembali, isian pagi <strong>tetap tersimpan</strong> — tinggal lengkapi kebiasaan berikutnya (contoh: <strong>Bermasyarakat</strong>) lalu kirim lagi.',
-      'Sistem otomatis menggabungkan ke 1 hari yang sama tanpa menghapus data sebelumnya.',
+      '<span class="red-tag">1</span> Tidak harus selesai sekaligus. Pagi isi bangun, ibadah pagi &amp; sarapan lalu ketuk <code class="doc-code">Kirim Laporan</code>. Muncul status <code class="doc-code">Tersimpan (3/7)</code>.',
+      '<span class="red-tag">2</span> Sore atau malam tinggal buka lagi dan lengkapi sisanya (mis. <strong>Bermasyarakat</strong>) lalu kirim ulang.',
+      'Data otomatis digabung ke tanggal yang sama tanpa menghapus isian sebelumnya.',
     ],
   },
   {
@@ -79,29 +89,33 @@ const steps = [
     img: '/images/panduan/06-riwayat-rapel-ann.png',
     alt: 'Tampilan modal Riwayat Jurnal Saya dengan badge RAPEL 1 dan skor 7/7 2',
     points: [
-      'Ketuk tombol <strong>Riwayat</strong> (atau menu <strong>Laporan</strong>) untuk memantau rekam jejak kebiasaan anak per tanggal.',
-      '<span class="red-tag">1</span> Setiap tanggal menampilkan <strong>jam kirim asli (WIB)</strong>, serta label kuning <strong>RAPEL</strong> bila laporan diisi susulan.',
-      '<span class="red-tag">2</span> Perhatikan skor harian <strong>X/7</strong> di sisi kanan. Beri apresiasi agar anak semangat menjaga <em>streak</em> hari aktif!',
+      'Ketuk tombol <code class="doc-code">Riwayat</code> atau menu <strong>Laporan</strong> untuk melihat catatan kebiasaan anak per tanggal.',
+      '<span class="red-tag">1</span> Setiap baris menampilkan <strong>jam kirim asli (WIB)</strong> serta label <code class="doc-code">RAPEL</code> jika diisi susulan.',
+      '<span class="red-tag">2</span> Lihat skor harian <code class="doc-code">X/7</code> di sisi kanan untuk memberi apresiasi agar anak semangat.',
     ],
   },
   {
     num: '7',
     title: 'Edit Profil, Ganti Anak & Guru',
-    badge: 'Menu Pengaturan',
+    badge: 'Pengaturan',
     img: '/images/panduan/07-pengaturan-ann.png',
     alt: 'Tampilan menu Pengaturan dengan tanda merah 1 Buka Edit Profil, 2 Ganti Siswa, dan 3 Dashboard Guru',
     points: [
-      '<span class="red-tag">1</span> <strong>Buka Edit Profil:</strong> memperbaiki nama, kelas, NISN, atau pilihan agama jika ada kekeliruan.',
-      '<span class="red-tag">2</span> <strong>Ganti Siswa / Keluar Akun:</strong> pakai tombol ini bila 1 HP digunakan bergantian oleh kakak–adik.',
-      '<span class="red-tag">3</span> <strong>Dashboard Guru / Wali Kelas / Admin ↗:</strong> akses langsung bagi guru/wali kelas memantau absen mingguan (khusus akun guru/admin).',
+      '<span class="red-tag">1</span> <code class="doc-code">Buka Edit Profil</code> untuk memperbaiki nama, kelas, NISN, atau pilihan agama.',
+      '<span class="red-tag">2</span> <code class="doc-code">Ganti Siswa / Keluar Akun</code> bila 1 HP dipakai bergantian oleh kakak dan adik.',
+      '<span class="red-tag">3</span> <code class="doc-code">Dashboard Guru / Wali Kelas</code> khusus akses guru/admin memantau rekap mingguan.',
     ],
   },
 ];
 
-const pageGroups = [
-  { page: 1, title: 'Langkah 1 & 2 — Membuka Aplikasi & Login Siswa', steps: steps.slice(0, 2) },
-  { page: 2, title: 'Langkah 3 & 4 — Pilih Agama, Tanggal & Mode Rapel', steps: steps.slice(2, 4) },
-  { page: 3, title: 'Langkah 5 & 6 — Pengisian Parsial & Cek Riwayat', steps: steps.slice(4, 6) },
+const habits = [
+  { num: '1', name: 'Bangun Pagi', desc: 'Pilih jam bangun tidur anak setiap hari.' },
+  { num: '2', name: 'Beribadah', desc: 'Otomatis sesuai agama (boleh pilih lebih dari 1).' },
+  { num: '3', name: 'Berolahraga', desc: 'Aktivitas fisik atau pilih Tidak Olahraga bila sakit.' },
+  { num: '4', name: 'Makan Sehat', desc: 'Sarapan, makan siang, malam, buah & sayur.' },
+  { num: '5', name: 'Gemar Belajar', desc: 'Catat durasi dan topik belajar harian anak.' },
+  { num: '6', name: 'Bermasyarakat', desc: 'Bantu orang tua, gotong royong, atau ekskul.' },
+  { num: '7', name: 'Tidur Cepat', desc: 'Catat jam istirahat malam tepat waktu.' },
 ];
 ---
 
@@ -109,316 +123,556 @@ const pageGroups = [
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <div class="guide-shell min-h-screen bg-[#eef5f1] text-slate-900 print:bg-white">
+  <div class="doc-shell min-h-screen bg-[#f6f7fb] text-[#1e293b] print:bg-white">
     <!-- Top Sticky Bar (hidden on print) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-200/80 px-4 py-3 print:hidden">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 print:hidden">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-8 h-8 rounded-lg object-contain bg-white border border-slate-200 p-0.5" />
+          <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-8 h-8 rounded-lg object-contain bg-[#f4f6ff] border border-[#e0e7ff] p-1" />
           <div>
-            <div class="text-xs sm:text-sm font-black leading-tight text-slate-900">Panduan Bergambar G-7KAIH (4 Halaman Besar)</div>
-            <div class="text-[11px] font-semibold text-emerald-700">Untuk Orang Tua &amp; Siswa • Umum Semua Sekolah</div>
+            <div class="text-xs sm:text-sm font-extrabold leading-tight text-[#1e293b]">Buku Panduan G-7KAIH (5 Halaman A4)</div>
+            <div class="text-[11px] font-semibold text-[#4f46e5]">Standar Dokumen INKARSA Pastel · Termasuk Halaman Judul</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <a
             href="/dokumentasi/g7kaih"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f4f6ff] hover:bg-[#e0e7ff] text-[#3730a3] border border-[#e0e7ff] transition-colors"
           >
-            📖 Onboarding Lengkap
+            Onboarding Lengkap
           </a>
           <a
             href="/presentasi/g7kaih"
             class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
           >
-            ← Slide Presentasi
+            ← Presentasi
           </a>
           <button
             type="button"
             onclick="window.print()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white cursor-pointer shadow-sm transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] hover:bg-[#4338ca] text-white cursor-pointer transition-colors"
           >
-            <span>🖨️</span>
-            <span>Cetak / PDF A4 Potret (4 Hal.)</span>
+            <span>Cetak / Simpan PDF A4 (5 Hal.)</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Printable A4 Portrait Sheets (4 pages) -->
-    <main class="max-w-[820px] mx-auto px-3 sm:px-0 py-6 print:p-0 print:max-w-none space-y-6 print:space-y-0">
-      {pageGroups.map((group) => (
-        <section class={`a4-sheet ${group.page > 1 ? 'page-break' : ''} bg-white rounded-2xl shadow-lg border border-emerald-200/70 overflow-hidden print:rounded-none print:shadow-none print:border-none`}>
-          {group.page === 1 ? (
-            <div class="banner-main bg-gradient-to-r from-[#065f46] to-[#0f766e] text-white px-6 py-4 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center text-2xl shrink-0">
-                  📘
+    <!-- Main Printable A4 Portrait Sheets (5 pages) -->
+    <main class="max-w-[820px] mx-auto px-3 sm:px-0 py-7 print:p-0 print:max-w-none space-y-7 print:space-y-0">
+
+      <!-- =========================================================
+           HALAMAN 1 : HALAMAN JUDUL (BOOK TITLE PAGE)
+           ========================================================= -->
+      <section class="a4-sheet cover-sheet bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <!-- Soft Pastel Top Ribbon -->
+        <div class="h-2 w-full flex">
+          <div class="flex-1 bg-[#c7d2fe]"></div>
+          <div class="w-1/3 bg-[#a7f3d0]"></div>
+          <div class="w-1/6 bg-[#bae6fd]"></div>
+        </div>
+
+        <div class="cover-inner flex-1 flex flex-col justify-between p-8 sm:p-14">
+          <!-- Cover Header: Brand Publisher -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img
+                src="/images/logo-inkarsa.svg"
+                alt="Logo INKARSA"
+                class="w-11 h-11 rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-1.5 object-contain"
+              />
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#4f46e5]">
+                  INKARSA · PANDUAN PENGGUNA
                 </div>
-                <div>
-                  <div class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
-                    Gerakan 7 Kebiasaan Anak Indonesia Hebat
-                  </div>
-                  <h1 class="text-xl sm:text-2xl font-black leading-tight tracking-tight">
-                    Panduan Pengisian Jurnal G-7KAIH di HP
-                  </h1>
-                  <p class="text-[12px] text-emerald-50/95 mt-0.5">
-                    Cukup ±1 menit per hari • Tanpa install aplikasi • Mudah dibaca orang tua &amp; siswa
-                  </p>
+                <div class="text-xs font-medium text-[#64748b]">
+                  Inovasi Karya Semesta Raya
                 </div>
-              </div>
-              <div class="hidden sm:block text-right shrink-0">
-                <div class="px-3 py-1 rounded-full bg-white/15 border border-white/30 text-[11px] font-extrabold">
-                  Halaman 1 / 4
-                </div>
-                <div class="text-[10px] text-emerald-100 mt-1 font-semibold">Format A4 Potret</div>
               </div>
             </div>
-          ) : (
-            <div class="banner-compact bg-gradient-to-r from-[#065f46] to-[#0f766e] text-white px-6 py-3 flex items-center justify-between gap-4">
-              <div class="text-[13.5px] font-black tracking-tight">
-                📘 Panduan Jurnal G-7KAIH — {group.title}
+            <span class="px-3 py-1 rounded-full bg-[#f4f6ff] border border-[#e0e7ff] text-[11px] font-bold text-[#3730a3]">
+              Edisi 2026
+            </span>
+          </div>
+
+          <!-- Cover Center: Book Title Hero -->
+          <div class="my-auto py-10 sm:py-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[11px] font-bold text-[#065f46] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+              <span>Gerakan 7 Kebiasaan Anak Indonesia Hebat</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-[46px] font-extrabold text-[#1e293b] leading-[1.12] tracking-[-0.03em] max-w-xl">
+              Panduan Pengisian<br />
+              Jurnal G-7KAIH
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-[#475569] leading-relaxed max-w-lg font-medium">
+              Petunjuk praktis langkah demi langkah di HP untuk <strong class="text-[#1e293b]">Orang Tua &amp; Siswa</strong>. Ringan, tanpa install aplikasi, dan berlaku umum untuk semua sekolah.
+            </p>
+
+            <!-- Subtle Accent Divider -->
+            <div class="mt-8 flex items-center gap-2">
+              <span class="h-1 w-14 rounded-full bg-[#6366f1]"></span>
+              <span class="h-1 w-6 rounded-full bg-[#10b981]"></span>
+              <span class="h-1 w-3 rounded-full bg-[#38bdf8]"></span>
+            </div>
+
+            <!-- Key Highlights (3 Calm Pastel Pills) -->
+            <div class="mt-8 grid grid-cols-3 gap-3 max-w-lg">
+              <div class="rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#4f46e5]">Durasi</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">±1 Menit / Hari</div>
               </div>
-              <div class="px-3 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10.5px] font-extrabold whitespace-nowrap">
-                Halaman {group.page} / 4
+              <div class="rounded-xl bg-[#f0f9ff] border border-[#bae6fd] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0369a1]">Akses</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">Browser HP</div>
+              </div>
+              <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#065f46]">Cakupan</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">7 Langkah + 7K</div>
               </div>
             </div>
-          )}
 
-          <div class="sheet-body p-5 sm:p-6">
-            {group.page === 1 && (
-              <div class="intro-strip mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border-l-4 border-emerald-600 text-[12px] text-slate-800 leading-snug flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <strong>Cara pakai:</strong> Buka <strong>link resmi / scan QR Code</strong> dari Wali Kelas. Ikuti bagian bertanda <strong class="text-red-600">merah</strong> pada layar HP.
+            <!-- Mini Table of Contents -->
+            <div class="mt-10 rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-5 max-w-lg">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#64748b] mb-3">
+                Daftar Isi Panduan
+              </div>
+              <div class="space-y-2.5 text-[13px]">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-[#312e81] text-white text-[10px] font-bold">BAGIAN 1</span>
+                    <span class="font-semibold text-[#1e293b]">Ringkasan Cepat, Login &amp; Pilih Siswa</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 2</span>
                 </div>
-                <div class="flex items-center gap-3 text-[11px] font-bold text-red-700">
-                  <span class="inline-flex items-center gap-1"><span class="legend-box"></span> Kotak fokus</span>
-                  <span class="inline-flex items-center gap-1"><span class="red-tag">1</span> Urutan</span>
-                  <span class="inline-flex items-center gap-1"><span class="text-sm leading-none">➜</span> Arah klik</span>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-[#312e81] text-white text-[10px] font-bold">BAGIAN 2</span>
+                    <span class="font-semibold text-[#1e293b]">Kunci Agama, Tanggal &amp; Mode Rapel</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 3</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-[#312e81] text-white text-[10px] font-bold">BAGIAN 3</span>
+                    <span class="font-semibold text-[#1e293b]">Pengisian Parsial &amp; Pantau Riwayat</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 4</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-[#312e81] text-white text-[10px] font-bold">BAGIAN 4</span>
+                    <span class="font-semibold text-[#1e293b]">Pengaturan Akun &amp; Ringkasan 7 Kebiasaan</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 5</span>
                 </div>
               </div>
-            )}
+            </div>
+          </div>
 
-            <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {group.steps.map((st) => (
-                <article class="step-card rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden flex flex-col">
-                  <div class="step-head px-3.5 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-7 h-7 rounded-full bg-emerald-700 text-white text-sm font-black flex items-center justify-center shrink-0">
-                        {st.num}
-                      </span>
-                      <h2 class="text-[13.5px] font-extrabold text-slate-900 leading-tight">{st.title}</h2>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap shrink-0">
-                      {st.badge}
-                    </span>
-                  </div>
-                  <div class="step-img-wrap bg-slate-100 px-2.5 py-2.5 flex justify-center items-center border-b border-slate-200/80">
-                    <img
-                      src={st.img}
-                      alt={st.alt}
-                      class={`step-img ${group.page === 1 ? 'step-img-p1' : 'step-img-big'} rounded-lg border border-slate-300 shadow-sm object-contain bg-white`}
-                    />
-                  </div>
-                  <ul class="step-notes p-3.5 space-y-2 text-[12px] text-slate-800 leading-snug flex-1">
-                    {st.points.map((pt) => (
-                      <li set:html={pt} />
-                    ))}
-                  </ul>
-                </article>
+          <!-- Cover Colophon / Imprint -->
+          <div class="pt-5 border-t border-slate-200 flex flex-wrap items-end justify-between gap-4 text-[11px] text-[#64748b]">
+            <div>
+              <div class="font-bold text-[#1e293b]">INKARSA — Inovasi Karya Semesta Raya</div>
+              <div class="mt-0.5">Disusun oleh M. Apriyanto Wijaya, S.Tr. · madebyaapri.vercel.app</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-[#475569]">Dokumen Siap Cetak A4 Potret</div>
+              <div class="mt-0.5 text-[#94a3b8]">Halaman 1 / 5</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 2 : HEADER + PERHATIAN + QUICK-GLANCE + BAGIAN 1 (1 & 2)
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <!-- Editorial Header (Planet Story style in INKARSA Pastel) -->
+          <div class="doc-header flex items-start gap-3.5 mb-4">
+            <img
+              src="/images/logo-inkarsa.svg"
+              alt="INKARSA"
+              class="w-10 h-10 rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-1.5 object-contain shrink-0 mt-0.5"
+            />
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#4f46e5]">
+                INKARSA · PANDUAN G-7KAIH
+              </div>
+              <h2 class="text-2xl font-extrabold text-[#1e293b] leading-tight tracking-[-0.025em]">
+                Cara Mengisi Jurnal G-7KAIH
+              </h2>
+              <p class="text-[12.5px] text-[#64748b] mt-0.5">
+                Cukup ±1 menit setiap hari lewat browser HP. Ikuti bagian bertanda merah pada layar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Warning / Attention Box (Pastel Butter) -->
+          <div class="warning-box rounded-xl bg-[#fffbeb] border border-[#fde68a] px-4 py-2.5 text-[11.5px] text-[#78350f] leading-relaxed mb-3.5">
+            <strong class="text-[#92400e]">Perhatian:</strong> Login cukup dilakukan <strong>1× di HP yang sama</strong> (tanpa password). Tanggal masa depan dikunci otomatis agar laporan tetap jujur. Ikuti penanda <span class="red-tag">1</span> dan <span class="legend-box"></span> pada gambar.
+          </div>
+
+          <!-- Quick-Glance Summary Box (Pastel Indigo Wash) -->
+          <div class="quick-box rounded-xl bg-[#f4f6ff] border border-[#e0e7ff]/80 px-4 py-3 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-[11.5px] text-[#334155]">
+              {quickSteps.map((q) => (
+                <div class="flex items-center gap-2">
+                  <span class="step-pill-sm">{q.num}</span>
+                  <span set:html={q.label} />
+                </div>
               ))}
             </div>
           </div>
 
-          <div class="sheet-foot px-6 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[10px] font-semibold text-slate-500">
-            <span>Panduan Resmi G-7KAIH • Umum untuk Semua Sekolah</span>
-            <span>Halaman {group.page} / 4 • INKARSA</span>
+          <!-- Section Divider Pill -->
+          <div class="section-bar flex items-center gap-2.5 mb-3">
+            <span class="section-pill">BAGIAN 1</span>
+            <h3 class="text-[14px] font-extrabold text-[#1e293b]">Masuk ke Aplikasi &amp; Pilih Siswa</h3>
           </div>
-        </section>
-      ))}
 
-      <!-- SHEET 4: STEP 7 (LARGE) + RINGKASAN 7 KEBIASAAN & CATATAN PENTING -->
-      <section class="a4-sheet page-break bg-white rounded-2xl shadow-lg border border-emerald-200/70 overflow-hidden print:rounded-none print:shadow-none print:border-none">
-        <div class="banner-compact bg-gradient-to-r from-[#065f46] to-[#0f766e] text-white px-6 py-3 flex items-center justify-between gap-4">
-          <div class="text-[13.5px] font-black tracking-tight">
-            📘 Panduan Jurnal G-7KAIH — Langkah 7 (Pengaturan) &amp; Ringkasan Orang Tua
-          </div>
-          <div class="px-3 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10.5px] font-extrabold whitespace-nowrap">
-            Halaman 4 / 4
+          <!-- Steps 1 & 2 Grid -->
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {steps.slice(0, 2).map((st) => (
+              <article class="step-card rounded-2xl border border-slate-200 bg-white p-3.5 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="step-pill">{st.num}</span>
+                    <h4 class="text-[13.5px] font-extrabold text-[#1e293b] leading-snug">{st.title}</h4>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#f4f6ff] text-[#4338ca] text-[9.5px] font-bold whitespace-nowrap shrink-0">
+                    {st.badge}
+                  </span>
+                </div>
+                <ul class="step-notes space-y-1.5 text-[11.5px] text-[#475569] leading-relaxed mb-3">
+                  {st.points.map((pt) => (
+                    <li set:html={pt} />
+                  ))}
+                </ul>
+                <div class="step-img-wrap mt-auto rounded-xl bg-[#f8fafc] border border-slate-200/80 p-2 flex justify-center items-center">
+                  <img
+                    src={st.img}
+                    alt={st.alt}
+                    class="step-img step-img-p2 rounded-lg border border-slate-200 object-contain bg-white"
+                  />
+                </div>
+              </article>
+            ))}
           </div>
         </div>
 
-        <div class="sheet-body p-5 sm:p-6">
-          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-            <!-- Left: Step 7 Large -->
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA · Panduan Pengisian Jurnal G-7KAIH</span>
+          <span>Halaman 2 / 5</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 3 : BAGIAN 2 — KUNCI AGAMA & ISI JURNAL (3 & 4)
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <div class="section-bar flex items-center gap-2.5 mb-4">
+            <span class="section-pill">BAGIAN 2</span>
+            <h3 class="text-[15px] font-extrabold text-[#1e293b]">Kunci Agama, Tanggal &amp; Mode Rapel</h3>
+          </div>
+
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {steps.slice(2, 4).map((st) => (
+              <article class="step-card rounded-2xl border border-slate-200 bg-white p-4 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="step-pill">{st.num}</span>
+                    <h4 class="text-[14px] font-extrabold text-[#1e293b] leading-snug">{st.title}</h4>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#f4f6ff] text-[#4338ca] text-[9.5px] font-bold whitespace-nowrap shrink-0">
+                    {st.badge}
+                  </span>
+                </div>
+                <ul class="step-notes space-y-1.5 text-[11.8px] text-[#475569] leading-relaxed mb-3.5">
+                  {st.points.map((pt) => (
+                    <li set:html={pt} />
+                  ))}
+                </ul>
+                <div class="step-img-wrap mt-auto rounded-xl bg-[#f8fafc] border border-slate-200/80 p-2.5 flex justify-center items-center">
+                  <img
+                    src={st.img}
+                    alt={st.alt}
+                    class="step-img step-img-big rounded-lg border border-slate-200 object-contain bg-white"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA · Panduan Pengisian Jurnal G-7KAIH</span>
+          <span>Halaman 3 / 5</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 4 : BAGIAN 3 — PENGISIAN PARSIAL & RIWAYAT (5 & 6)
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <div class="section-bar flex items-center gap-2.5 mb-4">
+            <span class="section-pill">BAGIAN 3</span>
+            <h3 class="text-[15px] font-extrabold text-[#1e293b]">Pengisian Parsial &amp; Pantau Riwayat</h3>
+          </div>
+
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {steps.slice(4, 6).map((st) => (
+              <article class="step-card rounded-2xl border border-slate-200 bg-white p-4 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="step-pill">{st.num}</span>
+                    <h4 class="text-[14px] font-extrabold text-[#1e293b] leading-snug">{st.title}</h4>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#f4f6ff] text-[#4338ca] text-[9.5px] font-bold whitespace-nowrap shrink-0">
+                    {st.badge}
+                  </span>
+                </div>
+                <ul class="step-notes space-y-1.5 text-[11.8px] text-[#475569] leading-relaxed mb-3.5">
+                  {st.points.map((pt) => (
+                    <li set:html={pt} />
+                  ))}
+                </ul>
+                <div class="step-img-wrap mt-auto rounded-xl bg-[#f8fafc] border border-slate-200/80 p-2.5 flex justify-center items-center">
+                  <img
+                    src={st.img}
+                    alt={st.alt}
+                    class="step-img step-img-big rounded-lg border border-slate-200 object-contain bg-white"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA · Panduan Pengisian Jurnal G-7KAIH</span>
+          <span>Halaman 4 / 5</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 5 : BAGIAN 4 — PENGATURAN (7) + RINGKASAN 7K + SELESAI
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <div class="section-bar flex items-center gap-2.5 mb-4">
+            <span class="section-pill">BAGIAN 4</span>
+            <h3 class="text-[15px] font-extrabold text-[#1e293b]">Pengaturan Akun &amp; Ringkasan 7 Kebiasaan</h3>
+          </div>
+
+          <div class="steps-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 items-stretch">
+            <!-- Left: Step 7 -->
             {(() => {
               const st = steps[6];
               return (
-                <article class="step-card rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden flex flex-col">
-                  <div class="step-head px-3.5 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
+                <article class="step-card rounded-2xl border border-slate-200 bg-white p-4 flex flex-col">
+                  <div class="flex items-start justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-7 h-7 rounded-full bg-emerald-700 text-white text-sm font-black flex items-center justify-center shrink-0">
-                        {st.num}
-                      </span>
-                      <h2 class="text-[13.5px] font-extrabold text-slate-900 leading-tight">{st.title}</h2>
+                      <span class="step-pill">{st.num}</span>
+                      <h4 class="text-[14px] font-extrabold text-[#1e293b] leading-snug">{st.title}</h4>
                     </div>
-                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap shrink-0">
+                    <span class="px-2 py-0.5 rounded-full bg-[#f4f6ff] text-[#4338ca] text-[9.5px] font-bold whitespace-nowrap shrink-0">
                       {st.badge}
                     </span>
                   </div>
-                  <div class="step-img-wrap bg-slate-100 px-2.5 py-2.5 flex justify-center items-center border-b border-slate-200/80">
-                    <img
-                      src={st.img}
-                      alt={st.alt}
-                      class="step-img step-img-big rounded-lg border border-slate-300 shadow-sm object-contain bg-white"
-                    />
-                  </div>
-                  <ul class="step-notes p-3.5 space-y-2 text-[12px] text-slate-800 leading-snug flex-1">
+                  <ul class="step-notes space-y-1.5 text-[11.8px] text-[#475569] leading-relaxed mb-3.5">
                     {st.points.map((pt) => (
                       <li set:html={pt} />
                     ))}
                   </ul>
+                  <div class="step-img-wrap mt-auto rounded-xl bg-[#f8fafc] border border-slate-200/80 p-2.5 flex justify-center items-center">
+                    <img
+                      src={st.img}
+                      alt={st.alt}
+                      class="step-img step-img-big rounded-lg border border-slate-200 object-contain bg-white"
+                    />
+                  </div>
                 </article>
               );
             })()}
 
-            <!-- Right: Ringkasan 7 Kebiasaan + Catatan Penting + Arti Tanda Merah -->
+            <!-- Right: 7 Habits + Notes + Done Card -->
             <div class="flex flex-col gap-3.5">
-              <article class="rounded-xl border-2 border-emerald-200 bg-emerald-50/60 p-4">
-                <h2 class="text-[15px] font-black text-emerald-900 mb-3 flex items-center gap-2">
-                  <span>🌟</span>
-                  <span>Ringkasan 7 Kebiasaan</span>
-                </h2>
-                <div class="space-y-2 text-[12px] text-slate-800 leading-snug">
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">1.</span>
-                    <span>🌅 <strong>Bangun Pagi</strong> — pilih jam bangun tidur anak setiap hari.</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">2.</span>
-                    <span>🙏 <strong>Beribadah</strong> — otomatis sesuai agama (boleh pilih &gt;1 ibadah).</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">3.</span>
-                    <span>⚽ <strong>Berolahraga</strong> — aktivitas fisik atau pilih <em>Tidak Olahraga</em> jika sakit.</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">4.</span>
-                    <span>🥗 <strong>Makan Sehat</strong> — sarapan, makan siang, malam &amp; buah/sayur.</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">5.</span>
-                    <span>📚 <strong>Gemar Belajar</strong> — catat durasi &amp; topik belajar harian anak.</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">6.</span>
-                    <span>🤝 <strong>Bermasyarakat</strong> — bantu orang tua, gotong royong, ekskul, dll.</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-emerald-100 flex items-start gap-2">
-                    <span class="font-black text-emerald-700 shrink-0">7.</span>
-                    <span>😴 <strong>Tidur Cepat</strong> — catat jam istirahat malam tepat waktu.</span>
-                  </div>
+              <!-- Ringkasan 7 Kebiasaan -->
+              <article class="rounded-2xl border border-slate-200 bg-white p-4">
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#4f46e5] mb-1">
+                  Referensi Harian
+                </div>
+                <h4 class="text-[14px] font-extrabold text-[#1e293b] mb-3">
+                  Ringkasan 7 Kebiasaan
+                </h4>
+                <div class="space-y-2 text-[11.5px] text-[#475569] leading-snug">
+                  {habits.map((h) => (
+                    <div class="flex items-start gap-2.5">
+                      <span class="step-pill-sm mt-0.5">{h.num}</span>
+                      <div>
+                        <strong class="text-[#1e293b]">{h.name}:</strong> {h.desc}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </article>
 
-              <article class="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-                <h3 class="text-[14px] font-black text-amber-900 mb-2.5 flex items-center gap-1.5">
-                  <span>📌</span>
-                  <span>Catatan Penting untuk Orang Tua</span>
-                </h3>
-                <ul class="space-y-2 text-[11.8px] text-slate-800 leading-snug list-disc pl-5">
-                  <li><strong>Tidak perlu bikin akun atau password</strong> — login cukup 1× di HP yang sama.</li>
-                  <li><strong>Tanggal masa depan terkunci</strong> agar pencatatan tetap jujur dan akurat.</li>
-                  <li><strong>Isi sebagian (parsial) diperbolehkan</strong> — boleh dicicil pagi, sore, hingga malam.</li>
-                  <li><strong>Rapel tetap dicatat jujur</strong> — jam kirim asli (WIB) tampil bagi Wali Kelas.</li>
-                  <li><strong>HP dipakai bersama?</strong> Gunakan tombol <em>Ganti Siswa / Keluar Akun</em> di Pengaturan.</li>
-                  <li><strong>Ada salah nama/kelas/agama?</strong> Hubungi <strong>Wali Kelas</strong> atau ubah via <em>Buka Edit Profil</em>.</li>
+              <!-- Catatan Penting (Butter Pastel) -->
+              <article class="rounded-2xl border border-[#fde68a] bg-[#fffbeb] p-4">
+                <h4 class="text-[13px] font-extrabold text-[#92400e] mb-2">
+                  Catatan Penting untuk Orang Tua
+                </h4>
+                <ul class="space-y-1.5 text-[11.2px] text-[#78350f] leading-snug list-disc pl-4">
+                  <li><strong>Tanpa password:</strong> login cukup 1× di HP yang sama.</li>
+                  <li><strong>Boleh dicicil:</strong> isi pagi, sore, lalu lengkapi malam.</li>
+                  <li><strong>Rapel tetap tercatat:</strong> jam kirim asli (WIB) tampil di Wali Kelas.</li>
+                  <li><strong>HP dipakai bersama?</strong> Gunakan menu <em>Ganti Siswa</em> di Pengaturan.</li>
                 </ul>
               </article>
 
-              <article class="rounded-xl border-2 border-red-200 bg-red-50/60 p-3.5 mt-auto">
-                <h3 class="text-[12.5px] font-black text-red-800 mb-2">🔍 Arti Tanda Merah pada Gambar</h3>
-                <div class="space-y-1.5 text-[11.5px] text-slate-800">
-                  <div class="flex items-center gap-2"><span class="legend-box shrink-0"></span><span><strong>Kotak merah:</strong> area utama yang perlu dilihat/diisi.</span></div>
-                  <div class="flex items-center gap-2"><span class="red-tag shrink-0">1</span><span><strong>Lingkaran merah bernomor:</strong> urutan langkah sesuai teks di bawah gambar.</span></div>
-                  <div class="flex items-center gap-2"><span class="text-red-600 font-black text-sm leading-none w-4 text-center shrink-0">➜</span><span><strong>Panah merah:</strong> arah tombol/pilihan yang diketuk.</span></div>
+              <!-- Legenda Tanda Merah -->
+              <article class="rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-3 text-[11px] text-[#475569]">
+                <div class="font-bold text-[#1e293b] mb-1.5">Arti Penanda pada Gambar</div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span class="inline-flex items-center gap-1.5"><span class="legend-box"></span> Area fokus</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="red-tag">1</span> Urutan klik</span>
+                  <span class="inline-flex items-center gap-1"><strong class="text-red-600">➜</strong> Arah tombol</span>
+                </div>
+              </article>
+
+              <!-- Success / Done Card (Mint Pastel - Planet Story style) -->
+              <article class="rounded-2xl border border-[#a7f3d0] bg-[#ecfdf5] p-4 mt-auto flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#10b981] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </span>
+                <div>
+                  <h4 class="text-[13.5px] font-extrabold text-[#065f46] leading-snug">
+                    Siap Mengisi Setiap Hari
+                  </h4>
+                  <p class="text-[11.5px] text-[#047857] leading-relaxed mt-0.5">
+                    Selesai. Cukup 1 menit setiap hari bersama anak untuk menumbuhkan 7 kebiasaan hebat secara konsisten.
+                  </p>
                 </div>
               </article>
             </div>
           </div>
         </div>
 
-        <div class="sheet-foot px-6 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[10px] font-semibold text-slate-500">
-          <span>Diterbitkan oleh INKARSA — Inovasi Karya Semesta Raya • madebyaapri.vercel.app</span>
-          <span>Halaman 4 / 4 • Siap Cetak A4 Potret</span>
-        </div>
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA · Inovasi Karya Semesta Raya · madebyaapri.vercel.app</span>
+          <span>Halaman 5 / 5</span>
+        </footer>
       </section>
     </main>
   </div>
 
   <style>
-    .guide-shell {
+    .doc-shell {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
     }
-    .guide-shell h1,
-    .guide-shell h2,
-    .guide-shell h3 {
-      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.025em;
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .guide-shell .step-head span.rounded-full,
-    .guide-shell .banner-main .rounded-full,
-    .guide-shell .banner-compact .rounded-full,
-    :global(.red-tag) {
-      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    .step-pill-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 10.5px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .step-img {
-      width: 100%;
-      height: auto;
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #312e81;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
-    .step-img-p1 {
-      max-height: 540px;
-    }
-    .step-img-big {
-      max-height: 600px;
-    }
-    .step-notes li {
-      list-style: none;
-      padding-left: 0;
+    :global(.doc-code) {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.9em;
+      font-weight: 600;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 0.5px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
     }
     :global(.red-tag) {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       border-radius: 9999px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 10px;
-      font-weight: 900;
+      font-size: 9.5px;
+      font-weight: 800;
       line-height: 1;
       vertical-align: middle;
-      margin-right: 3px;
+      margin-right: 2px;
     }
     .legend-box {
       display: inline-block;
-      width: 15px;
-      height: 11px;
-      border: 2.5px solid #dc2626;
+      width: 14px;
+      height: 10px;
+      border: 2px solid #dc2626;
       border-radius: 3px;
-      background: rgba(220, 38, 38, 0.1);
+      background: rgba(220, 38, 38, 0.08);
       vertical-align: middle;
     }
+    .step-img {
+      width: 100%;
+      height: auto;
+    }
+    .step-img-p2 {
+      max-height: 440px;
+    }
+    .step-img-big {
+      max-height: 540px;
+    }
+    .cover-sheet {
+      min-height: 1080px;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
-        margin: 5mm;
+        margin: 6mm;
       }
       html, body {
         background: #ffffff !important;
@@ -427,7 +681,7 @@ const pageGroups = [
         margin: 0 !important;
         padding: 0 !important;
       }
-      .guide-shell {
+      .doc-shell {
         min-height: 0 !important;
         background: #ffffff !important;
       }
@@ -438,12 +692,14 @@ const pageGroups = [
       }
       .a4-sheet {
         width: 100% !important;
-        height: 286mm !important;
+        height: 284mm !important;
+        min-height: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         margin: 0 !important;
-        border: 1px solid #d1fae5 !important;
-        border-radius: 6px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         overflow: hidden !important;
@@ -452,67 +708,66 @@ const pageGroups = [
         page-break-before: always !important;
         break-before: page !important;
       }
-      .banner-main {
-        padding: 14px 20px !important;
-      }
-      .banner-compact {
-        padding: 10px 20px !important;
+      .cover-inner {
+        padding: 16mm 14mm 12mm 14mm !important;
       }
       .sheet-body {
-        padding: 12px 14px !important;
+        padding: 7mm 7mm 5mm 7mm !important;
         flex: 1 1 auto !important;
         display: flex !important;
         flex-direction: column !important;
         min-height: 0 !important;
       }
-      .intro-strip {
+      .doc-header {
+        margin-bottom: 10px !important;
+      }
+      .warning-box {
+        margin-bottom: 8px !important;
+        padding: 7px 11px !important;
+        font-size: 10px !important;
+      }
+      .quick-box {
         margin-bottom: 10px !important;
         padding: 8px 12px !important;
-        font-size: 10.5px !important;
+      }
+      .section-bar {
+        margin-bottom: 9px !important;
       }
       .steps-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
+        gap: 11px !important;
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
       .step-card {
+        padding: 10px !important;
+        height: 100% !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        height: 100% !important;
       }
-      .step-head {
-        padding: 8px 12px !important;
-      }
-      .step-head h2 {
-        font-size: 12.2px !important;
+      .step-notes {
+        font-size: 10px !important;
+        line-height: 1.42 !important;
+        margin-bottom: 8px !important;
       }
       .step-img-wrap {
-        padding: 8px !important;
+        padding: 6px !important;
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
-      .step-img-p1 {
-        max-height: 170mm !important;
+      .step-img-p2 {
+        max-height: 128mm !important;
         width: auto !important;
         max-width: 100% !important;
       }
       .step-img-big {
-        max-height: 196mm !important;
+        max-height: 185mm !important;
         width: auto !important;
         max-width: 100% !important;
       }
-      .step-notes {
-        padding: 9px 12px !important;
-        font-size: 10.5px !important;
-        line-height: 1.38 !important;
-      }
-      .step-notes li {
-        margin-bottom: 3px !important;
-      }
       .sheet-foot {
-        padding: 7px 16px !important;
+        padding: 6px 7mm !important;
         font-size: 9px !important;
       }
     }
