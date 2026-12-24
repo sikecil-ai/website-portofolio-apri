@@ -37,7 +37,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       name: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/m-apriyanto-wijaya-8705b6144/',
+      url: 'https://www.linkedin.com/in/kangaapri/',
       icon: 'linkedin',
       username: 'M. Apriyanto Wijaya, S.Tr. (Kang Apri)',
     },
