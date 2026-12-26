@@ -105,6 +105,65 @@ const dnaPillars = [
   },
 ];
 
+const mobileUxPatterns = [
+  {
+    name: 'Skeleton Loading',
+    score: '10/10',
+    status: 'Wajib (WebApp & APK)',
+    tier: 'core',
+    desc: 'Kotak shimmer muncul selama fetch GAS/API (0,8–2 dtk) sehingga aplikasi terasa 2× lebih cepat tanpa layar putih.',
+  },
+  {
+    name: 'Bottom Navigation',
+    score: '9.5/10',
+    status: 'Wajib (WebApp & APK)',
+    tier: 'core',
+    desc: 'Menu nempel di bawah layar (maks. 4–5 ikon) di zona ibu jari lengkap dengan safe-area HP modern.',
+  },
+  {
+    name: 'Bottom Sheet',
+    score: '9/10',
+    status: 'Wajib (WebApp & APK)',
+    tier: 'core',
+    desc: 'Panel geser naik dari bawah untuk form cepat, filter, & pilih instansi — menggantikan pop-up kaku tengah layar.',
+  },
+  {
+    name: 'Sticky Header',
+    score: '9/10',
+    status: 'Wajib (Web & APK)',
+    tier: 'core',
+    desc: 'Judul halaman dan tombol kembali tetap menempel di atas saat di-scroll agar pengguna tak kehilangan konteks.',
+  },
+  {
+    name: 'Scroll Snap',
+    score: '8/10',
+    status: 'Standar Komponen',
+    tier: 'opt',
+    desc: 'Geser horizontal pada galeri screenshot & kartu statistik berhenti rapi tepat di tengah kartu.',
+  },
+  {
+    name: 'Floating Action Button',
+    score: '7.5/10',
+    status: 'Kondisional',
+    tier: 'opt',
+    desc: 'Tombol bulat melayang hanya untuk 1 aksi utama (+ Catat / + Scan) tanpa menutupi teks di layar 360px.',
+  },
+  {
+    name: 'Pull to Refresh',
+    score: '7/10',
+    status: 'Khusus Dashboard APK',
+    tier: 'opt',
+    desc: 'Tarik ke bawah untuk sinkron ulang data Sheets di halaman Riwayat/Dashboard. Dilarang di halaman Form Input.',
+  },
+  {
+    name: 'Swipe to Dismiss',
+    score: '6.5/10',
+    status: 'Khusus Toast & Sheet',
+    tier: 'opt',
+    desc: 'Hanya untuk menutup notifikasi toast atau Bottom Sheet. Dilarang menghapus data penting tanpa konfirmasi.',
+  },
+];
+
 const ecosystemMatrix = [
   {
     name: 'G-7KAIH Karakter',
@@ -250,6 +309,49 @@ const dnaPageSchema = {
             <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span>Referensi Gold Standard:</span>
               <span class="font-bold text-slate-700 dark:text-slate-200">{p.goldRef}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 8 Pola UX Mobile Native INKARSA (Demo Live Scroll Snap di Mobile) -->
+    <section class="mb-16 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+            📱 Standar Interaksi HP (4 Wajib + 4 Kondisional)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            8 Pola UX Mobile Native INKARSA
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Diterapkan selektif dengan pagar keamanan UX — geser kartu di HP untuk merasakan efek <strong>Scroll Snap</strong>.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full self-start sm:self-auto">
+          Terintegrasi di DNA-02 &amp; DNA-03
+        </span>
+      </div>
+
+      <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0">
+        {mobileUxPatterns.map((ux) => (
+          <article class="min-w-[240px] sm:min-w-[260px] md:min-w-0 snap-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                  ux.tier === 'core'
+                    ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300'
+                    : 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300'
+                }`}>
+                  {ux.status}
+                </span>
+                <span class="font-mono text-[11px] font-extrabold text-slate-700 dark:text-slate-300 tabular-nums">
+                  {ux.score}
+                </span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">{ux.name}</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{ux.desc}</p>
             </div>
           </article>
         ))}
