@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import {
   ALL_PRODUCTION_EPISODES,
-  BONUS_MONETIZATION_MODULE,
   CURRICULUM_LEVELS,
   PRODUCTION_SOP,
 } from '../../data/belajarCurriculum';
@@ -10,9 +9,9 @@ import {
 const totalEpisodes = ALL_PRODUCTION_EPISODES.length;
 
 const seoProps = {
-  title: 'Checklist Produksi Video Pembelajaran (31 Episode) | INKARSA Studio',
+  title: 'Checklist Produksi Video Pendek (20 Episode) | INKARSA Studio',
   description:
-    'Checklist interaktif & siap cetak A4 INKARSA Pastel khusus Kang Apri untuk memproduksi 31 episode video pembelajaran bertingkat (Level 1–4 + Bonus B2B).',
+    'Checklist interaktif & siap cetak A4 INKARSA Pastel khusus Kang Apri untuk memproduksi 20 episode video pendek (5–8 menit/video) bertingkat Level 1–4.',
   noindex: true,
 };
 ---
@@ -26,45 +25,30 @@ const seoProps = {
   />
 
   <div class="doc-shell min-h-screen bg-[#f6f7fb] text-[#1e293b] print:bg-white">
-    <!-- Top Sticky Creator Toolbar (hidden on print) -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 print:hidden">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-8 h-8 rounded-lg object-contain bg-[#f4f6ff] border border-[#e0e7ff] p-1" />
           <div>
             <div class="text-xs sm:text-sm font-extrabold leading-tight text-[#1e293b]">
-              Checklist Produksi Video Kang Apri ({totalEpisodes} Episode)
+              Checklist Produksi Video Kang Apri ({totalEpisodes} Video Pendek)
             </div>
             <div class="text-[11px] font-semibold text-[#4f46e5]">
-              Mode Interaktif (Auto-Save) + Siap Cetak A4 INKARSA Pastel
+              Fokus Level 1 (5 Video) Dulu · 5–8 Menit/Video · Auto-Save &amp; Cetak A4
             </div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="/belajar"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-          >
+          <a href="/belajar" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
             Halaman /belajar
           </a>
-          <a
-            href="/panduan/silabus-belajar"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f4f6ff] hover:bg-[#e0e7ff] text-[#3730a3] border border-[#e0e7ff] transition-colors"
-          >
+          <a href="/panduan/silabus-belajar" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f4f6ff] hover:bg-[#e0e7ff] text-[#3730a3] border border-[#e0e7ff] transition-colors">
             Silabus PDF
           </a>
-          <button
-            type="button"
-            id="copy-progress-btn"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] border border-[#a7f3d0] cursor-pointer transition-colors"
-          >
+          <button type="button" id="copy-progress-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] border border-[#a7f3d0] cursor-pointer transition-colors">
             Salin Progres
           </button>
-          <button
-            type="button"
-            onclick="window.print()"
-            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] hover:bg-[#4338ca] text-white cursor-pointer transition-colors"
-          >
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] hover:bg-[#4338ca] text-white cursor-pointer transition-colors">
             Cetak / PDF A4
           </button>
         </div>
@@ -77,17 +61,15 @@ const seoProps = {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#4f46e5]">
-              Studio Tracker · Progres Rekaman Video
+              Studio Tracker · Realistis 5 Video Pendek / Level
             </div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#1e293b] mt-0.5">
-              Checklist Syuting 31 Episode INKARSA Academy
+              Checklist Syuting {totalEpisodes} Video INKARSA Academy
             </h1>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div id="prod-percent" class="text-2xl font-black text-[#065f46] leading-none">0%</div>
-              <div id="prod-count" class="text-[11px] font-semibold text-[#64748b] mt-0.5">0 / {totalEpisodes} episode selesai</div>
-            </div>
+          <div class="text-right">
+            <div id="prod-percent" class="text-2xl font-black text-[#065f46] leading-none">0%</div>
+            <div id="prod-count" class="text-[11px] font-semibold text-[#64748b] mt-0.5">0 / {totalEpisodes} video selesai</div>
           </div>
         </div>
 
@@ -95,32 +77,24 @@ const seoProps = {
           <div id="prod-bar" class="h-full bg-[#10b981] transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Filters -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div class="flex flex-wrap gap-1.5" id="level-filter-bar">
             <button type="button" data-filter-lvl="all" class="lvl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#312e81] text-white cursor-pointer">
               Semua ({totalEpisodes})
             </button>
-            {CURRICULUM_LEVELS.map((l, idx) => (
+            {CURRICULUM_LEVELS.map((l) => (
               <button type="button" data-filter-lvl={l.id} class="lvl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f4f6ff] text-[#3730a3] border border-[#e0e7ff] hover:bg-[#e0e7ff] cursor-pointer">
-                Level {idx + 1} ({l.episodes.length})
+                Level {l.levelNumber} ({l.episodes.length})
               </button>
             ))}
-            <button type="button" data-filter-lvl={BONUS_MONETIZATION_MODULE.id} class="lvl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0] hover:bg-[#d1fae5] cursor-pointer">
-              Bonus ({BONUS_MONETIZATION_MODULE.episodes.length})
-            </button>
           </div>
-          <button
-            type="button"
-            id="reset-progress-btn"
-            class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
-          >
+          <button type="button" id="reset-progress-btn" class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">
             Reset Centang
           </button>
         </div>
       </section>
 
-      <!-- PRINT-ONLY COVER HEADER (Halaman 1 saat cetak PDF) -->
+      <!-- PRINT-ONLY COVER HEADER -->
       <section class="hidden print:flex a4-cover bg-white flex-col justify-between p-10">
         <div class="h-2 w-full flex">
           <div class="flex-1 bg-[#c7d2fe]"></div>
@@ -138,13 +112,13 @@ const seoProps = {
 
           <div class="my-auto">
             <span class="inline-block px-3 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[11px] font-bold text-[#065f46] mb-5">
-              SOP &amp; Checklist Rekaman 31 Episode Video
+              SOP &amp; Checklist {totalEpisodes} Video Pendek (5–8 Menit/Video)
             </span>
             <h1 class="text-4xl font-extrabold text-[#1e293b] leading-tight">
               Buku Checklist Produksi<br />Video INKARSA Academy
             </h1>
             <p class="mt-4 text-base text-[#475569] max-w-lg leading-relaxed">
-              Panduan rekaman terstruktur dari <strong>Level 1 (Basic GAS)</strong> sampai <strong>Level 4 (APK Android + OTA)</strong> dan Bonus Monetisasi B2B. Dilengkapi poin demo layar, target durasi, serta file pendamping setiap episode.
+              Rilis bertahap mulai dari <strong>Level 1 (5 video pertama)</strong> yang sudah 100% dikuasai, lalu lanjut Level 2–4 sambil jalan. Ringkas, anti-overpromise, dan terstruktur.
             </p>
             <div class="mt-8 flex items-center gap-2">
               <span class="h-1 w-14 rounded-full bg-[#6366f1]"></span>
@@ -160,49 +134,35 @@ const seoProps = {
         </div>
       </section>
 
-      <!-- SOP PRA-REKAM, FORMULA 3 BABAK & PASCA-REKAM -->
-      <section class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 print:break-before-page print:border-slate-200 print:shadow-none">
+      <!-- SOP STUDIO -->
+      <section class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 print:break-before-page print:shadow-none">
         <div class="flex items-center gap-2.5">
           <span class="section-pill">SOP STUDIO</span>
-          <h2 class="text-base font-extrabold text-[#1e293b]">Standar Rekam Video Pembelajaran (Biar Sekali Jadi &amp; Jernih)</h2>
+          <h2 class="text-base font-extrabold text-[#1e293b]">Standar Rekam Video Pendek (5–8 Menit, Sekali Jadi)</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <!-- Pra-Rekam -->
           <div class="rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-4 space-y-2">
             <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#3730a3]">1. Cek Pra-Rekam</div>
             <ul class="space-y-1.5 text-[#334155] leading-relaxed">
               {PRODUCTION_SOP.preRecord.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-[#4f46e5] font-black mt-0.5">□</span>
-                  <span>{item}</span>
-                </li>
+                <li class="flex items-start gap-2"><span class="text-[#4f46e5] font-black mt-0.5">□</span><span>{item}</span></li>
               ))}
             </ul>
           </div>
-
-          <!-- Formula 3 Babak -->
           <div class="rounded-xl bg-[#fffbeb] border border-[#fde68a] p-4 space-y-2.5">
             <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#92400e]">2. Struktur 3 Babak Tiap Video</div>
             <div class="space-y-2 text-[#78350f] leading-relaxed">
               {PRODUCTION_SOP.videoFormula.map((f) => (
-                <div>
-                  <div class="font-extrabold text-[#92400e]">{f.part}</div>
-                  <div>{f.desc}</div>
-                </div>
+                <div><div class="font-extrabold text-[#92400e]">{f.part}</div><div>{f.desc}</div></div>
               ))}
             </div>
           </div>
-
-          <!-- Pasca-Rekam -->
           <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] p-4 space-y-2">
             <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#065f46]">3. Cek Pasca-Rekam &amp; Upload</div>
             <ul class="space-y-1.5 text-[#047857] leading-relaxed">
               {PRODUCTION_SOP.postRecord.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-[#10b981] font-black mt-0.5">□</span>
-                  <span>{item}</span>
-                </li>
+                <li class="flex items-start gap-2"><span class="text-[#10b981] font-black mt-0.5">□</span><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -210,16 +170,18 @@ const seoProps = {
       </section>
 
       <!-- EPISODE CHECKLIST GROUPS (LEVEL 1 - 4) -->
-      {CURRICULUM_LEVELS.map((lvl, lvlIdx) => (
+      {CURRICULUM_LEVELS.map((lvl) => (
         <section
           data-level-group={lvl.id}
           class="level-group rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 print:shadow-none print:break-before-page"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div class="flex items-center gap-2.5">
-              <span class="section-pill">LEVEL {lvlIdx + 1}</span>
+              <span class="section-pill">LEVEL {lvl.levelNumber}</span>
               <div>
-                <h2 class="text-base font-extrabold text-[#1e293b] leading-tight">{lvl.tierName}</h2>
+                <h2 class="text-base font-extrabold text-[#1e293b] leading-tight">
+                  {lvl.tierName} <span class="text-xs font-bold text-[#4f46e5]">({lvl.statusLabel})</span>
+                </h2>
                 <div class="text-[11.5px] text-[#64748b]">{lvl.totalDuration} · Output: {lvl.outputApp}</div>
               </div>
             </div>
@@ -249,24 +211,17 @@ const seoProps = {
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-[11.5px] mb-3">
                   <div class="sm:col-span-8 rounded-lg bg-[#f8fafc] border border-slate-200/80 p-2.5">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] mb-1">
-                      Poin Demo Layar (Wajib Ditunjukkan):
-                    </div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] mb-1">Poin Demo Layar:</div>
                     <ul class="space-y-1 text-[#334155] list-disc pl-4">
-                      {ep.screenDemo.map((d) => (
-                        <li>{d}</li>
-                      ))}
+                      {ep.screenDemo.map((d) => (<li>{d}</li>))}
                     </ul>
                   </div>
                   <div class="sm:col-span-4 rounded-lg bg-[#f0f9ff] border border-[#bae6fd] p-2.5">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0369a1] mb-1">
-                      File Pendamping:
-                    </div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0369a1] mb-1">File Pendamping:</div>
                     <div class="font-semibold text-[#0c4a6e]">{ep.assets}</div>
                   </div>
                 </div>
 
-                <!-- 4-Step Production Sub-Checkboxes -->
                 <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-xs">
                   {(['skrip', 'rekam', 'edit', 'upload'] as const).map((stage) => {
                     const labels = {
@@ -277,12 +232,7 @@ const seoProps = {
                     };
                     return (
                       <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold text-[#334155]">
-                        <input
-                          type="checkbox"
-                          class="stage-cb w-4 h-4 rounded accent-[#10b981] cursor-pointer"
-                          data-ep={ep.code}
-                          data-stage={stage}
-                        />
+                        <input type="checkbox" class="stage-cb w-4 h-4 rounded accent-[#10b981] cursor-pointer" data-ep={ep.code} data-stage={stage} />
                         <span>{labels[stage]}</span>
                       </label>
                     );
@@ -293,160 +243,31 @@ const seoProps = {
           </div>
         </section>
       ))}
-
-      <!-- BONUS B2B CHECKLIST GROUP -->
-      <section
-        data-level-group={BONUS_MONETIZATION_MODULE.id}
-        class="level-group rounded-2xl bg-white border border-[#a7f3d0] p-5 sm:p-6 shadow-sm space-y-4 print:shadow-none print:break-before-page"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#a7f3d0]">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-md bg-[#065f46] text-white text-[10px] font-extrabold uppercase tracking-wider">BONUS B2B</span>
-            <div>
-              <h2 class="text-base font-extrabold text-[#065f46] leading-tight">{BONUS_MONETIZATION_MODULE.title}</h2>
-              <div class="text-[11.5px] text-[#047857]">{BONUS_MONETIZATION_MODULE.totalDuration}</div>
-            </div>
-          </div>
-          <span class="level-progress-pill px-2.5 py-1 rounded-full bg-[#ecfdf5] text-[#065f46] text-[11px] font-extrabold" data-lvl-pill={BONUS_MONETIZATION_MODULE.id}>
-            0/{BONUS_MONETIZATION_MODULE.episodes.length} Selesai
-          </span>
-        </div>
-
-        <div class="space-y-3">
-          {BONUS_MONETIZATION_MODULE.episodes.map((ep) => (
-            <article
-              class="ep-card rounded-xl border border-[#a7f3d0]/80 bg-white p-4 transition-colors break-inside-avoid"
-              data-ep-code={ep.code}
-              data-ep-level={BONUS_MONETIZATION_MODULE.id}
-            >
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2">
-                  <span class="doc-code">{ep.code}</span>
-                  <h3 class="text-sm font-extrabold text-[#1e293b]">{ep.num}. {ep.title}</h3>
-                </div>
-                <span class="text-[11px] font-bold text-[#64748b] shrink-0">Target: {ep.duration}</span>
-              </div>
-
-              <p class="text-xs text-[#475569] mb-2.5">
-                <strong class="text-[#1e293b]">Tujuan:</strong> {ep.goal}
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-[11.5px] mb-3">
-                <div class="sm:col-span-8 rounded-lg bg-[#f8fafc] border border-slate-200/80 p-2.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] mb-1">
-                    Poin Demo Layar:
-                  </div>
-                  <ul class="space-y-1 text-[#334155] list-disc pl-4">
-                    {ep.screenDemo.map((d) => (
-                      <li>{d}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div class="sm:col-span-4 rounded-lg bg-[#ecfdf5] border border-[#a7f3d0] p-2.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#065f46] mb-1">
-                    File Pendamping:
-                  </div>
-                  <div class="font-semibold text-[#065f46]">{ep.assets}</div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-xs">
-                {(['skrip', 'rekam', 'edit', 'upload'] as const).map((stage) => {
-                  const labels = {
-                    skrip: '1. Siap Outline & Aset',
-                    rekam: '2. Rekam Layar',
-                    edit: '3. Edit & Cek Audio',
-                    upload: '4. Upload & Pasang Link',
-                  };
-                  return (
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold text-[#334155]">
-                      <input
-                        type="checkbox"
-                        class="stage-cb w-4 h-4 rounded accent-[#10b981] cursor-pointer"
-                        data-ep={ep.code}
-                        data-stage={stage}
-                      />
-                      <span>{labels[stage]}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
     </main>
   </div>
 
   <style>
-    .doc-shell {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #312e81;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-    .doc-code {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 10px;
-      font-weight: 600;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      color: #0369a1;
-      padding: 1.5px 6px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-    .ep-card.is-done {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-    }
+    .doc-shell { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .section-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; background: #312e81; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+    .doc-code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; background: #f0f9ff; border: 1px solid #bae6fd; color: #0369a1; padding: 1.5px 6px; border-radius: 5px; white-space: nowrap; }
+    .ep-card.is-done { background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
     @media print {
       @page { size: A4 portrait; margin: 7mm; }
-      html, body {
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .a4-cover {
-        height: 280mm !important;
-        page-break-after: always !important;
-        break-after: page !important;
-      }
-      .level-group {
-        display: block !important;
-      }
+      html, body { background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .a4-cover { height: 280mm !important; page-break-after: always !important; break-after: page !important; }
+      .level-group { display: block !important; }
     }
   </style>
 
   <script is:inline define:vars={{ totalEpisodes }}>
     (function () {
-      const STORAGE_KEY = 'inkarsa_video_production_checklist_v1';
-
+      const STORAGE_KEY = 'inkarsa_video_production_checklist_v2';
       function loadState() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        } catch (e) {
-          return {};
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
       }
-
       let state = loadState();
-
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
       const checkboxes = Array.from(document.querySelectorAll('.stage-cb'));
@@ -483,14 +304,12 @@ const seoProps = {
 
         const pct = Math.round((doneCount / totalEpisodes) * 100);
         if (percentEl) percentEl.textContent = `${pct}%`;
-        if (countEl) countEl.textContent = `${doneCount} / ${totalEpisodes} episode selesai`;
+        if (countEl) countEl.textContent = `${doneCount} / ${totalEpisodes} video selesai`;
         if (barEl) barEl.style.width = `${pct}%`;
 
         document.querySelectorAll('.level-progress-pill').forEach((pill) => {
           const lvl = pill.getAttribute('data-lvl-pill');
-          const d = levelDone[lvl] || 0;
-          const t = levelTotals[lvl] || 0;
-          pill.textContent = `${d}/${t} Selesai`;
+          pill.textContent = `${levelDone[lvl] || 0}/${levelTotals[lvl] || 0} Selesai`;
         });
       }
 
@@ -505,21 +324,17 @@ const seoProps = {
         });
       });
 
-      // Level filters
       const filterBtns = Array.from(document.querySelectorAll('.lvl-filter-btn'));
       const groups = Array.from(document.querySelectorAll('.level-group'));
-
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-filter-lvl');
           groups.forEach((g) => {
-            const match = target === 'all' || g.getAttribute('data-level-group') === target;
-            g.classList.toggle('hidden', !match);
+            g.classList.toggle('hidden', !(target === 'all' || g.getAttribute('data-level-group') === target));
           });
           filterBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('ring-2', active);
-            b.classList.toggle('ring-indigo-500', active);
+            b.classList.toggle('ring-2', b === btn);
+            b.classList.toggle('ring-indigo-500', b === btn);
           });
         });
       });
@@ -527,16 +342,15 @@ const seoProps = {
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
           let done = 0;
-          const lines = ['PROGRES PRODUKSI VIDEO INKARSA ACADEMY:'];
+          const lines = ['PROGRES PRODUKSI VIDEO INKARSA ACADEMY (20 VIDEO PENDEK):'];
           epCards.forEach((card) => {
             const code = card.getAttribute('data-ep-code');
             const epObj = state[code] || {};
             const count = ['skrip', 'rekam', 'edit', 'upload'].filter((k) => epObj[k]).length;
             if (count === 4) done += 1;
-            const mark = count === 4 ? '[SELESAI]' : `[${count}/4]`;
-            lines.push(`${mark} ${code}`);
+            lines.push(`${count === 4 ? '[SELESAI]' : `[${count}/4]`} ${code}`);
           });
-          lines.splice(1, 0, `Total Selesai: ${done}/${totalEpisodes} episode\n`);
+          lines.splice(1, 0, `Total Selesai: ${done}/${totalEpisodes} video\n`);
           try {
             await navigator.clipboard.writeText(lines.join('\n'));
             copyBtn.textContent = 'Tersalin ✓';

@@ -7,9 +7,9 @@ import { BELAJAR_CONFIG, BELAJAR_MODULES } from '../data/belajarModules';
 import { MODULE_ASSESSMENTS } from '../data/belajarAssessments';
 
 const seo = {
-  title: 'INKARSA Academy: Kelas Video Bertingkat Google Sheets ke Web App & APK Android',
+  title: 'Portal Belajar: Dari 1 Google Sheets ke Web App & APK Android | INKARSA',
   description:
-    'Belajar terstruktur 100% video self-paced mulai Rp 59.000 (Level 1 GAS All-in-One, Level 2 GitHub Pages, Level 3 Vercel + Supabase + AI/WA, Level 4 APK Android + OTA) atau Bundling All-Access Rp 249.000.',
+    'Belajar langsung gratis di Pos 1 dulu, lalu lanjut bertahap sesuai kemampuan lewat video pendek (5–8 menit) mulai Rp 29.000 dengan skema upgrade bayar selisih.',
   ogImage: '/images/og-g7kaih.png',
 };
 
@@ -79,7 +79,7 @@ const outputBadges = [
           Dari 1 Google Sheets, <span class="text-gradient-cyan">Jadi Web App &amp; APK Android</span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed mb-5">
-          Kurikulum <strong class="text-slate-900 dark:text-white">100% video terstruktur (self-paced)</strong> tanpa perlu bisa koding. Pilih level sesuai kemampuan &amp; kemauanmu — mulai dari <strong class="text-emerald-700 dark:text-emerald-400">Rp 59.000</strong> hingga Paket Lengkap All-Access.
+          Coba belajar gratis langsung di <strong class="text-slate-900 dark:text-white">Pos 1</strong> di bawah ini. Cocok dengan cara mengajarnya? Baru pilih lanjut bertahap lewat <strong class="text-emerald-700 dark:text-emerald-400">video pendek mulai Rp 29.000</strong> (bisa upgrade bayar selisih kapan saja).
         </p>
 
         <!-- Compact Master Flow Strip -->
@@ -103,9 +103,6 @@ const outputBadges = [
           </div>
         </div>
       </div>
-
-      <!-- Tiered Self-Paced Video Curriculum & Pricing Ladder -->
-      <BelajarCurriculumHub />
 
       <!-- Unique License Access Bar -->
       <div
@@ -555,6 +552,9 @@ const outputBadges = [
         </div>
       </div>
 
+      <!-- Tiered Video Curriculum & Smart-Hidden Upgrade Offers (Placed BELOW Learning Portal) -->
+      <BelajarCurriculumHub />
+
       <!-- Checkout Lynk.id Card (Hidden when license is active) -->
       <div
         id="checkout-lynk"
@@ -847,8 +847,19 @@ const outputBadges = [
     }
   }
 
-  function applyUnlockState(unlocked, label) {
+  function resolveTierLevel(code, rawTier) {
+    const t = String(rawTier || '').trim().toUpperCase();
+    const c = String(code || '').trim().toUpperCase();
+    if (t === 'ALL' || t === '99' || c.includes('-ALL-')) return 99;
+    if (t === 'L4' || t === '4' || c.includes('-L4-')) return 4;
+    if (t === 'L3' || t === '3' || c.includes('-L3-')) return 3;
+    if (t === 'L2' || t === '2' || c.includes('-L2-')) return 2;
+    return 1;
+  }
+
+  function applyUnlockState(unlocked, label, tierLevel) {
     hasLicense = !!unlocked;
+    const activeTier = unlocked ? Number(tierLevel || 1) : 0;
     document.querySelectorAll('.module-slide[data-free="false"]').forEach((card) => {
       const gate = card.querySelector('.module-locked-gate');
       const content = card.querySelector('.module-content');
@@ -895,6 +906,9 @@ const outputBadges = [
     }
 
     renderStepperAndProgress();
+    if (typeof window.syncBelajarOffersByTier === 'function') {
+      window.syncBelajarOffersByTier(activeTier);
+    }
   }
 
   async function verifyCode(rawCode) {
@@ -914,8 +928,9 @@ const outputBadges = [
         const res = await fetch(`${licenseVerifyApiUrl}?action=verify_belajar&code=${encodeURIComponent(code)}`);
         const data = await res.json();
         if (data && data.valid) {
-          localStorage.setItem(LICENSE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '' }));
-          applyUnlockState(true, data.buyerName || code);
+          const resolvedTier = resolveTierLevel(data.code || code, data.tier);
+          localStorage.setItem(LICENSE_KEY, JSON.stringify({ code: data.code || code, name: data.buyerName || '', tier: resolvedTier }));
+          applyUnlockState(true, data.buyerName || code, resolvedTier);
           setFeedback(data.message || 'Akses penuh berhasil dibuka!', false);
         } else {
           setFeedback((data && data.message) || 'Kode akses tidak valid.', true);
@@ -1041,7 +1056,9 @@ const outputBadges = [
       const saved = JSON.parse(localStorage.getItem(LICENSE_KEY) || 'null');
       if (saved && saved.code) {
         if (codeInput) codeInput.value = saved.code;
-        applyUnlockState(true, saved.name || saved.code);
+        applyUnlockState(true, saved.name || saved.code, resolveTierLevel(saved.code, saved.tier));
+      } else if (typeof window.syncBelajarOffersByTier === 'function') {
+        window.syncBelajarOffersByTier(0);
       }
     } catch (e) {}
   })();
