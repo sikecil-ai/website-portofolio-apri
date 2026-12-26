@@ -2,13 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import MobileBottomBar from '../components/MobileBottomBar.astro';
 import BelajarVisualGuide from '../components/BelajarVisualGuide.astro';
+import BelajarCurriculumHub from '../components/BelajarCurriculumHub.astro';
 import { BELAJAR_CONFIG, BELAJAR_MODULES } from '../data/belajarModules';
 import { MODULE_ASSESSMENTS } from '../data/belajarAssessments';
 
 const seo = {
-  title: 'Portal Belajar: 1 Data Google Sheets Melahirkan Segalanya | INKARSA',
+  title: 'INKARSA Academy: Kelas Video Bertingkat Google Sheets ke Web App & APK Android',
   description:
-    'Portal belajar interaktif berbasis pos (Modul 1–7) dengan kompetensi jelas, diagram visual, panduan praktik, kuis evaluasi, Starter Kit, dan Prompt AI untuk membangun Web App Rp 0 server.',
+    'Belajar terstruktur 100% video self-paced mulai Rp 59.000 (Level 1 GAS All-in-One, Level 2 GitHub Pages, Level 3 Vercel + Supabase + AI/WA, Level 4 APK Android + OTA) atau Bundling All-Access Rp 249.000.',
   ogImage: '/images/og-g7kaih.png',
 };
 
@@ -71,14 +72,14 @@ const outputBadges = [
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>PORTAL BELAJAR INTERAKTIF • BERTAHAP PER POS (MODUL 1–7)</span>
+          <span>INKARSA ACADEMY · 4 LEVEL VIDEO BERTINGKAT + PORTAL PRAKTIK</span>
         </div>
 
         <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
-          1 Database Google Sheets, <span class="text-gradient-cyan">Melahirkan Segalanya</span>
+          Dari 1 Google Sheets, <span class="text-gradient-cyan">Jadi Web App &amp; APK Android</span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl sm:mx-auto leading-relaxed mb-5">
-          Pelajari langkah demi langkah membangun <strong class="text-slate-900 dark:text-white">Web App Rp 0 server + AI</strong>. Selesaikan materi, kuis singkat, dan tugas praktik di tiap pos untuk membuka modul berikutnya sampai aplikasimu benar-benar tayang di HP!
+          Kurikulum <strong class="text-slate-900 dark:text-white">100% video terstruktur (self-paced)</strong> tanpa perlu bisa koding. Pilih level sesuai kemampuan &amp; kemauanmu — mulai dari <strong class="text-emerald-700 dark:text-emerald-400">Rp 59.000</strong> hingga Paket Lengkap All-Access.
         </p>
 
         <!-- Compact Master Flow Strip -->
@@ -102,6 +103,9 @@ const outputBadges = [
           </div>
         </div>
       </div>
+
+      <!-- Tiered Self-Paced Video Curriculum & Pricing Ladder -->
+      <BelajarCurriculumHub />
 
       <!-- Unique License Access Bar -->
       <div

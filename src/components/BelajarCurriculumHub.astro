@@ -1,0 +1,429 @@
+---
+import {
+  ACADEMY_PRICING,
+  BONUS_MONETIZATION_MODULE,
+  CURRICULUM_LEVELS,
+} from '../data/belajarCurriculum';
+
+const totalEpisodes =
+  CURRICULUM_LEVELS.reduce((acc, lvl) => acc + lvl.episodes.length, 0) +
+  BONUS_MONETIZATION_MODULE.episodes.length;
+
+const accentStyles: Record<
+  'emerald' | 'cyan' | 'indigo' | 'amber',
+  { badge: string; border: string; pill: string; price: string }
+> = {
+  emerald: {
+    badge: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+    border: 'hover:border-emerald-400 dark:hover:border-emerald-600',
+    pill: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300',
+    price: 'text-emerald-700 dark:text-emerald-400',
+  },
+  cyan: {
+    badge: 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800',
+    border: 'hover:border-sky-400 dark:hover:border-sky-600',
+    pill: 'bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300',
+    price: 'text-sky-700 dark:text-sky-400',
+  },
+  indigo: {
+    badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
+    border: 'hover:border-indigo-400 dark:hover:border-indigo-600',
+    pill: 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300',
+    price: 'text-indigo-700 dark:text-indigo-400',
+  },
+  amber: {
+    badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+    border: 'hover:border-amber-400 dark:hover:border-amber-600',
+    pill: 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300',
+    price: 'text-amber-700 dark:text-amber-400',
+  },
+};
+---
+
+<div id="kurikulum-bertingkat" class="mb-14 space-y-10 print:hidden">
+  <!-- Trust & Quick-Action Strip (Proof First) -->
+  <div class="flex flex-wrap items-center justify-center gap-2.5">
+    <a
+      href="#daftar-paket-video"
+      class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors"
+    >
+      Lihat 4 Level &amp; Harga Video
+    </a>
+    <a
+      href="/panduan/silabus-belajar"
+      class="px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-bold transition-colors"
+    >
+      Cetak Silabus PDF A4
+    </a>
+    <a
+      href="/demo"
+      class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold transition-colors"
+    >
+      Coba Demo Aplikasi Nyata
+    </a>
+    <a
+      href="#akses-member"
+      class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold transition-colors"
+    >
+      Masuk Portal Praktik (Pos 1 Gratis) ↓
+    </a>
+  </div>
+
+  <!-- 100% Video Self-Paced Info Strip -->
+  <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-300">
+        100% Video Pembelajaran Terstruktur · Self-Paced (Tanpa Terikat Jadwal Live)
+      </div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+        Pilih mulai dari <strong>Level 1 (Rp 59rb)</strong> kalau masih 0% koding, langsung lompat ke <strong>Level 2 / 3 / 4</strong> sesuai kebutuhan, atau ambil <strong>Bundling All-Access ({ACADEMY_PRICING.bundlePricePromo})</strong> untuk menguasai seluruh {totalEpisodes} episode dari Google Sheets sampai APK Android.
+      </p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 text-xs font-extrabold">
+      <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300">
+        {totalEpisodes} Video HD
+      </span>
+      <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300">
+        Akses Selamanya
+      </span>
+    </div>
+  </div>
+
+  <!-- PRICING LADDER: BUNDLING HIGHLIGHT + 4 INDIVIDUAL LEVELS -->
+  <div id="daftar-paket-video" class="scroll-mt-24 space-y-6">
+    <!-- Featured Bundle Card (Best Value Anchor) -->
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/40 p-6 sm:p-8 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+              Paling Hemat &amp; Direkomendasikan
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-indigo-200 text-[11px] font-bold">
+              {ACADEMY_PRICING.bundleSavings}
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-3xl font-black leading-tight">
+            {ACADEMY_PRICING.bundleTitle}
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+            Sekali bayar langsung terbuka <strong>seluruh 4 Level ({totalEpisodes} episode video HD)</strong> mulai dari GAS All-in-One, Decoupled GitHub Pages, Vercel + Supabase + AI/WA, hingga <strong>APK Android Capacitor + OTA</strong>, ditambah Bonus Modul Monetisasi B2B &amp; seluruh Source Code.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-slate-200">
+            <div class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>Level 1–4 Lengkap (28 Episode Video HD)</span></div>
+            <div class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>Bonus 3 Video Monetisasi B2B &amp; Audit 1 Lembar</span></div>
+            <div class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>Starter Kit, Template PRD &amp; Skill AI Agent</span></div>
+            <div class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>Akses Portal Interaktif 7 Pos + Update Gratis</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 rounded-2xl bg-white/5 border border-white/15 p-5 text-center space-y-3">
+          <div class="text-xs text-slate-400">
+            Normal <span class="line-through">{ACADEMY_PRICING.bundlePriceNormal}</span> · Eceran <span class="line-through">{ACADEMY_PRICING.bundlePriceEceran}</span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-black text-emerald-400 tracking-tight">
+            {ACADEMY_PRICING.bundlePricePromo}
+          </div>
+          <div class="text-[11px] text-slate-300">
+            Sekali bayar · Belajar fleksibel sesuai ritme sendiri
+          </div>
+          <a
+            href={`${ACADEMY_PRICING.whatsappBase}${encodeURIComponent(ACADEMY_PRICING.bundleWhatsappText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all"
+          >
+            <span>Ambil Paket Lengkap via WA</span>
+          </a>
+          <a
+            href={ACADEMY_PRICING.lynkStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-colors"
+          >
+            Cek Etalase Lynk.id ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Modular Individual Levels (2x2 Grid) -->
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+            Atau Ambil Satuan Sesuai Level &amp; Kemampuan
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Setiap level berdiri sendiri, terstruktur 7 episode video, dan menghasilkan 1 aplikasi nyata siap pakai.
+          </p>
+        </div>
+        <a
+          href="/panduan/silabus-belajar"
+          class="text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:underline"
+        >
+          Lihat Silabus Cetak A4 (4 Hal.) →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {CURRICULUM_LEVELS.map((lvl) => {
+          const st = accentStyles[lvl.accent];
+          return (
+            <article class={`rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${st.border} p-5 sm:p-6 flex flex-col justify-between shadow-sm transition-colors`}>
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class={`px-2.5 py-1 rounded-lg border text-[10.5px] font-extrabold uppercase tracking-wider ${st.badge}`}>
+                    {lvl.badge}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    {lvl.totalDuration}
+                  </span>
+                </div>
+
+                <h4 class="text-lg font-black text-slate-900 dark:text-white leading-snug">
+                  {lvl.tierName}
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  {lvl.subtitle}
+                </p>
+
+                <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-xs">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">Hasil Aplikasi:</div>
+                  <div class="text-slate-600 dark:text-slate-300 mt-0.5">{lvl.outputApp}</div>
+                </div>
+
+                <ul class="mt-3.5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  {lvl.highlights.map((h) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-emerald-600 dark:text-emerald-400 font-black mt-0.5">✓</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] text-slate-400 line-through">{lvl.priceNormal}</div>
+                  <div class={`text-2xl font-black leading-none ${st.price}`}>{lvl.pricePromo}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-jump-level={lvl.id}
+                    class="jump-level-btn px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    Lihat 7 Video
+                  </button>
+                  <a
+                    href={`${ACADEMY_PRICING.whatsappBase}${encodeURIComponent(lvl.whatsappText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition-colors"
+                  >
+                    Ambil Level Ini
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SYLLABUS EXPLORER (31 EPISODES BY LEVEL) -->
+  <div id="silabus-lengkap" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-400 mb-1">
+          Rincian Mata Pelajaran Terstruktur ({totalEpisodes} Episode Video)
+        </div>
+        <h3 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white">
+          Silabus Lengkap Per Level
+        </h3>
+      </div>
+      <a
+        href="/panduan/silabus-belajar"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800 text-xs font-bold transition-colors self-start sm:self-auto"
+      >
+        Buka Versi Cetak PDF A4 →
+      </a>
+    </div>
+
+    <!-- Level Tabs -->
+    <div class="flex flex-wrap gap-2 mb-5 pb-4 border-b border-slate-200 dark:border-slate-800" role="tablist">
+      {CURRICULUM_LEVELS.map((lvl, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-curr-tab={lvl.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class={`curr-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+            idx === 0
+              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+          }`}
+        >
+          {lvl.shortTitle} ({lvl.pricePromo})
+        </button>
+      ))}
+      <button
+        type="button"
+        role="tab"
+        data-curr-tab={BONUS_MONETIZATION_MODULE.id}
+        aria-selected="false"
+        class="curr-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:border-emerald-500 transition-all cursor-pointer"
+      >
+        Bonus B2B (3 Video)
+      </button>
+    </div>
+
+    <!-- Tab Panels: Levels 1-4 -->
+    {CURRICULUM_LEVELS.map((lvl, idx) => (
+      <div
+        data-curr-panel={lvl.id}
+        class={`curr-tab-panel space-y-3 ${idx === 0 ? '' : 'hidden'}`}
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+          <div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              {lvl.badge} — {lvl.tierName}
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              Cocok untuk: {lvl.targetAudience}
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+            {lvl.totalDuration}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {lvl.episodes.map((ep) => (
+            <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 font-mono text-[10.5px] font-bold">
+                    {ep.code}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {ep.duration}
+                  </span>
+                </div>
+                <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                  {ep.num}. {ep.title}
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  {ep.goal}
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                <strong class="text-slate-700 dark:text-slate-300">File Pendamping:</strong> {ep.assets}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <!-- Tab Panel: Bonus B2B -->
+    <div data-curr-panel={BONUS_MONETIZATION_MODULE.id} class="curr-tab-panel space-y-3 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-800 dark:text-emerald-300">
+            {BONUS_MONETIZATION_MODULE.badge} — {BONUS_MONETIZATION_MODULE.title}
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+            {BONUS_MONETIZATION_MODULE.subtitle}
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+          {BONUS_MONETIZATION_MODULE.totalDuration}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {BONUS_MONETIZATION_MODULE.episodes.map((ep) => (
+          <div class="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-mono text-[10.5px] font-bold">
+                  {ep.code}
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {ep.duration}
+                </span>
+              </div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                {ep.num}. {ep.title}
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                {ep.goal}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-emerald-200/60 dark:border-emerald-900/50 text-[11px] text-slate-600 dark:text-slate-400">
+              <strong class="text-slate-800 dark:text-slate-200">File Pendamping:</strong> {ep.assets}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider into Existing Interactive 7-Pos Practice Portal -->
+  <div class="pt-2 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+      Portal Praktik Interaktif · Level 1 Starter Kit (Pos 1 Gratis Dicoba Langsung)
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.curr-tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.curr-tab-panel'));
+    const jumpBtns = Array.from(document.querySelectorAll('.jump-level-btn'));
+
+    function activateTab(levelId) {
+      tabs.forEach((btn) => {
+        const isTarget = btn.getAttribute('data-curr-tab') === levelId;
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        if (isTarget) {
+          btn.className =
+            'curr-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white';
+        } else if (btn.getAttribute('data-curr-tab') === 'bonus-b2b') {
+          btn.className =
+            'curr-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:border-emerald-500 transition-all cursor-pointer';
+        } else {
+          btn.className =
+            'curr-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-all cursor-pointer';
+        }
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-curr-panel') === levelId;
+        panel.classList.toggle('hidden', !match);
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-curr-tab');
+        if (id) activateTab(id);
+      });
+    });
+
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-jump-level');
+        if (id) {
+          activateTab(id);
+          const el = document.getElementById('silabus-lengkap');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>

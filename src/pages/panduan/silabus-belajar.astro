@@ -1,0 +1,446 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../data/siteConfig';
+import {
+  ACADEMY_PRICING,
+  BONUS_MONETIZATION_MODULE,
+  CURRICULUM_LEVELS,
+} from '../../data/belajarCurriculum';
+
+const totalEpisodes =
+  CURRICULUM_LEVELS.reduce((acc, l) => acc + l.episodes.length, 0) +
+  BONUS_MONETIZATION_MODULE.episodes.length;
+
+const seoProps = {
+  title: 'Silabus Kurikulum Video Bertingkat INKARSA Academy (4 Halaman A4) | INKARSA',
+  description:
+    'Dokumen silabus resmi 4 halaman A4 Potret (INKARSA Pastel) berisi 4 Level Video Self-Paced (Level 1 GAS All-in-One hingga Level 4 APK Android Capacitor + OTA) + Bonus Monetisasi B2B.',
+  image: '/images/og-g7kaih.png?v=2026',
+  canonicalURL: `${siteConfig.url}/panduan/silabus-belajar`,
+  type: 'article' as const,
+};
+---
+
+<Layout seo={seoProps} minimalChrome={true}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <div class="doc-shell min-h-screen bg-[#f6f7fb] text-[#1e293b] print:bg-white">
+    <!-- Top Sticky Bar (hidden on print) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 print:hidden">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-8 h-8 rounded-lg object-contain bg-[#f4f6ff] border border-[#e0e7ff] p-1" />
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold leading-tight text-[#1e293b]">Silabus INKARSA Academy (4 Halaman A4)</div>
+            <div class="text-[11px] font-semibold text-[#4f46e5]">Kurikulum Video Self-Paced · 4 Level + Bonus B2B ({totalEpisodes} Episode)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href="/belajar"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f4f6ff] hover:bg-[#e0e7ff] text-[#3730a3] border border-[#e0e7ff] transition-colors"
+          >
+            ← Kembali ke /belajar
+          </a>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] hover:bg-[#4338ca] text-white cursor-pointer transition-colors"
+          >
+            <span>Cetak / Simpan PDF A4 (4 Hal.)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[820px] mx-auto px-3 sm:px-0 py-7 print:p-0 print:max-w-none space-y-7 print:space-y-0">
+
+      <!-- =========================================================
+           HALAMAN 1 : HALAMAN JUDUL (BOOK TITLE PAGE)
+           ========================================================= -->
+      <section class="a4-sheet cover-sheet bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="h-2 w-full flex">
+          <div class="flex-1 bg-[#c7d2fe]"></div>
+          <div class="w-1/3 bg-[#a7f3d0]"></div>
+          <div class="w-1/6 bg-[#bae6fd]"></div>
+        </div>
+
+        <div class="cover-inner flex-1 flex flex-col justify-between p-8 sm:p-14">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-11 h-11 rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-1.5 object-contain" />
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#4f46e5]">
+                  INKARSA ACADEMY · SILABUS RESMI
+                </div>
+                <div class="text-xs font-medium text-[#64748b]">Inovasi Karya Semesta Raya</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#f4f6ff] border border-[#e0e7ff] text-[11px] font-bold text-[#3730a3]">
+              Kurikulum 2026/2027
+            </span>
+          </div>
+
+          <div class="my-auto py-10 sm:py-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[11px] font-bold text-[#065f46] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+              <span>100% Video Terstruktur · Self-Paced Tanpa Jadwal Live</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-[44px] font-extrabold text-[#1e293b] leading-[1.12] tracking-[-0.03em] max-w-xl">
+              Kurikulum Bertingkat:<br />
+              Google Sheets ke Web App &amp; APK Android
+            </h1>
+
+            <p class="mt-5 text-base text-[#475569] leading-relaxed max-w-lg font-medium">
+              Belajar membangun sistem digital tanpa biaya sewa server bersama AI (<strong class="text-[#1e293b]">Antigravity &amp; Claude</strong>). Pilih level sesuai kemampuan &amp; kemauanmu — dari pemula 0% koding sampai rilis APK Android ber-OTA.
+            </p>
+
+            <div class="mt-8 flex items-center gap-2">
+              <span class="h-1 w-14 rounded-full bg-[#6366f1]"></span>
+              <span class="h-1 w-6 rounded-full bg-[#10b981]"></span>
+              <span class="h-1 w-3 rounded-full bg-[#38bdf8]"></span>
+            </div>
+
+            <div class="mt-8 grid grid-cols-3 gap-3 max-w-lg">
+              <div class="rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#4f46e5]">Total Materi</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">{totalEpisodes} Video HD</div>
+              </div>
+              <div class="rounded-xl bg-[#f0f9ff] border border-[#bae6fd] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0369a1]">Tingkatan</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">4 Level + Bonus</div>
+              </div>
+              <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] px-3.5 py-3">
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#065f46]">Mulai Dari</div>
+                <div class="text-sm font-extrabold text-[#1e293b] mt-0.5">Rp 59.000</div>
+              </div>
+            </div>
+
+            <div class="mt-10 rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-5 max-w-lg">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#64748b] mb-3">
+                Daftar Isi Silabus
+              </div>
+              <div class="space-y-2.5 text-[12.5px]">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="section-pill">BAGIAN 1</span>
+                    <span class="font-semibold text-[#1e293b]">Peta Belajar, Level 1 (Basic) &amp; Level 2 (Medium)</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 2</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="section-pill">BAGIAN 2</span>
+                    <span class="font-semibold text-[#1e293b]">Level 3 (Advance Vercel/SQL) &amp; Level 4 (APK + OTA)</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 3</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="section-pill">BAGIAN 3</span>
+                    <span class="font-semibold text-[#1e293b]">Bonus Monetisasi B2B &amp; Tangga Harga Paket</span>
+                  </div>
+                  <span class="text-xs font-bold text-[#64748b]">Hal. 4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-slate-200 flex flex-wrap items-end justify-between gap-4 text-[11px] text-[#64748b]">
+            <div>
+              <div class="font-bold text-[#1e293b]">INKARSA — Inovasi Karya Semesta Raya</div>
+              <div class="mt-0.5">Disusun oleh M. Apriyanto Wijaya, S.Tr. (Kang Apri) · madebyaapri.vercel.app/belajar</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-[#475569]">Dokumen Siap Cetak A4 Potret</div>
+              <div class="mt-0.5 text-[#94a3b8]">Halaman 1 / 4</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 2 : PETA BELAJAR + LEVEL 1 & LEVEL 2
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <div class="flex items-start gap-3.5 mb-3.5">
+            <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-10 h-10 rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-1.5 object-contain shrink-0 mt-0.5" />
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#4f46e5]">INKARSA ACADEMY · PETA KURIKULUM</div>
+              <h2 class="text-2xl font-extrabold text-[#1e293b] leading-tight">4 Tingkatan Belajar Sesuai Kemampuan</h2>
+              <p class="text-[12px] text-[#64748b] mt-0.5">Setiap level terdiri dari 7 video praktis berdurasi ringkas (8–16 menit) + file Starter Kit.</p>
+            </div>
+          </div>
+
+          <!-- Quick-Glance Box -->
+          <div class="rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] px-4 py-3 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-[11.2px] text-[#334155]">
+              {CURRICULUM_LEVELS.map((l, i) => (
+                <div class="flex items-center gap-2">
+                  <span class="step-pill-sm">{i + 1}</span>
+                  <span><strong>{l.tierName}</strong> — {l.pricePromo} ({l.episodes.length} Video)</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="section-pill">BAGIAN 1</span>
+            <h3 class="text-[14px] font-extrabold text-[#1e293b]">Pondasi Web App (Level 1) &amp; Decoupled Aman (Level 2)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {CURRICULUM_LEVELS.slice(0, 2).map((lvl) => (
+              <article class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-[#e0e7ff] text-[#3730a3] text-[9.5px] font-extrabold uppercase tracking-wider">{lvl.badge}</span>
+                  <span class="text-[11px] font-extrabold text-[#065f46]">{lvl.pricePromo}</span>
+                </div>
+                <h4 class="text-[14px] font-extrabold text-[#1e293b]">{lvl.tierName}</h4>
+                <p class="text-[11px] text-[#64748b] mt-0.5 mb-3">{lvl.subtitle}</p>
+
+                <div class="space-y-2 flex-1">
+                  {lvl.episodes.map((ep) => (
+                    <div class="flex items-start gap-2 text-[10.8px] leading-snug">
+                      <span class="doc-code shrink-0">{ep.code}</span>
+                      <div>
+                        <div class="font-bold text-[#1e293b]">{ep.title} <span class="font-normal text-[#94a3b8]">({ep.duration})</span></div>
+                        <div class="text-[#475569]">{ep.goal}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10.5px] text-[#334155]">
+                  <strong>Output:</strong> {lvl.outputApp}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA Academy · Silabus Kurikulum Video Bertingkat</span>
+          <span>Halaman 2 / 4</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 3 : LEVEL 3 & LEVEL 4 (SIGNATURE APK)
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="section-pill">BAGIAN 2</span>
+            <h3 class="text-[15px] font-extrabold text-[#1e293b]">Skala Produksi (Level 3) &amp; APK Android Hybrid (Level 4)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {CURRICULUM_LEVELS.slice(2, 4).map((lvl) => (
+              <article class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-[#e0e7ff] text-[#3730a3] text-[9.5px] font-extrabold uppercase tracking-wider">{lvl.badge}</span>
+                  <span class="text-[11px] font-extrabold text-[#065f46]">{lvl.pricePromo}</span>
+                </div>
+                <h4 class="text-[14px] font-extrabold text-[#1e293b]">{lvl.tierName}</h4>
+                <p class="text-[11px] text-[#64748b] mt-0.5 mb-3">{lvl.subtitle}</p>
+
+                <div class="space-y-2.5 flex-1">
+                  {lvl.episodes.map((ep) => (
+                    <div class="flex items-start gap-2 text-[11px] leading-snug">
+                      <span class="doc-code shrink-0">{ep.code}</span>
+                      <div>
+                        <div class="font-bold text-[#1e293b]">{ep.title} <span class="font-normal text-[#94a3b8]">({ep.duration})</span></div>
+                        <div class="text-[#475569]">{ep.goal}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10.5px] text-[#334155]">
+                  <strong>Output:</strong> {lvl.outputApp}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA Academy · Silabus Kurikulum Video Bertingkat</span>
+          <span>Halaman 3 / 4</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           HALAMAN 4 : BONUS B2B + TANGGA HARGA + CTA SELESAI
+           ========================================================= -->
+      <section class="a4-sheet page-break bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between print:rounded-none print:shadow-none">
+        <div class="sheet-body p-6 sm:p-8 flex-1 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="section-pill">BAGIAN 3</span>
+            <h3 class="text-[15px] font-extrabold text-[#1e293b]">Bonus Monetisasi B2B &amp; Ringkasan Harga Paket</h3>
+          </div>
+
+          <!-- Bonus B2B Card -->
+          <article class="rounded-2xl border border-[#a7f3d0] bg-[#ecfdf5]/70 p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#065f46]">{BONUS_MONETIZATION_MODULE.badge}</span>
+              <span class="text-[11px] font-bold text-[#047857]">{BONUS_MONETIZATION_MODULE.totalDuration}</span>
+            </div>
+            <h4 class="text-[14px] font-extrabold text-[#065f46] mb-3">{BONUS_MONETIZATION_MODULE.title}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {BONUS_MONETIZATION_MODULE.episodes.map((ep) => (
+                <div class="rounded-xl bg-white border border-[#a7f3d0] p-3 text-[11px]">
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="doc-code">{ep.code}</span>
+                    <span class="text-[10px] text-[#64748b]">{ep.duration}</span>
+                  </div>
+                  <div class="font-bold text-[#1e293b] leading-snug">{ep.title}</div>
+                  <div class="text-[#475569] mt-1 leading-snug">{ep.goal}</div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <!-- Pricing Comparison Table -->
+          <article class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="px-4 py-3 bg-[#f4f6ff] border-b border-[#e0e7ff] flex items-center justify-between">
+              <h4 class="text-[13.5px] font-extrabold text-[#1e293b]">Tangga Harga Transparan (Bayar Sekali · Akses Selamanya)</h4>
+              <span class="text-[10.5px] font-bold text-[#4f46e5]">100% Video Self-Paced</span>
+            </div>
+            <div class="divide-y divide-slate-200 text-[11.5px]">
+              {CURRICULUM_LEVELS.map((lvl) => (
+                <div class="px-4 py-2.5 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-extrabold text-[#1e293b]">{lvl.shortTitle}</span>
+                    <span class="text-[#64748b]"> — {lvl.episodes.length} Video HD + Starter Kit</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-[10.5px] text-[#94a3b8] line-through mr-1.5">{lvl.priceNormal}</span>
+                    <span class="font-extrabold text-[#1e293b]">{lvl.pricePromo}</span>
+                  </div>
+                </div>
+              ))}
+              <div class="px-4 py-3 bg-[#ecfdf5] flex items-center justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-[#10b981] text-white text-[9.5px] font-extrabold uppercase mr-1.5">REKOMENDASI</span>
+                  <span class="font-extrabold text-[#065f46]">Bundling Lengkap All-Access (Level 1–4 + Bonus B2B)</span>
+                  <div class="text-[10.5px] text-[#047857] mt-0.5">Total {totalEpisodes} Video HD · {ACADEMY_PRICING.bundleSavings}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[10.5px] text-[#047857] line-through">{ACADEMY_PRICING.bundlePriceEceran}</div>
+                  <div class="text-lg font-extrabold text-[#065f46] leading-none">{ACADEMY_PRICING.bundlePricePromo}</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Warning / Honest Expectation Box -->
+          <div class="rounded-xl bg-[#fffbeb] border border-[#fde68a] px-4 py-3 text-[11.2px] text-[#78350f] leading-relaxed">
+            <strong class="text-[#92400e]">Catatan Format Belajar:</strong> Seluruh kelas disajikan dalam bentuk <strong>video rekaman HD terstruktur</strong> agar peserta bisa belajar kapan saja tanpa terikat jadwal kelas live, bisa diulang sepuasnya, dan langsung praktik sesuai ritme masing-masing.
+          </div>
+
+          <!-- Success / CTA Card (Mint Pastel) -->
+          <article class="rounded-2xl border border-[#a7f3d0] bg-[#ecfdf5] p-4 mt-auto flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-[#10b981] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <div>
+              <h4 class="text-[13.5px] font-extrabold text-[#065f46]">Siap Mulai Belajar Sesuai Levelmu?</h4>
+              <p class="text-[11.5px] text-[#047857] leading-relaxed mt-0.5">
+                Buka <strong>madebyaapri.vercel.app/belajar</strong> untuk mencoba preview gratis Pos 1 atau hubungi WhatsApp <strong>+62 821-1831-3655</strong> (Kang Apri) untuk memilih level yang paling pas dengan kebutuhanmu.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <footer class="sheet-foot px-6 sm:px-8 py-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-medium text-[#94a3b8]">
+          <span>INKARSA · Inovasi Karya Semesta Raya · madebyaapri.vercel.app</span>
+          <span>Halaman 4 / 4</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <style>
+    .doc-shell {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .step-pill-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 10.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #312e81;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .doc-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 1px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .cover-sheet {
+      min-height: 1080px;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 6mm; }
+      html, body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .doc-shell { min-height: 0 !important; background: #ffffff !important; }
+      main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .a4-sheet {
+        width: 100% !important;
+        height: 284mm !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+      .page-break { page-break-before: always !important; break-before: page !important; }
+      .cover-inner { padding: 16mm 14mm 12mm 14mm !important; }
+      .sheet-body { padding: 7mm 7mm 5mm 7mm !important; flex: 1 1 auto !important; min-height: 0 !important; }
+      .sheet-foot { padding: 6px 7mm !important; font-size: 9px !important; }
+    }
+  </style>
+</Layout>
