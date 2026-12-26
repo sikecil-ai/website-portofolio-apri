@@ -292,17 +292,24 @@ const otherSystems = [
 </Layout>
 
 <script is:inline>
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const val = btn.getAttribute('data-copy') || '';
-      try {
-        await navigator.clipboard.writeText(val);
-        const orig = btn.textContent;
-        btn.textContent = 'Tersalin ✓';
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
-      } catch (e) {}
+  function initDemoCopyButtons() {
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.classList.add('tactile');
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(val);
+          const orig = btn.textContent;
+          btn.textContent = 'Tersalin ✓';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1600);
+        } catch (e) {}
+      });
     });
-  });
+  }
+  initDemoCopyButtons();
+  document.addEventListener('astro:page-load', initDemoCopyButtons);
 </script>

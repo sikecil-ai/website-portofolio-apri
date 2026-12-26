@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -30,25 +31,30 @@ const finalSeo = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <SEO {...finalSeo} />
+    <ClientRouter />
     <GoogleAnalytics />
     
-    <!-- Dark Mode Init Script (No Flash of Wrong Theme) -->
+    <!-- Dark Mode Init Script (No Flash of Wrong Theme + View Transitions Safe) -->
     <script is:inline>
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      function applyPreferredTheme() {
+        const theme = (() => {
+          if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+            return localStorage.getItem('theme');
+          }
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+          }
           return 'dark';
-        }
-        return 'dark'; // Default dark mode
-      })();
+        })();
 
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
       }
+      applyPreferredTheme();
+      document.addEventListener('astro:after-swap', applyPreferredTheme);
     </script>
   </head>
   <body

@@ -29,28 +29,38 @@ const outputBadges = [
     @keyframes slideInFromRight {
       from {
         opacity: 0;
-        transform: translateX(36px);
+        transform: translateX(28px) scale(0.985);
+        filter: blur(2px);
       }
       to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateX(0) scale(1);
+        filter: blur(0);
       }
     }
     @keyframes slideInFromLeft {
       from {
         opacity: 0;
-        transform: translateX(-36px);
+        transform: translateX(-28px) scale(0.985);
+        filter: blur(2px);
       }
       to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateX(0) scale(1);
+        filter: blur(0);
       }
     }
     .animate-slide-next {
-      animation: slideInFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slideInFromRight 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
     }
     .animate-slide-prev {
-      animation: slideInFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slideInFromLeft 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-slide-next,
+      .animate-slide-prev {
+        animation: none !important;
+      }
     }
     @media print {
       .module-slide {
@@ -156,7 +166,7 @@ const outputBadges = [
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
             <span>🧭 Jalur Belajar (7 Pos)</span>
-            <span id="progress-label" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
+            <span id="progress-label" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold tabular-nums">
               0/7 Pos Lulus
             </span>
           </div>
@@ -177,11 +187,11 @@ const outputBadges = [
         <!-- Horizontal Stepper Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
           {BELAJAR_MODULES.map((m) => (
-            <button
-              type="button"
-              data-step-id={m.id}
-              class="step-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer"
-            >
+              <button
+                type="button"
+                data-step-id={m.id}
+                class="step-pill tactile shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer"
+              >
               <span class="step-icon text-[11px]">{m.id === 1 ? '▶' : '🔒'}</span>
               <span>Pos {m.id}</span>
             </button>
@@ -427,7 +437,7 @@ const outputBadges = [
                               <button
                                 type="button"
                                 data-option-idx={oIdx}
-                                class="quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-cyan-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition-all cursor-pointer flex items-start gap-2.5"
+                                class="quiz-option-btn tactile w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-cyan-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 cursor-pointer flex items-start gap-2.5"
                               >
                                 <span class="font-mono font-bold text-slate-400 shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
                                 <span>{opt}</span>
