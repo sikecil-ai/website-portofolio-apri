@@ -62,6 +62,43 @@ export interface Project {
       desc: string;
     }[];
   };
+  radialShowcase?: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    centerImage: string;
+    centerCaption: string;
+    cards: {
+      icon: string;
+      title: string;
+      metric: string;
+      desc: string;
+    }[];
+  };
+  accordionFeatures?: {
+    num: string;
+    title: string;
+    summary: string;
+    bullets: string[];
+    image: string;
+    imageTag: string;
+  }[];
+  roleExplorer?: {
+    id: string;
+    label: string;
+    headline: string;
+    desc: string;
+    image: string;
+    widgets: {
+      label: string;
+      value: string;
+      tone: 'emerald' | 'cyan' | 'amber';
+    }[];
+    items: {
+      title: string;
+      desc: string;
+    }[];
+  }[];
 }
 
 export interface SkillItem {
