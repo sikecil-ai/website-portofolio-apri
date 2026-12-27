@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import G7kaihLandingV3 from '../../components/G7kaihLandingV3.astro';
 import { projects } from '../../data/projects';
 import { siteConfig } from '../../data/siteConfig';
 import { PRODUCT_CATALOG } from '../../data/productCatalog';
@@ -43,6 +44,14 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
 ---
 
 <Layout seo={seoProps}>
+  {project.slug === 'g7kaih-sistem-kebiasaan-anak-hebat' ? (
+    <G7kaihLandingV3
+      project={project}
+      catalogItem={catalogItem}
+      otherProjects={otherProjects}
+      waClosingUrl={waClosingUrl}
+    />
+  ) : (
   <div class="pt-16 sm:pt-20 pb-16 relative overflow-hidden bg-[#fafcff] dark:bg-[#070b14]">
     <!-- Ambient Glows -->
     <div class="ambient-glow bg-cyan-500/10 top-20 -left-20 w-80 h-80 sm:w-96 sm:h-96 animate-pulse-glow"></div>
@@ -1884,4 +1893,5 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
       }
     }
   </style>
+  )}
 </Layout>
