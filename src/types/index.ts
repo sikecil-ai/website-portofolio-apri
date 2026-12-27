@@ -10,6 +10,9 @@ export interface Project {
   image: string;
   heroMobileImage?: string;
   heroDesktopImage?: string;
+  trailerVideoUrl?: string;
+  trailerDuration?: string;
+  trailerPoster?: string;
   appIcon?: string;
   rating?: string;
   reviewCount?: string;

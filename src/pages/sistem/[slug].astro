@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { projects } from '../../data/projects';
 import { siteConfig } from '../../data/siteConfig';
+import { PRODUCT_CATALOG } from '../../data/productCatalog';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const catalogItem = PRODUCT_CATALOG.find((item) => item.landingUrl === `/sistem/${project.slug}`);
 
 const canonicalURL = `${siteConfig.url}/sistem/${project.slug}`;
 
@@ -68,6 +70,11 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
             
             <!-- Badges Row -->
             <div class="flex items-center gap-2 flex-wrap">
+              {catalogItem && (
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-black uppercase tracking-wider bg-slate-900 dark:bg-white text-white dark:text-slate-900 tabular-nums">
+                  KODE {catalogItem.code}
+                </span>
+              )}
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800">
                 {project.category}
               </span>
@@ -357,6 +364,110 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
             <span>✓</span>
             <span>Otomatis Responsif di Seluruh Ukuran Layar</span>
           </span>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 1B. ETALASE 30 DETIK: SLOT VIDEO TRAILER + HARGA & FUNNEL    -->
+      <!-- ============================================================ -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+        <!-- Left (7 cols): Video Trailer 30 Detik / Fast Preview -->
+        <div class="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase tracking-wider">
+                <span>🎬</span>
+                <span>{project.trailerVideoUrl ? `Video Trailer (${project.trailerDuration || '30 Detik'})` : 'Ringkasan Cepat 30 Detik'}</span>
+              </span>
+              {catalogItem && (
+                <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">
+                  {catalogItem.platform}
+                </span>
+              )}
+            </div>
+
+            {project.trailerVideoUrl ? (
+              <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 aspect-video">
+                <video
+                  src={project.trailerVideoUrl}
+                  poster={project.trailerPoster || project.heroDesktopImage || project.image}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover"
+                ></video>
+              </div>
+            ) : (
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <div class="text-[10px] font-mono font-extrabold text-cyan-700 dark:text-cyan-400 mb-1">01 · MASALAH</div>
+                  <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                    Rekap kertas &amp; spreadsheet manual menyita waktu tim serta rawan selisih data.
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <div class="text-[10px] font-mono font-extrabold text-emerald-700 dark:text-emerald-400 mb-1">02 · SOLUSI</div>
+                  <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                    {project.tagline}
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <div class="text-[10px] font-mono font-extrabold text-indigo-700 dark:text-indigo-400 mb-1">03 · BUKTI</div>
+                  <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                    {project.verifiedBadge || 'Teruji nyata di lapangan'} dengan biaya sewa server Rp 0.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">
+              {project.trailerVideoUrl ? 'Tonton alur kerja lengkap dalam 30 detik.' : 'Slot Video Trailer 30 Detik siap tayang di Fase 3 (VO Arlo).'}
+            </span>
+            <a href="/produk" class="font-extrabold text-cyan-700 dark:text-cyan-400 hover:underline">
+              ← Daftar Isi 21 Sistem (00-20)
+            </a>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Transparent Price & Funnel Box -->
+        <div class="lg:col-span-5 rounded-2xl sm:rounded-3xl bg-slate-900 text-white border border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                Harga Transparan
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10.5px] font-bold text-cyan-300">
+                Funnel: {catalogItem?.funnel || 'Demo -> WA'}
+              </span>
+            </div>
+
+            <div class="text-2xl sm:text-3xl font-black tracking-tight tabular-nums text-white">
+              {catalogItem?.priceLabel || 'Konsultasi via WA'}
+            </div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              {catalogItem?.priceNote || 'Berjalan di akun Google milik Anda sendiri tanpa biaya sewa server bulanan.'}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-2.5">
+            <a
+              href={waClosingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>💬</span>
+              <span>{catalogItem?.funnel === 'Beli Langsung' ? 'Pesan Sekarang (WA)' : 'Minta Demo & Harga (WA)'}</span>
+            </a>
+            <a
+              href="/produk"
+              class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold text-xs text-center flex items-center justify-center transition-colors shrink-0"
+            >
+              21 Sistem
+            </a>
+          </div>
         </div>
       </section>
 
