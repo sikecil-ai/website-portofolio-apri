@@ -285,22 +285,33 @@ const seoProps = {
                   </div>
                 </div>
 
-                <!-- Dual Action Buttons -->
-                <div class="flex items-center gap-2">
+                <!-- Dual/Triple Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2">
                   <a
                     href={primary.href}
                     target={primary.external ? '_blank' : undefined}
                     rel={primary.external ? 'noopener noreferrer' : undefined}
-                    class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-xs text-center flex items-center justify-center gap-1 transition-colors"
+                    class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-xs text-center flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <span>{primary.label}</span>
                     <span>→</span>
                   </a>
+                  {item.liveDemoUrl && (
+                    <a
+                      href={item.liveDemoUrl}
+                      target={item.liveDemoUrl.startsWith('http') ? '_blank' : undefined}
+                      rel={item.liveDemoUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="min-h-[44px] px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors shrink-0 whitespace-nowrap"
+                    >
+                      <span>🧪</span>
+                      <span>Coba Demo</span>
+                    </a>
+                  )}
                   <a
                     href={funnelLink.href}
                     target={funnelLink.external ? '_blank' : undefined}
                     rel={funnelLink.external ? 'noopener noreferrer' : undefined}
-                    class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center transition-colors shrink-0"
+                    class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center transition-colors shrink-0 whitespace-nowrap"
                   >
                     {item.funnel}
                   </a>
@@ -373,14 +384,26 @@ const seoProps = {
                       </a>
                     </td>
                     <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
-                      <a
-                        href={primary.href}
-                        target={primary.external ? '_blank' : undefined}
-                        rel={primary.external ? 'noopener noreferrer' : undefined}
-                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors"
-                      >
-                        {primary.label} →
-                      </a>
+                      <div class="inline-flex items-center gap-1.5">
+                        {item.liveDemoUrl && (
+                          <a
+                            href={item.liveDemoUrl}
+                            target={item.liveDemoUrl.startsWith('http') ? '_blank' : undefined}
+                            rel={item.liveDemoUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                            class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition-colors"
+                          >
+                            🧪 Demo
+                          </a>
+                        )}
+                        <a
+                          href={primary.href}
+                          target={primary.external ? '_blank' : undefined}
+                          rel={primary.external ? 'noopener noreferrer' : undefined}
+                          class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors"
+                        >
+                          {primary.label} →
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 );
