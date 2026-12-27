@@ -1,0 +1,531 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MobileBottomBar from '../components/MobileBottomBar.astro';
+import { siteConfig } from '../data/siteConfig';
+import { getPublishedArticles } from '../data/articles';
+import {
+  PRODUCT_CATALOG,
+  type CatalogProduct,
+  type FunnelType,
+  type ProductCategory,
+} from '../data/productCatalog';
+
+const publishedSlugs = new Set(getPublishedArticles().map((a) => a.slug));
+
+const categories: ('Semua' | ProductCategory)[] = [
+  'Semua',
+  'Sekolah & Organisasi',
+  'Event & Kejuaraan',
+  'Bisnis & UMKM',
+  'AI & Konten Otomatis',
+  'Komunitas & Kustom',
+];
+
+const funnels: ('Semua' | FunnelType)[] = [
+  'Semua',
+  'Demo -> WA',
+  'Beli Langsung',
+  'Audit Gratis WA',
+];
+
+const liveLandingCount = PRODUCT_CATALOG.filter((p) => p.isDedicatedPage).length;
+
+function resolvePrimaryHref(item: CatalogProduct): { href: string; label: string; external: boolean } {
+  if (item.isDedicatedPage) {
+    return { href: item.landingUrl, label: item.landingLabel, external: false };
+  }
+  if (item.articleSlug && publishedSlugs.has(item.articleSlug)) {
+    return { href: `/artikel/${item.articleSlug}`, label: 'Baca Studi Kasus', external: false };
+  }
+  if (item.liveDemoUrl) {
+    return { href: item.liveDemoUrl, label: item.landingLabel, external: item.liveDemoUrl.startsWith('http') };
+  }
+  return {
+    href: item.landingUrl,
+    label: item.landingLabel,
+    external: item.landingUrl.startsWith('http'),
+  };
+}
+
+function buildFunnelHref(item: CatalogProduct): { href: string; external: boolean } {
+  if (item.code === '20' && item.funnel === 'Beli Langsung') {
+    return { href: '/belajar', external: false };
+  }
+  const msgMap: Record<FunnelType, string> = {
+    'Demo -> WA': `Halo Kang Apri, saya melihat Direktori Sistem INKARSA untuk [${item.code}] ${item.name}. Boleh minta demo dan rincian penerapannya?`,
+    'Beli Langsung': `Halo Kang Apri, saya ingin memesan langsung [${item.code}] ${item.name} (${item.priceLabel}). Bagaimana langkah awalnya?`,
+    'Audit Gratis WA': `Halo Kang Apri, saya tertarik dengan [${item.code}] ${item.name} dan ingin ambil Audit Alur Kerja Gratis.`,
+  };
+  return {
+    href: `https://wa.me/6282118313655?text=${encodeURIComponent(msgMap[item.funnel])}`,
+    external: true,
+  };
+}
+
+const canonicalURL = `${siteConfig.url}/produk`;
+
+const directorySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${canonicalURL}/#webpage`,
+  url: canonicalURL,
+  name: 'Direktori 21 Sistem & Produk INKARSA (00-20) oleh Kang Apri',
+  description:
+    'Daftar isi lengkap 21 produk sistem digital, aplikasi Android APK, SaaS sekolah, kasir UMKM, dan otomasi AI karya INKARSA lengkap dengan harga transparan.',
+  inLanguage: 'id-ID',
+};
+
+const seoProps = {
+  title: 'Direktori 21 Sistem & Produk (00-20) | INKARSA - Kang Apri',
+  description:
+    'Daftar isi 21 produk sistem INKARSA bernomor 00 sampai 20: KOMANDO, G-7KAIH, Si Paling Rekap, Iuran 43, Kasir Megumi, hingga AI Studio dengan harga transparan.',
+  canonicalURL,
+  type: 'website' as const,
+  extraSchemas: [directorySchema],
+};
+---
+
+<Layout seo={seoProps}>
+  <div class="pt-24 sm:pt-28 pb-24 relative overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+        <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold">Direktori Sistem (00-20)</span>
+      </nav>
+
+      <!-- Hero Directory Header -->
+      <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-9 shadow-sm mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/70 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+              <span>📂</span>
+              <span>Direktori Inventori Resmi · Kode 00 s.d. 20</span>
+            </div>
+
+            <h1 class="type-h1">
+              Daftar Isi <span class="text-gradient-cyan">21 Sistem &amp; Produk INKARSA</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Seluruh ekosistem karya <strong>Kang Apri &amp; INKARSA</strong> bernomor urut <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">00</code> sampai <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">20</code>. Cek kategori, harga transparan, dan jalur funnel masing-masing sebelum masuk ke halaman detail.
+            </p>
+          </div>
+
+          <!-- Compact KPI Strip -->
+          <div class="grid grid-cols-3 gap-2.5 shrink-0 w-full lg:w-auto">
+            <div class="p-3 sm:px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-center">
+              <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tabular-nums">
+                {PRODUCT_CATALOG.length}
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Produk</div>
+            </div>
+            <div class="p-3 sm:px-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-center">
+              <div class="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums">
+                {liveLandingCount}
+              </div>
+              <div class="text-[11px] font-semibold text-emerald-700/80 dark:text-emerald-400">Landing Live</div>
+            </div>
+            <div class="p-3 sm:px-4 rounded-2xl bg-cyan-50/80 dark:bg-cyan-950/40 border border-cyan-200/80 dark:border-cyan-800/60 text-center">
+              <div class="text-xl sm:text-2xl font-black text-cyan-700 dark:text-cyan-300 tabular-nums">
+                Rp 0
+              </div>
+              <div class="text-[11px] font-semibold text-cyan-700/80 dark:text-cyan-400">Sewa Server</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter, Search & View Switcher -->
+      <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-7 space-y-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Category Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" role="tablist" aria-label="Filter Kategori Produk">
+            {categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-cat-filter={cat}
+                class={`prod-cat-btn min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  idx === 0
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500'
+                }`}
+              >
+                {cat === 'Semua' ? `Semua (${PRODUCT_CATALOG.length})` : cat}
+              </button>
+            ))}
+          </div>
+
+          <!-- Search & View Mode -->
+          <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+            <div class="relative flex-1 sm:w-64">
+              <input
+                type="search"
+                id="produk-search-input"
+                placeholder="Cari kode 01, nama, atau harga..."
+                class="w-full min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+              />
+            </div>
+            <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+              <button
+                type="button"
+                id="btn-view-cards"
+                class="prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer"
+              >
+                Kartu
+              </button>
+              <button
+                type="button"
+                id="btn-view-table"
+                class="prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+              >
+                Daftar Isi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Funnel Filter Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+              Jalur Funnel:
+            </span>
+            {funnels.map((fn, idx) => (
+              <button
+                type="button"
+                data-funnel-filter={fn}
+                class={`prod-funnel-btn min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  idx === 0
+                    ? 'bg-cyan-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                {fn === 'Semua' ? 'Semua Funnel' : fn}
+              </button>
+            ))}
+          </div>
+          <div id="produk-visible-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+            Menampilkan {PRODUCT_CATALOG.length} dari {PRODUCT_CATALOG.length} produk
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 1: GRID KARTU PRODUK (00 - 20) -->
+      <section id="produk-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        {PRODUCT_CATALOG.map((item) => {
+          const primary = resolvePrimaryHref(item);
+          const funnelLink = buildFunnelHref(item);
+          const searchBlob = `${item.code} ${item.name} ${item.shortDesc} ${item.category} ${item.platform} ${item.priceLabel} ${item.funnel}`.toLowerCase();
+
+          return (
+            <article
+              data-prod-item="1"
+              data-category={item.category}
+              data-funnel={item.funnel}
+              data-search={searchBlob}
+              class={`rounded-2xl bg-white dark:bg-slate-900 border p-5 shadow-sm flex flex-col justify-between transition-all hover:border-cyan-500/60 ${
+                item.isDedicatedPage
+                  ? 'border-cyan-300/80 dark:border-cyan-800/80'
+                  : 'border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              <div>
+                <!-- Header Row: Code + Status -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono text-xs font-extrabold tabular-nums">
+                      {item.code}
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                      {item.category}
+                    </span>
+                  </div>
+                  {item.isDedicatedPage ? (
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">
+                      Landing Live
+                    </span>
+                  ) : (
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold shrink-0">
+                      Fase 5
+                    </span>
+                  )}
+                </div>
+
+                <!-- Title & Desc -->
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-1.5">
+                  {item.name}
+                </h2>
+                <div class="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400 mb-2">
+                  {item.platform}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                  {item.shortDesc}
+                </p>
+              </div>
+
+              <!-- Transparent Price & Funnel Box -->
+              <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Harga Transparan
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 text-[10px] font-extrabold">
+                      {item.funnel}
+                    </span>
+                  </div>
+                  <div class="text-sm font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                    {item.priceLabel}
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    {item.priceNote}
+                  </div>
+                </div>
+
+                <!-- Dual Action Buttons -->
+                <div class="flex items-center gap-2">
+                  <a
+                    href={primary.href}
+                    target={primary.external ? '_blank' : undefined}
+                    rel={primary.external ? 'noopener noreferrer' : undefined}
+                    class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-xs text-center flex items-center justify-center gap-1 transition-colors"
+                  >
+                    <span>{primary.label}</span>
+                    <span>→</span>
+                  </a>
+                  <a
+                    href={funnelLink.href}
+                    target={funnelLink.external ? '_blank' : undefined}
+                    rel={funnelLink.external ? 'noopener noreferrer' : undefined}
+                    class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center transition-colors shrink-0"
+                  >
+                    {item.funnel}
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <!-- VIEW 2: TABEL DAFTAR ISI RINGKAS (00 - 20) -->
+      <section id="produk-table-wrap" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-12">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-4">Kode</th>
+                <th class="py-3.5 px-3">Nama Produk &amp; Platform</th>
+                <th class="py-3.5 px-3">Kategori</th>
+                <th class="py-3.5 px-3">Harga Transparan</th>
+                <th class="py-3.5 px-3">Funnel</th>
+                <th class="py-3.5 px-4 text-right">Halaman</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              {PRODUCT_CATALOG.map((item) => {
+                const primary = resolvePrimaryHref(item);
+                const funnelLink = buildFunnelHref(item);
+                const searchBlob = `${item.code} ${item.name} ${item.shortDesc} ${item.category} ${item.platform} ${item.priceLabel} ${item.funnel}`.toLowerCase();
+
+                return (
+                  <tr
+                    data-prod-item="1"
+                    data-category={item.category}
+                    data-funnel={item.funnel}
+                    data-search={searchBlob}
+                    class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                  >
+                    <td class="py-3.5 px-4 align-top font-mono font-extrabold text-slate-900 dark:text-white tabular-nums">
+                      {item.code}
+                    </td>
+                    <td class="py-3.5 px-3 align-top">
+                      <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 flex-wrap">
+                        <span>{item.name}</span>
+                        {item.isDedicatedPage && (
+                          <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">
+                            Live
+                          </span>
+                        )}
+                      </div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        {item.platform} · {item.shortDesc}
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 align-top text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {item.category}
+                    </td>
+                    <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                      <div class="font-bold text-slate-900 dark:text-white tabular-nums">{item.priceLabel}</div>
+                      <div class="text-[10.5px] text-slate-500 dark:text-slate-400">{item.priceNote}</div>
+                    </td>
+                    <td class="py-3.5 px-3 align-top whitespace-nowrap">
+                      <a
+                        href={funnelLink.href}
+                        target={funnelLink.external ? '_blank' : undefined}
+                        rel={funnelLink.external ? 'noopener noreferrer' : undefined}
+                        class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[11px] transition-colors"
+                      >
+                        {item.funnel}
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                      <a
+                        href={primary.href}
+                        target={primary.external ? '_blank' : undefined}
+                        rel={primary.external ? 'noopener noreferrer' : undefined}
+                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors"
+                      >
+                        {primary.label} →
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Empty Filter State -->
+      <div id="produk-empty-state" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center mb-12">
+        <p class="text-base font-extrabold text-slate-900 dark:text-white mb-1">Tidak Ada Produk yang Cocok</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Coba ubah filter kategori, jalur funnel, atau kata kunci pencarian Anda.
+        </p>
+      </div>
+
+      <!-- Bottom Consultation Bridge -->
+      <section class="rounded-3xl bg-slate-900 text-white border border-slate-800 p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+            Jalur Aman Tanpa Salah Beli
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">
+            Bingung Memilih Sistem Nomor Berapa yang Paling Pas?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Ceritakan alur kerja sekolah, acara lomba, atau bisnis Anda lewat WhatsApp. Kang Apri bantu petakan solusi 1 lembar secara gratis sebelum Anda memutuskan berlangganan atau setup sistem.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20melihat%20Daftar%20Isi%2021%20Sistem%20INKARSA%20dan%20ingin%20konsultasi%20Audit%20Alur%20Kerja%20Gratis."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full md:w-auto shrink-0 px-6 py-3.5 min-h-[46px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center inline-flex items-center justify-center gap-2 transition-colors"
+        >
+          <span>💬 Audit Alur Kerja Gratis (WA)</span>
+        </a>
+      </section>
+
+    </div>
+  </div>
+
+  <MobileBottomBar />
+
+  <script is:inline>
+    (function () {
+      function initProdukDirectory() {
+        var catBtns = Array.from(document.querySelectorAll('.prod-cat-btn'));
+        var funnelBtns = Array.from(document.querySelectorAll('.prod-funnel-btn'));
+        var searchInput = document.getElementById('produk-search-input');
+        var cardsGrid = document.getElementById('produk-cards-grid');
+        var tableWrap = document.getElementById('produk-table-wrap');
+        var btnCards = document.getElementById('btn-view-cards');
+        var btnTable = document.getElementById('btn-view-table');
+        var emptyState = document.getElementById('produk-empty-state');
+        var countLabel = document.getElementById('produk-visible-count');
+
+        if (!cardsGrid || !tableWrap) return;
+
+        var activeCat = 'Semua';
+        var activeFunnel = 'Semua';
+
+        function applyFilters() {
+          var q = (searchInput && searchInput.value ? searchInput.value : '').toLowerCase().trim();
+          var cardItems = Array.from(cardsGrid.querySelectorAll('[data-prod-item="1"]'));
+          var tableRows = Array.from(tableWrap.querySelectorAll('[data-prod-item="1"]'));
+          var visibleCount = 0;
+
+          cardItems.forEach(function (el, idx) {
+            var cat = el.getAttribute('data-category') || '';
+            var fn = el.getAttribute('data-funnel') || '';
+            var text = el.getAttribute('data-search') || '';
+            var ok =
+              (activeCat === 'Semua' || cat === activeCat) &&
+              (activeFunnel === 'Semua' || fn === activeFunnel) &&
+              (!q || text.indexOf(q) !== -1);
+
+            el.style.display = ok ? '' : 'none';
+            if (tableRows[idx]) {
+              tableRows[idx].style.display = ok ? '' : 'none';
+            }
+            if (ok) visibleCount += 1;
+          });
+
+          if (countLabel) {
+            countLabel.textContent = 'Menampilkan ' + visibleCount + ' dari ' + cardItems.length + ' produk';
+          }
+          if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+          }
+        }
+
+        catBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat-filter') || 'Semua';
+            catBtns.forEach(function (b) {
+              var isAct = b === btn;
+              b.className = isAct
+                ? 'prod-cat-btn min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
+                : 'prod-cat-btn min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500';
+            });
+            applyFilters();
+          });
+        });
+
+        funnelBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFunnel = btn.getAttribute('data-funnel-filter') || 'Semua';
+            funnelBtns.forEach(function (b) {
+              var isAct = b === btn;
+              b.className = isAct
+                ? 'prod-funnel-btn min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-cyan-600 text-white'
+                : 'prod-funnel-btn min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+            applyFilters();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', applyFilters);
+        }
+
+        function setView(mode) {
+          var isTable = mode === 'table';
+          cardsGrid.classList.toggle('hidden', isTable);
+          tableWrap.classList.toggle('hidden', !isTable);
+          if (btnCards && btnTable) {
+            btnCards.className = !isTable
+              ? 'prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+              : 'prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
+            btnTable.className = isTable
+              ? 'prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+              : 'prod-view-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
+          }
+        }
+
+        if (btnCards) btnCards.addEventListener('click', function () { setView('cards'); });
+        if (btnTable) btnTable.addEventListener('click', function () { setView('table'); });
+
+        applyFilters();
+      }
+
+      initProdukDirectory();
+      document.addEventListener('astro:page-load', initProdukDirectory);
+    })();
+  </script>
+</Layout>

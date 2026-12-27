@@ -1,0 +1,367 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { INTERVIEW_BATCHES, PRODUCT_CATALOG } from '../../data/productCatalog';
+
+const orderedProducts = [...PRODUCT_CATALOG].sort((a, b) => a.interviewPriority - b.interviewPriority);
+const totalProducts = orderedProducts.length;
+
+const batchGroups = INTERVIEW_BATCHES.map((b) => ({
+  ...b,
+  items: orderedProducts.filter((p) => p.interviewBatch === b.id),
+}));
+
+const seoProps = {
+  title: 'Jadwal & Checklist Wawancara 21 Produk (00-20) | INKARSA Studio',
+  description:
+    'Checklist interaktif berurutan untuk wawancara produk INKARSA (Batch 1 s.d. Batch 5), kalibrasi landing page /sistem/[slug], dan produksi video trailer VO Arlo.',
+  noindex: true,
+};
+---
+
+<Layout seo={seoProps} minimalChrome={true}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <div class="doc-shell min-h-screen bg-[#f6f7fb] text-[#1e293b] print:bg-white">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 print:hidden">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-8 h-8 rounded-lg object-contain bg-[#f4f6ff] border border-[#e0e7ff] p-1" />
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold leading-tight text-[#1e293b]">
+              Checklist Wawancara 21 Produk INKARSA (Urutan Batch 1-5)
+            </div>
+            <div class="text-[11px] font-semibold text-[#4f46e5]">
+              Batch 1: 01 KOMANDO &amp; 03 Si Paling Rekap · Auto-Save &amp; Cetak A4
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/admin" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+            ← Dashboard /admin
+          </a>
+          <a href="/produk" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f4f6ff] hover:bg-[#e0e7ff] text-[#3730a3] border border-[#e0e7ff] transition-colors">
+            Direktori /produk
+          </a>
+          <button type="button" id="copy-interview-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] border border-[#a7f3d0] cursor-pointer transition-colors">
+            Salin Progres
+          </button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] hover:bg-[#4338ca] text-white cursor-pointer transition-colors">
+            Cetak / PDF A4
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[900px] mx-auto px-3 sm:px-5 py-7 print:p-0 print:max-w-none space-y-6">
+      <!-- Live Interactive Interview Progress Tracker -->
+      <section class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-4 print:hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#4f46e5]">
+              Master Roadmap V3 · Antrean Wawancara Terurut
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#1e293b] mt-0.5">
+              Jadwal &amp; Checklist Wawancara {totalProducts} Produk (00-20)
+            </h1>
+          </div>
+          <div class="text-right">
+            <div id="iv-percent" class="text-2xl font-black text-[#065f46] leading-none tabular-nums">0%</div>
+            <div id="iv-count" class="text-[11px] font-semibold text-[#64748b] mt-0.5 tabular-nums">0 / {totalProducts} produk tuntas</div>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
+          <div id="iv-bar" class="h-full bg-[#10b981] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-1.5" id="batch-filter-bar">
+            <button type="button" data-filter-batch="all" class="batch-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#312e81] text-white cursor-pointer">
+              Semua ({totalProducts})
+            </button>
+            {batchGroups.map((b) => (
+              <button type="button" data-filter-batch={b.id} class="batch-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f4f6ff] text-[#3730a3] border border-[#e0e7ff] hover:bg-[#e0e7ff] cursor-pointer">
+                {b.id} ({b.items.length})
+              </button>
+            ))}
+          </div>
+          <button type="button" id="reset-interview-btn" class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">
+            Reset Centang
+          </button>
+        </div>
+      </section>
+
+      <!-- PRINT-ONLY COVER PAGE -->
+      <section class="hidden print:flex a4-cover bg-white flex-col justify-between p-10">
+        <div class="h-2 w-full flex">
+          <div class="flex-1 bg-[#c7d2fe]"></div>
+          <div class="w-1/3 bg-[#a7f3d0]"></div>
+          <div class="w-1/6 bg-[#bae6fd]"></div>
+        </div>
+        <div class="flex-1 flex flex-col justify-between py-10 px-6">
+          <div class="flex items-center gap-3">
+            <img src="/images/logo-inkarsa.svg" alt="INKARSA" class="w-11 h-11 rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-1.5 object-contain" />
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#4f46e5]">INKARSA STUDIO · ROADMAP PRODUK</div>
+              <div class="text-xs text-[#64748b]">Panduan Wawancara, Kalibrasi &amp; Video Trailer</div>
+            </div>
+          </div>
+
+          <div class="my-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[11px] font-bold text-[#065f46] mb-5">
+              Urutan Baku {totalProducts} Produk (Kode 00 s.d. 20)
+            </span>
+            <h1 class="text-4xl font-extrabold text-[#1e293b] leading-tight">
+              Jadwal &amp; Checklist Wawancara<br />21 Produk Ekosistem INKARSA
+            </h1>
+            <p class="mt-4 text-base text-[#475569] max-w-lg leading-relaxed">
+              Setiap sesi wawancara menggali fakta lapangan nyata (nol angka karangan) untuk kalibrasi Landing Page <strong>/sistem/[slug]</strong> dan produksi video trailer 30 detik memakai VO <strong>Arlo</strong>.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-slate-200 flex justify-between text-[11px] text-[#64748b]">
+            <span>Arsitek Sistem: M. Apriyanto Wijaya, S.Tr. (Kang Apri) · INKARSA</span>
+            <span>Format Siap Cetak A4 Potret</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATURAN WAWANCARA RINGKAS -->
+      <section class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3 print:shadow-none">
+        <div class="flex items-center gap-2.5">
+          <span class="section-pill">PROTOKOL WAWANCARA</span>
+          <h2 class="text-base font-extrabold text-[#1e293b]">Aturan Baku Setiap Sesi Wawancara Produk</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="rounded-xl bg-[#f4f6ff] border border-[#e0e7ff] p-3.5 space-y-1.5">
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#3730a3]">1. Cek Fakta &amp; Data Nyata</div>
+            <p class="text-[#334155] leading-relaxed">
+              Kumpulkan jumlah pengguna riil, modul terbaru, versi APK/GAS, serta kendala lapangan nyata. Dilarang mengarang angka atau testimoni.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#fffbeb] border border-[#fde68a] p-3.5 space-y-1.5">
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#92400e]">2. Landing Page 30 Detik</div>
+            <p class="text-[#78350f] leading-relaxed">
+              Halaman <strong>/sistem/[slug]</strong> fokus etalase cepat (video trailer + screenshot asli + harga transparan + tombol funnel WA/Beli).
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] p-3.5 space-y-1.5">
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#065f46]">3. Trailer VO Arlo + Cut</div>
+            <p class="text-[#047857] leading-relaxed">
+              Hook masalah 0-5 dtk -> Solusi screenshot -> Bukti angka + CTA &amp; langsung cut via <strong>19 Inkarsa Video Engine</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATCH GROUPS (1 - 5) -->
+      {batchGroups.map((batch) => (
+        <section
+          data-batch-group={batch.id}
+          class="batch-group rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 print:shadow-none print:break-before-page"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <div class="flex items-center gap-2.5">
+              <span class="section-pill">{batch.id}</span>
+              <div>
+                <h2 class="text-base font-extrabold text-[#1e293b] leading-tight">
+                  {batch.title} <span class="text-xs font-bold text-[#4f46e5]">({batch.targetPhase})</span>
+                </h2>
+                <div class="text-[11.5px] text-[#64748b]">{batch.desc}</div>
+              </div>
+            </div>
+            <span class="batch-progress-pill px-2.5 py-1 rounded-full bg-[#f4f6ff] text-[#3730a3] text-[11px] font-extrabold tabular-nums" data-batch-pill={batch.id}>
+              0/{batch.items.length} Tuntas
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            {batch.items.map((item) => (
+              <article
+                class="iv-card rounded-xl border border-slate-200 bg-white p-4 transition-colors break-inside-avoid"
+                data-iv-code={item.code}
+                data-iv-batch={batch.id}
+              >
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="doc-code">URUTAN #{item.interviewPriority}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-extrabold">
+                      KODE {item.code}
+                    </span>
+                    <h3 class="text-sm font-extrabold text-[#1e293b]">{item.interviewTitle}</h3>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#f0f9ff] border border-[#bae6fd] text-[#0369a1] text-[10.5px] font-bold shrink-0">
+                    Funnel: {item.funnel}
+                  </span>
+                </div>
+
+                <p class="text-xs text-[#475569] mb-2.5">
+                  <strong class="text-[#1e293b]">Fokus Pertanyaan Wawancara:</strong> {item.interviewFocus}
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b] mb-3 bg-[#f8fafc] border border-slate-200/80 rounded-lg px-3 py-2">
+                  <span><strong>Kategori:</strong> {item.category} · <strong>Harga:</strong> {item.priceLabel}</span>
+                  <a href={item.landingUrl} class="font-bold text-[#4f46e5] hover:underline print:hidden">
+                    {item.landingLabel} →
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-xs">
+                  {(['wawancara', 'landing', 'trailer', 'publish'] as const).map((stage) => {
+                    const labels = {
+                      wawancara: '1. Wawancara Fakta',
+                      landing: '2. Update / Buat /sistem/[slug]',
+                      trailer: '3. Trailer VO Arlo',
+                      publish: '4. QA & Tayang Live',
+                    };
+                    return (
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-semibold text-[#334155]">
+                        <input type="checkbox" class="iv-cb w-4 h-4 rounded accent-[#10b981] cursor-pointer" data-prod={item.code} data-stage={stage} />
+                        <span>{labels[stage]}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  </div>
+
+  <style>
+    .doc-shell { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .section-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; background: #312e81; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+    .doc-code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; background: #f0f9ff; border: 1px solid #bae6fd; color: #0369a1; padding: 1.5px 6px; border-radius: 5px; white-space: nowrap; }
+    .iv-card.is-done { background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
+    @media print {
+      @page { size: A4 portrait; margin: 7mm; }
+      html, body { background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .a4-cover { height: 280mm !important; page-break-after: always !important; break-after: page !important; }
+      .batch-group { display: block !important; }
+    }
+  </style>
+
+  <script is:inline define:vars={{ totalProducts }}>
+    (function () {
+      var STORAGE_KEY = 'inkarsa_product_interview_checklist_v1';
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      var state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      var checkboxes = Array.from(document.querySelectorAll('.iv-cb'));
+      var cards = Array.from(document.querySelectorAll('.iv-card'));
+      var percentEl = document.getElementById('iv-percent');
+      var countEl = document.getElementById('iv-count');
+      var barEl = document.getElementById('iv-bar');
+      var copyBtn = document.getElementById('copy-interview-btn');
+      var resetBtn = document.getElementById('reset-interview-btn');
+
+      function syncUI() {
+        checkboxes.forEach(function (cb) {
+          var code = cb.getAttribute('data-prod');
+          var stage = cb.getAttribute('data-stage');
+          cb.checked = !!(state[code] && state[code][stage]);
+        });
+
+        var doneCount = 0;
+        var batchTotals = {};
+        var batchDone = {};
+
+        cards.forEach(function (card) {
+          var code = card.getAttribute('data-iv-code');
+          var batch = card.getAttribute('data-iv-batch');
+          batchTotals[batch] = (batchTotals[batch] || 0) + 1;
+          var obj = state[code] || {};
+          var isComplete = !!(obj.wawancara && obj.landing && obj.trailer && obj.publish);
+          card.classList.toggle('is-done', isComplete);
+          if (isComplete) {
+            doneCount += 1;
+            batchDone[batch] = (batchDone[batch] || 0) + 1;
+          }
+        });
+
+        var pct = Math.round((doneCount / totalProducts) * 100);
+        if (percentEl) percentEl.textContent = pct + '%';
+        if (countEl) countEl.textContent = doneCount + ' / ' + totalProducts + ' produk tuntas';
+        if (barEl) barEl.style.width = pct + '%';
+
+        document.querySelectorAll('.batch-progress-pill').forEach(function (pill) {
+          var b = pill.getAttribute('data-batch-pill');
+          pill.textContent = (batchDone[b] || 0) + '/' + (batchTotals[b] || 0) + ' Tuntas';
+        });
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var code = cb.getAttribute('data-prod');
+          var stage = cb.getAttribute('data-stage');
+          if (!state[code]) state[code] = {};
+          state[code][stage] = cb.checked;
+          saveState();
+          syncUI();
+        });
+      });
+
+      var filterBtns = Array.from(document.querySelectorAll('.batch-filter-btn'));
+      var groups = Array.from(document.querySelectorAll('.batch-group'));
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter-batch');
+          groups.forEach(function (g) {
+            g.classList.toggle('hidden', !(target === 'all' || g.getAttribute('data-batch-group') === target));
+          });
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'batch-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#312e81] text-white cursor-pointer'
+              : 'batch-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f4f6ff] text-[#3730a3] border border-[#e0e7ff] hover:bg-[#e0e7ff] cursor-pointer';
+          });
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async function () {
+          var done = 0;
+          var lines = ['PROGRES WAWANCARA & LAUNCH 21 PRODUK INKARSA (00-20):'];
+          cards.forEach(function (card) {
+            var code = card.getAttribute('data-iv-code');
+            var batch = card.getAttribute('data-iv-batch');
+            var obj = state[code] || {};
+            var count = ['wawancara', 'landing', 'trailer', 'publish'].filter(function (k) { return obj[k]; }).length;
+            if (count === 4) done += 1;
+            lines.push((count === 4 ? '[TUNTAS]' : '[' + count + '/4]') + ' Kode ' + code + ' (' + batch + ')');
+          });
+          lines.splice(1, 0, 'Total Tuntas: ' + done + '/' + totalProducts + ' produk\n');
+          try {
+            await navigator.clipboard.writeText(lines.join('\n'));
+            copyBtn.textContent = 'Tersalin ✓';
+            setTimeout(function () { copyBtn.textContent = 'Salin Progres'; }, 2000);
+          } catch (e) {}
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (confirm('Reset seluruh centang progres wawancara 21 produk di browser ini?')) {
+            state = {};
+            saveState();
+            syncUI();
+          }
+        });
+      }
+
+      syncUI();
+    })();
+  </script>
+</Layout>

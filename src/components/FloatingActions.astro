@@ -1,14 +1,14 @@
 ---
 ---
 
-<div class="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3 pointer-events-none">
+<div class="fixed bottom-24 md:bottom-6 right-4 lg:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none print:hidden">
   
-  <!-- Back To Top Button -->
+  <!-- Back To Top Button (Global: Mobile above MobileBottomBar, Tablet & Desktop) -->
   <button
     type="button"
     id="back-to-top-btn"
-    class="pointer-events-auto opacity-0 translate-y-4 pointer-events-none transition-all duration-300 w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer group"
-    aria-label="Kembali ke atas"
+    class="pointer-events-auto opacity-0 translate-y-4 pointer-events-none transition-all duration-300 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-100 shadow-lg hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-cyan-500/60 flex items-center justify-center cursor-pointer group active:scale-95"
+    aria-label="Kembali ke atas halaman"
     title="Kembali ke atas"
   >
     <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,12 +16,12 @@
     </svg>
   </button>
 
-  <!-- Floating WhatsApp Action Button (Accessible Name Matches Visible Text) -->
+  <!-- Floating WhatsApp Action Button (Desktop Only; Mobile uses MobileBottomBar) -->
   <a
     href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20saja%20melihat%20website%20INKARSA%20dan%20tertarik%20berkonsultasi%20tentang%20sistem%20otomasi."
     target="_blank"
     rel="noopener noreferrer"
-    class="pointer-events-auto flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-emerald-700 hover:bg-emerald-600 text-white shadow-xl hover:shadow-emerald-500/25 transition-all duration-300 group hover:scale-105"
+    class="hidden lg:flex pointer-events-auto items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-emerald-700 hover:bg-emerald-600 text-white shadow-xl hover:shadow-emerald-500/25 transition-all duration-300 group hover:scale-105"
     aria-label="Tanya Kang Apri via WhatsApp"
   >
     <!-- Live Green Pulse Dot -->
@@ -40,32 +40,35 @@
 </div>
 
 <script>
-  const initFloatingActions = () => {
+  const updateBackToTopVisibility = () => {
     const backToTopBtn = document.getElementById('back-to-top-btn');
-
-    const handleScroll = () => {
-      if (!backToTopBtn) return;
-      if (window.scrollY > 350) {
-        backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-        backToTopBtn.classList.add('opacity-100', 'translate-y-0');
-      } else {
-        backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
-        backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    if (backToTopBtn) {
-      backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth',
-        });
-      });
+    if (!backToTopBtn) return;
+    if (window.scrollY > 320) {
+      backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+    } else {
+      backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
     }
   };
 
-  initFloatingActions();
-  document.addEventListener('astro:after-swap', initFloatingActions);
+  const bindFloatingActions = () => {
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    if (backToTopBtn && backToTopBtn.getAttribute('data-bound') !== '1') {
+      backToTopBtn.setAttribute('data-bound', '1');
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    updateBackToTopVisibility();
+  };
+
+  if (!(window as unknown as { __inkarsaFloatingScrollBound?: boolean }).__inkarsaFloatingScrollBound) {
+    (window as unknown as { __inkarsaFloatingScrollBound?: boolean }).__inkarsaFloatingScrollBound = true;
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+  }
+
+  bindFloatingActions();
+  document.addEventListener('astro:page-load', bindFloatingActions);
+  document.addEventListener('astro:after-swap', bindFloatingActions);
 </script>

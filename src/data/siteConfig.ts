@@ -49,22 +49,28 @@ export const siteConfig: SiteConfig = {
     },
   ],
   navLinks: [
-    { name: 'Beranda', href: '/#beranda' },
+    { name: 'Beranda', href: '/' },
     { name: 'Paket', href: '/#layanan' },
-    { name: 'Sistem', href: '/#proyek' },
+    { name: 'Sistem', href: '/produk' },
+    { name: 'Belajar', href: '/belajar' },
     {
       name: 'Tentang',
       href: '/inkarsa',
       children: [
         {
-          name: 'Tentang INKARSA',
-          href: '/inkarsa',
-          desc: 'Visi, Misi, Filosofi & Profil Kang Apri',
+          name: 'Mengenal Kang Apri',
+          href: '/apri',
+          desc: 'Kisah 3 babak perjalanan, angka nyata & fokus saat ini',
         },
         {
-          name: 'DNA INKARSA 2027 ⭐',
+          name: 'Tentang INKARSA',
+          href: '/inkarsa',
+          desc: 'Visi, misi, filosofi & App Hub INKARSA',
+        },
+        {
+          name: 'DNA INKARSA 2027',
           href: '/dna',
-          desc: '10 Standar Baku UI/UX Gen-Z, Outbox 0ms, OTA & SHA-256',
+          desc: '10 standar baku UI/UX, Outbox 0ms, OTA & SHA-256',
         },
         {
           name: 'Demo Simulasi',
@@ -72,19 +78,14 @@ export const siteConfig: SiteConfig = {
           desc: 'Uji langsung sistem G-7KAIH (data simulasi)',
         },
         {
-          name: 'Portal Kelas /belajar',
-          href: '/belajar',
-          desc: 'Belajar membangun sistem & Starter Kit',
-        },
-        {
           name: 'Dokumentasi KOMANDO',
           href: '/dokumentasi/komando',
-          desc: 'Buku Manual Resmi 16 Modul Paskibra',
+          desc: 'Buku manual resmi modul Paskibra',
         },
         {
-          name: 'Onboarding & Panduan G-7KAIH',
+          name: 'Panduan & Onboarding G-7KAIH',
           href: '/dokumentasi/g7kaih',
-          desc: 'Pusat Onboarding Sekolah, APK & Panduan Orang Tua',
+          desc: 'Pusat onboarding sekolah, APK & panduan orang tua',
         },
       ],
     },
