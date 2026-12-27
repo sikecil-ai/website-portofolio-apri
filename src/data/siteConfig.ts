@@ -1,8 +1,8 @@
 import type { SiteConfig } from '../types';
 
 export const siteConfig: SiteConfig = {
-  name: 'INKARSA — Inovasi Karya Semesta Raya',
-  title: 'INKARSA | Inovasi Karya Semesta Raya — Solusi Teknologi & Otomasi oleh Kang Apri',
+  name: 'INKARSA - Inovasi Karya Semesta Raya',
+  title: 'INKARSA | Inovasi Karya Semesta Raya - Solusi Teknologi & Otomasi oleh Kang Apri',
   subtitle: 'Menumbuhkan Potensi. Menghadirkan Manfaat.',
   description: 'INKARSA (Inovasi Karya Semesta Raya) adalah studio solusi teknologi, sistem SaaS pendidikan & UMKM, serta otomasi alur kerja tanpa biaya sewa server yang diarsiteki langsung oleh M. Apriyanto Wijaya, S.Tr. (Kang Apri) di Kota Cimahi.',
   bio: 'INKARSA (Inovasi Karya Semesta Raya) dibangun bersama Kang Apri untuk membantu institusi pendidikan, organisasi, dan pemilik bisnis mengubah alur kerja manual menjadi sistem digital yang rapi, cepat, dan bebas biaya server bulanan.',
@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
   phone: '+6282118313655',
   url: 'https://madebyaapri.vercel.app',
   ogImage: '/images/og-image.png',
-  author: 'M. Apriyanto Wijaya, S.Tr. (Kang Apri) — Founder, INKARSA',
+  author: 'M. Apriyanto Wijaya, S.Tr. (Kang Apri), Founder INKARSA',
   status: {
     available: true,
     text: 'INKARSA • Tersedia untuk Konsultasi Sistem & Otomasi Bisnis via WhatsApp',
