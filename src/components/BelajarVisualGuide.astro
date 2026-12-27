@@ -78,28 +78,34 @@ const { moduleId } = Astro.props;
         </svg>
       </div>
 
-      <!-- Real Proof Screenshots -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png"
-            alt="Contoh nyata Dashboard G-7KAIH berbasis Google Sheets + Apps Script"
-            loading="lazy"
-            class="w-full h-44 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-emerald-400">Bukti Nyata #1:</strong> Dashboard G-7KAIH (871 siswa MAN Kota Cimahi) — 100% Google Sheets + Apps Script.
+      <!-- Real Proof Screenshots (Full Frame + Click to Zoom) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png" data-zoom-caption="Bukti Nyata #1: Dashboard G-7KAIH (871 siswa MAN Kota Cimahi) berbasis Google Sheets + Apps Script">
+            <img
+              src="/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png"
+              alt="Contoh nyata Dashboard G-7KAIH berbasis Google Sheets + Apps Script"
+              loading="lazy"
+              class="w-full h-56 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-emerald-400">Bukti Nyata #1:</strong> Dashboard G-7KAIH (871 siswa)</span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/komando/komando-desktop-cockpit.png"
-            alt="Contoh nyata Sistem KOMANDO Paskibra berbasis Google Sheets + Apps Script"
-            loading="lazy"
-            class="w-full h-44 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-cyan-400">Bukti Nyata #2:</strong> Cockpit KOMANDO (147 anggota) — dari 1 Sheet lahir Rapor, Sertifikat &amp; SPJ 5 menit.
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/komando/komando-desktop-cockpit.png" data-zoom-caption="Bukti Nyata #2: Cockpit KOMANDO berbasis Google Sheets + Apps Script">
+            <img
+              src="/images/screenshots/komando/komando-desktop-cockpit.png"
+              alt="Contoh nyata Sistem KOMANDO Paskibra berbasis Google Sheets + Apps Script"
+              loading="lazy"
+              class="w-full h-56 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-cyan-400">Bukti Nyata #2:</strong> Cockpit KOMANDO (147 anggota)</span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
       </div>
@@ -156,7 +162,7 @@ const { moduleId } = Astro.props;
         <!-- Bottom Archive Bar -->
         <rect x="12" y="220" width="796" height="38" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
         <text x="410" y="243" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">
-          📦 Strategi Ganti Tahun Ajaran: Duplikat Tab Transaksi → "Transaksi_2025" → Kosongkan Tab Aktif → Performa Tetap &lt; 1 Detik!
+          📦 Strategi Arsip Periodik: Duplikat Tab Transaksi → "Transaksi_Arsip_2025" → Kosongkan Tab Aktif agar Tetap Ringan!
         </text>
       </svg>
     </div>
@@ -219,49 +225,55 @@ const { moduleId } = Astro.props;
       <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 overflow-x-auto">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-            🖼️ Panduan Visual 4 — Perbedaan Kecepatan: Loop Sel vs Batch getValues()
+            🖼️ Panduan Visual 4: Perbedaan Performa Loop Sel vs Batch getValues()
           </span>
-          <span class="text-[10px] text-emerald-400 font-mono">100x Lebih Cepat!</span>
+          <span class="text-[10px] text-emerald-400 font-mono">1x Panggilan I/O</span>
         </div>
         <svg viewBox="0 0 820 215" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan Performa Loop getRange vs Batch getValues">
           <!-- Slow Row -->
           <rect x="14" y="18" width="792" height="80" rx="12" fill="#1f1215" stroke="#e11d48" stroke-width="1.5" />
-          <text x="34" y="44" fill="#fda4af" font-size="12" font-weight="800">❌ CARA SALAH (Pemula): Loop getRange(i, 1).getValue() untuk 871 baris</text>
-          <rect x="34" y="56" width="620" height="24" rx="6" fill="#e11d48" />
-          <text x="344" y="72" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">871x bolak-balik server Google → Loading 28 – 40 detik (Timeout / Lemot!)</text>
-          <text x="675" y="73" fill="#fb7185" font-size="13" font-weight="900">~35 detik</text>
+          <text x="34" y="44" fill="#fda4af" font-size="12" font-weight="800">❌ CARA LAMBAT (Pemula): Loop getRange(i, 1).getValue() baris demi baris</text>
+          <rect x="34" y="56" width="590" height="24" rx="6" fill="#e11d48" />
+          <text x="329" y="72" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">Ratusan kali bolak-balik server Google → Loading lama / rawan timeout</text>
+          <text x="646" y="73" fill="#fb7185" font-size="12" font-weight="900">Sangat Lambat</text>
 
           <!-- Fast Row -->
           <rect x="14" y="114" width="792" height="84" rx="12" fill="#052e16" stroke="#10b981" stroke-width="1.8" />
-          <text x="34" y="140" fill="#6ee7b7" font-size="12" font-weight="800">✅ CARA PRODUKSI: 1x Batch getRange(2, 1, lastRow-1, 6).getValues() → Filter di Memori</text>
+          <text x="34" y="140" fill="#6ee7b7" font-size="12" font-weight="800">✅ CARA CEPAT: 1x Batch getRange(2, 1, lastRow-1, 6).getValues() → Filter di Memori</text>
           <rect x="34" y="154" width="74" height="24" rx="6" fill="#10b981" />
-          <text x="122" y="170" fill="#ecfdf5" font-size="11" font-weight="700">1x tarik seluruh array → hitung di RAM JavaScript → kirim JSON kecil ke HP</text>
-          <text x="675" y="171" fill="#34d399" font-size="14" font-weight="900">0,3 detik ⚡</text>
+          <text x="122" y="170" fill="#ecfdf5" font-size="11" font-weight="700">1x tarik seluruh array → olah di RAM JavaScript → kirim JSON ringan ke HP</text>
+          <text x="646" y="171" fill="#34d399" font-size="12" font-weight="900">1x I/O Cepat ⚡</text>
         </svg>
       </div>
 
-      <!-- Real Mobile Input + Dashboard Screenshots -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/g7kaih/g7kaih-05-mobile-form-jurnal.jpg"
-            alt="Contoh tampilan Form Input Mobile 1 Menit di HP"
-            loading="lazy"
-            class="w-full h-52 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-emerald-400">Contoh Form HP:</strong> Nyaman disentuh jempol, kirim via <code class="text-cyan-300">google.script.run</code>.
+      <!-- Real Mobile Input + Dashboard Screenshots (Full Frame + Zoom) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/g7kaih/g7kaih-05-mobile-form-jurnal.jpg" data-zoom-caption="Contoh Form Input Mobile 1 Menit di HP via google.script.run">
+            <img
+              src="/images/screenshots/g7kaih/g7kaih-05-mobile-form-jurnal.jpg"
+              alt="Contoh tampilan Form Input Mobile 1 Menit di HP"
+              loading="lazy"
+              class="w-full h-64 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-emerald-400">Contoh Form HP:</strong> Ramah jempol via <code class="text-cyan-300">google.script.run</code></span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png"
-            alt="Contoh tampilan Rekap Partisipasi Kelas hasil Batch Read"
-            loading="lazy"
-            class="w-full h-52 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-cyan-400">Contoh Rekap Real-Time:</strong> Hasil agregasi 1x <code class="text-emerald-300">getValues()</code> langsung tampil per kelas.
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png" data-zoom-caption="Contoh Rekap Real-Time hasil 1x Batch Read getValues()">
+            <img
+              src="/images/screenshots/g7kaih/g7kaih-03-desktop-partisipasi-kelas.png"
+              alt="Contoh tampilan Rekap Partisipasi Kelas hasil Batch Read"
+              loading="lazy"
+              class="w-full h-64 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-cyan-400">Contoh Rekap Real-Time:</strong> Hasil 1x <code class="text-emerald-300">getValues()</code></span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
       </div>
@@ -373,28 +385,34 @@ const { moduleId } = Astro.props;
         </svg>
       </div>
 
-      <!-- Real KOMANDO Database -> Rapor Proof -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/komando/komando-08-database-anggota.jpg"
-            alt="Database Anggota KOMANDO sebagai 1 data murni"
-            loading="lazy"
-            class="w-full h-52 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-emerald-400">Input (1 Data Murni):</strong> Daftar anggota &amp; riwayat aktivitas tersimpan rapi.
+      <!-- Real KOMANDO Database -> Rapor Proof (Full Frame + Zoom) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/komando/komando-08-database-anggota.jpg" data-zoom-caption="Input (1 Data Murni): Daftar anggota & riwayat aktivitas KOMANDO">
+            <img
+              src="/images/screenshots/komando/komando-08-database-anggota.jpg"
+              alt="Database Anggota KOMANDO sebagai 1 data murni"
+              loading="lazy"
+              class="w-full h-64 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-emerald-400">Input (1 Data Murni):</strong> Database anggota rapi</span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
-          <img
-            src="/images/screenshots/komando/komando-09-rapor-profil-selina.jpg"
-            alt="Output Rapor Profil Anggota otomatis dari 1 data murni"
-            loading="lazy"
-            class="w-full h-52 object-cover object-top"
-          />
-          <figcaption class="px-3.5 py-2.5 text-[11px] text-slate-300 bg-slate-950 border-t border-slate-800">
-            <strong class="text-cyan-400">Output Otomatis:</strong> Rapor profil &amp; evaluasi siap cetak tanpa rekap manual.
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+          <button type="button" class="belajar-zoom-trigger block w-full bg-slate-950 p-2 cursor-zoom-in" data-zoom-src="/images/screenshots/komando/komando-09-rapor-profil-selina.jpg" data-zoom-caption="Output Otomatis: Rapor profil & evaluasi siap cetak dari 1 data murni">
+            <img
+              src="/images/screenshots/komando/komando-09-rapor-profil-selina.jpg"
+              alt="Output Rapor Profil Anggota otomatis dari 1 data murni"
+              loading="lazy"
+              class="w-full h-64 object-contain rounded-lg"
+            />
+          </button>
+          <figcaption class="px-3.5 py-2.5 text-xs text-slate-300 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span><strong class="text-cyan-400">Output Otomatis:</strong> Rapor evaluasi siap cetak</span>
+            <span class="text-[10px] text-cyan-400 font-semibold shrink-0">Klik zoom</span>
           </figcaption>
         </figure>
       </div>

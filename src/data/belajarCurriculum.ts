@@ -89,17 +89,17 @@ export const CURRICULUM_LEVELS: CurriculumLevel[] = [
     pricePromo: 'Rp 29.000',
     priceNormal: 'Rp 99.000',
     priceNumber: 29000,
-    upgradeNoteFromL1: 'Level awal — sudah termasuk Portal Praktik 7 Pos + Starter Kit',
-    totalDuration: '±30 menit (5 Video Pendek)',
-    outputApp: 'Web App Input HP + Simpan Sheets + Upload Foto Drive + Cetak A4',
+    upgradeNoteFromL1: 'Level awal · sudah termasuk Portal Praktik 7 Pos + Starter Kit "Si Paling Lapor"',
+    totalDuration: '7 Pos Praktik + 5 Video Pendek (Menyusul)',
+    outputApp: 'Web App "Si Paling Lapor" (Input HP + Dashboard Live + LockService + CacheService + PDF Docs)',
     accent: 'emerald',
     whatsappText:
-      'Halo Kang Apri, saya mau ambil Kelas Video Level 1 (Basic: GAS Murni All-in-One - Promo Rp 29.000).',
+      'Halo Kang Apri, saya mau ambil Kelas Level 1 (Basic: GAS Murni All-in-One - Promo Rp 29.000).',
     highlights: [
-      'Akses penuh Portal Interaktif 7 Pos + Kuis + Starter Kit "Si Paling Lapor"',
+      'Akses penuh Portal Interaktif 7 Pos + Kuis + Starter Kit "Si Paling Lapor" (Code.gs + Index.html)',
       'Struktur 1 Data Murni Google Sheets anti-lemot (3 tab bersih, tanpa merge cell)',
-      'Form Web App HP (HTMLService) + LockService + Upload foto ke Drive',
-      'Deploy Web App resmi & cara update versi tanpa ganti link',
+      'Proteksi LockService + flush(), Anti-Duplikat aman objek Date, CacheService, dan bebas XSS',
+      'Deploy Web App resmi, Generator PDF Google Docs, & panduan troubleshooting "Kalau Error"',
     ],
     episodes: [
       {
@@ -141,14 +141,14 @@ export const CURRICULUM_LEVELS: CurriculumLevel[] = [
       {
         code: 'L1-E04',
         num: 4,
-        title: 'Tambah Upload Foto Drive & Cetak Laporan PDF A4 Rapi',
+        title: 'Proteksi LockService, Anti-Duplikat Date, CacheService & Ekspor PDF Docs',
         duration: '7 mnt',
-        goal: 'Peserta bisa melampirkan foto bukti ke Google Drive dan mencetak rekap A4 bersih.',
+        goal: 'Peserta mengamankan jalur tulis serentak, mencegah bug tanggal Sheets, dan mencetak PDF dari Google Docs.',
         screenDemo: [
-          'Tambahkan input foto (simpan otomatis ke folder Drive) + tautan di Sheets.',
-          'Demo klik Cetak PDF A4 rapi (gaya INKARSA Pastel).',
+          'Tambahkan helper tglStr(), LockService + flush(), dan CacheService.',
+          'Demo fungsi buatPdfDariTemplate() dengan replaceText() + saveAndClose().',
         ],
-        assets: 'Snippet Upload Drive + CSS Print A4',
+        assets: 'Snippet Security, CacheService & PDF Docs',
       },
       {
         code: 'L1-E05',
