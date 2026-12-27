@@ -202,6 +202,8 @@ export const projects: Project[] = [
     image: '/images/og-g7kaih.png',
     heroDesktopImage: '/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png',
     heroMobileImage: '/images/screenshots/g7kaih/g7kaih-02-mobile-portal-beranda.jpg',
+    trailerVideoUrl: '/videos/02-g7kaih-trailer-30s.mp4',
+    trailerDuration: '30 Detik',
     appIcon: '/images/og-g7kaih.png',
     rating: '5.0',
     reviewCount: '871 Siswa & Guru',
