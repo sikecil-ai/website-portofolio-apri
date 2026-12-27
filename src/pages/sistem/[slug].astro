@@ -493,9 +493,9 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
           </div>
 
           <!-- Desktop Radial Stage: Centered Standby Phone + 6 Spring-Burst Cards -->
-          <div id="radial-stage" class="radial-stage relative mx-auto max-w-5xl lg:min-h-[560px] flex flex-col lg:flex-row items-center justify-center">
-            <!-- Center Phone (z-10 Standby) -->
-            <div class="relative z-10 mx-auto w-[240px] sm:w-[270px]">
+          <div id="radial-stage" class="radial-stage relative mx-auto max-w-5xl lg:min-h-[580px] flex flex-col items-center justify-center">
+            <!-- Center Phone (z-10 Standby Dead-Center) -->
+            <div class="relative z-10 mx-auto w-[235px] sm:w-[260px] shrink-0">
               <div class="absolute -inset-6 rounded-full bg-cyan-500/15 dark:bg-cyan-500/20 blur-3xl -z-10" aria-hidden="true"></div>
               <div class="rounded-[34px] p-2 bg-slate-900 border-[3px] border-slate-700 shadow-2xl">
                 <div class="w-16 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5" aria-hidden="true"></div>
@@ -513,16 +513,16 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
               </div>
             </div>
 
-            <!-- 6 Floating Radial Cards (Desktop: burst from behind phone; Mobile: clean 2-col grid) -->
-            <div class="mt-7 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:block lg:static">
+            <!-- 6 Floating Radial Cards (Desktop: absolute overlay so phone stays 100% centered; Mobile: 2-col grid) -->
+            <div class="mt-7 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:block lg:absolute lg:inset-0 lg:pointer-events-none">
               {project.radialShowcase.cards.slice(0, 6).map((card, idx) => {
                 const posClasses = [
-                  'lg:absolute lg:top-[4%] lg:left-2 xl:left-4',
+                  'lg:absolute lg:top-[5%] lg:left-2 xl:left-4',
                   'lg:absolute lg:top-[38%] lg:left-0',
-                  'lg:absolute lg:bottom-[4%] lg:left-2 xl:left-4',
-                  'lg:absolute lg:top-[4%] lg:right-2 xl:right-4',
+                  'lg:absolute lg:bottom-[5%] lg:left-2 xl:left-4',
+                  'lg:absolute lg:top-[5%] lg:right-2 xl:right-4',
                   'lg:absolute lg:top-[38%] lg:right-0',
-                  'lg:absolute lg:bottom-[4%] lg:right-2 xl:right-4',
+                  'lg:absolute lg:bottom-[5%] lg:right-2 xl:right-4',
                 ][idx];
                 const fromOffsets = [
                   '--from-x: 260px; --from-y: 120px; --burst-delay: 0ms; --float-delay: 0s;',
@@ -534,7 +534,7 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
                 ][idx];
 
                 return (
-                  <div class={`radial-burst-outer lg:z-0 lg:w-64 xl:w-72 ${posClasses}`} style={fromOffsets}>
+                  <div class={`radial-burst-outer lg:z-0 lg:w-64 xl:w-72 lg:pointer-events-auto ${posClasses}`} style={fromOffsets}>
                     <div class="radial-float-inner rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 p-4 shadow-lg shadow-slate-900/5 hover:border-cyan-500/60 transition-colors">
                       <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="text-lg leading-none">{card.icon}</span>
