@@ -45,8 +45,9 @@ export const BELAJAR_CONFIG = {
     'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20mau%20tanya%20%2F%20beli%20akses%20Portal%20Belajar%201%20Data%20Google%20Sheets%20(Rp%2029.000).',
   // Server-side content gate (Vercel Serverless Function)
   contentGateApiUrl: '/api/belajar-content',
-  // Template CSV awal siap impor ke Google Sheets (tab Master_Data)
-  templateCsvUrl: '/templates/template-si-paling-lapor-master.csv',
+  // Template Google Sheets resmi siap duplikat (/copy) ke Google Drive pembeli
+  templateSheetCopyUrl:
+    'https://docs.google.com/spreadsheets/d/1d89jPpRN6wzAosqGtQN_n1wx1KN28P14L9DH4F7miLw/copy',
   communityGroupUrl:
     'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20member%20Portal%20Belajar%20ingin%20gabung%20grup%20diskusi.',
 };
@@ -85,7 +86,7 @@ export const BELAJAR_MODULES: BelajarModule[] = [
       },
     ],
     pitfallTip:
-      'Unduh dulu file contoh Master_Data di atas atau siapkan 1 Google Sheets kosong. Jangan lompat ke desain tampilan sebelum struktur 3 tab database (Master_Data, Transaksi, Users_Admin) rapi tanpa merge cell.',
+      'Klik tombol "Duplikat Template Google Sheets" di atas agar 3 tab standar (Master_Data, Transaksi, Users_Admin) langsung masuk ke Google Drive Anda tanpa salah nama kolom atau merge cell.',
     videoLabel: 'Video Segmen 1: Peta Proyek "Si Paling Lapor" & Arsitektur 1 Data Murni',
     videoStatus: 'Video Menyusul (Dijadwalkan)',
     videoEmbedUrl: '',

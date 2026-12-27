@@ -110,11 +110,12 @@ const pos1Assess = MODULE_ASSESSMENTS[1];
             </p>
           </div>
           <a
-            href={BELAJAR_CONFIG.templateCsvUrl}
-            download="template-si-paling-lapor-master.csv"
+            href={BELAJAR_CONFIG.templateSheetCopyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold transition-colors"
           >
-            <span>📥 Unduh Contoh Sheet (.csv)</span>
+            <span>📋 Duplikat Template Google Sheets</span>
           </a>
         </div>
       </div>
@@ -270,22 +271,23 @@ const pos1Assess = MODULE_ASSESSMENTS[1];
                     </div>
                   </div>
 
-                  <!-- Starter Spreadsheet Template Box at Pos 1 -->
+                  <!-- Starter Spreadsheet Template Box at Pos 1 (Direct Google Sheets /copy) -->
                   <div class="p-4 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200 dark:border-cyan-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div class="text-xs font-bold text-cyan-900 dark:text-cyan-300">
-                        📊 File Bahan Awal Google Sheets ("Si Paling Lapor")
+                        📊 Template Google Sheets Resmi ("Si Paling Lapor")
                       </div>
                       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
-                        Unduh contoh tabel <code>Master_Data</code> (.csv) ini lalu impor ke Google Sheets baru Anda (atau jalankan fungsi <code>setupDatabaseAwal()</code> di Pos 2).
+                        Langsung <strong>duplikat (Make a copy)</strong> ke Google Drive Anda sendiri. Sudah lengkap 3 tab bersih (<code>Master_Data</code>, <code>Transaksi</code>, <code>Users_Admin</code>) beserta contoh data siap pakai.
                       </p>
                     </div>
                     <a
-                      href={BELAJAR_CONFIG.templateCsvUrl}
-                      download="template-si-paling-lapor-master.csv"
+                      href={BELAJAR_CONFIG.templateSheetCopyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold transition-colors"
                     >
-                      <span>📥 Unduh Contoh CSV</span>
+                      <span>📋 Duplikat Template Sheet →</span>
                     </a>
                   </div>
                 </div>

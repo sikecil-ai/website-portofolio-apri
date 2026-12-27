@@ -17,8 +17,8 @@ export const PAID_MODULES = [
     ],
     guideSteps: [
       {
-        title: '1. Siapkan 3 Tab Standar di 1 Google Spreadsheet',
-        body: 'Buat 1 Google Spreadsheet baru (atau jalankan fungsi setupDatabaseAwal() di bawah) untuk membuat tepat 3 tab: (a) Master_Data untuk daftar nama & divisi/kelas pelapor, (b) Transaksi untuk catatan laporan harian yang terus bertambah ke bawah, dan (c) Users_Admin untuk akun pengelola. Baris 1 WAJIB header murni, freeze row 1, dan DILARANG ada merge cell.',
+        title: '1. Duplikat Template Google Sheets Resmi (3 Tab Sudah Siap)',
+        body: 'Gunakan tombol "Duplikat Template Google Sheets" di Pos 1 agar 3 tab standar langsung tersalin ke Google Drive Anda: (a) Master_Data untuk daftar nama & divisi/kelas pelapor, (b) Transaksi untuk catatan laporan harian, dan (c) Users_Admin untuk akun pengelola. Baris 1 WAJIB header murni, freeze row 1, dan DILARANG ada merge cell. (Script setupDatabaseAwal() di bawah juga tetap tersedia jika ingin membangun dari sheet kosong.)',
       },
       {
         title: '2. Jangan Taruh Rumus Berat di Tab Transaksi',
@@ -443,8 +443,8 @@ Bantu saya menghasilkan 2 output sekaligus:
     ],
     guideSteps: [
       {
-        title: '1. Buat Google Spreadsheet Baru & Tempel 2 File Starter Kit',
-        body: 'Buat Spreadsheet baru -> buka Extensions -> Apps Script. Ganti seluruh isi Code.gs dengan Starter Kit #1 di bawah, lalu buat file HTML baru bernama "Index" dan tempel Starter Kit #2.',
+        title: '1. Buka Salinan Template Google Sheets Anda & Tempel 2 File Starter Kit',
+        body: 'Buka salinan Google Sheets hasil duplikat dari Pos 1 -> buka Extensions -> Apps Script. Ganti seluruh isi Code.gs dengan Starter Kit #1 di bawah, lalu buat file HTML baru bernama "Index" dan tempel Starter Kit #2.',
       },
       {
         title: '2. Jalankan setupDatabaseAwal() 1 Kali, Lalu Deploy Web App',
