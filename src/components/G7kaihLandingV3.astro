@@ -133,15 +133,13 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
             class="relative z-10 h-[360px] sm:h-[430px] lg:h-[470px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
           />
 
-          <div class="hidden sm:block absolute left-0 bottom-10 z-20 w-[235px] lg:w-[255px]">
-            <DeviceMockup3D
-              type="laptop"
-              src={project.heroDesktopImage || '/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png'}
-              alt="Dashboard Statistik G-7KAIH"
-              angle="right"
-              urlLabel="g-7kaih · MAN Cimahi"
-              badgeLabel="Live"
+          <div class="hidden sm:block absolute -left-8 lg:-left-12 bottom-6 z-20 w-[290px] lg:w-[340px]">
+            <img
+              src="/images/mockups/laptop-g7kaih.webp"
+              alt="Mockup 3D MacBook Pro Dashboard Statistik G-7KAIH"
               loading="eager"
+              decoding="async"
+              class="w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(2,6,23,0.28)] hover:-translate-y-1 transition-transform duration-300"
             />
           </div>
 
@@ -1390,11 +1388,7 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
     image-rendering: -webkit-optimize-contrast;
   }
   #g7-device-frame {
-    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #g7-device-frame:hover {
-    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    transition: transform 0.35s ease;
   }
   :global(.dark) .g7-v3 section.bg-white,
   :global(.dark) .g7-v3 .bg-white {

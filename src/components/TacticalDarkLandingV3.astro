@@ -212,16 +212,14 @@ const heroMeta = isKomando
             class="relative z-10 h-[360px] sm:h-[430px] lg:h-[470px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.18)]"
           />
 
-          <!-- Floating 3D Isometric Mini Laptop Preview -->
-          <div class="hidden sm:block absolute left-0 bottom-10 z-20 w-[235px] lg:w-[255px]">
-            <DeviceMockup3D
-              type="laptop"
-              src={project.heroDesktopImage || project.image}
-              alt={`${project.title} Command View`}
-              angle="right"
-              urlLabel={isKomando ? '1-komando · Cockpit' : 'si-paling-rekap · Live'}
-              badgeLabel="Live"
+          <!-- Floating 3D Photorealistic MacBook Pro Mockup -->
+          <div class="hidden sm:block absolute -left-8 lg:-left-12 bottom-6 z-20 w-[290px] lg:w-[340px]">
+            <img
+              src={isKomando ? '/images/mockups/laptop-komando.webp' : '/images/mockups/laptop-rekap.webp'}
+              alt={`Mockup 3D MacBook Pro ${project.title}`}
               loading="eager"
+              decoding="async"
+              class="w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(2,6,23,0.34)] hover:-translate-y-1 transition-transform duration-300"
             />
           </div>
 
@@ -1304,13 +1302,8 @@ const heroMeta = isKomando
   .td-v3 img {
     image-rendering: -webkit-optimize-contrast;
   }
-  /* Isometric 3D perspective for Bedah 6 Modul Device Mockup */
   #td-device-frame {
-    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #td-device-frame:hover {
-    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    transition: transform 0.35s ease;
   }
   /* Full Light Mode Adaptive Overrides when html does NOT have .dark */
   :global(html:not(.dark)) .td-v3 section.bg-slate-900\/60,
