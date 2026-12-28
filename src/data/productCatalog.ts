@@ -69,7 +69,7 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     interviewPriority: 1,
     interviewTitle: '01 KOMANDO (Re-Wawancara)',
     interviewFocus: 'Update 19 modul terbaru, Smart Scan OMR, Desktop Command Cockpit, dan APK Android OTA.',
-    status: 'Kalibrasi Fase 2',
+    status: 'Live',
   },
   {
     code: '02',
@@ -111,7 +111,7 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     interviewPriority: 2,
     interviewTitle: '03 Si Paling Rekap (Re-Wawancara)',
     interviewFocus: 'Re-wawancara arsitektur multi-tenant SaaS terbaru, modul tie-break, dan skema sewa per event.',
-    status: 'Kalibrasi Fase 2',
+    status: 'Live',
   },
   {
     code: '04',

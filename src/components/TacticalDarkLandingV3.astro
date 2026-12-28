@@ -1,0 +1,1316 @@
+---
+import type { Project } from '../types';
+import type { CatalogProduct } from '../data/productCatalog';
+
+export interface Props {
+  project: Project;
+  catalogItem?: CatalogProduct;
+  otherProjects: Project[];
+  waClosingUrl: string;
+}
+
+const { project, catalogItem, otherProjects, waClosingUrl } = Astro.props;
+const screenshots = project.screenshots || [];
+const accordionFeatures = project.accordionFeatures || [];
+const roleExplorer = project.roleExplorer || [];
+const radialShowcase = project.radialShowcase;
+const faqs = project.faqs || [];
+const onboardingSteps = project.onboardingGuide?.steps || [];
+const guideDocUrl = project.onboardingGuide?.guideDocUrl || '';
+const isKomando = project.slug === 'komando-sistem-manajemen-paskibra';
+const isRekap = project.slug === 'si-paling-rekap-tabulasi-kejuaraan';
+
+const heroMeta = isKomando
+  ? {
+      eyebrow: 'Terverifikasi di 3 Satuan: MAN Kota Cimahi · SMPN 3 Cimahi · SMK SGC',
+      titleStart: 'Ruang Kendali Digital',
+      titleItalic: 'Satuan Paskibra',
+      titleEnd: 'Sekolah & Madrasah',
+      subtitle:
+        'Satu aplikasi komando untuk absensi latihan, HRD 147+ anggota, kurikulum materi, hingga cetak laporan SPJ PDF A4 dalam 5 menit. Rapi di HP & Desktop dengan biaya sewa server Rp 0.',
+      kpis: [
+        { label: 'Satuan Aktif', badge: 'LIVE', value: '3 Sekolah', sub: 'MAN, SMPN 3, SMK SGC' },
+        { label: 'Cetak SPJ A4', badge: '1-KLIK', value: '5 Menit', sub: 'Siap tanda tangan' },
+        { label: 'Sewa Server', badge: 'GAS', value: 'Rp 0', sub: 'Google Drive satuan' },
+      ],
+      trust: [
+        { val: '3 Satuan', title: 'Sekolah Aktif Terkelola', desc: 'MAN Kota Cimahi, SMPN 3 Cimahi, dan SMK SGC dengan database terisolasi.' },
+        { val: '147+', title: 'Anggota & Purna Terdata', desc: 'Database relasional per angkatan, riwayat hadir, dan rapor 5 dimensi.' },
+        { val: '14+ Modul', title: 'Mobile, Desktop & APK', desc: 'Absensi, HRD, Akademik, Humas, Pelantikan, dan DrivePDF terpadu.' },
+        { val: '5 Menit', title: 'Laporan SPJ Siap Print', desc: 'Memangkas rekap bulanan berjam-jam menjadi cetak PDF otomatis.' },
+      ],
+      storyBadge: 'Pengalaman 17 Tahun Melatih Paskibra',
+      storyHeadline: 'Dibangun Langsung dari Kebutuhan Nyata di Lapangan Latihan',
+      storyBody:
+        'Berawal dari 17 tahun pengalaman melatih Paskibra: absensi kertas sering hilang, rekap keaktifan HRD lambat, dan laporan bulanan ke sekolah memakan waktu semalaman. KOMANDO hadir dengan model "central kitchen": 1 mesin GAS terpusat dengan database Google Sheets & Drive terpisah per sekolah agar rapi, aman, dan Rp 0 biaya server.',
+      honestLimit:
+        'Sangat optimal untuk satuan skala 30 hingga 300 anggota aktif per sekolah. Karena foto arsip tersimpan di Google Drive satuan, disarankan merapikan arsip per tahun ajaran agar kuota Drive selalu lega.',
+      priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.200.000 / thn',
+      priceSub: catalogItem?.priceNote || 'Atau Rp 150.000/bln per satuan (Zero Server Cost)',
+      priceBullets: [
+        'Database Google Sheets & Drive terisolasi milik satuan sendiri',
+        'Akses Web App Mobile, Desktop Command Cockpit & Android APK',
+        'Pendampingan provisioning data awal & training pengurus',
+      ],
+    }
+  : {
+      eyebrow: 'Teruji Resmi di Kejurcab FORBASI Kota Cimahi 2026 · 64 Tim & 1.600+ Peserta',
+      titleStart: 'Tabulasi Skor Lomba',
+      titleItalic: '0 Detik Delay',
+      titleEnd: '& Berita Acara A4 Sah',
+      subtitle:
+        'Ubah penilaian juri LKBB dan kejuaraan multi-kategori dari hitungan manual yang rawan drama menjadi papan klasemen live, tie-break otomatis, dan lembar Berita Acara A4 siap tanda tangan.',
+      kpis: [
+        { label: 'Delay Rekap', badge: 'LIVE', value: '0 Detik', sub: 'Klasemen otomatis' },
+        { label: 'Skala Teruji', badge: 'FORBASI', value: '64 Tim', sub: '1.600+ peserta & pelatih' },
+        { label: 'Sewa Server', badge: 'GAS', value: 'Rp 0', sub: 'Zero Server Cost' },
+      ],
+      trust: [
+        { val: '0 Detik', title: 'Tabulasi Skor Otomatis', desc: 'Peserta terakhir turun lapangan, klasemen juara langsung siap dibacakan.' },
+        { val: '64 Tim', title: 'Teruji Kejurcab FORBASI', desc: 'Diadaptasi untuk Kejurcab Cimahi 2026 & format VAFOR LOBB Kejurda Jabar.' },
+        { val: '11 Aturan', title: 'Penalti & Tie-Break Resmi', desc: 'Pemisahan skor seri otomatis sesuai hierarki juknis tanpa debat manual.' },
+        { val: '1-Klik A4', title: 'Berita Acara & Sah Juri', desc: 'Dokumen klasemen & kolom tanda tangan dewan juri siap cetak resmi.' },
+      ],
+      storyBadge: 'Cerita Lapangan · Kejurcab FORBASI & Kejurda Jabar',
+      storyHeadline: 'Mengakhiri Tradisi Menunggu Pengumuman Juara Hingga Tengah Malam',
+      storyBody:
+        'Di lomba Paskibra/LKBB, panitia sering kewalahan menjumlahkan ratusan lembar nilai juri di ruang rekap hingga pengumuman ngaret 2 sampai 4 jam dan rawan salah hitung. Si Paling Rekap memisahkan panel Input Tap-Tap Juri, Admin Master, Live Standing Publik, dan Cetak Berita Acara A4 agar 100% transparan dan langsung sah.',
+      honestLimit:
+        'Sangat kuat untuk event skala 20 hingga 150 regu/peserta dalam 1 sampai 2 hari lomba. Untuk event nasional dengan ribuan penonton live bersamaan, disarankan memakai halaman publik mirror/cache statis.',
+      priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.500.000 / event',
+      priceSub: catalogItem?.priceNote || 'Promo Event Rp 750.000 (Bebas Biaya Sewa Server)',
+      priceBullets: [
+        'Kustomisasi penuh bobot PBB, Danton, Vafor, Kostum & aturan tie-break',
+        'Panel Input Juri layar sentuh, Live Leaderboard & Cetak Berita Acara A4',
+        'Pendampingan setup juklak & gladi resik panitia H-1 kejuaraan',
+      ],
+    };
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<div class="td-v3 min-h-screen bg-[#070B14] text-slate-100 antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden relative">
+  <!-- Subtle Tactical Ambient Glows -->
+  <div class="pointer-events-none absolute top-16 -left-32 w-96 h-96 rounded-full bg-cyan-500/10 blur-[120px]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute top-[40%] -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px]" aria-hidden="true"></div>
+
+  <!-- Breadcrumb -->
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 relative z-10">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 font-medium">
+      <a href="/" class="hover:text-cyan-400 transition-colors">Beranda</a>
+      <span>/</span>
+      <a href="/produk" class="hover:text-cyan-400 transition-colors">Direktori Sistem</a>
+      <span>/</span>
+      <span class="text-slate-200 font-semibold truncate max-w-xs">{(project.title.split(':')[0] || project.title).trim()}</span>
+    </nav>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. HERO SECTION (DARK TAKTIS / EVENT EDITORIAL)              -->
+  <!-- ============================================================ -->
+  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-14 lg:pt-12 lg:pb-20 relative z-10">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center gap-2">
+          {catalogItem && (
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cyan-500 text-slate-950 tabular-nums">
+              KODE {catalogItem.code}
+            </span>
+          )}
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/90 px-3.5 py-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="td-label text-xs font-semibold text-slate-200">
+              {heroMeta.eyebrow}
+            </span>
+          </div>
+        </div>
+
+        <h1 class="td-headline text-[32px] leading-[1.16] lg:text-[48px] lg:leading-[1.12] font-bold tracking-[-0.02em] text-white text-balance">
+          {heroMeta.titleStart}{' '}
+          <span class="td-serif italic font-normal text-cyan-300 text-[36px] lg:text-[54px] leading-none">
+            {heroMeta.titleItalic}
+          </span>{' '}
+          {heroMeta.titleEnd}
+        </h1>
+
+        <p class="td-body text-base lg:text-[17px] leading-[1.6] text-slate-300 max-w-prose">
+          {heroMeta.subtitle}
+        </p>
+
+        <!-- Focused CTA Row -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-300 transition-colors"
+          >
+            <span>Jadwalkan Demo &amp; Konsultasi WA</span>
+          </a>
+
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-cyan-300 hover:bg-slate-800 transition-colors"
+            >
+              <span>Buka Portal Live →</span>
+            </a>
+          )}
+
+          <a
+            href="#simulasi"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 td-label text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+          >
+            <span>Coba Simulasi Interaktif</span>
+          </a>
+        </div>
+
+        <!-- Secondary Utility Links -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-800 pt-4 text-xs">
+          <a href="#harga" class="td-label font-semibold text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
+          {guideDocUrl && (
+            <a
+              href={guideDocUrl}
+              target={guideDocUrl.startsWith('http') ? '_blank' : undefined}
+              rel={guideDocUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="td-label font-semibold text-cyan-300 hover:underline"
+            >
+              Dokumentasi &amp; SOP
+            </a>
+          )}
+          {project.articleSlug && (
+            <a href={`/artikel/${project.articleSlug}`} class="td-label font-semibold text-cyan-300 hover:underline">
+              Baca Cerita Lapangan
+            </a>
+          )}
+          <a href="/produk" class="td-label font-semibold text-slate-400 hover:text-white hover:underline">
+            Lihat 21 Sistem
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual Showcase: Laptop Frame + 3 Elevated KPI Cards -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl shadow-cyan-950/40">
+          <div class="px-3.5 py-2 bg-slate-800/95 border-b border-slate-700 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-300 truncate max-w-[230px]">
+              {isKomando ? 'sites.google.com/view/1-komando' : 'si-paling-rekap · FORBASI Live'}
+            </span>
+            <span class="text-[9px] font-bold text-cyan-300 uppercase tracking-wider">Command View</span>
+          </div>
+          <div class="aspect-[16/10] bg-slate-950 overflow-hidden">
+            <img
+              src={project.heroDesktopImage || project.image}
+              alt={`${project.title} Desktop View`}
+              class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {heroMeta.kpis.map((kpi) => (
+            <article class="rounded-xl border border-slate-800 bg-slate-900/90 p-4 shadow-md hover:border-cyan-500/40 transition-colors">
+              <header class="mb-1 flex items-center justify-between">
+                <h3 class="td-label text-xs font-semibold text-slate-400">{kpi.label}</h3>
+                <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 td-label text-[10px] font-bold text-emerald-300">
+                  {kpi.badge}
+                </span>
+              </header>
+              <p class="td-headline text-xl font-bold text-white tabular-nums">{kpi.value}</p>
+              <p class="td-body text-xs text-slate-400">{kpi.sub}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 2. TRUST METRICS STRIP                                       -->
+  <!-- ============================================================ -->
+  <section class="border-y border-slate-800 bg-slate-900/60 px-4 sm:px-6 py-10 lg:py-12 relative z-10">
+    <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      {heroMeta.trust.map((item) => (
+        <div class="flex flex-col gap-1">
+          <span class="td-headline text-3xl lg:text-4xl font-bold text-cyan-300 tabular-nums">{item.val}</span>
+          <span class="td-headline text-sm font-bold text-white">{item.title}</span>
+          <span class="td-body text-xs text-slate-400 leading-relaxed">{item.desc}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. RADIAL SPRING BURST SHOWCASE (HP di Tengah + 6 Fitur)     -->
+  <!-- ============================================================ -->
+  {radialShowcase && (
+    <section id="keunggulan" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px] relative rounded-3xl bg-slate-900/90 border border-slate-800 py-12 px-4 sm:px-8 overflow-hidden shadow-2xl">
+        <div class="td-radial-rings pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
+
+        <div class="relative z-10 text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 td-label text-[11px] font-bold uppercase tracking-wider">
+            <span>{radialShowcase.badge}</span>
+          </span>
+          <h2 class="td-headline text-[26px] lg:text-[36px] leading-tight font-bold text-white tracking-tight text-balance">
+            {radialShowcase.title}
+          </h2>
+          <p class="td-body text-sm lg:text-base text-slate-300 leading-relaxed">
+            {radialShowcase.subtitle}
+          </p>
+        </div>
+
+        <!-- Centered Phone + 6 Floating Feature Cards -->
+        <div id="td-radial-stage" class="td-radial-stage relative mx-auto max-w-5xl lg:min-h-[580px] flex flex-col items-center justify-center">
+          <div class="relative z-10 mx-auto w-[235px] sm:w-[260px] shrink-0">
+            <div class="absolute -inset-6 rounded-full bg-cyan-500/20 blur-3xl -z-10" aria-hidden="true"></div>
+            <div class="rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-600 shadow-2xl">
+              <div class="w-16 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5" aria-hidden="true"></div>
+              <div class="rounded-[26px] overflow-hidden bg-slate-950 aspect-[9/17]">
+                <img
+                  src={radialShowcase.centerImage}
+                  alt={radialShowcase.centerCaption}
+                  class="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
+              <div class="text-center text-[10px] font-semibold text-cyan-200 py-1.5">
+                {radialShowcase.centerCaption}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full lg:block lg:absolute lg:inset-0 lg:pointer-events-none">
+            {radialShowcase.cards.slice(0, 6).map((card, idx) => {
+              const posClasses = [
+                'lg:absolute lg:top-[5%] lg:left-2 xl:left-4',
+                'lg:absolute lg:top-[38%] lg:left-0',
+                'lg:absolute lg:bottom-[5%] lg:left-2 xl:left-4',
+                'lg:absolute lg:top-[5%] lg:right-2 xl:right-4',
+                'lg:absolute lg:top-[38%] lg:right-0',
+                'lg:absolute lg:bottom-[5%] lg:right-2 xl:right-4',
+              ][idx];
+              const fromOffsets = [
+                '--from-x: 260px; --from-y: 120px; --burst-delay: 0ms; --float-delay: 0s;',
+                '--from-x: 290px; --from-y: 0px; --burst-delay: 110ms; --float-delay: -2.1s;',
+                '--from-x: 260px; --from-y: -120px; --burst-delay: 220ms; --float-delay: -4.2s;',
+                '--from-x: -260px; --from-y: 120px; --burst-delay: 55ms; --float-delay: -1.1s;',
+                '--from-x: -290px; --from-y: 0px; --burst-delay: 165ms; --float-delay: -3.2s;',
+                '--from-x: -260px; --from-y: -120px; --burst-delay: 275ms; --float-delay: -5.1s;',
+              ][idx];
+
+              return (
+                <div class={`td-radial-burst-outer lg:z-0 lg:w-64 xl:w-72 lg:pointer-events-auto ${posClasses}`} style={fromOffsets}>
+                  <div class="td-radial-float-inner rounded-2xl bg-slate-950/90 backdrop-blur-md border border-slate-700/90 p-4 shadow-xl hover:border-cyan-400/60 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-lg leading-none">{card.icon}</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 td-label text-[10px] font-bold tabular-nums">
+                        {card.metric}
+                      </span>
+                    </div>
+                    <h3 class="td-headline text-xs sm:text-sm font-bold text-white leading-snug">
+                      {card.title}
+                    </h3>
+                    <p class="td-body text-[11.5px] text-slate-300 mt-1 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 4. INTERACTIVE SIMULATOR KHAS PRODUK                         -->
+  <!-- ============================================================ -->
+  <section id="simulasi" class="bg-slate-900/50 border-y border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto max-w-[1200px]">
+      {isKomando && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 td-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · 06_Absensi
+            </span>
+            <h2 class="td-headline text-2xl lg:text-3xl font-bold text-white leading-tight">
+              Coba Tap <span class="td-serif italic font-normal text-cyan-300">Absen 1 Regu</span> &amp; Lihat Rekap Instan
+            </h2>
+            <p class="td-body text-sm sm:text-base text-slate-300 leading-relaxed">
+              Klik status <strong>Hadir / Izin / Sakit / Alfa</strong> pada 5 anggota regu di samping. Lihat persentase kehadiran dan ringkasan siap ekspor PDF berubah seketika tanpa hitung manual.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-slate-700 bg-slate-950 p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+              <div>
+                <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider">Latihan Rutin · Regu Inti</div>
+                <div class="text-xs text-slate-400 mt-0.5">Klik tombol status untuk simulasi input lapangan</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="sim-komando-pct" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold tabular-nums">
+                  80% Hadir
+                </span>
+                <span id="sim-komando-summary" class="text-xs text-slate-400 font-mono tabular-nums">
+                  H:4 I:1 S:0 A:0
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5" id="sim-komando-list">
+              {[
+                { name: 'Selina Arlyn Marella', role: 'Komandan Regu', status: 'H' },
+                { name: 'Rafi Pratama Putra', role: 'Penjuru Kanan', status: 'H' },
+                { name: 'Nabila Azzahra', role: 'Sekretaris Satuan', status: 'H' },
+                { name: 'Dimas Arya Nugraha', role: 'Divisi Binlat', status: 'H' },
+                { name: 'Fajar Ramadhan', role: 'Anggota Inti', status: 'I' },
+              ].map((m, idx) => (
+                <div class="sim-k-row flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800" data-idx={idx} data-status={m.status}>
+                  <div>
+                    <div class="text-sm font-bold text-white">{m.name}</div>
+                    <div class="text-[11px] text-slate-400">{m.role}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    {['H', 'I', 'S', 'A'].map((st) => (
+                      <button
+                        type="button"
+                        data-set-status={st}
+                        class={`sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                          m.status === st
+                            ? st === 'H'
+                              ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                              : st === 'I'
+                                ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                                : st === 'S'
+                                  ? 'bg-amber-400 text-slate-950 border-amber-300'
+                                  : 'bg-rose-500 text-white border-rose-400'
+                            : 'bg-slate-950 text-slate-400 border-slate-700 hover:border-slate-500'
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isRekap && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 td-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Live Tabulasi
+            </span>
+            <h2 class="td-headline text-2xl lg:text-3xl font-bold text-white leading-tight">
+              Geser Skor Juri &amp; Lihat <span class="td-serif italic font-normal text-cyan-300">Klasemen Berubah</span> 0 Detik
+            </h2>
+            <p class="td-body text-sm sm:text-base text-slate-300 leading-relaxed">
+              Ubah nilai <strong>PBB, Danton, Vafor, atau Penalti</strong> untuk Kontingen Pleton A di bawah ini. Papan klasemen podium juara langsung menghitung ulang dan mengurutkan peringkat secara otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <!-- Controls -->
+            <div class="sm:col-span-6 rounded-2xl border border-slate-700 bg-slate-950 p-5 space-y-3.5">
+              <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider">Panel Juri · Pleton A (Uji)</div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Skor PBB Murni</span>
+                  <span id="sim-r-pbb-val" class="font-mono font-bold text-emerald-300">860</span>
+                </div>
+                <input id="sim-r-pbb" type="range" min="700" max="980" value="860" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Skor Danton</span>
+                  <span id="sim-r-danton-val" class="font-mono font-bold text-emerald-300">240</span>
+                </div>
+                <input id="sim-r-danton" type="range" min="150" max="300" value="240" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Skor Vafor</span>
+                  <span id="sim-r-vafor-val" class="font-mono font-bold text-emerald-300">330</span>
+                </div>
+                <input id="sim-r-vafor" type="range" min="200" max="400" value="330" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Penalti Garis/Waktu</span>
+                  <span id="sim-r-pen-val" class="font-mono font-bold text-rose-400">-0</span>
+                </div>
+                <input id="sim-r-pen" type="range" min="0" max="100" step="10" value="0" class="w-full accent-rose-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Live Podium -->
+            <div class="sm:col-span-6 rounded-2xl border border-slate-700 bg-slate-950 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Live Standing</span>
+                  <span class="text-[10px] font-mono text-slate-400">Auto Tie-Break</span>
+                </div>
+                <div id="sim-r-board" class="space-y-2.5"></div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                Peringkat langsung siap ekspor ke Berita Acara A4 &amp; Lembar Sah Dewan Juri.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. BEDAH FUNGSI 6 MODUL + ADAPTIVE LAPTOP / PHONE MOCKUP     -->
+  <!-- ============================================================ -->
+  {accordionFeatures.length > 0 && (
+    <section id="modul" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-10 max-w-2xl">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 td-label text-[11px] font-bold uppercase tracking-wider mb-3">
+            Bedah Fungsi 1 per 1
+          </span>
+          <h2 class="td-headline text-[26px] lg:text-[36px] leading-tight font-bold text-white text-balance">
+            Lihat Cara Kerja 6 Modul Sistem Secara Utuh
+          </h2>
+          <p class="mt-2.5 td-body text-base text-slate-300">
+            Pilih modul di sebelah kiri untuk mengganti tampilan layar produksi (Laptop atau Smartphone) beserta manfaat nyatanya.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-2.5" role="tablist">
+            {accordionFeatures.map((feat, idx) => (
+              <button
+                type="button"
+                data-mod-idx={idx}
+                data-mod-img={feat.image}
+                data-mod-tag={feat.imageTag}
+                data-mod-title={feat.title}
+                data-mod-summary={feat.summary}
+                data-mod-bullets={JSON.stringify(feat.bullets)}
+                class={`td-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer ${
+                  idx === 0
+                    ? 'border-cyan-400 bg-cyan-500/15 shadow-md'
+                    : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
+                }`}
+              >
+                <p class={`td-headline text-sm font-bold ${idx === 0 ? 'text-cyan-300' : 'text-white'}`}>
+                  {feat.num} · {feat.title}
+                </p>
+                <p class="td-body text-xs text-slate-400 mt-1 line-clamp-2">{feat.summary}</p>
+              </button>
+            ))}
+          </div>
+
+          <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-7 shadow-xl space-y-5">
+            {(() => {
+              const firstImg = accordionFeatures[0].image.toLowerCase();
+              const firstIsMobile = firstImg.includes('mobile') || firstImg.endsWith('.jpg');
+              const firstIsDesktop = !firstIsMobile;
+              return (
+                <div class="flex flex-col items-center">
+                  <div
+                    id="td-device-frame"
+                    class={firstIsDesktop
+                      ? 'w-full rounded-t-2xl bg-slate-950 border-[4px] border-slate-700 shadow-2xl overflow-hidden transition-all duration-300'
+                      : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-600 shadow-2xl overflow-hidden transition-all duration-300'}
+                  >
+                    <div id="td-laptop-topbar" class={`${firstIsDesktop ? 'flex' : 'hidden'} flex-col`}>
+                      <div class="h-3.5 bg-slate-900 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                      </div>
+                      <div class="px-3 py-1.5 bg-slate-800 border-y border-slate-700 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <span id="td-stage-tag" class="text-[10px] font-mono font-semibold text-cyan-300 truncate">
+                          {accordionFeatures[0].imageTag}
+                        </span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase hidden sm:inline">Desktop</span>
+                      </div>
+                    </div>
+
+                    <div id="td-phone-notch" class={`${firstIsDesktop ? 'hidden' : 'flex'} items-center justify-center py-1`}>
+                      <span class="w-14 h-1.5 rounded-full bg-slate-700"></span>
+                    </div>
+
+                    <div
+                      id="td-screen-box"
+                      class={firstIsDesktop
+                        ? 'bg-slate-950 aspect-[16/10] overflow-hidden'
+                        : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/17]'}
+                    >
+                      <img
+                        id="td-stage-img"
+                        src={accordionFeatures[0].image}
+                        alt={accordionFeatures[0].title}
+                        class="w-full h-full object-cover object-top transition-opacity duration-200"
+                      />
+                    </div>
+
+                    <div id="td-phone-cap" class={`${firstIsDesktop ? 'hidden' : 'block'} text-center text-[10px] font-semibold text-cyan-300 pt-1.5 pb-0.5 truncate`}>
+                      {accordionFeatures[0].imageTag}
+                    </div>
+                  </div>
+
+                  <div id="td-laptop-base" class={`${firstIsDesktop ? 'flex' : 'hidden'} w-[104%] max-w-full flex-col items-center`}>
+                    <div class="w-full h-3.5 rounded-b-xl bg-gradient-to-b from-slate-500 via-slate-600 to-slate-800 shadow-md relative flex justify-center">
+                      <div class="w-16 h-1.5 rounded-b-md bg-slate-900/80"></div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 sm:p-5">
+              <h3 id="td-stage-title" class="td-headline text-base font-bold text-white">
+                {accordionFeatures[0].title}
+              </h3>
+              <p id="td-stage-summary" class="td-body text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                {accordionFeatures[0].summary}
+              </p>
+              <ul id="td-stage-bullets" class="mt-3.5 space-y-2 text-xs sm:text-sm font-medium text-slate-200">
+                {accordionFeatures[0].bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 6. ROLE EXPLORER (4 PERAN)                                   -->
+  <!-- ============================================================ -->
+  {roleExplorer.length > 0 && (
+    <section id="peran" class="bg-slate-900/60 border-y border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-8 max-w-2xl">
+          <h2 class="td-headline text-[26px] lg:text-[36px] leading-tight font-bold text-white text-balance">
+            Setiap Peran Mendapat Ruang Kerja yang Tepat
+          </h2>
+          <p class="mt-2.5 td-body text-base text-slate-300">
+            Pilih peran di bawah ini untuk melihat fitur dan metrik nyata sesuai tanggung jawabnya.
+          </p>
+        </div>
+
+        <div role="tablist" class="inline-flex flex-wrap gap-2 rounded-2xl sm:rounded-full border border-slate-700 bg-slate-950 p-1.5">
+          {roleExplorer.map((role, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-role-tab={role.id}
+              class={`td-role-tab min-h-[44px] rounded-full px-5 py-2 td-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                idx === 0
+                  ? 'bg-cyan-400 text-slate-950 font-bold'
+                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+              }`}
+            >
+              {role.label}
+            </button>
+          ))}
+        </div>
+
+        {roleExplorer.map((role, idx) => (
+          <div
+            role="tabpanel"
+            data-role-panel={role.id}
+            class={`td-role-panel mt-6 rounded-2xl border border-slate-800 bg-slate-950 p-6 lg:p-8 shadow-xl ${idx === 0 ? '' : 'hidden'}`}
+          >
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <h3 class="td-headline text-xl lg:text-2xl font-bold text-white leading-snug">
+                  {role.headline}
+                </h3>
+                <p class="td-body text-sm lg:text-base text-slate-300 leading-relaxed">
+                  {role.desc}
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                  {role.widgets.map((w) => (
+                    <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+                      <p class="td-label text-[11px] font-semibold text-slate-400">{w.label}</p>
+                      <p class="td-headline text-sm sm:text-lg font-bold text-cyan-300 tabular-nums mt-1">{w.value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                  {role.items.map((it) => (
+                    <div class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+                      <div>
+                        <p class="td-headline text-sm font-bold text-white">{it.title}</p>
+                        <p class="td-body text-xs text-slate-400 leading-relaxed">{it.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-3 shadow-md max-w-sm w-full">
+                  <img
+                    src={role.image}
+                    alt={role.headline}
+                    class="w-full max-h-[360px] object-contain rounded-xl"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 7. GALERI LAYAR PRODUKSI (LIGHTBOX ZOOMABLE)                 -->
+  <!-- ============================================================ -->
+  {screenshots.length > 0 && (
+    <section id="galeri" class="px-4 sm:px-6 py-16 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="td-headline text-[26px] lg:text-[34px] font-bold text-white">
+              Galeri Modul Antarmuka Lapangan
+            </h2>
+            <p class="mt-1.5 td-body text-sm sm:text-base text-slate-400">
+              Klik layar mana saja untuk memperbesar resolusi penuh ({screenshots.length} layar produksi nyata).
+            </p>
+          </div>
+          <span class="td-label text-xs font-bold text-cyan-300">
+            {screenshots.length} Layar Produksi · Klik untuk Zoom
+          </span>
+        </div>
+
+        <div class="flex gap-4 overflow-x-auto pb-4 snap-x">
+          {screenshots.map((shot, idx) => (
+            <button
+              type="button"
+              class="td-shot-card snap-start text-left w-72 shrink-0 rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden hover:border-cyan-400 transition-all cursor-pointer group"
+              data-idx={idx}
+              data-image={shot.image}
+              data-title={shot.title}
+              data-tag={shot.tag}
+              data-desc={shot.description}
+            >
+              <div class="h-44 bg-slate-950 border-b border-slate-800 overflow-hidden relative p-1.5">
+                <img
+                  src={shot.image}
+                  alt={shot.title}
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-slate-950/90 border border-slate-700 text-cyan-300 px-2.5 py-0.5 text-[10px] font-semibold">
+                  Layar {idx + 1} · {shot.tag}
+                </span>
+              </div>
+              <div class="p-4">
+                <h3 class="td-headline text-sm font-bold text-white line-clamp-1">{shot.title}</h3>
+                <p class="mt-1 td-body text-xs text-slate-400 line-clamp-2 leading-relaxed">{shot.description}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 8. HARGA TRANSPARAN & 3-STEP ONBOARDING                      -->
+  <!-- ============================================================ -->
+  <section id="harga" class="bg-slate-900/60 border-y border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-5 rounded-2xl border border-cyan-500/30 bg-slate-950 p-7 sm:p-8 flex flex-col justify-between shadow-xl">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 td-label text-xs font-bold text-emerald-300">
+            Zero Server Cost · Rp 0 Sewa VPS
+          </span>
+          <h2 class="mt-4 td-headline text-2xl font-bold text-white">Harga Transparan</h2>
+          <div class="mt-4">
+            <span class="td-headline text-3xl lg:text-4xl font-bold text-cyan-300 tabular-nums">{heroMeta.priceMain}</span>
+          </div>
+          <p class="mt-2 td-body text-xs text-slate-400 leading-relaxed">
+            {heroMeta.priceSub}
+          </p>
+
+          <ul class="mt-6 flex flex-col gap-3">
+            {heroMeta.priceBullets.map((b) => (
+              <li class="flex items-start gap-2.5 td-body text-sm text-slate-200">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-2.5">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-slate-950 hover:bg-cyan-300 transition-colors"
+          >
+            <span>Minta Demo &amp; Simulasi Harga (WA)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-950 p-7 sm:p-8 flex flex-col justify-between shadow-xl">
+        <div>
+          <h2 class="td-headline text-2xl font-bold text-white">3 Langkah Onboarding &amp; Go-Live</h2>
+          <p class="mt-1.5 td-body text-sm text-slate-400">
+            Alur praktis implementasi sistem di instansi atau kejuaraan Anda:
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3.5">
+            {onboardingSteps.map((step) => (
+              <div class="flex items-start gap-4 rounded-xl bg-slate-900 p-4 border border-slate-800">
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-400 td-label text-xs font-bold text-slate-950 tabular-nums">
+                  {step.num}
+                </span>
+                <div>
+                  <h3 class="td-headline text-sm font-bold text-white">{step.title}</h3>
+                  <p class="td-body text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+          <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Batas Jujur Sistem</div>
+          <p class="td-body text-xs text-amber-100/90 leading-relaxed">{heroMeta.honestLimit}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 9. KISAH LAPANGAN & FILOSOFI ZERO SERVER COST                -->
+  <!-- ============================================================ -->
+  <section id="kisah" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span class="inline-flex w-fit items-center rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 td-label text-xs font-bold text-cyan-300">
+          {heroMeta.storyBadge}
+        </span>
+        <h2 class="td-headline text-[26px] lg:text-[34px] leading-tight font-bold text-white text-balance">
+          {heroMeta.storyHeadline}
+        </h2>
+        <p class="td-body text-sm sm:text-base text-slate-300 leading-relaxed">
+          {heroMeta.storyBody}
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 lg:p-8">
+        <h3 class="td-headline text-xl font-bold text-white mb-2">Spesifikasi Teknis &amp; Keamanan</h3>
+        <p class="td-body text-sm text-slate-400 mb-5">
+          Berjalan penuh di atas ekosistem Google Workspace milik instansi sendiri:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {(project.systemSpecs || []).slice(0, 6).map((spec) => (
+            <div class="rounded-xl bg-slate-950 p-3.5 border border-slate-800">
+              <p class="td-label text-[10.5px] font-bold uppercase tracking-wider text-cyan-400">{spec.label}</p>
+              <p class="mt-1 td-headline text-xs font-bold text-slate-100 leading-snug">{spec.value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 10. FAQ ACCORDION                                            -->
+  <!-- ============================================================ -->
+  {faqs.length > 0 && (
+    <section id="faq" class="bg-slate-900/50 border-y border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-3xl">
+        <div class="mb-10 text-center">
+          <h2 class="td-headline text-[26px] lg:text-[34px] font-bold text-white">
+            Pertanyaan yang Sering Diajukan
+          </h2>
+          <p class="mt-2 td-body text-sm sm:text-base text-slate-400">
+            Klarifikasi seputar implementasi, keamanan data, dan skema biaya.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          {faqs.map((faq, idx) => (
+            <details name="td-faq-group" open={idx === 0} class="group rounded-xl border border-slate-800 bg-slate-950">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 td-headline text-sm sm:text-base font-bold text-white hover:bg-slate-900 rounded-xl">
+                <span>{faq.question}</span>
+                <span class="text-slate-400 transition-transform duration-150 group-open:rotate-180 shrink-0">▼</span>
+              </summary>
+              <div class="border-t border-slate-800 px-5 py-4">
+                <p class="td-body text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 11. CLOSING CTA & CROSS-SELL                                 -->
+  <!-- ============================================================ -->
+  <section id="konsultasi" class="px-4 sm:px-6 pt-16 pb-12 relative z-10">
+    <div class="mx-auto max-w-[1200px] rounded-2xl bg-gradient-to-r from-cyan-950 via-slate-900 to-emerald-950 border border-cyan-500/30 px-7 py-10 lg:px-14 lg:py-14">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h2 class="td-headline text-2xl lg:text-4xl font-bold text-white leading-tight text-balance">
+            Siap Terapkan {(project.title.split(':')[0] || project.title).trim()} di Lapangan?
+          </h2>
+          <p class="mt-3 td-body text-sm sm:text-base text-slate-300 max-w-prose leading-relaxed">
+            Diskusikan langsung kebutuhan satuan atau event Anda bersama Kang Apri (INKARSA). Dapatkan sesi demo live dan estimasi setup transparan.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-slate-950 hover:bg-cyan-300 transition-colors"
+          >
+            <span>Konsultasi Via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {otherProjects.length > 0 && (
+    <section class="px-4 sm:px-6 py-12 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="td-headline text-xl sm:text-2xl font-bold text-white">
+              Eksplorasi Sistem Otomasi Lainnya
+            </h2>
+            <p class="mt-1 td-body text-sm text-slate-400">
+              Ekosistem aplikasi produktivitas INKARSA tanpa biaya sewa server bulanan.
+            </p>
+          </div>
+          <a href="/produk" class="td-label text-xs font-bold text-cyan-300 hover:underline shrink-0">
+            Lihat Semua 21 Sistem →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {otherProjects.map((p) => (
+            <a
+              href={`/sistem/${p.slug}`}
+              class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 hover:border-cyan-400 hover:-translate-y-0.5 transition-all block"
+            >
+              <span class="inline-flex rounded-full bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 td-label text-[11px] font-bold text-cyan-300">
+                {p.category}
+              </span>
+              <h3 class="mt-3 td-headline text-base font-bold text-white leading-snug">{p.title}</h3>
+              <p class="mt-2 td-body text-xs text-slate-400 line-clamp-2 leading-relaxed">{p.tagline}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<!-- FULLSCREEN ADAPTIVE LIGHTBOX -->
+<div id="td-lightbox" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md p-3 sm:p-5 text-white">
+  <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="td-lb-counter" class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-mono text-cyan-300">1 / 9</span>
+      <span id="td-lb-tag" class="text-xs font-bold text-slate-300 truncate">Tag</span>
+    </div>
+    <button type="button" id="td-lb-close" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">
+      Tutup (ESC)
+    </button>
+  </div>
+
+  <div id="td-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3">
+    <button type="button" id="td-lb-prev" aria-label="Sebelumnya" class="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
+      ‹
+    </button>
+    <button type="button" id="td-lb-next" aria-label="Selanjutnya" class="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
+      ›
+    </button>
+    <div id="td-lb-frame" class="relative max-h-[76vh] w-auto max-w-[92vw] rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col">
+      <div class="overflow-y-auto max-h-[74vh] bg-slate-950">
+        <img id="td-lb-img" src="" alt="Preview layar" class="w-full h-auto object-contain block" />
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl w-full mx-auto pt-2.5 border-t border-slate-800 shrink-0">
+    <h3 id="td-lb-title" class="text-sm font-bold text-white">Judul</h3>
+    <p id="td-lb-desc" class="text-xs text-slate-300 mt-0.5 line-clamp-2">Deskripsi</p>
+  </div>
+</div>
+
+<script is:inline>
+  function initTacticalDarkV3() {
+    // 1. Radial Observer
+    const radialStage = document.getElementById('td-radial-stage');
+    if (radialStage && !radialStage.classList.contains('is-inview')) {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              radialStage.classList.add('is-inview');
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        obs.observe(radialStage);
+      } else {
+        radialStage.classList.add('is-inview');
+      }
+    }
+
+    // 2. Simulator KOMANDO (Absen 1 Regu)
+    const kRows = Array.from(document.querySelectorAll('.sim-k-row'));
+    const kPct = document.getElementById('sim-komando-pct');
+    const kSum = document.getElementById('sim-komando-summary');
+    function updateKomandoSim() {
+      if (!kRows.length) return;
+      const counts = { H: 0, I: 0, S: 0, A: 0 };
+      kRows.forEach((r) => {
+        const st = r.dataset.status || 'H';
+        counts[st] = (counts[st] || 0) + 1;
+      });
+      const pct = Math.round((counts.H / kRows.length) * 100);
+      if (kPct) kPct.textContent = pct + '% Hadir';
+      if (kSum) kSum.textContent = `H:${counts.H} I:${counts.I} S:${counts.S} A:${counts.A}`;
+    }
+    kRows.forEach((row) => {
+      row.querySelectorAll('.sim-k-btn').forEach((btn) => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.setStatus || 'H';
+          row.dataset.status = st;
+          row.querySelectorAll('.sim-k-btn').forEach((b) => {
+            const code = b.dataset.setStatus;
+            const act = code === st;
+            b.className = act
+              ? code === 'H'
+                ? 'sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer bg-emerald-500 text-slate-950 border-emerald-400'
+                : code === 'I'
+                  ? 'sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer bg-cyan-500 text-slate-950 border-cyan-400'
+                  : code === 'S'
+                    ? 'sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer bg-amber-400 text-slate-950 border-amber-300'
+                    : 'sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer bg-rose-500 text-white border-rose-400'
+              : 'sim-k-btn min-w-[40px] min-h-[36px] rounded-lg text-xs font-bold border transition-colors cursor-pointer bg-slate-950 text-slate-400 border-slate-700 hover:border-slate-500';
+          });
+          updateKomandoSim();
+        });
+      });
+    });
+
+    // 3. Simulator Si Paling Rekap (Slider Nilai Juri Live)
+    const rPbb = document.getElementById('sim-r-pbb');
+    const rDan = document.getElementById('sim-r-danton');
+    const rVaf = document.getElementById('sim-r-vafor');
+    const rPen = document.getElementById('sim-r-pen');
+    const rBoard = document.getElementById('sim-r-board');
+    function updateRekapSim() {
+      if (!rPbb || !rBoard) return;
+      const pbb = Number(rPbb.value);
+      const dan = Number(rDan.value);
+      const vaf = Number(rVaf.value);
+      const pen = Number(rPen.value);
+      const totalA = pbb + dan + vaf - pen;
+
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('sim-r-pbb-val', String(pbb));
+      setTxt('sim-r-danton-val', String(dan));
+      setTxt('sim-r-vafor-val', String(vaf));
+      setTxt('sim-r-pen-val', '-' + pen);
+
+      const teams = [
+        { name: 'Pleton A (Uji Anda)', total: totalA, pbb: pbb, isUser: true },
+        { name: 'Pleton B (SMPN 6)', total: 1465, pbb: 890, isUser: false },
+        { name: 'Pleton C (MAN Cimahi)', total: 1410, pbb: 850, isUser: false },
+      ].sort((a, b) => (b.total - a.total) || (b.pbb - a.pbb));
+
+      rBoard.textContent = '';
+      teams.forEach((t, i) => {
+        const card = document.createElement('div');
+        card.className = t.isUser
+          ? 'flex items-center justify-between p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/60'
+          : 'flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800';
+        const left = document.createElement('div');
+        const nm = document.createElement('div');
+        nm.className = 'text-xs font-bold text-white';
+        nm.textContent = `#${i + 1} ${t.name}`;
+        const sub = document.createElement('div');
+        sub.className = 'text-[10px] text-slate-400';
+        sub.textContent = `PBB: ${t.pbb}`;
+        left.appendChild(nm);
+        left.appendChild(sub);
+
+        const right = document.createElement('div');
+        right.className = 'font-mono text-sm font-bold text-emerald-300 tabular-nums';
+        right.textContent = String(t.total);
+
+        card.appendChild(left);
+        card.appendChild(right);
+        rBoard.appendChild(card);
+      });
+    }
+    [rPbb, rDan, rVaf, rPen].forEach((inp) => {
+      if (!inp || inp.dataset.bound === '1') return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('input', updateRekapSim);
+    });
+    updateRekapSim();
+
+    // 4. Bedah 6 Modul + Adaptive Laptop/Phone Switcher
+    const modBtns = Array.from(document.querySelectorAll('.td-mod-btn'));
+    const stageImg = document.getElementById('td-stage-img');
+    const stageTag = document.getElementById('td-stage-tag');
+    const stageTitle = document.getElementById('td-stage-title');
+    const stageSummary = document.getElementById('td-stage-summary');
+    const stageBullets = document.getElementById('td-stage-bullets');
+
+    modBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        modBtns.forEach((other) => {
+          const act = other === btn;
+          other.className = act
+            ? 'td-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer border-cyan-400 bg-cyan-500/15 shadow-md'
+            : 'td-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer border-slate-800 bg-slate-900/80 hover:border-slate-700';
+          const titleEl = other.querySelector('p');
+          if (titleEl) titleEl.className = act ? 'td-headline text-sm font-bold text-cyan-300' : 'td-headline text-sm font-bold text-white';
+        });
+
+        const imgSrc = btn.dataset.modImg || '';
+        const tagTxt = btn.dataset.modTag || '';
+        const titleTxt = btn.dataset.modTitle || '';
+        const summaryTxt = btn.dataset.modSummary || '';
+        const bulletsRaw = btn.dataset.modBullets || '[]';
+        const low = imgSrc.toLowerCase();
+        const isDesktop = !(low.includes('mobile') || low.endsWith('.jpg'));
+
+        const deviceFrame = document.getElementById('td-device-frame');
+        const laptopTopbar = document.getElementById('td-laptop-topbar');
+        const laptopBase = document.getElementById('td-laptop-base');
+        const phoneNotch = document.getElementById('td-phone-notch');
+        const phoneCap = document.getElementById('td-phone-cap');
+        const screenBox = document.getElementById('td-screen-box');
+
+        if (deviceFrame && screenBox) {
+          deviceFrame.className = isDesktop
+            ? 'w-full rounded-t-2xl bg-slate-950 border-[4px] border-slate-700 shadow-2xl overflow-hidden transition-all duration-300'
+            : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-600 shadow-2xl overflow-hidden transition-all duration-300';
+          screenBox.className = isDesktop
+            ? 'bg-slate-950 aspect-[16/10] overflow-hidden'
+            : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/17]';
+        }
+        if (laptopTopbar) { laptopTopbar.classList.toggle('hidden', !isDesktop); laptopTopbar.classList.toggle('flex', isDesktop); }
+        if (laptopBase) { laptopBase.classList.toggle('hidden', !isDesktop); laptopBase.classList.toggle('flex', isDesktop); }
+        if (phoneNotch) { phoneNotch.classList.toggle('hidden', isDesktop); phoneNotch.classList.toggle('flex', !isDesktop); }
+        if (phoneCap) { phoneCap.classList.toggle('hidden', isDesktop); phoneCap.textContent = tagTxt; }
+
+        if (stageImg && imgSrc) {
+          stageImg.style.opacity = '0.35';
+          setTimeout(() => {
+            stageImg.setAttribute('src', imgSrc);
+            stageImg.setAttribute('alt', titleTxt);
+            stageImg.style.opacity = '1';
+          }, 100);
+        }
+        if (stageTag) stageTag.textContent = tagTxt;
+        if (stageTitle) stageTitle.textContent = titleTxt;
+        if (stageSummary) stageSummary.textContent = summaryTxt;
+        if (stageBullets) {
+          try {
+            const arr = JSON.parse(bulletsRaw);
+            stageBullets.textContent = '';
+            arr.forEach((b) => {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-2';
+              const chk = document.createElement('span');
+              chk.className = 'text-emerald-400 font-bold mt-0.5';
+              chk.textContent = '✓';
+              const sp = document.createElement('span');
+              sp.textContent = b;
+              li.appendChild(chk);
+              li.appendChild(sp);
+              stageBullets.appendChild(li);
+            });
+          } catch (e) {}
+        }
+      });
+    });
+
+    // 5. Role Explorer Tabs
+    const roleTabs = Array.from(document.querySelectorAll('.td-role-tab'));
+    const rolePanels = Array.from(document.querySelectorAll('.td-role-panel'));
+    roleTabs.forEach((tab) => {
+      if (tab.dataset.bound === '1') return;
+      tab.dataset.bound = '1';
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.roleTab;
+        roleTabs.forEach((t) => {
+          const act = t === tab;
+          t.setAttribute('aria-selected', String(act));
+          t.className = act
+            ? 'td-role-tab min-h-[44px] rounded-full px-5 py-2 td-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-cyan-400 text-slate-950 font-bold'
+            : 'td-role-tab min-h-[44px] rounded-full px-5 py-2 td-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white';
+        });
+        rolePanels.forEach((p) => p.classList.toggle('hidden', p.dataset.rolePanel !== target));
+      });
+    });
+
+    // 6. Fullscreen Lightbox
+    const lb = document.getElementById('td-lightbox');
+    const lbImg = document.getElementById('td-lb-img');
+    const lbTitle = document.getElementById('td-lb-title');
+    const lbDesc = document.getElementById('td-lb-desc');
+    const lbTag = document.getElementById('td-lb-tag');
+    const lbCounter = document.getElementById('td-lb-counter');
+    const lbFrame = document.getElementById('td-lb-frame');
+    const lbClose = document.getElementById('td-lb-close');
+    const lbPrev = document.getElementById('td-lb-prev');
+    const lbNext = document.getElementById('td-lb-next');
+    const lbViewport = document.getElementById('td-lb-viewport');
+    const shotCards = Array.from(document.querySelectorAll('.td-shot-card'));
+    let currentIdx = 0;
+
+    function updateLb(idx) {
+      if (!shotCards.length) return;
+      if (idx < 0) idx = shotCards.length - 1;
+      if (idx >= shotCards.length) idx = 0;
+      currentIdx = idx;
+      const card = shotCards[idx];
+      const img = card.dataset.image || '';
+      const isMobile = img.toLowerCase().includes('mobile') || img.toLowerCase().endsWith('.jpg');
+      if (lbImg) { lbImg.src = img; lbImg.alt = card.dataset.title || ''; }
+      if (lbTitle) lbTitle.textContent = card.dataset.title || '';
+      if (lbDesc) lbDesc.textContent = card.dataset.desc || '';
+      if (lbTag) lbTag.textContent = card.dataset.tag || '';
+      if (lbCounter) lbCounter.textContent = (idx + 1) + ' / ' + shotCards.length;
+      if (lbFrame) {
+        lbFrame.className = isMobile
+          ? 'relative max-h-[76vh] w-auto max-w-[90vw] sm:max-w-[340px] rounded-3xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col'
+          : 'relative max-h-[78vh] w-full max-w-[94vw] lg:max-w-5xl rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col';
+      }
+    }
+    function closeLb() {
+      if (!lb) return;
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    shotCards.forEach((card, idx) => {
+      if (card.dataset.bound === '1') return;
+      card.dataset.bound = '1';
+      card.addEventListener('click', () => {
+        updateLb(idx);
+        if (lb) { lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+      });
+    });
+    if (lbClose && lbClose.dataset.bound !== '1') { lbClose.dataset.bound = '1'; lbClose.addEventListener('click', closeLb); }
+    if (lbPrev && lbPrev.dataset.bound !== '1') { lbPrev.dataset.bound = '1'; lbPrev.addEventListener('click', (e) => { e.stopPropagation(); updateLb(currentIdx - 1); }); }
+    if (lbNext && lbNext.dataset.bound !== '1') { lbNext.dataset.bound = '1'; lbNext.addEventListener('click', (e) => { e.stopPropagation(); updateLb(currentIdx + 1); }); }
+    if (lb && lb.dataset.bound !== '1') { lb.dataset.bound = '1'; lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbViewport) closeLb(); }); }
+
+    if (!window.__tdV3KeyBound) {
+      window.__tdV3KeyBound = true;
+      window.addEventListener('keydown', (e) => {
+        if (!lb || lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') updateLb(currentIdx - 1);
+        if (e.key === 'ArrowRight') updateLb(currentIdx + 1);
+      });
+    }
+  }
+
+  initTacticalDarkV3();
+  document.addEventListener('astro:page-load', initTacticalDarkV3);
+</script>
+
+<style>
+  .td-v3, .td-body { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; }
+  .td-headline, .td-label { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+  .td-serif { font-family: 'Instrument Serif', Georgia, serif; }
+  .td-radial-rings {
+    background-image: repeating-radial-gradient(
+      circle at 50% 52%,
+      rgba(34, 211, 238, 0.16) 0,
+      rgba(34, 211, 238, 0.16) 1px,
+      transparent 1px,
+      transparent 46px
+    );
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 52%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 52%, #000 35%, transparent 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .td-radial-burst-outer {
+      opacity: 0;
+      transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(0.45);
+      transition:
+        transform 0.85s cubic-bezier(0.34, 1.35, 0.64, 1) var(--burst-delay, 0ms),
+        opacity 0.45s ease-out var(--burst-delay, 0ms);
+      will-change: transform, opacity;
+    }
+    .td-radial-stage.is-inview .td-radial-burst-outer {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    .td-radial-stage.is-inview .td-radial-float-inner {
+      animation: tdGentleFloat 7s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+  }
+
+  @keyframes tdGentleFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    25% { transform: translate(5px, -7px) rotate(1deg); }
+    50% { transform: translate(-2px, -11px) rotate(-0.8deg); }
+    75% { transform: translate(-5px, -5px) rotate(-1.2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .td-radial-burst-outer { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .td-radial-float-inner { animation: none !important; }
+  }
+</style>
