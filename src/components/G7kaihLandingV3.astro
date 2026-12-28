@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../types';
 import type { ProductCatalogItem } from '../data/productCatalog';
+import DeviceMockup3D from './DeviceMockup3D.astro';
 
 export interface Props {
   project: Project;
@@ -26,51 +27,51 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
   rel="stylesheet"
 />
 
-<div class="g7-v3 min-h-screen bg-[#F7FAFC] text-[#141D21] antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden">
+<div class="g7-v3 min-h-screen bg-[#F7FAFC] dark:bg-[#070B14] text-[#141D21] dark:text-slate-100 antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden transition-colors duration-300">
   <!-- Breadcrumb -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#435056] font-medium">
-      <a href="/" class="hover:text-[#00576C] transition-colors">Beranda</a>
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#435056] dark:text-slate-400 font-medium">
+      <a href="/" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Beranda</a>
       <span>/</span>
-      <a href="/produk" class="hover:text-[#00576C] transition-colors">Direktori Sistem</a>
+      <a href="/produk" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Direktori Sistem</a>
       <span>/</span>
-      <span class="text-[#141D21] font-semibold truncate max-w-xs">G-7KAIH</span>
+      <span class="text-[#141D21] dark:text-slate-200 font-semibold truncate max-w-xs">G-7KAIH</span>
     </nav>
   </div>
 
   <!-- ============================================================ -->
-  <!-- 1. HERO SECTION (Light EdTech Editorial)                     -->
+  <!-- 1. HERO SECTION: MANUSIA CUTOUT SEJAJAR + 3D ISOMETRIK       -->
   <!-- ============================================================ -->
-  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-14 lg:pt-12 lg:pb-20">
-    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-0 lg:pt-12">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
       <!-- Left Copy -->
-      <div class="lg:col-span-6 flex flex-col gap-5">
+      <div class="lg:col-span-6 flex flex-col gap-5 pb-10 lg:pb-16">
         <div class="flex flex-wrap items-center gap-2">
           {catalogItem && (
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#141D21] text-white tabular-nums">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#141D21] dark:bg-cyan-400 text-white dark:text-slate-950 tabular-nums">
               KODE {catalogItem.code}
             </span>
           )}
-          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#D3DFE4] bg-white px-3.5 py-1">
-            <svg class="w-4 h-4 text-[#0F7B5F] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1">
+            <svg class="w-4 h-4 text-[#0F7B5F] dark:text-emerald-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
             </svg>
-            <span class="g7-label text-xs font-semibold text-[#435056]">
+            <span class="g7-label text-xs font-semibold text-[#435056] dark:text-slate-300">
               Terverifikasi Resmi di MAN Kota Cimahi · 871 Siswa
             </span>
           </div>
         </div>
 
-        <h1 data-motion="words" class="g7-headline text-[32px] leading-[1.18] lg:text-[48px] lg:leading-[1.14] font-bold tracking-[-0.02em] text-[#141D21] text-balance">
+        <h1 data-motion="words" class="g7-headline text-[32px] leading-[1.18] lg:text-[48px] lg:leading-[1.14] font-bold tracking-[-0.02em] text-[#141D21] dark:text-white text-balance">
           Monitoring Karakter{' '}
-          <span class="g7-serif italic font-normal text-[#00576C] text-[36px] lg:text-[54px] leading-none">
+          <span class="g7-serif italic font-normal text-[#00576C] dark:text-cyan-300 text-[36px] lg:text-[54px] leading-none">
             7 Kebiasaan
           </span>{' '}
           Anak Indonesia Hebat
         </h1>
 
-        <p class="g7-body text-base lg:text-[17px] leading-[1.6] text-[#435056] max-w-prose">
-          Gantikan ratusan lembar mutabaah kertas dengan satu sistem ringan berbasis Google Workspace. Input tap-tap di bawah 1 menit untuk siswa, dashboard peringkat rombel real-time untuk Guru BK, dan cetak rapor PDF 1-klik tanpa biaya server.
+        <p class="g7-body text-base lg:text-[17px] leading-[1.6] text-[#435056] dark:text-slate-300 max-w-prose">
+          Buat Guru BK, siswa, dan orang tua lebih tenang tanpa tumpukan kertas mutabaah. Input tap-tap di bawah 1 menit di HP, dashboard peringkat rombel real-time, dan rapor PDF 1-klik tanpa biaya server.
         </p>
 
         <!-- Primary & Secondary Focused CTAs -->
@@ -79,17 +80,14 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
             href={waClosingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] px-6 py-3 g7-label text-sm font-semibold text-white shadow-sm hover:bg-[#06718B] transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] dark:bg-cyan-400 px-6 py-3 g7-label text-sm font-semibold text-white dark:text-slate-950 shadow-sm hover:bg-[#06718B] dark:hover:bg-cyan-300 transition-colors"
           >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
             <span>Jadwalkan Demo Sekolah</span>
           </a>
 
           <a
             href="/demo"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#00576C]/30 bg-[#E1F2F8] px-5 py-3 g7-label text-sm font-semibold text-[#003543] hover:bg-[#d2eaf3] transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#00576C]/30 dark:border-cyan-500/40 bg-[#E1F2F8] dark:bg-cyan-950/60 px-5 py-3 g7-label text-sm font-semibold text-[#003543] dark:text-cyan-200 hover:bg-[#d2eaf3] dark:hover:bg-cyan-900/60 transition-colors"
           >
             <span>Coba Demo Simulasi</span>
           </a>
@@ -97,108 +95,65 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
           <button
             type="button"
             id="g7-open-trailer-btn"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] bg-white px-5 py-3 g7-label text-sm font-semibold text-[#00576C] hover:bg-[#F1F6F8] transition-colors cursor-pointer"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 g7-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
-            </svg>
-            <span>Trailer 30 Detik</span>
+            <span>▶ Trailer 30 Detik</span>
           </button>
         </div>
 
-        <!-- Platform Availability -->
-        <div class="flex flex-wrap items-center gap-5 pt-1 text-[#435056]">
-          <span class="g7-body text-xs">Tersedia di:</span>
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#141D21] hover:text-[#00576C] transition-colors"
-          >
-            <svg class="w-4 h-4 text-[#00576C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            Web Portal Sekolah (Live)
-          </a>
-          <span class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#141D21]">
-            <svg class="w-4 h-4 text-[#0F7B5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
-            </svg>
-            Android APK Ringan
-          </span>
-        </div>
-
         <!-- Secondary Utility Links -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D3DFE4] pt-4">
-          <a href="/presentasi/g7kaih" class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#00576C] hover:underline">
-            <span>Slide Presentasi &amp; Onboarding</span>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D3DFE4] dark:border-slate-800 pt-4">
+          <a href="/presentasi/g7kaih" class="g7-label text-xs font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">
+            Slide Presentasi &amp; Onboarding
           </a>
-          <a href="#harga" class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#00576C] hover:underline">
-            <span>Setup Awal &amp; SOP</span>
+          <a href="#harga" class="g7-label text-xs font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">
+            Setup Awal &amp; SOP
           </a>
           {project.articleSlug && (
-            <a href={`/artikel/${project.articleSlug}`} class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#00576C] hover:underline">
-              <span>Baca Cerita Lapangan</span>
+            <a href={`/artikel/${project.articleSlug}`} class="g7-label text-xs font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">
+              Baca Cerita Lapangan
             </a>
           )}
-          <a href="/produk" class="inline-flex items-center gap-1.5 g7-label text-xs font-semibold text-[#435056] hover:text-[#00576C] hover:underline">
-            <span>Lihat 21 Sistem</span>
+          <a href="/produk" class="g7-label text-xs font-semibold text-[#435056] dark:text-slate-400 hover:text-[#00576C] dark:hover:text-white hover:underline">
+            Lihat 21 Sistem
           </a>
         </div>
       </div>
 
-      <!-- Right Visual Showcase: Real Desktop Screenshot + 3 Elevated KPI Cards -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative overflow-hidden rounded-2xl border border-[#D3DFE4] bg-[#0F172A] shadow-xl">
-          <div class="px-3.5 py-2 bg-[#1E293B] border-b border-slate-700 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-300 truncate max-w-[220px]">
-              sites.google.com/view/g-7kaih
-            </span>
-            <span class="text-[9px] font-bold text-emerald-300 uppercase tracking-wider">Live Cockpit</span>
-          </div>
-          <div class="aspect-[16/10] bg-slate-950 overflow-hidden">
-            <img
+      <!-- Right Visual: Cutout Manusia Bahagia Sejajar Dasar Hero + 3D Isometric Laptop Overlay -->
+      <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-end pt-4">
+        <div class="relative w-full max-w-[540px] flex items-end justify-center lg:justify-end">
+          <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-cyan-500/15 dark:bg-cyan-400/15 blur-3xl" aria-hidden="true"></div>
+
+          <img
+            src="/images/heroes/hero-g7kaih-person.png"
+            alt="Guru dan pembina tersenyum bahagia memantau 7 kebiasaan siswa dari HP"
+            loading="eager"
+            decoding="async"
+            class="relative z-10 h-[360px] sm:h-[430px] lg:h-[470px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
+          />
+
+          <div class="hidden sm:block absolute left-0 bottom-10 z-20 w-[235px] lg:w-[255px]">
+            <DeviceMockup3D
+              type="laptop"
               src={project.heroDesktopImage || '/images/screenshots/g7kaih/g7kaih-01-desktop-overview-statistik.png'}
-              alt="Dashboard Statistik G-7KAIH MAN Kota Cimahi"
-              class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+              alt="Dashboard Statistik G-7KAIH"
+              angle="right"
+              urlLabel="g-7kaih · MAN Cimahi"
+              badgeLabel="Live"
               loading="eager"
             />
           </div>
-        </div>
 
-        <!-- 3 Elevated KPI Cards -->
-        <div data-motion="stagger" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <article class="rounded-xl border border-[#D3DFE4] bg-white p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
-            <header class="mb-1 flex items-center justify-between">
-              <h3 class="g7-label text-xs font-semibold text-[#435056]">Input Siswa</h3>
-              <span class="rounded-full bg-[#E3F6EE] px-2 py-0.5 g7-label text-[11px] font-semibold text-[#064E3B] tabular-nums">7/7</span>
-            </header>
-            <p class="g7-headline text-xl font-bold text-[#141D21] tabular-nums">&lt; 1 Menit</p>
-            <p class="g7-body text-xs text-[#435056]">Tap-tap tanpa ketik</p>
-          </article>
+          <div class="absolute top-6 left-2 sm:left-4 z-20 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0F7B5F] dark:text-emerald-400">Tenang &amp; Tanpa Lembur</div>
+            <div class="g7-headline text-sm font-bold text-[#141D21] dark:text-white tabular-nums">&lt; 1 Menit · 7/7 Perfect!</div>
+          </div>
 
-          <article class="rounded-xl border border-[#D3DFE4] bg-white p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
-            <header class="mb-1 flex items-center justify-between">
-              <h3 class="g7-label text-xs font-semibold text-[#435056]">Langganan</h3>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-[#E1F2F8] px-2 py-0.5 g7-label text-[11px] font-semibold text-[#003543]">Hemat 85%</span>
-            </header>
-            <p class="g7-headline text-xl font-bold text-[#141D21] tabular-nums">Rp 500</p>
-            <p class="g7-body text-xs text-[#435056]">Per siswa / bulan</p>
-          </article>
-
-          <article class="rounded-xl border border-[#D3DFE4] bg-white p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
-            <header class="mb-1 flex items-center justify-between">
-              <h3 class="g7-label text-xs font-semibold text-[#435056]">Sewa Server</h3>
-              <span class="rounded-full bg-[#E3F6EE] px-2 py-0.5 g7-label text-[11px] font-semibold text-[#064E3B]">GAS</span>
-            </header>
-            <p class="g7-headline text-xl font-bold text-[#141D21] tabular-nums">Rp 0</p>
-            <p class="g7-body text-xs text-[#435056]">Milik Google Sekolah</p>
-          </article>
+          <div class="absolute bottom-6 right-0 sm:right-2 z-20 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#00576C] dark:text-cyan-400">Hemat &gt;85% Kertas</div>
+            <div class="g7-headline text-sm font-bold text-[#141D21] dark:text-white tabular-nums">Rp 500/siswa · Rp 0 Server</div>
+          </div>
         </div>
       </div>
     </div>
@@ -688,11 +643,11 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
               data-stats={shot.statsHighlight || ''}
               data-desc={shot.description}
             >
-              <div class="h-44 bg-[#F1F6F8] border-b border-[#D3DFE4] overflow-hidden relative">
+              <div class="h-44 bg-[#F1F6F8] dark:bg-slate-950 border-b border-[#D3DFE4] dark:border-slate-800 overflow-hidden relative p-1.5">
                 <img
                   src={shot.image}
                   alt={shot.title}
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  class="ui-shot-crisp w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
                   loading="lazy"
                 />
                 <span class="absolute top-2.5 left-2.5 rounded-full bg-[#141D21]/85 text-white px-2.5 py-0.5 text-[10px] font-semibold">
@@ -1034,7 +989,7 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
 </div>
 
 <!-- ============================================================ -->
-<!-- MODAL 2: FULLSCREEN ADAPTIVE SCREENSHOT LIGHTBOX             -->
+<!-- MODAL 2: FULLSCREEN SCROLLABLE LIGHTBOX (FIT + 100% ZOOM)    -->
 <!-- ============================================================ -->
 <div
   id="g7-lightbox"
@@ -1045,16 +1000,25 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
       <span id="g7-lb-counter" class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-mono text-cyan-300">1 / 8</span>
       <span id="g7-lb-tag" class="text-xs font-bold text-slate-300 truncate">Tag</span>
     </div>
-    <button
-      type="button"
-      id="g7-lb-close"
-      class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer"
-    >
-      Tutup (ESC)
-    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        id="g7-lb-zoom-toggle"
+        class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-xs font-bold text-white cursor-pointer"
+      >
+        🔍 Zoom 100% (Scroll)
+      </button>
+      <button
+        type="button"
+        id="g7-lb-close"
+        class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer"
+      >
+        Tutup (ESC)
+      </button>
+    </div>
   </div>
 
-  <div id="g7-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3">
+  <div id="g7-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3 overflow-hidden">
     <button
       type="button"
       id="g7-lb-prev"
@@ -1072,10 +1036,16 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
       ›
     </button>
 
-    <div id="g7-lb-frame" class="relative max-h-[76vh] w-auto max-w-[92vw] rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col">
-      <div class="overflow-y-auto max-h-[74vh] bg-slate-950">
-        <img id="g7-lb-img" src="" alt="Preview layar" class="w-full h-auto object-contain block" />
-      </div>
+    <div
+      id="g7-lb-scroll"
+      class="w-full h-full overflow-y-auto overscroll-contain flex items-start justify-center px-12 py-2"
+    >
+      <img
+        id="g7-lb-img"
+        src=""
+        alt="Preview layar"
+        class="ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto"
+      />
     </div>
   </div>
 
@@ -1273,29 +1243,48 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
       });
     }
 
-    // 6. Fullscreen Lightbox for 8 Real Screenshots
+    // 6. Fullscreen Scrollable Lightbox (Fit Utuh + 100% Zoom Scroll)
     const lb = document.getElementById('g7-lightbox');
     const lbImg = document.getElementById('g7-lb-img');
     const lbTitle = document.getElementById('g7-lb-title');
     const lbDesc = document.getElementById('g7-lb-desc');
     const lbTag = document.getElementById('g7-lb-tag');
     const lbCounter = document.getElementById('g7-lb-counter');
-    const lbFrame = document.getElementById('g7-lb-frame');
+    const lbScroll = document.getElementById('g7-lb-scroll');
+    const lbZoomToggle = document.getElementById('g7-lb-zoom-toggle');
     const lbClose = document.getElementById('g7-lb-close');
     const lbPrev = document.getElementById('g7-lb-prev');
     const lbNext = document.getElementById('g7-lb-next');
     const lbViewport = document.getElementById('g7-lb-viewport');
     const shotCards = Array.from(document.querySelectorAll('.g7-shot-card'));
     let currentIdx = 0;
+    let isZoomed = false;
+
+    function applyLbZoom() {
+      if (!lbImg) return;
+      const card = shotCards[currentIdx];
+      const img = card ? (card.dataset.image || '') : '';
+      const isMobile = img.toLowerCase().includes('mobile') || img.toLowerCase().endsWith('.jpg');
+      if (isZoomed) {
+        lbImg.className = isMobile
+          ? 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-[360px] sm:w-[440px] max-w-none h-auto block'
+          : 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-full max-w-5xl h-auto block';
+        if (lbZoomToggle) lbZoomToggle.textContent = '📐 Fit Layar (Utuh)';
+      } else {
+        lbImg.className = 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto';
+        if (lbZoomToggle) lbZoomToggle.textContent = '🔍 Zoom 100% (Scroll)';
+      }
+      if (lbScroll) lbScroll.scrollTop = 0;
+    }
 
     function updateLb(idx) {
       if (!shotCards.length) return;
       if (idx < 0) idx = shotCards.length - 1;
       if (idx >= shotCards.length) idx = 0;
       currentIdx = idx;
+      isZoomed = false;
       const card = shotCards[idx];
       const img = card.dataset.image || '';
-      const isMobile = img.toLowerCase().includes('mobile');
       if (lbImg) {
         lbImg.src = img;
         lbImg.alt = card.dataset.title || '';
@@ -1304,11 +1293,15 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
       if (lbDesc) lbDesc.textContent = card.dataset.desc || '';
       if (lbTag) lbTag.textContent = card.dataset.tag || '';
       if (lbCounter) lbCounter.textContent = (idx + 1) + ' / ' + shotCards.length;
-      if (lbFrame) {
-        lbFrame.className = isMobile
-          ? 'relative max-h-[76vh] w-auto max-w-[90vw] sm:max-w-[340px] rounded-3xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col'
-          : 'relative max-h-[78vh] w-full max-w-[94vw] lg:max-w-5xl rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col';
-      }
+      applyLbZoom();
+    }
+
+    if (lbZoomToggle && lbZoomToggle.dataset.bound !== '1') {
+      lbZoomToggle.dataset.bound = '1';
+      lbZoomToggle.addEventListener('click', () => {
+        isZoomed = !isZoomed;
+        applyLbZoom();
+      });
     }
 
     function closeLb() {
@@ -1388,6 +1381,39 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
   }
   .g7-body {
     font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  }
+  .ui-shot-crisp {
+    image-rendering: -webkit-optimize-contrast;
+    backface-visibility: hidden;
+  }
+  .g7-v3 img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+  #g7-device-frame {
+    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #g7-device-frame:hover {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+  }
+  :global(.dark) .g7-v3 section.bg-white,
+  :global(.dark) .g7-v3 .bg-white {
+    background-color: #0f172a;
+    border-color: #1e293b;
+  }
+  :global(.dark) .g7-v3 .bg-\[\#F1F6F8\],
+  :global(.dark) .g7-v3 .bg-\[\#F7FAFC\] {
+    background-color: #0b1120;
+    border-color: #1e293b;
+  }
+  :global(.dark) .g7-v3 .text-\[\#141D21\] {
+    color: #f8fafc;
+  }
+  :global(.dark) .g7-v3 .text-\[\#435056\] {
+    color: #cbd5e1;
+  }
+  :global(.dark) .g7-v3 .border-\[\#D3DFE4\] {
+    border-color: #1e293b;
   }
   .g7-radial-rings {
     background-image: repeating-radial-gradient(

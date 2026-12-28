@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../types';
 import type { CatalogProduct } from '../data/productCatalog';
+import DeviceMockup3D from './DeviceMockup3D.astro';
 
 export interface Props {
   project: Project;
@@ -94,52 +95,52 @@ const heroMeta = isKomando
   rel="stylesheet"
 />
 
-<div class="td-v3 min-h-screen bg-[#070B14] text-slate-100 antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden relative">
+<div class="td-v3 min-h-screen bg-[#F7FAFC] dark:bg-[#070B14] text-slate-900 dark:text-slate-100 antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden relative transition-colors duration-300">
   <!-- Subtle Tactical Ambient Glows -->
   <div class="pointer-events-none absolute top-16 -left-32 w-96 h-96 rounded-full bg-cyan-500/10 blur-[120px]" aria-hidden="true"></div>
   <div class="pointer-events-none absolute top-[40%] -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-[120px]" aria-hidden="true"></div>
 
   <!-- Breadcrumb -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 relative z-10">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 font-medium">
-      <a href="/" class="hover:text-cyan-400 transition-colors">Beranda</a>
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+      <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
       <span>/</span>
-      <a href="/produk" class="hover:text-cyan-400 transition-colors">Direktori Sistem</a>
+      <a href="/produk" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Direktori Sistem</a>
       <span>/</span>
-      <span class="text-slate-200 font-semibold truncate max-w-xs">{(project.title.split(':')[0] || project.title).trim()}</span>
+      <span class="text-slate-800 dark:text-slate-200 font-semibold truncate max-w-xs">{(project.title.split(':')[0] || project.title).trim()}</span>
     </nav>
   </div>
 
   <!-- ============================================================ -->
-  <!-- 1. HERO SECTION (DARK TAKTIS / EVENT EDITORIAL)              -->
+  <!-- 1. HERO SECTION: MANUSIA CUTOUT SEJAJAR + 3D ISOMETRIK       -->
   <!-- ============================================================ -->
-  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-14 lg:pt-12 lg:pb-20 relative z-10">
-    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-0 lg:pt-12 relative z-10">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
       <!-- Left Copy -->
-      <div class="lg:col-span-6 flex flex-col gap-5">
+      <div class="lg:col-span-6 flex flex-col gap-5 pb-10 lg:pb-16">
         <div class="flex flex-wrap items-center gap-2">
           {catalogItem && (
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cyan-500 text-slate-950 tabular-nums">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 tabular-nums">
               KODE {catalogItem.code}
             </span>
           )}
-          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/90 px-3.5 py-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="td-label text-xs font-semibold text-slate-200">
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-3.5 py-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <span class="td-label text-xs font-semibold text-slate-700 dark:text-slate-200">
               {heroMeta.eyebrow}
             </span>
           </div>
         </div>
 
-        <h1 class="td-headline text-[32px] leading-[1.16] lg:text-[48px] lg:leading-[1.12] font-bold tracking-[-0.02em] text-white text-balance">
+        <h1 class="td-headline text-[32px] leading-[1.16] lg:text-[48px] lg:leading-[1.12] font-bold tracking-[-0.02em] text-slate-900 dark:text-white text-balance">
           {heroMeta.titleStart}{' '}
-          <span class="td-serif italic font-normal text-cyan-300 text-[36px] lg:text-[54px] leading-none">
+          <span class="td-serif italic font-normal text-cyan-700 dark:text-cyan-300 text-[36px] lg:text-[54px] leading-none">
             {heroMeta.titleItalic}
           </span>{' '}
           {heroMeta.titleEnd}
         </h1>
 
-        <p class="td-body text-base lg:text-[17px] leading-[1.6] text-slate-300 max-w-prose">
+        <p class="td-body text-base lg:text-[17px] leading-[1.6] text-slate-600 dark:text-slate-300 max-w-prose">
           {heroMeta.subtitle}
         </p>
 
@@ -149,7 +150,7 @@ const heroMeta = isKomando
             href={waClosingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-300 transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-cyan-700 dark:bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-white dark:text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-600 dark:hover:bg-cyan-300 transition-colors"
           >
             <span>Jadwalkan Demo &amp; Konsultasi WA</span>
           </a>
@@ -159,7 +160,7 @@ const heroMeta = isKomando
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-cyan-300 hover:bg-slate-800 transition-colors"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <span>Buka Portal Live →</span>
             </a>
@@ -167,74 +168,74 @@ const heroMeta = isKomando
 
           <a
             href="#simulasi"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 td-label text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 td-label text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
           >
             <span>Coba Simulasi Interaktif</span>
           </a>
         </div>
 
         <!-- Secondary Utility Links -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-800 pt-4 text-xs">
-          <a href="#harga" class="td-label font-semibold text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 dark:border-slate-800 pt-4 text-xs">
+          <a href="#harga" class="td-label font-semibold text-cyan-700 dark:text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
           {guideDocUrl && (
             <a
               href={guideDocUrl}
               target={guideDocUrl.startsWith('http') ? '_blank' : undefined}
               rel={guideDocUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-              class="td-label font-semibold text-cyan-300 hover:underline"
+              class="td-label font-semibold text-cyan-700 dark:text-cyan-300 hover:underline"
             >
               Dokumentasi &amp; SOP
             </a>
           )}
           {project.articleSlug && (
-            <a href={`/artikel/${project.articleSlug}`} class="td-label font-semibold text-cyan-300 hover:underline">
+            <a href={`/artikel/${project.articleSlug}`} class="td-label font-semibold text-cyan-700 dark:text-cyan-300 hover:underline">
               Baca Cerita Lapangan
             </a>
           )}
-          <a href="/produk" class="td-label font-semibold text-slate-400 hover:text-white hover:underline">
+          <a href="/produk" class="td-label font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline">
             Lihat 21 Sistem
           </a>
         </div>
       </div>
 
-      <!-- Right Visual Showcase: Laptop Frame + 3 Elevated KPI Cards -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl shadow-cyan-950/40">
-          <div class="px-3.5 py-2 bg-slate-800/95 border-b border-slate-700 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-300 truncate max-w-[230px]">
-              {isKomando ? 'sites.google.com/view/1-komando' : 'si-paling-rekap · FORBASI Live'}
-            </span>
-            <span class="text-[9px] font-bold text-cyan-300 uppercase tracking-wider">Command View</span>
-          </div>
-          <div class="aspect-[16/10] bg-slate-950 overflow-hidden">
-            <img
+      <!-- Right Visual: Cutout Manusia Bahagia Sejajar Dasar Hero + 3D Isometric Laptop Overlay -->
+      <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-end pt-4">
+        <div class="relative w-full max-w-[540px] flex items-end justify-center lg:justify-end">
+          <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl" aria-hidden="true"></div>
+
+          <!-- Seamless Transparent Human Cutout Standing Flush on Section Baseline -->
+          <img
+            src={isKomando ? '/images/heroes/hero-komando-person.png' : '/images/heroes/hero-rekap-person.png'}
+            alt={isKomando ? 'Pengurus Paskibra tersenyum tenang menggunakan KOMANDO di HP' : 'Panitia lomba tersenyum lega melihat rekap skor otomatis 0 detik'}
+            loading="eager"
+            decoding="async"
+            class="relative z-10 h-[360px] sm:h-[430px] lg:h-[470px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.18)]"
+          />
+
+          <!-- Floating 3D Isometric Mini Laptop Preview -->
+          <div class="hidden sm:block absolute left-0 bottom-10 z-20 w-[235px] lg:w-[255px]">
+            <DeviceMockup3D
+              type="laptop"
               src={project.heroDesktopImage || project.image}
-              alt={`${project.title} Desktop View`}
-              class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+              alt={`${project.title} Command View`}
+              angle="right"
+              urlLabel={isKomando ? '1-komando · Cockpit' : 'si-paling-rekap · Live'}
+              badgeLabel="Live"
               loading="eager"
             />
           </div>
-        </div>
 
-        <!-- 3 KPI Cards -->
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          {heroMeta.kpis.map((kpi) => (
-            <article class="rounded-xl border border-slate-800 bg-slate-900/90 p-4 shadow-md hover:border-cyan-500/40 transition-colors">
-              <header class="mb-1 flex items-center justify-between">
-                <h3 class="td-label text-xs font-semibold text-slate-400">{kpi.label}</h3>
-                <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 td-label text-[10px] font-bold text-emerald-300">
-                  {kpi.badge}
-                </span>
-              </header>
-              <p class="td-headline text-xl font-bold text-white tabular-nums">{kpi.value}</p>
-              <p class="td-body text-xs text-slate-400">{kpi.sub}</p>
-            </article>
-          ))}
+          <!-- Floating Impact Pill 1 -->
+          <div class="absolute top-6 left-2 sm:left-4 z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{heroMeta.kpis[1].label}</div>
+            <div class="td-headline text-sm font-bold text-slate-900 dark:text-white tabular-nums">{heroMeta.kpis[1].value} · {heroMeta.kpis[1].sub}</div>
+          </div>
+
+          <!-- Floating Impact Pill 2 -->
+          <div class="absolute bottom-6 right-0 sm:right-2 z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">{heroMeta.kpis[2].label}</div>
+            <div class="td-headline text-sm font-bold text-slate-900 dark:text-white tabular-nums">{heroMeta.kpis[2].value} · {heroMeta.kpis[2].sub}</div>
+          </div>
         </div>
       </div>
     </div>
@@ -949,29 +950,32 @@ const heroMeta = isKomando
   )}
 </div>
 
-<!-- FULLSCREEN ADAPTIVE LIGHTBOX -->
+<!-- FULLSCREEN SCROLLABLE LIGHTBOX (FIT + 100% ZOOM) -->
 <div id="td-lightbox" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md p-3 sm:p-5 text-white">
   <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800 shrink-0">
     <div class="flex items-center gap-2 min-w-0">
       <span id="td-lb-counter" class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-mono text-cyan-300">1 / 9</span>
       <span id="td-lb-tag" class="text-xs font-bold text-slate-300 truncate">Tag</span>
     </div>
-    <button type="button" id="td-lb-close" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">
-      Tutup (ESC)
-    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="td-lb-zoom-toggle" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-xs font-bold text-white cursor-pointer">
+        🔍 Zoom 100% (Scroll)
+      </button>
+      <button type="button" id="td-lb-close" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">
+        Tutup (ESC)
+      </button>
+    </div>
   </div>
 
-  <div id="td-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3">
+  <div id="td-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3 overflow-hidden">
     <button type="button" id="td-lb-prev" aria-label="Sebelumnya" class="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
       ‹
     </button>
     <button type="button" id="td-lb-next" aria-label="Selanjutnya" class="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
       ›
     </button>
-    <div id="td-lb-frame" class="relative max-h-[76vh] w-auto max-w-[92vw] rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col">
-      <div class="overflow-y-auto max-h-[74vh] bg-slate-950">
-        <img id="td-lb-img" src="" alt="Preview layar" class="w-full h-auto object-contain block" />
-      </div>
+    <div id="td-lb-scroll" class="w-full h-full overflow-y-auto overscroll-contain flex items-start justify-center px-12 py-2">
+      <img id="td-lb-img" src="" alt="Preview layar" class="ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto" />
     </div>
   </div>
 
@@ -1199,39 +1203,61 @@ const heroMeta = isKomando
       });
     });
 
-    // 6. Fullscreen Lightbox
+    // 6. Fullscreen Scrollable Lightbox (Fit Utuh + 100% Zoom Scroll)
     const lb = document.getElementById('td-lightbox');
     const lbImg = document.getElementById('td-lb-img');
     const lbTitle = document.getElementById('td-lb-title');
     const lbDesc = document.getElementById('td-lb-desc');
     const lbTag = document.getElementById('td-lb-tag');
     const lbCounter = document.getElementById('td-lb-counter');
-    const lbFrame = document.getElementById('td-lb-frame');
+    const lbScroll = document.getElementById('td-lb-scroll');
+    const lbZoomToggle = document.getElementById('td-lb-zoom-toggle');
     const lbClose = document.getElementById('td-lb-close');
     const lbPrev = document.getElementById('td-lb-prev');
     const lbNext = document.getElementById('td-lb-next');
     const lbViewport = document.getElementById('td-lb-viewport');
     const shotCards = Array.from(document.querySelectorAll('.td-shot-card'));
     let currentIdx = 0;
+    let isZoomed = false;
+
+    function applyLbZoom() {
+      if (!lbImg) return;
+      const card = shotCards[currentIdx];
+      const img = card ? (card.dataset.image || '') : '';
+      const isMobile = img.toLowerCase().includes('mobile') || img.toLowerCase().endsWith('.jpg');
+      if (isZoomed) {
+        lbImg.className = isMobile
+          ? 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-[360px] sm:w-[440px] max-w-none h-auto block'
+          : 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-full max-w-5xl h-auto block';
+        if (lbZoomToggle) lbZoomToggle.textContent = '📐 Fit Layar (Utuh)';
+      } else {
+        lbImg.className = 'ui-shot-crisp rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto';
+        if (lbZoomToggle) lbZoomToggle.textContent = '🔍 Zoom 100% (Scroll)';
+      }
+      if (lbScroll) lbScroll.scrollTop = 0;
+    }
 
     function updateLb(idx) {
       if (!shotCards.length) return;
       if (idx < 0) idx = shotCards.length - 1;
       if (idx >= shotCards.length) idx = 0;
       currentIdx = idx;
+      isZoomed = false;
       const card = shotCards[idx];
       const img = card.dataset.image || '';
-      const isMobile = img.toLowerCase().includes('mobile') || img.toLowerCase().endsWith('.jpg');
       if (lbImg) { lbImg.src = img; lbImg.alt = card.dataset.title || ''; }
       if (lbTitle) lbTitle.textContent = card.dataset.title || '';
       if (lbDesc) lbDesc.textContent = card.dataset.desc || '';
       if (lbTag) lbTag.textContent = card.dataset.tag || '';
       if (lbCounter) lbCounter.textContent = (idx + 1) + ' / ' + shotCards.length;
-      if (lbFrame) {
-        lbFrame.className = isMobile
-          ? 'relative max-h-[76vh] w-auto max-w-[90vw] sm:max-w-[340px] rounded-3xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col'
-          : 'relative max-h-[78vh] w-full max-w-[94vw] lg:max-w-5xl rounded-2xl border-2 border-slate-700 bg-slate-900 overflow-hidden shadow-2xl flex flex-col';
-      }
+      applyLbZoom();
+    }
+    if (lbZoomToggle && lbZoomToggle.dataset.bound !== '1') {
+      lbZoomToggle.dataset.bound = '1';
+      lbZoomToggle.addEventListener('click', () => {
+        isZoomed = !isZoomed;
+        applyLbZoom();
+      });
     }
     function closeLb() {
       if (!lb) return;
@@ -1271,6 +1297,66 @@ const heroMeta = isKomando
   .td-v3, .td-body { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; }
   .td-headline, .td-label { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
   .td-serif { font-family: 'Instrument Serif', Georgia, serif; }
+  .ui-shot-crisp {
+    image-rendering: -webkit-optimize-contrast;
+    backface-visibility: hidden;
+  }
+  .td-v3 img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+  /* Isometric 3D perspective for Bedah 6 Modul Device Mockup */
+  #td-device-frame {
+    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #td-device-frame:hover {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+  }
+  /* Full Light Mode Adaptive Overrides when html does NOT have .dark */
+  :global(html:not(.dark)) .td-v3 section.bg-slate-900\/60,
+  :global(html:not(.dark)) .td-v3 section.bg-slate-900\/50 {
+    background-color: #f1f6f8;
+    border-color: #d3dfe4;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-slate-900\/90,
+  :global(html:not(.dark)) .td-v3 .bg-slate-900\/80,
+  :global(html:not(.dark)) .td-v3 .bg-slate-900,
+  :global(html:not(.dark)) .td-v3 .bg-slate-950,
+  :global(html:not(.dark)) .td-v3 .bg-slate-950\/90 {
+    background-color: #ffffff;
+    border-color: #d3dfe4;
+  }
+  :global(html:not(.dark)) .td-v3 .text-white {
+    color: #0f172a;
+  }
+  :global(html:not(.dark)) .td-v3 .text-slate-300,
+  :global(html:not(.dark)) .td-v3 .text-slate-200 {
+    color: #334155;
+  }
+  :global(html:not(.dark)) .td-v3 .text-slate-400 {
+    color: #475569;
+  }
+  :global(html:not(.dark)) .td-v3 .text-cyan-300 {
+    color: #00576c;
+  }
+  :global(html:not(.dark)) .td-v3 .border-slate-800,
+  :global(html:not(.dark)) .td-v3 .border-slate-700,
+  :global(html:not(.dark)) .td-v3 .border-slate-700\/90 {
+    border-color: #d3dfe4;
+  }
+  /* Keep device bezels & closing banner crisp dark even in Light Mode */
+  :global(html:not(.dark)) .td-v3 #td-device-frame,
+  :global(html:not(.dark)) .td-v3 #td-screen-box,
+  :global(html:not(.dark)) .td-v3 #td-laptop-topbar {
+    background-color: #0f172a;
+    border-color: #334155;
+  }
+  :global(html:not(.dark)) .td-v3 #konsultasi .text-white {
+    color: #ffffff;
+  }
+  :global(html:not(.dark)) .td-v3 #konsultasi .text-slate-300 {
+    color: #e2e8f0;
+  }
   .td-radial-rings {
     background-image: repeating-radial-gradient(
       circle at 50% 52%,

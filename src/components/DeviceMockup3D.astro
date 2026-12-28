@@ -1,0 +1,157 @@
+---
+export interface Props {
+  type: 'laptop' | 'phone';
+  src: string;
+  alt: string;
+  angle?: 'left' | 'right' | 'flat';
+  urlLabel?: string;
+  badgeLabel?: string;
+  caption?: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  type,
+  src,
+  alt,
+  angle = 'left',
+  urlLabel = 'inkarsa.web.app',
+  badgeLabel = 'Live App',
+  caption = '',
+  class: extraClass = '',
+  loading = 'lazy',
+} = Astro.props;
+
+const angleClass =
+  angle === 'left'
+    ? 'iso-tilt-left'
+    : angle === 'right'
+      ? 'iso-tilt-right'
+      : 'iso-tilt-flat';
+---
+
+<div class={`iso-scene ${extraClass}`}>
+  {type === 'laptop' ? (
+    <div class={`iso-device iso-laptop ${angleClass}`}>
+      <!-- Laptop Lid & Bezel -->
+      <div class="iso-laptop-lid rounded-t-2xl bg-slate-900 border-[4px] border-slate-700/95 dark:border-slate-600 shadow-2xl overflow-hidden">
+        <!-- Camera Bar -->
+        <div class="h-3.5 bg-slate-900 flex items-center justify-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-600 ring-1 ring-slate-500"></span>
+        </div>
+        <!-- Browser Bar -->
+        <div class="px-3 py-1.5 bg-slate-800/95 border-y border-slate-700/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="text-[9.5px] font-mono text-slate-300 truncate max-w-[200px]">
+            {urlLabel}
+          </span>
+          <span class="text-[8.5px] font-bold text-cyan-300 uppercase tracking-wider hidden sm:inline">
+            {badgeLabel}
+          </span>
+        </div>
+        <!-- Crisp Screen Viewport -->
+        <div class="bg-slate-950 aspect-[16/10] overflow-hidden">
+          <img
+            src={src}
+            alt={alt}
+            loading={loading}
+            decoding="async"
+            class="iso-crisp-img w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+      <!-- Metallic Keyboard Base & Depth Lip -->
+      <div class="w-[106%] -ml-[3%] flex flex-col items-center">
+        <div class="w-full h-3.5 rounded-b-xl bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 dark:from-slate-500 dark:via-slate-600 dark:to-slate-800 shadow-xl relative flex justify-center">
+          <div class="w-16 h-1.5 rounded-b-md bg-slate-500/80 dark:bg-slate-900/80"></div>
+        </div>
+        <div class="w-[90%] h-2 rounded-b-full bg-slate-950/30 dark:bg-black/60 blur-[4px]"></div>
+      </div>
+    </div>
+  ) : (
+    <div class={`iso-device iso-phone mx-auto ${angleClass}`}>
+      <div class="rounded-[34px] p-2 bg-slate-900 border-[3px] border-slate-600 shadow-2xl relative">
+        <!-- Side Power/Volume Button Accents -->
+        <span class="hidden sm:block absolute -right-[5px] top-20 w-[3px] h-10 rounded-r bg-slate-500" aria-hidden="true"></span>
+        <span class="hidden sm:block absolute -left-[5px] top-16 w-[3px] h-7 rounded-l bg-slate-500" aria-hidden="true"></span>
+        <span class="hidden sm:block absolute -left-[5px] top-26 w-[3px] h-7 rounded-l bg-slate-500" aria-hidden="true"></span>
+        <!-- Top Speaker Notch -->
+        <div class="w-14 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5" aria-hidden="true"></div>
+        <!-- Crisp Phone Screen -->
+        <div class="rounded-[25px] overflow-hidden bg-slate-950 aspect-[9/17]">
+          <img
+            src={src}
+            alt={alt}
+            loading={loading}
+            decoding="async"
+            class="iso-crisp-img w-full h-full object-cover object-top"
+          />
+        </div>
+        {caption && (
+          <div class="text-center text-[10px] font-semibold text-slate-200 pt-1.5 pb-0.5 truncate">
+            {caption}
+          </div>
+        )}
+      </div>
+      <div class="w-[80%] mx-auto h-3 mt-1 rounded-full bg-slate-950/35 dark:bg-black/60 blur-[6px]"></div>
+    </div>
+  )}
+</div>
+
+<style>
+  .iso-scene {
+    perspective: 1400px;
+    perspective-origin: center center;
+  }
+
+  .iso-device {
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  }
+
+  .iso-phone {
+    width: 225px;
+  }
+  @media (min-width: 640px) {
+    .iso-phone {
+      width: 245px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .iso-tilt-left {
+      transform: rotateY(-14deg) rotateX(5deg) rotateZ(-1deg);
+      filter: drop-shadow(18px 24px 28px rgba(2, 6, 23, 0.28));
+    }
+    .iso-tilt-right {
+      transform: rotateY(14deg) rotateX(5deg) rotateZ(1deg);
+      filter: drop-shadow(-18px 24px 28px rgba(2, 6, 23, 0.28));
+    }
+    .iso-tilt-left:hover,
+    .iso-tilt-right:hover {
+      transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+      filter: drop-shadow(0px 18px 24px rgba(2, 6, 23, 0.22));
+    }
+  }
+
+  /* Anti-overpixel & crisp UI screenshot rendering on high-DPI Windows Chrome */
+  .iso-crisp-img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: auto;
+    backface-visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iso-tilt-left,
+    .iso-tilt-right {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
