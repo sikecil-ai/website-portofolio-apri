@@ -1342,14 +1342,17 @@ const heroMeta = isKomando
   }
   :global(html:not(.dark)) .td-v3 .bg-emerald-950\/30,
   :global(html:not(.dark)) .td-v3 .bg-emerald-950\/40,
-  :global(html:not(.dark)) .td-v3 .bg-emerald-500\/10 {
+  :global(html:not(.dark)) .td-v3 .bg-emerald-500\/10,
+  :global(html:not(.dark)) .td-v3 .bg-emerald-500\/15,
+  :global(html:not(.dark)) .td-v3 .bg-emerald-500\/20 {
     background-color: #ecfdf5;
     border-color: #a7f3d0;
   }
   :global(html:not(.dark)) .td-v3 .bg-cyan-950\/30,
   :global(html:not(.dark)) .td-v3 .bg-cyan-950\/40,
   :global(html:not(.dark)) .td-v3 .bg-cyan-500\/10,
-  :global(html:not(.dark)) .td-v3 .bg-cyan-500\/15 {
+  :global(html:not(.dark)) .td-v3 .bg-cyan-500\/15,
+  :global(html:not(.dark)) .td-v3 .bg-cyan-500\/20 {
     background-color: #e1f2f8;
     border-color: #b8dce8;
   }
@@ -1360,11 +1363,13 @@ const heroMeta = isKomando
   :global(html:not(.dark)) .td-v3 .bg-\[\#00576C\] .text-white,
   :global(html:not(.dark)) .td-v3 .bg-\[\#141D21\],
   :global(html:not(.dark)) .td-v3 .bg-\[\#0F7B5F\],
+  :global(html:not(.dark)) .td-v3 .bg-rose-500.text-white,
   :global(html:not(.dark)) .td-v3 .bg-slate-900.text-white {
     color: #ffffff !important;
   }
-  :global(html:not(.dark)) .td-v3 .text-slate-300,
-  :global(html:not(.dark)) .td-v3 .text-slate-200 {
+  :global(html:not(.dark)) .td-v3 .text-slate-100,
+  :global(html:not(.dark)) .td-v3 .text-slate-200,
+  :global(html:not(.dark)) .td-v3 .text-slate-300 {
     color: #334155;
   }
   :global(html:not(.dark)) .td-v3 .text-slate-400 {
@@ -1381,10 +1386,34 @@ const heroMeta = isKomando
     color: #0f7b5f;
   }
   :global(html:not(.dark)) .td-v3 .text-amber-100,
+  :global(html:not(.dark)) .td-v3 .text-amber-100\/90,
   :global(html:not(.dark)) .td-v3 .text-amber-200,
   :global(html:not(.dark)) .td-v3 .text-amber-300,
   :global(html:not(.dark)) .td-v3 .text-amber-400 {
     color: #92400e;
+  }
+  :global(html:not(.dark)) .td-v3 .hover\:bg-slate-900:hover,
+  :global(html:not(.dark)) .td-v3 .hover\:bg-slate-800:hover {
+    background-color: #f1f6f8 !important;
+  }
+  :global(html:not(.dark)) .td-v3 .hover\:text-white:hover {
+    color: #00576c !important;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-cyan-400,
+  :global(html:not(.dark)) .td-v3 .bg-cyan-400.text-slate-950 {
+    background-color: #00576c !important;
+    color: #ffffff !important;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-cyan-400:hover {
+    background-color: #06718b !important;
+  }
+  :global(html:not(.dark)) .td-v3 #konsultasi .bg-cyan-400,
+  :global(html:not(.dark)) .td-v3 #konsultasi .bg-cyan-400.text-slate-950 {
+    background-color: #22d3ee !important;
+    color: #020617 !important;
+  }
+  :global(html:not(.dark)) .td-v3 #konsultasi .bg-cyan-400:hover {
+    background-color: #67e8f9 !important;
   }
   :global(html:not(.dark)) .td-v3 .border-slate-800,
   :global(html:not(.dark)) .td-v3 .border-slate-700,
