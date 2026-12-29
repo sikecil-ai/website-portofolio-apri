@@ -120,7 +120,7 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
         </div>
       </div>
 
-      <!-- Right Visual: Cutout Manusia Bahagia Sejajar Dasar Hero + 3D Isometric Laptop Overlay (Bebas Stiker Penutup Wajah) -->
+      <!-- Right Visual: Cutout Manusia Bahagia Sejajar Dasar Hero (Aturan INKARSA: Hero Bersih Tanpa Laptop) -->
       <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-end pt-4">
         <div class="relative w-full max-w-[540px] flex items-end justify-center lg:justify-end">
           <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-cyan-500/15 dark:bg-cyan-400/15 blur-3xl" aria-hidden="true"></div>
@@ -130,18 +130,8 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
             alt="Siswa SMP putih-biru dan siswi SMA berhijab syar'i putih-abu tersenyum bahagia menggunakan G-7KAIH di HP"
             loading="eager"
             decoding="async"
-            class="relative z-10 h-[340px] sm:h-[410px] lg:h-[445px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
+            class="relative z-10 h-[350px] sm:h-[420px] lg:h-[460px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
           />
-
-          <div class="hidden sm:block absolute -left-8 lg:-left-12 bottom-6 z-20 w-[290px] lg:w-[340px]">
-            <img
-              src="/images/mockups/laptop-g7kaih.webp"
-              alt="Mockup 3D MacBook Pro Dashboard Statistik G-7KAIH"
-              loading="eager"
-              decoding="async"
-              class="w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(2,6,23,0.28)] hover:-translate-y-1 transition-transform duration-300"
-            />
-          </div>
         </div>
       </div>
     </div>
@@ -474,6 +464,17 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
                     <div id="g7-phone-cap" class={`${firstIsDesktop ? 'hidden' : 'block'} text-center text-[10px] font-semibold text-cyan-200 pt-1.5 pb-0.5 truncate`}>
                       {accordionFeatures[0].imageTag}
                     </div>
+                  </div>
+
+                  <!-- 3D MacBook Pro Photorealistic Stage (untuk Modul 04 Overview Statistik) -->
+                  <div id="g7-laptop-3d-stage" class="hidden w-full flex-col items-center justify-center py-2">
+                    <img
+                      src="/images/mockups/laptop-g7kaih.webp"
+                      alt="Mockup 3D MacBook Pro Dashboard Overview Statistik 871 Siswa G-7KAIH"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full max-w-[520px] h-auto object-contain drop-shadow-[0_20px_28px_rgba(2,6,23,0.24)]"
+                    />
                   </div>
 
                   <!-- Laptop Aluminium Base -->
@@ -1125,29 +1126,40 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
         const summaryTxt = btn.dataset.modSummary || '';
         const bulletsRaw = btn.dataset.modBullets || '[]';
         const isDesktop = !imgSrc.toLowerCase().includes('mobile');
+        const is3DLaptopOverview = imgSrc.toLowerCase().includes('g7kaih-01-desktop-overview-statistik');
 
         const deviceFrame = document.getElementById('g7-device-frame');
+        const laptop3dStage = document.getElementById('g7-laptop-3d-stage');
         const laptopTopbar = document.getElementById('g7-laptop-topbar');
         const laptopBase = document.getElementById('g7-laptop-base');
         const phoneNotch = document.getElementById('g7-phone-notch');
         const phoneCap = document.getElementById('g7-phone-cap');
         const screenBox = document.getElementById('g7-screen-box');
 
+        if (laptop3dStage) {
+          laptop3dStage.classList.toggle('hidden', !is3DLaptopOverview);
+          laptop3dStage.classList.toggle('flex', is3DLaptopOverview);
+        }
         if (deviceFrame && screenBox) {
-          deviceFrame.className = isDesktop
-            ? 'w-full rounded-t-2xl bg-[#141D21] border-[4px] border-slate-800 shadow-xl overflow-hidden transition-all duration-300'
-            : 'w-[275px] sm:w-[310px] rounded-[36px] p-2.5 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300';
-          screenBox.className = isDesktop
-            ? 'bg-white dark:bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
-            : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center';
+          if (is3DLaptopOverview) {
+            deviceFrame.classList.add('hidden');
+          } else {
+            deviceFrame.classList.remove('hidden');
+            deviceFrame.className = isDesktop
+              ? 'w-full rounded-t-2xl bg-[#141D21] border-[4px] border-slate-800 shadow-xl overflow-hidden transition-all duration-300'
+              : 'w-[275px] sm:w-[310px] rounded-[36px] p-2.5 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300';
+            screenBox.className = isDesktop
+              ? 'bg-white dark:bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
+              : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center';
+          }
         }
         if (laptopTopbar) {
-          laptopTopbar.classList.toggle('hidden', !isDesktop);
-          laptopTopbar.classList.toggle('flex', isDesktop);
+          laptopTopbar.classList.toggle('hidden', !isDesktop || is3DLaptopOverview);
+          laptopTopbar.classList.toggle('flex', isDesktop && !is3DLaptopOverview);
         }
         if (laptopBase) {
-          laptopBase.classList.toggle('hidden', !isDesktop);
-          laptopBase.classList.toggle('flex', isDesktop);
+          laptopBase.classList.toggle('hidden', !isDesktop || is3DLaptopOverview);
+          laptopBase.classList.toggle('flex', isDesktop && !is3DLaptopOverview);
         }
         if (phoneNotch) {
           phoneNotch.classList.toggle('hidden', isDesktop);
