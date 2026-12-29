@@ -132,27 +132,27 @@ const heroMeta = isKomando
           </div>
         </div>
 
-        <h1 class="td-headline text-[32px] leading-[1.16] lg:text-[48px] lg:leading-[1.12] font-bold tracking-[-0.02em] text-slate-900 dark:text-white text-balance">
+        <h1 class="td-headline text-[32px] leading-[1.18] lg:text-[48px] lg:leading-[1.14] font-bold tracking-[-0.02em] text-[#141D21] dark:text-white text-balance">
           {heroMeta.titleStart}{' '}
-          <span class="td-serif italic font-normal text-cyan-700 dark:text-cyan-300 text-[36px] lg:text-[54px] leading-none">
+          <span class="td-serif italic font-normal text-[#00576C] dark:text-cyan-300 text-[36px] lg:text-[54px] leading-[1.08] inline-block pl-1.5 pr-1">
             {heroMeta.titleItalic}
           </span>{' '}
           {heroMeta.titleEnd}
         </h1>
 
-        <p class="td-body text-base lg:text-[17px] leading-[1.6] text-slate-600 dark:text-slate-300 max-w-prose">
+        <p class="td-body text-base lg:text-[17px] leading-[1.6] text-[#435056] dark:text-slate-300 max-w-prose">
           {heroMeta.subtitle}
         </p>
 
-        <!-- Focused CTA Row -->
+        <!-- Focused CTA Row (100% G-7KAIH Standard: 3 tombol rapi 1 baris) -->
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             href={waClosingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-cyan-700 dark:bg-cyan-400 px-6 py-3 td-label text-sm font-bold text-white dark:text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-600 dark:hover:bg-cyan-300 transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] dark:bg-cyan-400 px-6 py-3 td-label text-sm font-semibold text-white dark:text-slate-950 shadow-sm hover:bg-[#06718B] dark:hover:bg-cyan-300 transition-colors"
           >
-            <span>Jadwalkan Demo &amp; Konsultasi WA</span>
+            <span>{isKomando ? 'Jadwalkan Demo Satuan' : 'Jadwalkan Demo Event'}</span>
           </a>
 
           {project.demoUrl && (
@@ -160,17 +160,17 @@ const heroMeta = isKomando
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#00576C]/30 dark:border-cyan-500/40 bg-[#E1F2F8] dark:bg-cyan-950/60 px-5 py-3 td-label text-sm font-semibold text-[#003543] dark:text-cyan-200 hover:bg-[#d2eaf3] dark:hover:bg-cyan-900/60 transition-colors"
             >
-              <span>Buka Portal Live →</span>
+              <span>Buka Portal Live</span>
             </a>
           )}
 
           <a
             href="#simulasi"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 td-label text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
           >
-            <span>Coba Simulasi Interaktif</span>
+            <span>Simulasi Interaktif</span>
           </a>
         </div>
 
@@ -217,15 +217,15 @@ const heroMeta = isKomando
   </section>
 
   <!-- ============================================================ -->
-  <!-- 2. TRUST METRICS STRIP                                       -->
+  <!-- 2. TRUST METRICS STRIP (100% G-7KAIH Standard)               -->
   <!-- ============================================================ -->
-  <section class="border-y border-slate-800 bg-slate-900/60 px-4 sm:px-6 py-10 lg:py-12 relative z-10">
+  <section class="border-y border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/60 px-4 sm:px-6 py-10 lg:py-12 relative z-10">
     <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {heroMeta.trust.map((item) => (
         <div class="flex flex-col gap-1">
-          <span class="td-headline text-3xl lg:text-4xl font-bold text-cyan-300 tabular-nums">{item.val}</span>
-          <span class="td-headline text-sm font-bold text-white">{item.title}</span>
-          <span class="td-body text-xs text-slate-400 leading-relaxed">{item.desc}</span>
+          <span class="td-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{item.val}</span>
+          <span class="td-headline text-sm font-bold text-[#141D21] dark:text-white">{item.title}</span>
+          <span class="td-body text-xs text-[#435056] dark:text-slate-400 leading-relaxed">{item.desc}</span>
         </div>
       ))}
     </div>
