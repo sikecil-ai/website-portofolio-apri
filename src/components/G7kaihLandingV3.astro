@@ -430,7 +430,7 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
                     id="g7-device-frame"
                     class={firstIsDesktop
                       ? 'w-full rounded-t-2xl bg-[#141D21] border-[4px] border-slate-800 shadow-xl overflow-hidden transition-all duration-300'
-                      : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300'}
+                      : 'w-[275px] sm:w-[310px] rounded-[36px] p-2.5 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300'}
                   >
                     <!-- Laptop Top Bar -->
                     <div id="g7-laptop-topbar" class={`${firstIsDesktop ? 'flex' : 'hidden'} flex-col`}>
@@ -455,18 +455,18 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
                       <span class="w-14 h-1.5 rounded-full bg-slate-700"></span>
                     </div>
 
-                    <!-- Screen Viewport -->
+                    <!-- Screen Viewport (ThinkPad T470 14" 16:9 for Laptop, Full Portrait for Mobile) -->
                     <div
                       id="g7-screen-box"
                       class={firstIsDesktop
-                        ? 'bg-slate-950 aspect-[16/10] overflow-hidden'
-                        : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/17]'}
+                        ? 'bg-white dark:bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
+                        : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center'}
                     >
                       <img
                         id="g7-stage-img"
                         src={accordionFeatures[0].image}
                         alt={accordionFeatures[0].title}
-                        class="w-full h-full object-cover object-top transition-opacity duration-200"
+                        class="w-full h-full object-contain object-center transition-opacity duration-200"
                       />
                     </div>
 
@@ -1136,10 +1136,10 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
         if (deviceFrame && screenBox) {
           deviceFrame.className = isDesktop
             ? 'w-full rounded-t-2xl bg-[#141D21] border-[4px] border-slate-800 shadow-xl overflow-hidden transition-all duration-300'
-            : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300';
+            : 'w-[275px] sm:w-[310px] rounded-[36px] p-2.5 bg-[#141D21] border-[3px] border-slate-700 shadow-xl overflow-hidden transition-all duration-300';
           screenBox.className = isDesktop
-            ? 'bg-slate-950 aspect-[16/10] overflow-hidden'
-            : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/17]';
+            ? 'bg-white dark:bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
+            : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center';
         }
         if (laptopTopbar) {
           laptopTopbar.classList.toggle('hidden', !isDesktop);
@@ -1397,11 +1397,10 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
     font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   }
   .ui-shot-crisp {
-    image-rendering: -webkit-optimize-contrast;
-    backface-visibility: hidden;
+    image-rendering: auto;
   }
   .g7-v3 img {
-    image-rendering: -webkit-optimize-contrast;
+    image-rendering: auto;
   }
   #g7-device-frame {
     transition: transform 0.35s ease;

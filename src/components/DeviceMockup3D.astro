@@ -54,14 +54,14 @@ const angleClass =
             {badgeLabel}
           </span>
         </div>
-        <!-- Crisp Screen Viewport -->
-        <div class="bg-slate-950 aspect-[16/10] overflow-hidden">
+        <!-- Crisp Screen Viewport (ThinkPad T470 14" 16:9) -->
+        <div class="bg-white dark:bg-slate-950 aspect-video overflow-hidden flex items-center justify-center">
           <img
             src={src}
             alt={alt}
             loading={loading}
             decoding="async"
-            class="iso-crisp-img w-full h-full object-cover object-top"
+            class="iso-crisp-img w-full h-full object-contain object-center"
           />
         </div>
       </div>
@@ -83,13 +83,13 @@ const angleClass =
         <!-- Top Speaker Notch -->
         <div class="w-14 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5" aria-hidden="true"></div>
         <!-- Crisp Phone Screen -->
-        <div class="rounded-[25px] overflow-hidden bg-slate-950 aspect-[9/17]">
+        <div class="rounded-[25px] overflow-hidden bg-slate-950 aspect-[9/19] flex items-center justify-center">
           <img
             src={src}
             alt={alt}
             loading={loading}
             decoding="async"
-            class="iso-crisp-img w-full h-full object-cover object-top"
+            class="iso-crisp-img w-full h-full object-contain object-center"
           />
         </div>
         {caption && (
@@ -139,12 +139,9 @@ const angleClass =
     }
   }
 
-  /* Anti-overpixel & crisp UI screenshot rendering on high-DPI Windows Chrome */
+  /* Smooth bicubic downscaling on high-DPI Windows Chrome (never use -webkit-optimize-contrast) */
   .iso-crisp-img {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
     image-rendering: auto;
-    backface-visibility: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
