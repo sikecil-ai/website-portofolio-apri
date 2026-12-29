@@ -1257,6 +1257,19 @@ const heroMeta = isKomando
         applyLbZoom();
       });
     }
+    // Forward mouse wheel anywhere in lightbox: auto-switch to scrollable Zoom if needed
+    if (lb && lbScroll && lb.dataset.wheelBound !== '1') {
+      lb.dataset.wheelBound = '1';
+      lb.addEventListener('wheel', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (!isZoomed && Math.abs(e.deltaY) > 0) {
+          isZoomed = true;
+          applyLbZoom();
+        }
+        e.preventDefault();
+        lbScroll.scrollTop += e.deltaY;
+      }, { passive: false });
+    }
     function closeLb() {
       if (!lb) return;
       lb.classList.add('hidden');

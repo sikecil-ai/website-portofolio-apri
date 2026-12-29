@@ -1,26 +1,26 @@
-import type { Article } from '../types';
+﻿import type { Article } from '../types';
 
 export const articlesPelantikan43: Article[] = [
   {
     id: '48',
-    title: 'Dari Absen 36 Sesi ke Pelantikan Sukses: Cara Saya dan Gemini Antigravity Mengawal PASRIGA 43',
+    title: 'Dari Absen 36 Sesi ke Pelantikan Sukses: Cara Saya dan Gemini Antigravity Mengawal Paskibra SMPN 3 Cimahi',
     slug: 'absen-komando-36-sesi-pelantikan-pasriga-43-gemini-antigravity',
     category: 'Studi Kasus Paskibra',
     readTime: '8 Menit Baca',
     date: '2026',
     coverEmoji: '🎖️',
     coverImage: '/images/screenshots/komando/komando-desktop-cockpit.png',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (1/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (1/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '21 Desember 2026',
     publishDateISO: '2026-12-21',
     updatedDate: '21 Desember 2026',
     excerpt: 'Bagaimana 2.511 catatan absensi dari 36 sesi latihan Paskibra SMPN 3 Cimahi dikelola tanpa buku kertas basah bersama Gemini Antigravity, hingga melahirkan acara pelantikan yang rapi dan terukur.',
-    tags: ['Gemini Antigravity', 'AI Orchestrator', 'Pelantikan PASRIGA 43', 'KOMANDO Paskibra', 'Jasa Ubah Excel Jadi Aplikasi', 'Aplikasi Pencatat Pelanggaran Siswa'],
+    tags: ['Gemini Antigravity', 'AI Orchestrator', 'Pelantikan Paskibra SMPN 3 Cimahi', 'KOMANDO Paskibra', 'Jasa Ubah Excel Jadi Aplikasi', 'Aplikasi Pencatat Pelanggaran Siswa'],
     content: `Menjelang malam pelantikan Paskibra di sekolah, ada satu pemandangan klasik yang sudah belasan tahun saya lihat sendiri di lapangan. Para senior dan pelatih duduk melingkar di lantai sekretariat, dikelilingi tumpukan buku absensi lusuh, kertas izin yang sudah terlipat di saku, dan file Excel yang rumusnya berantakan karena dibuka bergantian di tiga laptop berbeda.
 
-Pada semester ganjil periode Juli sampai Desember 2026 di Paskibra SMPN 3 Cimahi (PASRIGA 43), saya memutuskan untuk membuktikan sesuatu yang nyata. Bukan sekadar bicara teori soal kecerdasan buatan di media sosial, melainkan menjadikan **Gemini Antigravity** sebagai asisten rekayasa penuh di balik layar untuk mengawal seluruh rangkaian pembinaan hingga malam pelantikan Angkatan 43.
+Pada semester ganjil periode Juli sampai Desember 2026 di Paskibra SMPN 3 Cimahi , saya memutuskan untuk membuktikan sesuatu yang nyata. Bukan sekadar bicara teori soal kecerdasan buatan di media sosial, melainkan menjadikan **Gemini Antigravity** sebagai asisten rekayasa penuh di balik layar untuk mengawal seluruh rangkaian pembinaan hingga malam pelantikan Angkatan 43.
 
 Hasilnya bukan lagi angan angan. Sepanjang 6 bulan penuh, sistem [KOMANDO](/sistem/komando-sistem-manajemen-paskibra) yang saya arsiteki bersama Antigravity berhasil mencatat **43 jadwal kegiatan**, **36 sesi absensi resmi**, dan **2.511 baris rekaman kehadiran** tanpa satu pun halaman buku tulis yang hilang.
 
@@ -55,7 +55,7 @@ Di titik inilah banyak orang sering salah paham soal AI. Gemini Antigravity mema
 
 Di sinilah peran saya sebagai **Mandor AI Orchestrator**. Saya menerjemahkan keresahan nyata di lapangan menjadi spesifikasi yang terukur, memecah pekerjaan ke modul modul kecil, lalu mengarahkan Antigravity membangun fitur yang benar benar dipakai oleh pengurus remaja SMP tanpa bikin mereka pusing. Sistem ini bahkan sekaligus berfungsi layaknya **aplikasi pencatat pelanggaran siswa** dan kedisiplinan ekskul yang objektif, karena setiap ketidakhadiran tanpa keterangan tercatat transparan beserta tanggalnya.
 
-Tulisan ini adalah **bagian 1 dari 11 seri di balik layar Pelantikan PASRIGA 43**. Di seri berikutnya, saya akan membedah bagaimana data absensi ini langsung berubah menjadi presentasi laporan 6 bulan, layar pemanggilan panggung, 60 rapor A4, 59 sertifikat, banner 4x2 meter, video persembahan, hingga scan foto kertas OMR.
+Tulisan ini adalah **bagian 1 dari 11 seri di balik layar Pelantikan Paskibra SMPN 3 Cimahi**. Di seri berikutnya, saya akan membedah bagaimana data absensi ini langsung berubah menjadi presentasi laporan 6 bulan, layar pemanggilan panggung, 60 rapor A4, 59 sertifikat, banner 4x2 meter, video persembahan, hingga scan foto kertas OMR.
 
 ---
 
@@ -78,17 +78,17 @@ Kalau Anda butuh **Mandor AI Orchestrator** untuk merancang sistem kerja, event,
     date: '2026',
     coverEmoji: '📊',
     coverImage: '/images/pelantikan-43/presentasi-laporan-6bulan.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (2/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (2/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '24 Desember 2026',
     publishDateISO: '2026-12-24',
     updatedDate: '21 Desember 2026',
-    excerpt: 'Daripada lembur menyalin tabel Excel ke slide PowerPoint, saya memakai Gemini Antigravity untuk membangun dek web interaktif laporan 6 bulan PASRIGA 43 yang langsung dibuka dari browser proyektor.',
-    tags: ['Presentasi Web Interaktif', 'Gemini Antigravity', 'AI Orchestrator', 'Pelantikan PASRIGA 43', 'Jasa Perapihan Spreadsheet Otomatis'],
+    excerpt: 'Daripada lembur menyalin tabel Excel ke slide PowerPoint, saya memakai Gemini Antigravity untuk membangun dek web interaktif laporan 6 bulan Paskibra SMPN 3 Cimahi yang langsung dibuka dari browser proyektor.',
+    tags: ['Presentasi Web Interaktif', 'Gemini Antigravity', 'AI Orchestrator', 'Pelantikan Paskibra SMPN 3 Cimahi', 'Jasa Perapihan Spreadsheet Otomatis'],
     content: `Salah satu pekerjaan paling melelahkan bagi pembina ekskul, guru, atau manajer divisi menjelang akhir semester adalah membuat bahan presentasi laporan 6 bulan. Biasanya kita membuka spreadsheet, menyalin angka satu per satu ke PowerPoint, mengatur ukuran huruf yang sering meleset, lalu panik saat file presentasi gagal dibuka karena beda versi aplikasi di laptop operator proyektor.
 
-Saat menyiapkan laporan 6 bulan pembinaan Paskibra SMPN 3 Cimahi (Juli sampai Desember 2026), saya membuang cara lama itu. Bersama **Gemini Antigravity**, saya langsung menarik data mentah dari Google Sheets KOMANDO lalu membangun sebuah **dek presentasi berbasis web interaktif** yang ringan, responsif, dan bisa langsung Anda coba sendiri sekarang di [Presentasi Laporan 6 Bulan PASRIGA 43](/presentasi/pasriga-43/).
+Saat menyiapkan laporan 6 bulan pembinaan Paskibra SMPN 3 Cimahi (Juli sampai Desember 2026), saya membuang cara lama itu. Bersama **Gemini Antigravity**, saya langsung menarik data mentah dari Google Sheets KOMANDO lalu membangun sebuah **dek presentasi berbasis web interaktif** yang ringan, responsif, dan bisa langsung Anda coba sendiri sekarang di [Presentasi Laporan 6 Bulan Paskibra SMPN 3 Cimahi](/presentasi/pasriga-43/).
 
 ---
 
@@ -101,7 +101,7 @@ Halaman demi halaman menyajikan indikator utama: **36 sesi absensi resmi** denga
 <div class="article-showcase">
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Dek Web Live Proyektor</span>
-    <img src="/images/pelantikan-43/presentasi-laporan-6bulan.jpg" alt="Tampilan Dek Web Presentasi Laporan 6 Bulan PASRIGA 43 SMPN 3 Cimahi" loading="lazy" />
+    <img src="/images/pelantikan-43/presentasi-laporan-6bulan.jpg" alt="Tampilan Dek Web Presentasi Laporan 6 Bulan Paskibra SMPN 3 Cimahi SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Tampilan asli dek presentasi interaktif /presentasi/pasriga-43/ yang dibangun bersama Gemini Antigravity langsung dari data Google Sheets.</figcaption>
   </figure>
   <figure class="article-figure-desktop">
@@ -123,7 +123,7 @@ Selain itu, karena berjalan sebagai halaman web statis, presentasi ini bisa dibu
 
 ### Butuh Presentasi Berbasis Data untuk Rapat atau Laporan Instansi?
 
-Inilah gambaran nyata kemampuan **Gemini Antigravity** ketika diarahkan dengan konsep panggung yang jelas. Pembaca bisa melihat langsung tautan [dek presentasi PASRIGA 43 di sini](/presentasi/pasriga-43/) untuk menilai kualitas tampilannya secara objektif.
+Inilah gambaran nyata kemampuan **Gemini Antigravity** ketika diarahkan dengan konsep panggung yang jelas. Pembaca bisa melihat langsung tautan [dek presentasi Paskibra SMPN 3 Cimahi di sini](/presentasi/pasriga-43/) untuk menilai kualitas tampilannya secara objektif.
 
 Nah, menurutmu gimana sebagai pembaca? Apakah laporan semester atau laporan kinerja bulanan di sekolah maupun kantor Anda masih menyita waktu berhari hari untuk menyalin angka ke PowerPoint?
 
@@ -140,17 +140,17 @@ Jika Anda membutuhkan **Mandor AI Orchestrator** untuk menyulap data spreadsheet
     date: '2026',
     coverEmoji: '🎤',
     coverImage: '/images/pelantikan-43/presentasi-panggilan-panggung.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (3/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (3/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '28 Desember 2026',
     publishDateISO: '2026-12-28',
     updatedDate: '21 Desember 2026',
-    excerpt: 'Momen pemanggilan nama dan penyerahan sertifikat sering kacau karena kertas daftar tertukar. Ini cerita saya membangun layar panggung pemanggilan interaktif PASRIGA 43 bersama Gemini Antigravity.',
-    tags: ['Layar Panggung Interaktif', 'Gemini Antigravity', 'Sistem Skor Pertandingan Langsung di Layar', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
+    excerpt: 'Momen pemanggilan nama dan penyerahan sertifikat sering kacau karena kertas daftar tertukar. Ini cerita saya membangun layar panggung pemanggilan interaktif Paskibra SMPN 3 Cimahi bersama Gemini Antigravity.',
+    tags: ['Layar Panggung Interaktif', 'Gemini Antigravity', 'Sistem Skor Pertandingan Langsung di Layar', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
     content: `Saat seremoni pelantikan atau wisuda memasuki sesi pemanggilan peserta satu per satu ke depan panggung, suasana seharusnya khidmat dan membanggakan. Namun di lapangan, momen ini justru paling sering bikin panitia keringat dingin. MC salah mengeja nama siswa, urutan barisan tertukar dengan tumpukan sertifikat di meja, dan penonton di barisan belakang tidak tahu siapa anak yang sedang maju.
 
-Untuk Pelantikan PASRIGA 43, saya tidak mau kejadian klasik itu terulang. Berbekal data peserta yang sudah rapi di database KOMANDO, saya langsung mengajak **Gemini Antigravity** merakit sebuah aplikasi panggung khusus bernama **Layar Pemanggilan Sertifikat**, yang versi nyatanya bisa langsung Anda buka dan coba di [Layar Pemanggilan PASRIGA 43](/presentasi/pasriga-43-panggilan/).
+Untuk Pelantikan Paskibra SMPN 3 Cimahi, saya tidak mau kejadian klasik itu terulang. Berbekal data peserta yang sudah rapi di database KOMANDO, saya langsung mengajak **Gemini Antigravity** merakit sebuah aplikasi panggung khusus bernama **Layar Pemanggilan Sertifikat**, yang versi nyatanya bisa langsung Anda buka dan coba di [Layar Pemanggilan Paskibra SMPN 3 Cimahi](/presentasi/pasriga-43-panggilan/).
 
 ---
 
@@ -163,7 +163,7 @@ Pendekatan visual ini mirip dengan prinsip **sistem skor pertandingan langsung d
 <div class="article-showcase">
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Layar Pemanggilan Panggung Live</span>
-    <img src="/images/pelantikan-43/presentasi-panggilan-panggung.jpg" alt="Tampilan Layar Pemanggilan Sertifikat Pelantikan PASRIGA 43" loading="lazy" />
+    <img src="/images/pelantikan-43/presentasi-panggilan-panggung.jpg" alt="Tampilan Layar Pemanggilan Sertifikat Pelantikan Paskibra SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Sistem layar pemanggilan /presentasi/pasriga-43-panggilan/ yang menampilkan nama, foto, dan data peserta tanpa risiko urutan tertukar.</figcaption>
   </figure>
   <figure class="article-figure-desktop">
@@ -185,7 +185,7 @@ Dengan alur orkestrasi bersama Gemini Antigravity, daftar peserta tinggal ditari
 
 ### Siap Bikin Acara Wisuda, Pelantikan, atau Awarding Lebih Berkelas?
 
-Apa yang Anda lihat di [halaman pemanggilan PASRIGA 43](/presentasi/pasriga-43-panggilan/) adalah standar baru yang sangat realistis untuk acara sekolah, pesantren, kampus, maupun gathering perusahaan.
+Apa yang Anda lihat di [halaman pemanggilan Paskibra SMPN 3 Cimahi](/presentasi/pasriga-43-panggilan/) adalah standar baru yang sangat realistis untuk acara sekolah, pesantren, kampus, maupun gathering perusahaan.
 
 Nah, menurutmu gimana sebagai pembaca? Pernah mengalami momen acara penghargaan atau wisuda jadi agak canggung karena nama peserta salah baca atau urutan sertifikat tidak cocok?
 
@@ -202,7 +202,7 @@ Jika Anda ingin menghadirkan layar panggung interaktif yang tersambung rapi deng
     date: '2026',
     coverEmoji: '📑',
     coverImage: '/images/screenshots/komando/komando-09-rapor-profil-selina.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (4/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (4/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '31 Desember 2026',
@@ -266,14 +266,14 @@ Jika Anda butuh bantuan **Mandor AI Orchestrator** untuk merancang sistem genera
     date: '2026',
     coverEmoji: '🏆',
     coverImage: '/images/pelantikan-43/banner-pelantikan-4x2m.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (5/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (5/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '4 Januari 2027',
     publishDateISO: '2027-01-04',
     updatedDate: '21 Desember 2026',
     excerpt: 'Bukan cuma bikin kode aplikasi, Gemini Antigravity juga saya arahkan memproduksi 59 sertifikat penghargaan, kolase nametag A3, sampai banner panggung 4x2 meter siap cetak tanpa drama salah ketik.',
-    tags: ['Cetak Sertifikat Otomatis', 'Gemini Antigravity', 'Aplikasi Rekap Nilai Lomba Otomatis', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
+    tags: ['Cetak Sertifikat Otomatis', 'Gemini Antigravity', 'Aplikasi Rekap Nilai Lomba Otomatis', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
     content: `Menjelang hari H pelantikan, antrean di tempat percetakan sering menjadi sumber kepanikan terbesar panitia. Satu huruf saja salah eja di nama peserta sertifikat, atau resolusi banner panggung pecah saat dicetak ukuran raksasa, seluruh anggaran dan waktu panitia langsung terkuras percuma.
 
 Pada Pelantikan Paskibra SMPN 3 Cimahi Angkatan 43, saya membuktikan bahwa alur kerja **Gemini Antigravity** bisa menembus ranah produksi fisik percetakan sekaligus. Dari ruang kerja yang sama, lahir tiga paket cetak beresolusi tinggi secara berurutan: **59 sertifikat penghargaan peserta**, **kolase nametag ukuran B3 di atas lembar A3** untuk Angkatan 42 dan 43, serta **banner utama panggung ukuran 4x2 meter** resolusi tajam siap naik mesin cetak.
@@ -328,17 +328,17 @@ Jika Anda butuh mitra **Mandor AI Orchestrator** untuk merapikan alur produksi d
     date: '2026',
     coverEmoji: '🎬',
     coverImage: '/images/pelantikan-43/video-seputih-melati.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (6/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (6/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '7 Januari 2027',
     publishDateISO: '2027-01-07',
     updatedDate: '21 Desember 2026',
     excerpt: 'Tahun lalu video dokumenter angkatan sempat belum rampung tepat waktu karena bentrok lomba. Tahun ini bersama Gemini Antigravity, saya merakit video persembahan lagu Seputih Melati dan Teratai secara terprogram untuk 56 siswa.',
-    tags: ['Video Persembahan Otomatis', 'Gemini Antigravity', 'FFmpeg Python Video', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
+    tags: ['Video Persembahan Otomatis', 'Gemini Antigravity', 'FFmpeg Python Video', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
     content: `Saya masih ingat betul rasa bersalah tahun lalu ketika membuat video dokumenter untuk Angkatan 40. Karena hari penayangan berbarengan dengan jadwal perlombaan, video yang diputar di panggung masih mentah dan belum lengkap semua fotonya. Mengedit timeline video satu per satu secara manual untuk puluhan siswa memang sangat menyita tenaga, apalagi di tengah kesibukan melatih.
 
-Tahun ini di Pelantikan PASRIGA 43, saya tidak mau mengulang penyesalan itu. Saya punya ide yang cukup ambisius: saat anak anak bernyanyi lagu persembahan **Kau Seputih Melati** serta rangkaian **Manusia Kuat, Sesi Potret, hingga Ayah Ibu (Teratai)** di atas panggung, layar proyektor harus menampilkan foto resmi beserta nama lengkap seluruh **56 anggota** kelas 7, 8, dan 9 yang bergeser halus mengikuti irama lagu selama kurang lebih 3 menit 40 detik.
+Tahun ini di Pelantikan Paskibra SMPN 3 Cimahi, saya tidak mau mengulang penyesalan itu. Saya punya ide yang cukup ambisius: saat anak anak bernyanyi lagu persembahan **Kau Seputih Melati** serta rangkaian **Manusia Kuat, Sesi Potret, hingga Ayah Ibu (Teratai)** di atas panggung, layar proyektor harus menampilkan foto resmi beserta nama lengkap seluruh **56 anggota** kelas 7, 8, dan 9 yang bergeser halus mengikuti irama lagu selama kurang lebih 3 menit 40 detik.
 
 Alih alih begadang menyeret 56 kotak foto di aplikasi editor video konvensional, saya meminta **Gemini Antigravity** merakit jalur produksi video terprogram menggunakan Python dan FFmpeg langsung dari folder foto KOMANDO.
 
@@ -353,12 +353,12 @@ Hasilnya, lahir tiga berkas video final beresolusi penuh yang langsung siap puta
 <div class="article-showcase">
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Frame Asli: Kau Seputih Melati</span>
-    <img src="/images/pelantikan-43/video-seputih-melati.jpg" alt="Frame Video Persembahan Lagu Kau Seputih Melati PASRIGA 43" loading="lazy" />
+    <img src="/images/pelantikan-43/video-seputih-melati.jpg" alt="Frame Video Persembahan Lagu Kau Seputih Melati Paskibra SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Cuplikan hasil render video persembahan lagu Kau Seputih Melati dengan pergerakan halus foto dan nama anggota.</figcaption>
   </figure>
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Frame Asli: Sesi Potret &amp; Ayah Ibu</span>
-    <img src="/images/pelantikan-43/video-ayah-ibu.jpg" alt="Frame Video Persembahan Segmen Ayah Ibu Pelantikan PASRIGA 43" loading="lazy" />
+    <img src="/images/pelantikan-43/video-ayah-ibu.jpg" alt="Frame Video Persembahan Segmen Ayah Ibu Pelantikan Paskibra SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Segmen emosional Ayah Ibu dan Sesi Potret yang terkompilasi rapi untuk diputar di puncak acara pelantikan.</figcaption>
   </figure>
 </div>
@@ -392,19 +392,19 @@ Mari ngobrol jika Anda butuh **Mandor AI Orchestrator** untuk merancang video pe
     date: '2026',
     coverEmoji: '📋',
     coverImage: '/images/pelantikan-43/diagram-skenario-5bab.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (7/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (7/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '11 Januari 2027',
     publishDateISO: '2027-01-11',
     updatedDate: '21 Desember 2026',
     excerpt: 'Mengurus pelantikan Paskibra butuh lebih dari 14 dokumen ceklis, jadwal, skenario 5 bab, hingga naskah renungan malam. Jujur saja tinggal laporan LPJ yang belum selesai, tapi sisanya beres rapi bersama Gemini Antigravity.',
-    tags: ['Dokumen Acara Otomatis', 'Gemini Antigravity', 'Jasa Perapihan Spreadsheet Otomatis', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
+    tags: ['Dokumen Acara Otomatis', 'Gemini Antigravity', 'Jasa Perapihan Spreadsheet Otomatis', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
     content: `Siapa pun yang pernah menjadi ketua pelaksana atau pembina acara sekolah pasti paham satu hal: pekerjaan terberat sebelum hari H bukanlah pasang tenda, melainkan membereskan dokumen administrasi dan skenario acara yang jumlahnya bisa belasan jenis.
 
 Mulai dari jadwal rundown per menit, ceklis perlengkapan peserta, surat izin orang tua, lembar penilaian pos purna 1 sampai 5, daftar regu, absensi 7 hari, kartu peserta, diagram alur skenario 5 bab, detail acara renungan malam, hingga naskah narasi renungan malam. Totalnya ada **lebih dari 14 dokumen operasional** yang harus saling cocok jam dan nama penanggung jawabnya.
 
-Jujur saja saya akui di sini sambil tersenyum: sampai artikel ini ditulis, tinggal **dokumen laporan pertanggungjawaban (LPJ) akhir** saja yang belum saya bereskan hehe. Namun seluruh belasan dokumen persiapan dan eksekusi di hari H terkemas dalam satu berkas **Paket Cetak Pelantikan PASRIGA 43 A4** yang rapi, konsisten, dan tidak ada satu pun yang saling bertabrakan jadwalnya.
+Jujur saja saya akui di sini sambil tersenyum: sampai artikel ini ditulis, tinggal **dokumen laporan pertanggungjawaban (LPJ) akhir** saja yang belum saya bereskan hehe. Namun seluruh belasan dokumen persiapan dan eksekusi di hari H terkemas dalam satu berkas **Paket Cetak Pelantikan Paskibra SMPN 3 Cimahi A4** yang rapi, konsisten, dan tidak ada satu pun yang saling bertabrakan jadwalnya.
 
 ---
 
@@ -412,13 +412,13 @@ Jujur saja saya akui di sini sambil tersenyum: sampai artikel ini ditulis, tingg
 
 Dulu, saat panitia membuat dokumen terpisah di beberapa file Word yang berbeda, masalah klasik selalu muncul. Ketika jadwal pos purna mundur 30 menit di rundown utama, lembar panduan panitia pos dan jadwal konsumsi sering lupa ikut direvisi. Akibatnya di lapangan terjadi miskomunikasi antar divisi.
 
-Bersama **Gemini Antigravity**, saya menjadikan satu folder proyek sebagai sumber kebenaran tunggal. Begitu saya menyusun **Diagram Skenario 5 Bab PASRIGA 43** dan **13 Detail Acara Renungan Malam**, seluruh dokumen turunan di dalamnya ikut disinkronkan. Dari naskah renungan malam yang menyentuh hati sampai tabel ceklis barang bawaan yang tegas, semuanya dihasilkan dengan standar tipografi bersih siap cetak A4.
+Bersama **Gemini Antigravity**, saya menjadikan satu folder proyek sebagai sumber kebenaran tunggal. Begitu saya menyusun **Diagram Skenario 5 Bab Paskibra SMPN 3 Cimahi** dan **13 Detail Acara Renungan Malam**, seluruh dokumen turunan di dalamnya ikut disinkronkan. Dari naskah renungan malam yang menyentuh hati sampai tabel ceklis barang bawaan yang tegas, semuanya dihasilkan dengan standar tipografi bersih siap cetak A4.
 
 <div class="article-showcase">
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Diagram Skenario 5 Bab Asli</span>
-    <img src="/images/pelantikan-43/diagram-skenario-5bab.jpg" alt="Diagram Skenario 5 Bab Pelantikan PASRIGA 43" loading="lazy" />
-    <figcaption>Peta alur Skenario 5 Bab Pelantikan PASRIGA 43 yang dirumuskan bersama Gemini Antigravity agar seluruh panitia satu komando.</figcaption>
+    <img src="/images/pelantikan-43/diagram-skenario-5bab.jpg" alt="Diagram Skenario 5 Bab Pelantikan Paskibra SMPN 3 Cimahi" loading="lazy" />
+    <figcaption>Peta alur Skenario 5 Bab Pelantikan Paskibra SMPN 3 Cimahi yang dirumuskan bersama Gemini Antigravity agar seluruh panitia satu komando.</figcaption>
   </figure>
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Paket Berkas A4 KOMANDO</span>
@@ -449,26 +449,26 @@ Kalau Anda butuh **Mandor AI Orchestrator** untuk merapikan sistem administrasi,
   },
   {
     id: '55',
-    title: 'Satu Kali Input Foto Mengalir ke Rapor, Nametag, Layar, dan Video: Pipeline Foto Terpadu PASRIGA 43',
+    title: 'Satu Kali Input Foto Mengalir ke Rapor, Nametag, Layar, dan Video: Pipeline Foto Terpadu Paskibra SMPN 3 Cimahi',
     slug: 'pipeline-foto-terpadu-rapor-nametag-layar-video-pelantikan-43',
     category: 'Vibecoding & AI',
     readTime: '7 Menit Baca',
     date: '2026',
     coverEmoji: '📸',
     coverImage: '/images/pelantikan-43/video-sesi-potret.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (8/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (8/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '14 Januari 2027',
     publishDateISO: '2027-01-14',
     updatedDate: '21 Desember 2026',
     excerpt: 'Panitia acara sering diminta mengirim ulang foto anggota sampai lima kali untuk nametag, rapor, slide, dan video. Ini cara saya dan Gemini Antigravity membangun alur foto satu pintu di Pelantikan 43.',
-    tags: ['Pipeline Foto Otomatis', 'Gemini Antigravity', 'Jasa Ubah Excel Jadi Aplikasi', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
+    tags: ['Pipeline Foto Otomatis', 'Gemini Antigravity', 'Jasa Ubah Excel Jadi Aplikasi', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
     content: `Ada satu kebiasaan boros waktu yang hampir selalu terjadi di setiap kepanitiaan sekolah maupun kantor. Seksi administrasi meminta foto anggota untuk kartu tanda peserta. Sebulan kemudian, seksi acara minta foto lagi di grup WhatsApp untuk slide presentasi. Seminggu sebelum acara, tim dokumentasi minta foto lagi untuk video persembahan, lalu pembina minta foto lagi untuk ditempel di rapor.
 
 Hasilnya? Grup WhatsApp penuh ratusan gambar dengan nama file acak, kualitas foto pecah karena berkali kali diteruskan, dan panitia pusing mencocokkan wajah mana milik siswa siapa.
 
-Di ekosistem KOMANDO untuk Pelantikan PASRIGA 43, saya memutus rantai kerja dobel itu bersama **Gemini Antigravity**. Prinsip yang saya terapkan sangat tegas: **cukup satu kali input foto resmi anggota di database utama, lalu biarkan skrip dan sistem mengalirkan foto tersebut ke lima output berbeda secara otomatis.**
+Di ekosistem KOMANDO untuk Pelantikan Paskibra SMPN 3 Cimahi, saya memutus rantai kerja dobel itu bersama **Gemini Antigravity**. Prinsip yang saya terapkan sangat tegas: **cukup satu kali input foto resmi anggota di database utama, lalu biarkan skrip dan sistem mengalirkan foto tersebut ke lima output berbeda secara otomatis.**
 
 ---
 
@@ -481,7 +481,7 @@ Pertama, foto langsung tampil sebagai avatar di **Direktori dan Kartu Profil Pas
 <div class="article-showcase">
   <figure class="article-figure-desktop">
     <span class="article-frame-tag">Output Video: Sesi Potret</span>
-    <img src="/images/pelantikan-43/video-sesi-potret.jpg" alt="Output Video Sesi Potret Pelantikan PASRIGA 43" loading="lazy" />
+    <img src="/images/pelantikan-43/video-sesi-potret.jpg" alt="Output Video Sesi Potret Pelantikan Paskibra SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Foto anggota yang sama dari database langsung mengalir otomatis ke segmen Sesi Potret video persembahan pelantikan.</figcaption>
   </figure>
   <figure class="article-figure-mobile">
@@ -513,26 +513,26 @@ Kalau Anda ingin memiliki sistem data dan pipeline visual satu pintu yang dikawa
   },
   {
     id: '56',
-    title: 'Suksesnya Pelantikan PASRIGA 43: Saat AI Membantu Saya Menyusun Semua Pemikiran Abstrak Jadi Nyata',
+    title: 'Suksesnya Pelantikan Paskibra SMPN 3 Cimahi: Saat AI Membantu Saya Menyusun Semua Pemikiran Abstrak Jadi Nyata',
     slug: 'suksesnya-pelantikan-pasriga-43-ai-bantu-susun-pemikiran-abstrak',
     category: 'Vibecoding & AI',
     readTime: '9 Menit Baca',
     date: '2026',
     coverEmoji: '🧠',
     coverImage: '/images/pelantikan-43/dokumentasi-latihan-01.jpg',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (9/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (9/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '18 Januari 2027',
     publishDateISO: '2027-01-18',
     updatedDate: '21 Desember 2026',
     excerpt: 'Banyak ide hebat di kepala praktisi lapangan sering menguap karena tidak sempat dituliskan jadi rencana kerja. Ini kisah jujur saya menjadikan Gemini Antigravity sebagai partner berpikir untuk menyukseskan Pelantikan 43.',
-    tags: ['AI Orchestrator', 'Gemini Antigravity', 'Mandor AI', 'Pelantikan PASRIGA 43', 'Jasa Buat Website Cepat Cimahi Bandung'],
+    tags: ['AI Orchestrator', 'Gemini Antigravity', 'Mandor AI', 'Pelantikan Paskibra SMPN 3 Cimahi', 'Jasa Buat Website Cepat Cimahi Bandung'],
     content: `Sebagai pelatih Paskibra sejak 2009 sekaligus pemilik usaha kuliner di Cimahi, saya punya satu kelemahan yang mungkin juga dialami banyak pemilik bisnis dan pemimpin organisasi lainnya. Di dalam kepala saya selalu penuh dengan puluhan ide abstrak yang melompat lompat: ingin acara pelantikan punya alur renungan yang membekas, ingin orang tua melihat laporan data 6 bulan yang jujur, ingin anak anak punya video persembahan yang bikin bangga, ingin uang iuran tercatat tanpa selisih serupiah pun.
 
 Dulu, sebagian besar ide abstrak itu berakhir hanya menjadi wacana. Bukan karena idenya jelek, melainkan karena tenaga habis duluan sebelum sempat menuangkannya ke kertas, menyusun urutan kerja, apalagi membangun alat bantunya satu per satu.
 
-Di Pelantikan PASRIGA 43 kemarin, semuanya berubah total. Di sinilah saya merasakan sendiri peran terbesar **Gemini Antigravity** yang jarang dibicarakan orang: bukan cuma sebagai mesin penulis kode, melainkan sebagai **rekan diskusi strategis yang sanggup menangkap pemikiran abstrak di kepala saya lalu menyusunnya menjadi cetak biru nyata yang bisa langsung dieksekusi.**
+Di Pelantikan Paskibra SMPN 3 Cimahi kemarin, semuanya berubah total. Di sinilah saya merasakan sendiri peran terbesar **Gemini Antigravity** yang jarang dibicarakan orang: bukan cuma sebagai mesin penulis kode, melainkan sebagai **rekan diskusi strategis yang sanggup menangkap pemikiran abstrak di kepala saya lalu menyusunnya menjadi cetak biru nyata yang bisa langsung dieksekusi.**
 
 ---
 
@@ -544,7 +544,7 @@ Dari dialog terstruktur itulah seluruh kepingan yang tadinya abstrak menyatu men
 
 <div class="article-showcase">
   <figure class="article-figure-desktop">
-    <span class="article-frame-tag">Bukti Lapangan Nyata PASRIGA 43</span>
+    <span class="article-frame-tag">Bukti Lapangan Nyata Paskibra SMPN 3 Cimahi</span>
     <img src="/images/pelantikan-43/dokumentasi-latihan-01.jpg" alt="Kegiatan Lapangan Paskibra SMPN 3 Cimahi Angkatan 43" loading="lazy" />
     <figcaption>Hasil akhir di lapangan: anak anak berlatih dan dilantik dengan khidmat sementara seluruh sistem pendukung berjalan tertib di balik layar.</figcaption>
   </figure>
@@ -584,14 +584,14 @@ Yuk kita ubah pemikiran abstrak Anda menjadi karya nyata lewat obrolan santai di
     date: '2026',
     coverEmoji: '💳',
     coverImage: '/images/screenshots/iuran-paskibra/iuran-desktop.png',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (10/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (10/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '21 Januari 2027',
     publishDateISO: '2027-01-21',
     updatedDate: '21 Desember 2026',
     excerpt: 'Urusan uang iuran acara paling rawan memicu curiga dan bikin bendahara nombok. Ini alasan saya dan Gemini Antigravity membuatkan APK Android khusus Iuran Pelantikan 43 dengan rekonsiliasi selisih Rp 0.',
-    tags: ['Aplikasi Iuran Pelantikan', 'Cara Lihat Omset Usaha dari HP', 'Aplikasi Kasir Toko Sekali Bayar Tanpa Langganan', 'Gemini Antigravity', 'Pelantikan PASRIGA 43'],
+    tags: ['Aplikasi Iuran Pelantikan', 'Cara Lihat Omset Usaha dari HP', 'Aplikasi Kasir Toko Sekali Bayar Tanpa Langganan', 'Gemini Antigravity', 'Pelantikan Paskibra SMPN 3 Cimahi'],
     content: `Di setiap kepanitiaan sekolah, ekstrakurikuler, maupun karang taruna, bagian yang paling sering menimbulkan ketegangan bukanlah soal latihan fisik, melainkan soal **uang iuran**. Orang tua mengirim bukti transfer lewat chat WhatsApp yang tenggelam oleh pesan lain, ada anak yang mencicil tunai dua kali di lapangan, sementara bendahara mencatat seadanya di buku saku.
 
 Ujung ujungnya hampir selalu sama: saat tutup buku menjelang hari H, total uang di dompet dan rekening tidak cocok dengan catatan kertas, lalu bendahara atau pembina terpaksa nombok uang kas dari kantong pribadi.
@@ -648,15 +648,15 @@ Jika Anda butuh **Mandor AI Orchestrator** untuk membuatkan aplikasi iuran, kas 
     date: '2026',
     coverEmoji: '📷',
     coverImage: '/images/screenshots/komando/komando-desktop-pelantikan.png',
-    projectRelation: 'Seri Pelantikan PASRIGA 43 x Gemini Antigravity (11/11)',
+    projectRelation: 'Seri Pelantikan Paskibra SMPN 3 Cimahi x Gemini Antigravity (11/11)',
     author: 'M. Apriyanto Wijaya (Kang Apri)',
     editor: 'Tim Redaksi INKARSA',
     publishedDate: '25 Januari 2027',
     publishDateISO: '2027-01-25',
     updatedDate: '21 Desember 2026',
     excerpt: 'Di lapangan acara sering tetap butuh kertas formulir tanda tangan basah. Ini penutup seri Pelantikan 43: bagaimana saya dan Gemini Antigravity membangun fitur scan kode bar dan foto kertas OMR langsung masuk laporan Spreadsheet.',
-    tags: ['Scan Kertas OMR AI', 'Gemini Vision', 'Jasa Ubah Excel Jadi Aplikasi', 'Aplikasi Pencatat Pelanggaran Siswa', 'Pelantikan PASRIGA 43', 'AI Orchestrator'],
-    content: `Sebagai penutup dari 11 rangkaian seri di balik layar Pelantikan PASRIGA 43, saya ingin membagikan satu fitur yang paling sering membuat para guru dan panitia geleng geleng kepala saat melihatnya bekerja langsung di lapangan.
+    tags: ['Scan Kertas OMR AI', 'Gemini Vision', 'Jasa Ubah Excel Jadi Aplikasi', 'Aplikasi Pencatat Pelanggaran Siswa', 'Pelantikan Paskibra SMPN 3 Cimahi', 'AI Orchestrator'],
+    content: `Sebagai penutup dari 11 rangkaian seri di balik layar Pelantikan Paskibra SMPN 3 Cimahi, saya ingin membagikan satu fitur yang paling sering membuat para guru dan panitia geleng geleng kepala saat melihatnya bekerja langsung di lapangan.
 
 Seberapa canggih pun aplikasi kita, di kegiatan sekolah tetap ada momen di mana **kertas fisik tidak bisa digantikan 100 persen**. Contohnya lembar **Surat Izin Orang Tua** yang butuh tanda tangan basah, lembar **Pos Purna 1 sampai 5** saat kegiatan malam hari di alam terbuka di mana panitia tidak mungkin sibuk mengetik di HP, lembar **Absensi 7 Hari**, serta **Kartu Peserta**.
 
@@ -689,7 +689,7 @@ Pertama, bukti foto kertas fisik langsung **diarsipkan rapi ke Google Drive** pa
 
 ### Penutup Seri 11/11: Dari Cimahi untuk Proyek Nyata Anda Selanjutnya
 
-Dengan selesainya fitur scan kertas OMR ini, genap sudah **11 kisah nyata di balik layar Pelantikan PASRIGA 43** yang saya bangun bersama **Gemini Antigravity**: mulai dari absen 36 sesi, presentasi laporan 6 bulan, layar pemanggilan panggung, 60 rapor A4, 59 sertifikat dan banner 4x2 meter, video lagu persembahan, lebih dari 14 dokumen ceklis, pipeline foto satu pintu, pengubahan pemikiran abstrak jadi nyata, aplikasi iuran Android, hingga scan foto kertas OMR.
+Dengan selesainya fitur scan kertas OMR ini, genap sudah **11 kisah nyata di balik layar Pelantikan Paskibra SMPN 3 Cimahi** yang saya bangun bersama **Gemini Antigravity**: mulai dari absen 36 sesi, presentasi laporan 6 bulan, layar pemanggilan panggung, 60 rapor A4, 59 sertifikat dan banner 4x2 meter, video lagu persembahan, lebih dari 14 dokumen ceklis, pipeline foto satu pintu, pengubahan pemikiran abstrak jadi nyata, aplikasi iuran Android, hingga scan foto kertas OMR.
 
 Seluruh seri ini adalah bukti hidup bahwa teknologi AI di tangan praktisi lapangan bukanlah ancaman, melainkan pengungkit daya kerja yang luar biasa bagi **jasa ubah excel jadi aplikasi**, **aplikasi pencatat pelanggaran siswa**, manajemen sekolah, hingga operasional bisnis UMKM.
 

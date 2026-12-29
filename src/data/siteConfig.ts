@@ -51,7 +51,7 @@ export const siteConfig: SiteConfig = {
   navLinks: [
     { name: 'Beranda', href: '/' },
     { name: 'Paket', href: '/#layanan' },
-    { name: 'Sistem', href: '/produk' },
+    { name: 'Produk', href: '/produk' },
     { name: 'Belajar', href: '/belajar' },
     {
       name: 'Tentang',

@@ -1005,7 +1005,7 @@ export const projects: Project[] = [
     slug: 'iuran-kas-digital-pelantikan-43',
     tagline: 'Aplikasi keuangan iuran & kas organisasi bergaya m-banking dengan rekonsiliasi selisih Rp 0, kuitansi gambar, dan APK Android.',
     description: 'Sistem pencatatan iuran, cicilan, dan kas acara secara real-time dari HP. Dilengkapi bukti transfer zoomable, rekonsiliasi otomatis selisih Rp 0, dan antrean Outbox anti-hilang saat sinyal lemot.',
-    fullDescription: 'Teruji nyata mengawal dana iuran dan pengeluaran Pelantikan PASRIGA 43 SMPN 3 Cimahi. Menggantikan catatan kertas dan transfer tercecer di grup WhatsApp dengan aplikasi mobile & desktop bergaya m-banking modern, lengkap dengan pembungkus APK Android mandiri dan sinkronisasi penuh ke Google Sheets milik organisasi sendiri.',
+    fullDescription: 'Teruji nyata mengawal dana iuran dan pengeluaran Pelantikan Paskibra SMPN 3 Cimahi. Menggantikan catatan kertas dan transfer tercecer di grup WhatsApp dengan aplikasi mobile & desktop bergaya m-banking modern, lengkap dengan pembungkus APK Android mandiri dan sinkronisasi penuh ke Google Sheets milik organisasi sendiri.',
     category: 'Kasir & Operasional Bisnis',
     tags: ['Pembukuan Kas Rp 0 Selisih', 'APK Android', 'Google Sheets Engine', 'Outbox Anti-Hilang', 'Bukti Transfer'],
     image: '/images/screenshots/iuran-paskibra/iuran-desktop.png',

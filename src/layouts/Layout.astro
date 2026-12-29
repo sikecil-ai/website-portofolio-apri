@@ -30,6 +30,12 @@ const finalSeo = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <SEO {...finalSeo} />
     <ClientRouter />
     <GoogleAnalytics />
@@ -60,7 +66,7 @@ const finalSeo = {
   <body
     class={minimalChrome
       ? 'min-h-screen flex flex-col bg-[#F4F4F0] dark:bg-[#0B0D12] text-slate-900 dark:text-slate-100 selection:bg-blue-600 selection:text-white transition-colors duration-300'
-      : 'min-h-screen flex flex-col bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-white transition-colors duration-300'}
+      : 'min-h-screen flex flex-col bg-[#F7FAFC] dark:bg-[#070B14] text-[#141D21] dark:text-slate-100 selection:bg-[#00576C] selection:text-white transition-colors duration-300'}
   >
     
     {!minimalChrome && (
@@ -82,6 +88,57 @@ const finalSeo = {
     <script>
       import { bootMotionEngine } from '../scripts/motionEngine';
       bootMotionEngine();
+    </script>
+
+    <!-- Hidden Google Translate Engine (Powered by custom ID | EN Navbar Switcher) -->
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
+    <script is:inline>
+      window.googleTranslateElementInit = function () {
+        if (window.google && window.google.translate) {
+          new window.google.translate.TranslateElement(
+            { pageLanguage: 'id', includedLanguages: 'id,en', autoDisplay: false },
+            'google_translate_element'
+          );
+        }
+      };
+
+      (function initInkarsaLang() {
+        function getLang() {
+          const m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+          return m && m[1].includes('/en') ? 'en' : 'id';
+        }
+        function syncLangButtons() {
+          const lang = getLang();
+          const btnId = document.getElementById('lang-btn-id');
+          const btnEn = document.getElementById('lang-btn-en');
+          if (!btnId || !btnEn) return;
+          const actCls = 'px-2 py-1 rounded-lg bg-white dark:bg-slate-900 text-[#00576C] dark:text-cyan-300 shadow-xs cursor-pointer transition-colors';
+          const idleCls = 'px-2 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors';
+          btnId.className = lang === 'id' ? actCls : idleCls;
+          btnEn.className = lang === 'en' ? actCls : idleCls;
+        }
+        function loadTranslateScript() {
+          if (document.getElementById('inkarsa-gt-script')) return;
+          const s = document.createElement('script');
+          s.id = 'inkarsa-gt-script';
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          s.async = true;
+          document.body.appendChild(s);
+        }
+        window.setInkarsaLang = function (lang) {
+          const val = lang === 'en' ? '/id/en' : '/id/id';
+          document.cookie = 'googtrans=' + val + '; path=/';
+          try { document.cookie = 'googtrans=' + val + '; path=/; domain=' + window.location.hostname; } catch (e) {}
+          localStorage.setItem('inkarsa_lang', lang);
+          window.location.reload();
+        };
+        if (getLang() === 'en' || localStorage.getItem('inkarsa_lang') === 'en') {
+          if (getLang() !== 'en') document.cookie = 'googtrans=/id/en; path=/';
+          loadTranslateScript();
+        }
+        syncLangButtons();
+        document.addEventListener('astro:page-load', syncLangButtons);
+      })();
     </script>
   </body>
 </html>

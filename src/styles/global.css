@@ -4,14 +4,16 @@
 
 @layer base {
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8fafc;
-    --bg-card: rgba(255, 255, 255, 0.85);
-    --border-color: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --bg-primary: #f7fafc;
+    --bg-secondary: #f1f6f8;
+    --bg-card: rgba(255, 255, 255, 0.94);
+    --border-color: #d3dfe4;
+    --text-primary: #141d21;
+    --text-secondary: #435056;
     --text-muted: #64748b;
-    --accent-glow: rgba(99, 102, 241, 0.15);
+    --brand-teal: #00576c;
+    --brand-emerald: #0f7b5f;
+    --accent-glow: rgba(0, 87, 108, 0.14);
     /* Emil Kowalski Motion Tokens */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -19,14 +21,16 @@
   }
 
   .dark {
-    --bg-primary: #090d16;
+    --bg-primary: #070b14;
     --bg-secondary: #0f172a;
-    --bg-card: rgba(15, 23, 42, 0.75);
+    --bg-card: rgba(15, 23, 42, 0.85);
     --border-color: #1e293b;
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --accent-glow: rgba(99, 102, 241, 0.25);
+    --brand-teal: #22d3ee;
+    --brand-emerald: #34d399;
+    --accent-glow: rgba(34, 211, 238, 0.2);
   }
 
   html {
@@ -37,9 +41,32 @@
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    top: 0 !important;
     transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1, h2, h3, h4, .font-headline {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-editorial-serif {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  /* Hide Google Translate top banner & tooltip cleanly */
+  .goog-te-banner-frame,
+  iframe.goog-te-banner-frame,
+  .skiptranslate > iframe,
+  #goog-gt-tt,
+  .goog-te-balloon-frame {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
   }
 
   /* Custom Modern Scrollbar */

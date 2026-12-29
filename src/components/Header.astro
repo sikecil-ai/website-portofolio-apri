@@ -83,8 +83,32 @@ import ThemeToggle from './ThemeToggle.astro';
         )}
       </div>
 
-      <!-- Action Area: WhatsApp CTA + Theme Toggle + Mobile Toggle -->
-      <div class="flex items-center gap-2 flex-shrink-0">
+      <!-- Action Area: Language Switcher + WhatsApp CTA + Theme Toggle + Mobile Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <!-- Clean ID | EN Language Toggle -->
+        <div
+          class="notranslate inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 p-0.5 text-[11px] font-bold"
+          role="group"
+          aria-label="Pilih Bahasa"
+        >
+          <button
+            type="button"
+            id="lang-btn-id"
+            onclick="window.setInkarsaLang && window.setInkarsaLang('id')"
+            class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 text-[#00576C] dark:text-cyan-300 shadow-xs cursor-pointer transition-colors"
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            id="lang-btn-en"
+            onclick="window.setInkarsaLang && window.setInkarsaLang('en')"
+            class="px-2 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+          >
+            EN
+          </button>
+        </div>
+
         <ThemeToggle />
 
         <a

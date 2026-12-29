@@ -30,6 +30,18 @@ const funnels: ('Semua' | FunnelType)[] = [
 
 const liveLandingCount = PRODUCT_CATALOG.filter((p) => p.isDedicatedPage).length;
 
+const PRODUCT_PREVIEW_MAP: Record<string, string> = {
+  '00': '/og-image.png',
+  '01': '/images/mockups/laptop-komando.webp',
+  '02': '/images/mockups/laptop-g7kaih.webp',
+  '03': '/images/mockups/laptop-rekap.webp',
+  '04': '/og-g7kaih.png',
+  '11': '/og-si-paling-threads.png',
+  '12': '/og-komando-organisasi.png',
+  '14': '/og-si-paling-kasir.png',
+  '20': '/og-g7kaih.png',
+};
+
 function resolvePrimaryHref(item: CatalogProduct): { href: string; label: string; external: boolean } {
   if (item.isDedicatedPage) {
     return { href: item.landingUrl, label: item.landingLabel, external: false };
@@ -52,7 +64,7 @@ function buildFunnelHref(item: CatalogProduct): { href: string; external: boolea
     return { href: '/belajar', external: false };
   }
   const msgMap: Record<FunnelType, string> = {
-    'Demo -> WA': `Halo Kang Apri, saya melihat Direktori Sistem INKARSA untuk [${item.code}] ${item.name}. Boleh minta demo dan rincian penerapannya?`,
+    'Demo -> WA': `Halo Kang Apri, saya melihat Direktori Produk INKARSA untuk [${item.code}] ${item.name}. Boleh minta demo dan rincian penerapannya?`,
     'Beli Langsung': `Halo Kang Apri, saya ingin memesan langsung [${item.code}] ${item.name} (${item.priceLabel}). Bagaimana langkah awalnya?`,
     'Audit Gratis WA': `Halo Kang Apri, saya tertarik dengan [${item.code}] ${item.name} dan ingin ambil Audit Alur Kerja Gratis.`,
   };
@@ -69,16 +81,16 @@ const directorySchema = {
   '@type': 'CollectionPage',
   '@id': `${canonicalURL}/#webpage`,
   url: canonicalURL,
-  name: 'Direktori 21 Sistem & Produk INKARSA (00-20) oleh Kang Apri',
+  name: 'Direktori 21 Produk INKARSA (00-20) oleh Kang Apri',
   description:
-    'Daftar isi lengkap 21 produk sistem digital, aplikasi Android APK, SaaS sekolah, kasir UMKM, dan otomasi AI karya INKARSA lengkap dengan harga transparan.',
+    'Daftar isi lengkap 21 produk digital, aplikasi Android APK, SaaS sekolah, kasir UMKM, dan otomasi AI karya INKARSA lengkap dengan harga transparan.',
   inLanguage: 'id-ID',
 };
 
 const seoProps = {
-  title: 'Direktori 21 Sistem & Produk (00-20) | INKARSA - Kang Apri',
+  title: 'Direktori 21 Produk (00-20) | INKARSA - Kang Apri',
   description:
-    'Daftar isi 21 produk sistem INKARSA bernomor 00 sampai 20: KOMANDO, G-7KAIH, Si Paling Rekap, Iuran 43, Kasir Megumi, hingga AI Studio dengan harga transparan.',
+    'Daftar isi 21 produk INKARSA bernomor 00 sampai 20: KOMANDO, G-7KAIH, Si Paling Rekap, Iuran 43, Kasir Megumi, hingga AI Studio dengan harga transparan.',
   canonicalURL,
   type: 'website' as const,
   extraSchemas: [directorySchema],
@@ -91,22 +103,22 @@ const seoProps = {
 
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-        <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
+        <a href="/" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Beranda</a>
         <span>/</span>
-        <span class="text-slate-800 dark:text-slate-200 font-semibold">Direktori Sistem (00-20)</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold">Direktori Produk (00-20)</span>
       </nav>
 
       <!-- Hero Directory Header -->
       <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-9 shadow-sm mb-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="max-w-3xl space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/70 border border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00576C]/10 dark:bg-cyan-950/70 border border-[#00576C]/20 dark:border-cyan-800 text-[#00576C] dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
               <span>📂</span>
-              <span>Direktori Inventori Resmi · Kode 00 s.d. 20</span>
+              <span>Direktori Produk Resmi · Kode 00 s.d. 20</span>
             </div>
 
             <h1 class="type-h1">
-              Daftar Isi <span class="text-gradient-cyan">21 Sistem &amp; Produk INKARSA</span>
+              Daftar Isi <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-400">21 Produk INKARSA</span>
             </h1>
 
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -218,6 +230,7 @@ const seoProps = {
         {PRODUCT_CATALOG.map((item) => {
           const primary = resolvePrimaryHref(item);
           const funnelLink = buildFunnelHref(item);
+          const previewImg = PRODUCT_PREVIEW_MAP[item.code];
           const searchBlob = `${item.code} ${item.name} ${item.shortDesc} ${item.category} ${item.platform} ${item.priceLabel} ${item.funnel}`.toLowerCase();
 
           return (
@@ -226,95 +239,129 @@ const seoProps = {
               data-category={item.category}
               data-funnel={item.funnel}
               data-search={searchBlob}
-              class={`rounded-2xl bg-white dark:bg-slate-900 border p-5 shadow-sm flex flex-col justify-between transition-all hover:border-cyan-500/60 ${
+              class={`rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-sm flex flex-col justify-between transition-all hover:border-[#00576C]/60 dark:hover:border-cyan-500/60 hover:shadow-md group ${
                 item.isDedicatedPage
-                  ? 'border-cyan-300/80 dark:border-cyan-800/80'
+                  ? 'border-[#00576C]/35 dark:border-cyan-800/80'
                   : 'border-slate-200 dark:border-slate-800'
               }`}
             >
-              <div>
-                <!-- Header Row: Code + Status -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono text-xs font-extrabold tabular-nums">
-                      {item.code}
+              <!-- Full-Width Product Card Preview Image -->
+              <a
+                href={primary.href}
+                target={primary.external ? '_blank' : undefined}
+                rel={primary.external ? 'noopener noreferrer' : undefined}
+                class="block relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden"
+              >
+                {previewImg ? (
+                  <img
+                    src={previewImg}
+                    alt={`Pratinjau produk ${item.name}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                ) : (
+                  <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-[#F0F7F9] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
+                    <span class="px-3 py-1 rounded-full bg-[#00576C]/10 dark:bg-cyan-950/70 border border-[#00576C]/20 dark:border-cyan-800 text-[#00576C] dark:text-cyan-300 font-mono text-xs font-extrabold mb-2">
+                      PRODUK {item.code}
                     </span>
-                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
-                      {item.category}
+                    <span class="text-sm font-extrabold text-slate-800 dark:text-slate-100 line-clamp-2 max-w-[240px]">
+                      {item.name}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">
+                      {item.platform}
                     </span>
                   </div>
+                )}
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 backdrop-blur-sm text-white font-mono text-xs font-extrabold tabular-nums shadow-sm">
+                    {item.code}
+                  </span>
+                </div>
+                <div class="absolute top-3 right-3">
                   {item.isDedicatedPage ? (
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-600/95 backdrop-blur-sm text-white text-[10px] font-extrabold shadow-sm">
                       Landing Live
                     </span>
                   ) : (
-                    <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold shrink-0">
+                    <span class="px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-slate-100 text-[10px] font-bold shadow-sm">
                       Fase 5
                     </span>
                   )}
                 </div>
+              </a>
 
-                <!-- Title & Desc -->
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-1.5">
-                  {item.name}
-                </h2>
-                <div class="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400 mb-2">
-                  {item.platform}
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                  {item.shortDesc}
-                </p>
-              </div>
-
-              <!-- Transparent Price & Funnel Box -->
-              <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Harga Transparan
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 text-[10px] font-extrabold">
-                      {item.funnel}
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <!-- Category Row -->
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                      {item.category}
                     </span>
                   </div>
-                  <div class="text-sm font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
-                    {item.priceLabel}
+
+                  <!-- Title & Desc -->
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-1.5">
+                    {item.name}
+                  </h2>
+                  <div class="text-[11px] font-semibold text-[#00576C] dark:text-cyan-400 mb-2">
+                    {item.platform}
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {item.priceNote}
-                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                    {item.shortDesc}
+                  </p>
                 </div>
 
-                <!-- Dual/Triple Action Buttons -->
-                <div class="flex flex-wrap items-center gap-2">
-                  <a
-                    href={primary.href}
-                    target={primary.external ? '_blank' : undefined}
-                    rel={primary.external ? 'noopener noreferrer' : undefined}
-                    class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-xs text-center flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
-                  >
-                    <span>{primary.label}</span>
-                    <span>→</span>
-                  </a>
-                  {item.liveDemoUrl && (
+                <!-- Transparent Price & Funnel Box -->
+                <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Harga Transparan
+                      </span>
+                      <span class="px-2 py-0.5 rounded bg-[#00576C]/10 dark:bg-cyan-950/70 text-[#00576C] dark:text-cyan-300 text-[10px] font-extrabold">
+                        {item.funnel}
+                      </span>
+                    </div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                      {item.priceLabel}
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {item.priceNote}
+                    </div>
+                  </div>
+
+                  <!-- Dual/Triple Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-2">
                     <a
-                      href={item.liveDemoUrl}
-                      target={item.liveDemoUrl.startsWith('http') ? '_blank' : undefined}
-                      rel={item.liveDemoUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      class="min-h-[44px] px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors shrink-0 whitespace-nowrap"
+                      href={primary.href}
+                      target={primary.external ? '_blank' : undefined}
+                      rel={primary.external ? 'noopener noreferrer' : undefined}
+                      class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-xs text-center flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
                     >
-                      <span>🧪</span>
-                      <span>Coba Demo</span>
+                      <span>{primary.label}</span>
+                      <span>→</span>
                     </a>
-                  )}
-                  <a
-                    href={funnelLink.href}
-                    target={funnelLink.external ? '_blank' : undefined}
-                    rel={funnelLink.external ? 'noopener noreferrer' : undefined}
-                    class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center transition-colors shrink-0 whitespace-nowrap"
-                  >
-                    {item.funnel}
-                  </a>
+                    {item.liveDemoUrl && (
+                      <a
+                        href={item.liveDemoUrl}
+                        target={item.liveDemoUrl.startsWith('http') ? '_blank' : undefined}
+                        rel={item.liveDemoUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        class="min-h-[44px] px-3 py-2 rounded-xl bg-[#00576C] hover:bg-[#004455] text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors shrink-0 whitespace-nowrap"
+                      >
+                        <span>🧪</span>
+                        <span>Coba Demo</span>
+                      </a>
+                    )}
+                    <a
+                      href={funnelLink.href}
+                      target={funnelLink.external ? '_blank' : undefined}
+                      rel={funnelLink.external ? 'noopener noreferrer' : undefined}
+                      class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0F7B5F] hover:bg-[#0c664e] text-white font-bold text-xs flex items-center justify-center transition-colors shrink-0 whitespace-nowrap"
+                    >
+                      {item.funnel}
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -428,14 +475,14 @@ const seoProps = {
             Jalur Aman Tanpa Salah Beli
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold">
-            Bingung Memilih Sistem Nomor Berapa yang Paling Pas?
+            Bingung Memilih Produk Nomor Berapa yang Paling Pas?
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Ceritakan alur kerja sekolah, acara lomba, atau bisnis Anda lewat WhatsApp. Kang Apri bantu petakan solusi 1 lembar secara gratis sebelum Anda memutuskan berlangganan atau setup sistem.
+            Ceritakan alur kerja sekolah, acara lomba, atau bisnis Anda lewat WhatsApp. Kang Apri bantu petakan solusi 1 lembar secara gratis sebelum Anda memutuskan berlangganan atau setup produk.
           </p>
         </div>
         <a
-          href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20melihat%20Daftar%20Isi%2021%20Sistem%20INKARSA%20dan%20ingin%20konsultasi%20Audit%20Alur%20Kerja%20Gratis."
+          href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20melihat%20Daftar%20Isi%2021%20Produk%20INKARSA%20dan%20ingin%20konsultasi%20Audit%20Alur%20Kerja%20Gratis."
           target="_blank"
           rel="noopener noreferrer"
           class="w-full md:w-auto shrink-0 px-6 py-3.5 min-h-[46px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center inline-flex items-center justify-center gap-2 transition-colors"

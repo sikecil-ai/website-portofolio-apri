@@ -126,11 +126,11 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
           <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-cyan-500/15 dark:bg-cyan-400/15 blur-3xl" aria-hidden="true"></div>
 
           <img
-            src="/images/heroes/hero-g7kaih-person.png"
-            alt="Guru dan pembina tersenyum bahagia memantau 7 kebiasaan siswa dari HP"
+            src="/images/heroes/hero-g7kaih-students.png"
+            alt="Siswa SMP putih-biru dan siswi SMA berhijab syar'i putih-abu tersenyum bahagia menggunakan G-7KAIH di HP"
             loading="eager"
             decoding="async"
-            class="relative z-10 h-[360px] sm:h-[430px] lg:h-[470px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
+            class="relative z-10 h-[340px] sm:h-[410px] lg:h-[445px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
           />
 
           <div class="hidden sm:block absolute -left-8 lg:-left-12 bottom-6 z-20 w-[290px] lg:w-[340px]">
@@ -1300,6 +1300,19 @@ const guideDocUrl = project.onboardingGuide?.guideDocUrl || '/dokumentasi/g7kaih
         isZoomed = !isZoomed;
         applyLbZoom();
       });
+    }
+    // Forward mouse wheel anywhere in lightbox: auto-switch to scrollable Zoom if needed
+    if (lb && lbScroll && lb.dataset.wheelBound !== '1') {
+      lb.dataset.wheelBound = '1';
+      lb.addEventListener('wheel', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (!isZoomed && Math.abs(e.deltaY) > 0) {
+          isZoomed = true;
+          applyLbZoom();
+        }
+        e.preventDefault();
+        lbScroll.scrollTop += e.deltaY;
+      }, { passive: false });
     }
 
     function closeLb() {
