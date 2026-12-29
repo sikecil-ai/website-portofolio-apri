@@ -158,6 +158,20 @@ export const projects: Project[] = [
         statsHighlight: 'Akses Terverifikasi',
         image: '/images/screenshots/komando/komando-01-login.jpg',
       },
+      {
+        title: 'Hasil Cetak Rapor Individual PDF A4 Siap Tanda Tangan',
+        description: 'Contoh lembaran asli Rapor Individual 1 halaman A4 hasil ekspor otomatis KOMANDO untuk satuan Paskibra SMPN 3 Cimahi lengkap dengan evaluasi 5 dimensi, grafik performa, dan blok tanda tangan resmi.',
+        tag: 'Hasil Cetak PDF A4',
+        statsHighlight: '1-Klik Rapor 60 Siswa',
+        image: '/images/screenshots/komando/komando-10-rapor-pdf-a4.png',
+      },
+      {
+        title: 'Hasil Cetak Sertifikat Penghargaan PDF A4 Massal',
+        description: 'Contoh lembaran asli Sertifikat Penghargaan format A4 siap cetak yang di-generate otomatis oleh KOMANDO dari 1 database anggota tanpa perlu mail-merge manual.',
+        tag: 'Sertifikat PDF A4',
+        statsHighlight: 'Auto-Generate 59 Peserta',
+        image: '/images/screenshots/komando/komando-11-sertifikat-pdf-a4.png',
+      },
     ],
     systemSpecs: [
       { label: 'Engine Aplikasi', value: 'Google Apps Script (GAS Web App Framework)' },
@@ -461,6 +475,13 @@ export const projects: Project[] = [
         tag: 'Mobile Laporan & PDF',
         image: '/images/screenshots/g7kaih/g7kaih-08-mobile-laporan-statistik.jpg',
         statsHighlight: 'Ekspor Rapor PDF 1-Klik',
+      },
+      {
+        title: 'Hasil Cetak Rapor Jurnal G-7KAIH Format PDF A4',
+        description: 'Contoh hasil cetak 1 lembar A4 Portrait resmi dari engine Print SSOT G-7KAIH: menampilkan identitas siswa, 6 KPI streak & rapel, tabel capaian 7 kebiasaan, jam analog bangun/tidur, kalender konsistensi bulanan, hingga kolom tanda tangan Wali Kelas & Orang Tua.',
+        tag: 'Hasil Cetak PDF A4',
+        image: '/images/screenshots/g7kaih/g7kaih-09-rapor-pdf-a4.png',
+        statsHighlight: '1 Lembar A4 Siap TTD',
       },
     ],
     systemSpecs: [

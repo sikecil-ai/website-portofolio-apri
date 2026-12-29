@@ -105,7 +105,7 @@ const heroMeta = isKomando
     <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
       <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
       <span>/</span>
-      <a href="/produk" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Direktori Sistem</a>
+      <a href="/produk" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Direktori Produk</a>
       <span>/</span>
       <span class="text-slate-800 dark:text-slate-200 font-semibold truncate max-w-xs">{(project.title.split(':')[0] || project.title).trim()}</span>
     </nav>
@@ -193,7 +193,7 @@ const heroMeta = isKomando
             </a>
           )}
           <a href="/produk" class="td-label font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline">
-            Lihat 21 Sistem
+            Lihat 21 Produk
           </a>
         </div>
       </div>
@@ -221,18 +221,6 @@ const heroMeta = isKomando
               decoding="async"
               class="w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(2,6,23,0.34)] hover:-translate-y-1 transition-transform duration-300"
             />
-          </div>
-
-          <!-- Floating Impact Pill 1 -->
-          <div class="absolute top-6 left-2 sm:left-4 z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{heroMeta.kpis[1].label}</div>
-            <div class="td-headline text-sm font-bold text-slate-900 dark:text-white tabular-nums">{heroMeta.kpis[1].value} · {heroMeta.kpis[1].sub}</div>
-          </div>
-
-          <!-- Floating Impact Pill 2 -->
-          <div class="absolute bottom-6 right-0 sm:right-2 z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 shadow-lg">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">{heroMeta.kpis[2].label}</div>
-            <div class="td-headline text-sm font-bold text-slate-900 dark:text-white tabular-nums">{heroMeta.kpis[2].value} · {heroMeta.kpis[2].sub}</div>
           </div>
         </div>
       </div>
