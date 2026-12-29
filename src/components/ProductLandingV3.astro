@@ -1,0 +1,1394 @@
+---
+import type { Project } from '../types';
+import type { CatalogProduct } from '../data/productCatalog';
+
+export interface Props {
+  project: Project;
+  catalogItem?: CatalogProduct;
+  otherProjects: Project[];
+  waClosingUrl: string;
+}
+
+const { project, catalogItem, otherProjects, waClosingUrl } = Astro.props;
+const screenshots = project.screenshots || [];
+const accordionFeatures = project.accordionFeatures || [];
+const roleExplorer = project.roleExplorer || [];
+const radialShowcase = project.radialShowcase;
+const faqs = project.faqs || [];
+const onboardingSteps = project.onboardingGuide?.steps || [];
+
+const isIuran = project.slug === 'iuran-kas-digital-pelantikan-43';
+const isKasir = project.slug === 'si-paling-kasir-fnb-pos-inventory';
+const isThreads = project.slug === 'si-paling-threads-auto-publisher';
+
+interface HeroMetaConfig {
+  eyebrow: string;
+  titleStart: string;
+  titleItalic: string;
+  titleEnd: string;
+  subtitle: string;
+  primaryCta: string;
+  secondaryCta: string;
+  heroImg: string;
+  heroAlt: string;
+  trust: { val: string; title: string; desc: string }[];
+  storyBadge: string;
+  storyHeadline: string;
+  storyBody: string;
+  honestLimit: string;
+  priceMain: string;
+  priceSub: string;
+  priceBullets: string[];
+}
+
+const heroMeta: HeroMetaConfig = isIuran
+  ? {
+      eyebrow: 'Teruji di Paskibra SMPN 3 Cimahi · 49 Keluarga Angkatan 43',
+      titleStart: 'Kas & Iuran Digital',
+      titleItalic: 'Selisih Rp 0',
+      titleEnd: 'Rasa m-Banking Android',
+      subtitle:
+        'Kelola iuran rapel multi-bulan, 3 dompet dana pelantikan, kuitansi foto Drive, dan link cek status khusus orang tua tanpa bocor saldo kas. Berjalan sebagai APK Android mandiri dengan biaya server Rp 0.',
+      primaryCta: 'Jadwalkan Demo Kas & APK',
+      secondaryCta: 'Lihat Presentasi Kasus',
+      heroImg: '/images/heroes/hero-komando-paskibra.png',
+      heroAlt: 'Pengurus organisasi tersenyum menggunakan aplikasi kas iuran digital di HP',
+      trust: [
+        { val: 'Rp 0', title: 'Selisih Tutup Buku', desc: 'Rekonsiliasi saldo buku vs rekening & tunai wajib cocok sebelum periode dikunci.' },
+        { val: '49 Wali', title: 'Keluarga Terkelola', desc: 'Iuran bulanan & bayar rapel multi-bulan teralokasi otomatis di matriks 12 bulan.' },
+        { val: '100%', title: 'Privasi Saldo Kas', desc: 'Mirror Spreadsheet khusus orang tua hanya menampilkan status LUNAS/Belum.' },
+        { val: '0ms', title: 'Persistent Outbox', desc: 'Transaksi lapangan tersimpan aman di HP meski sinyal internet mendadak lemot.' },
+      ],
+      storyBadge: 'Cerita Lapangan · Paskibra SMPN 3 Cimahi Angkatan 43',
+      storyHeadline: 'Mengakhiri Kuitansi Hilang & Transfer Tercecer di Grup WhatsApp',
+      storyBody:
+        'Berawal dari 49 wali murid yang membayar iuran bulanan sekaligus rapel 2 sampai 5 bulan lewat transfer acak di grup WA. Iuran 43 (12A) dan Pelantikan 43 (12B) hadir dalam bentuk APK Android bergaya m-banking dengan Append-Only Ledger anti-hapus fisik dan Mirror Ortu agar bendahara tenang dan saldo tetap privat.',
+      honestLimit:
+        'Sangat ideal untuk kas organisasi, ekstrakurikuler, kelas, yayasan, atau RT skala 20 hingga 300 anggota dengan 1 rekening penampung utama. Untuk pembayaran Virtual Account otomatis per siswa, diperlukan integrasi payment gateway terpisah.',
+      priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+      priceSub: catalogItem?.priceNote || 'Paket Sistem Keuangan & APK Organisasi (Sekali Bayar)',
+      priceBullets: [
+        'Spreadsheet SSOT Keuangan + Mirror Ortu terisolasi milik organisasi sendiri',
+        'Build APK Android mandiri berlogo organisasi (PIN / Biometrik + OTA)',
+        'Pendampingan input daftar anggota awal & training bendahara',
+      ],
+    }
+  : isKasir
+    ? {
+        eyebrow: 'Teruji Harian di Megumi Hotplate Cimahi · Zero Server Cost',
+        titleStart: 'Kasir HP & HPP Resep',
+        titleItalic: 'Tanpa Langganan',
+        titleEnd: 'Untuk Bisnis F&B UMKM',
+        subtitle:
+          'Input penjualan cepat langsung dari HP kasir, hitung HPP resep bumbu dan laba bersih otomatis setiap malam, serta pantau stok bahan dan grafik Looker Studio tanpa biaya sewa POS bulanan.',
+        primaryCta: 'Jadwalkan Demo Kasir',
+        secondaryCta: 'Buka Portal Live',
+        heroImg: '/images/heroes/hero-rekap-person.png',
+        heroAlt: 'Pemilik usaha kuliner menggunakan sistem kasir smartphone Si Paling Kasir',
+        trust: [
+          { val: 'Rp 0', title: 'Biaya Sewa POS', desc: 'Bebas tagihan bulanan aplikasi kasir karena berjalan di Google Workspace usaha.' },
+          { val: '1-2 Jam', title: 'Hemat Rekap Harian', desc: 'Tutup shift kasir langsung keluar ringkasan tunai vs QRIS tanpa hitung manual.' },
+          { val: 'Otomatis', title: 'Hitung HPP & Laba', desc: 'Setiap porsi terjual terhubung ke modal resep bumbu & kemasan untuk margin akurat.' },
+          { val: 'Real-Time', title: 'Dashboard Owner HP', desc: 'Grafik omset dan menu terlaris via Looker Studio bisa dicek dari mana saja.' },
+        ],
+        storyBadge: 'Cerita Lapangan · Operasional Harian Megumi Hotplate Cimahi',
+        storyHeadline: 'Dibangun di Tengah Jam Ramai Dapur Kuliner, Bukan di Atas Kertas',
+        storyBody:
+          'Banyak pemilik UMKM kuliner harus memilih antara rekap manual berjam-jam yang rawan bocor margin atau membayar sewa aplikasi kasir ratusan ribu tiap bulan. Si Paling Kasir menyatukan kasir HP ringan, kalkulasi HPP resep, kontrol stok bumbu, dan dashboard Looker Studio dalam satu ekosistem Google Sheets milik owner sendiri.',
+        honestLimit:
+          'Sangat optimal untuk kedai kopi, warung makan, hotplate, booth minuman, dan UMKM kuliner 1 hingga 3 outlet. Untuk jaringan franchise puluhan cabang dengan integrasi mesin EDC/akuntansi enterprise, disarankan arsitektur cloud database khusus.',
+        priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+        priceSub: catalogItem?.priceNote || 'Sekali Setup + Bebas Biaya Langganan Bulanan',
+        priceBullets: [
+          'Web App Kasir Smartphone + Database Google Sheets milik bisnis Anda',
+          'Setup rumus HPP resep menu, stok bahan baku & dashboard Looker Studio',
+          'Pendampingan input menu awal & video panduan praktis untuk staf kasir',
+        ],
+      }
+    : {
+        eyebrow: 'Terverifikasi Live · GAS + Gemini Flash + Meta Threads Graph API v1.0',
+        titleStart: 'Mesin 4-Agen AI',
+        titleItalic: 'Auto-Pilot Threads',
+        titleEnd: 'Bebas Biaya VPS',
+        subtitle:
+          'Riset berita aktual via RSS, susun 8 utas bernilai dengan gaya bahasa manusia, sisipkan link penawaran secara cerdas, dan tayangkan otomatis pukul 19:30 WIB langsung dari Google Apps Script.',
+        primaryCta: 'Konsultasi Setup Bot',
+        secondaryCta: 'Lihat Studi Kasus',
+        heroImg: '/images/heroes/hero-komando-person.png',
+        heroAlt: 'Kreator digital menggunakan Panel Komando AI untuk otomasi utas Meta Threads',
+        trust: [
+          { val: '4 Agen', title: 'Pipeline AI Berurutan', desc: 'Klasifikator, Kurator, Detektif Benang Merah, hingga Penulis Persona.' },
+          { val: '19:30 WIB', title: 'Auto-Pilot Harian', desc: 'Dead Man Switch otomatis menayangkan utas jika Anda sibuk di lapangan.' },
+          { val: 'Dual RSS', title: 'Anti-Halusinasi Guard', desc: 'Berpijak pada referensi berita nyata; mesin berhenti otomatis jika sumber kosong.' },
+          { val: 'Rp 0', title: 'Tanpa Sewa VPS', desc: 'Berjalan penuh di Google Apps Script & Google Sheets milik akun Anda sendiri.' },
+        ],
+        storyBadge: 'Arsitektur Produksi · Panel Komando AI v7.4',
+        storyHeadline: 'Tetap Konsisten Membangun Audiens Meski Seharian Sibuk Eksekusi',
+        storyBody:
+          'Menulis utas harian yang berbobot di Meta Threads sambil menjalankan bisnis utama sering berakhir bolos posting. Panel Komando AI memecah proses riset hingga publikasi ke 4 agen AI berurutan dengan Zero Markdown Guard, rotasi 3 hari value / 3 hari soft-sell / 1 hari hard-sell, serta rate-limit guard resmi Meta Threads API.',
+        honestLimit:
+          'Dirancang optimal untuk 1 akun Meta Threads utama per instance Google Apps Script. Untuk agensi yang mengelola puluhan akun klien serentak dalam satu dasbor, diperlukan orkestrator multi-akun terpisah.',
+        priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+        priceSub: catalogItem?.priceNote || 'Setup Mesin Konten & Persona Custom (Rp 0 Sewa VPS)',
+        priceBullets: [
+          'Instalasi 6 modul GAS + 4 tabel SSOT Google Sheets di akun Google Anda',
+          'Koneksi Gemini Flash API, Meta Threads API v1.0 & kalibrasi Prompt Persona',
+          'Panduan pengaturan katalog afiliasi, Sniper Mode, dan saklar Auto-Pilot',
+        ],
+      };
+
+const secondaryHref = isThreads
+  ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
+  : (project.demoUrl || '#simulasi');
+const secondaryExternal = secondaryHref.startsWith('http');
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<div class="p3-v3 min-h-screen bg-[#F7FAFC] dark:bg-[#070B14] text-[#141D21] dark:text-slate-100 antialiased pt-16 sm:pt-20 pb-16 overflow-x-hidden relative transition-colors duration-300">
+  <!-- Breadcrumb -->
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 relative z-10">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+      <a href="/" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Beranda</a>
+      <span>/</span>
+      <a href="/produk" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Direktori Produk</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-semibold truncate max-w-xs">{(project.title.split(':')[0] || project.title).trim()}</span>
+    </nav>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. HERO SECTION (1-on-1 G-7KAIH Editorial Standard)          -->
+  <!-- ============================================================ -->
+  <section id="beranda" class="px-4 sm:px-6 pt-8 pb-0 lg:pt-12 relative z-10">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6 flex flex-col gap-5 pb-10 lg:pb-16">
+        <div class="flex flex-wrap items-center gap-2">
+          {catalogItem && (
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#141D21] dark:bg-cyan-400 text-white dark:text-slate-950 tabular-nums">
+              KODE {catalogItem.code}
+            </span>
+          )}
+          <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-3.5 py-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="p3-label text-xs font-semibold text-[#435056] dark:text-slate-200">
+              {heroMeta.eyebrow}
+            </span>
+          </div>
+        </div>
+
+        <h1 class="p3-headline text-[32px] leading-[1.18] lg:text-[48px] lg:leading-[1.14] font-bold tracking-[-0.02em] text-[#141D21] dark:text-white text-balance">
+          {heroMeta.titleStart}{' '}
+          <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300 text-[36px] lg:text-[54px] leading-[1.08] inline-block pl-1.5 pr-1">
+            {heroMeta.titleItalic}
+          </span>{' '}
+          {heroMeta.titleEnd}
+        </h1>
+
+        <p class="p3-body text-base lg:text-[17px] leading-[1.6] text-[#435056] dark:text-slate-300 max-w-prose">
+          {heroMeta.subtitle}
+        </p>
+
+        <!-- Focused CTA Row (3 tombol rapi 1 baris, 1-on-1 G-7KAIH) -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] dark:bg-cyan-400 px-6 py-3 p3-label text-sm font-semibold text-white dark:text-slate-950 shadow-sm hover:bg-[#06718B] dark:hover:bg-cyan-300 transition-colors"
+          >
+            <span>{heroMeta.primaryCta}</span>
+          </a>
+
+          <a
+            href={secondaryHref}
+            target={secondaryExternal ? '_blank' : undefined}
+            rel={secondaryExternal ? 'noopener noreferrer' : undefined}
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#00576C]/30 dark:border-cyan-500/40 bg-[#E1F2F8] dark:bg-cyan-950/60 px-5 py-3 p3-label text-sm font-semibold text-[#003543] dark:text-cyan-200 hover:bg-[#d2eaf3] dark:hover:bg-cyan-900/60 transition-colors"
+          >
+            <span>{heroMeta.secondaryCta}</span>
+          </a>
+
+          <a
+            href="#simulasi"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 p3-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
+          >
+            <span>Simulasi Interaktif</span>
+          </a>
+        </div>
+
+        <!-- Secondary Utility Links -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D3DFE4] dark:border-slate-800 pt-4 text-xs">
+          <a href="#harga" class="p3-label font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
+          {project.articleSlug && (
+            <a href={`/artikel/${project.articleSlug}`} class="p3-label font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">
+              Baca Cerita Lapangan
+            </a>
+          )}
+          <a href="/produk" class="p3-label font-semibold text-slate-500 dark:text-slate-400 hover:text-[#141D21] dark:hover:text-white hover:underline">
+            Lihat 21 Produk
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual: Cutout Manusia Bersih Tanpa Laptop/Stiker -->
+      <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-end pt-4">
+        <div class="relative w-full max-w-[540px] flex items-end justify-center lg:justify-end">
+          <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-[#00576C]/10 dark:bg-cyan-500/15 blur-3xl" aria-hidden="true"></div>
+          <img
+            src={heroMeta.heroImg}
+            alt={heroMeta.heroAlt}
+            loading="eager"
+            decoding="async"
+            class="relative z-10 h-[340px] sm:h-[420px] lg:h-[460px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.16)]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 2. TRUST METRICS STRIP                                       -->
+  <!-- ============================================================ -->
+  <section class="border-y border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/60 px-4 sm:px-6 py-10 lg:py-12 relative z-10">
+    <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      {heroMeta.trust.map((item) => (
+        <div class="flex flex-col gap-1">
+          <span class="p3-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{item.val}</span>
+          <span class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">{item.title}</span>
+          <span class="p3-body text-xs text-[#435056] dark:text-slate-400 leading-relaxed">{item.desc}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. RADIAL SPRING BURST SHOWCASE                              -->
+  <!-- ============================================================ -->
+  {radialShowcase && (
+    <section id="keunggulan" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px] relative rounded-3xl bg-white dark:bg-slate-900/90 border border-[#D3DFE4] dark:border-slate-800 py-12 px-4 sm:px-8 overflow-hidden shadow-sm">
+        <div class="p3-radial-rings pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
+
+        <div class="relative z-10 text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-[11px] font-bold uppercase tracking-wider">
+            <span>{radialShowcase.badge}</span>
+          </span>
+          <h2 class="p3-headline text-[26px] lg:text-[36px] leading-tight font-bold text-[#141D21] dark:text-white tracking-tight text-balance">
+            {radialShowcase.title}
+          </h2>
+          <p class="p3-body text-sm lg:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+            {radialShowcase.subtitle}
+          </p>
+        </div>
+
+        <div id="p3-radial-stage" class="p3-radial-stage relative mx-auto max-w-5xl lg:min-h-[560px] flex flex-col items-center justify-center">
+          <div class="relative z-10 mx-auto w-[235px] sm:w-[260px] shrink-0">
+            <div class="absolute -inset-6 rounded-full bg-[#00576C]/15 dark:bg-cyan-500/20 blur-3xl -z-10" aria-hidden="true"></div>
+            <div class="rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-700 shadow-2xl">
+              <div class="w-16 h-1.5 bg-slate-700 rounded-full mx-auto mb-1.5" aria-hidden="true"></div>
+              <div class="rounded-[26px] overflow-hidden bg-slate-950 aspect-[9/17] flex items-center justify-center">
+                <img
+                  src={radialShowcase.centerImage}
+                  alt={radialShowcase.centerCaption}
+                  class="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
+              <div class="text-center text-[10px] font-semibold text-cyan-200 py-1.5">
+                {radialShowcase.centerCaption}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full lg:block lg:absolute lg:inset-0 lg:pointer-events-none">
+            {radialShowcase.cards.slice(0, 6).map((card, idx) => {
+              const posClasses = [
+                'lg:absolute lg:top-[5%] lg:left-2 xl:left-4',
+                'lg:absolute lg:top-[38%] lg:left-0',
+                'lg:absolute lg:bottom-[5%] lg:left-2 xl:left-4',
+                'lg:absolute lg:top-[5%] lg:right-2 xl:right-4',
+                'lg:absolute lg:top-[38%] lg:right-0',
+                'lg:absolute lg:bottom-[5%] lg:right-2 xl:right-4',
+              ][idx];
+              const fromOffsets = [
+                '--from-x: 260px; --from-y: 120px; --burst-delay: 0ms; --float-delay: 0s;',
+                '--from-x: 290px; --from-y: 0px; --burst-delay: 110ms; --float-delay: -2.1s;',
+                '--from-x: 260px; --from-y: -120px; --burst-delay: 220ms; --float-delay: -4.2s;',
+                '--from-x: -260px; --from-y: 120px; --burst-delay: 55ms; --float-delay: -1.1s;',
+                '--from-x: -290px; --from-y: 0px; --burst-delay: 165ms; --float-delay: -3.2s;',
+                '--from-x: -260px; --from-y: -120px; --burst-delay: 275ms; --float-delay: -5.1s;',
+              ][idx];
+
+              return (
+                <div class={`p3-radial-burst-outer lg:z-0 lg:w-64 xl:w-72 lg:pointer-events-auto ${posClasses}`} style={fromOffsets}>
+                  <div class="p3-radial-float-inner rounded-2xl bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border border-[#D3DFE4] dark:border-slate-700/90 p-4 shadow-md hover:border-[#00576C] dark:hover:border-cyan-400/60 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-lg leading-none">{card.icon}</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-[10px] font-bold tabular-nums">
+                        {card.metric}
+                      </span>
+                    </div>
+                    <h3 class="p3-headline text-xs sm:text-sm font-bold text-[#141D21] dark:text-white leading-snug">
+                      {card.title}
+                    </h3>
+                    <p class="p3-body text-[11.5px] text-[#435056] dark:text-slate-300 mt-1 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 4. INTERACTIVE SIMULATOR KHAS PRODUK                         -->
+  <!-- ============================================================ -->
+  <section id="simulasi" class="bg-[#F1F6F8] dark:bg-slate-900/50 border-y border-[#D3DFE4] dark:border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto max-w-[1200px]">
+
+      {isIuran && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Bayar Rapel &amp; Rekonsiliasi
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Coba Tap <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Bayar Rapel</span> &amp; Cek Selisih Rp 0
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Ketuk chip bulan iuran (<strong>Rp 40.000/bulan</strong>) di samping untuk mensimulasikan pembayaran rapel multi-bulan. Lihat saldo buku dan status rekonsiliasi <strong>Selisih Rp 0</strong> terhitung otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D3DFE4] dark:border-slate-800">
+              <div>
+                <div class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Kartu Kas · Angkatan 43</div>
+                <div class="text-xs text-[#435056] dark:text-slate-400 mt-0.5">Klik bulan untuk menandai LUNAS atau Belum</div>
+              </div>
+              <span id="sim-iuran-status" class="px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/20 border border-[#A7F3D0] dark:border-emerald-500/40 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold tabular-nums">
+                Selisih Rp 0 · LOCKED
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="sim-iuran-months">
+              {['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'].map((bln, idx) => (
+                <button
+                  type="button"
+                  data-paid={idx < 3 ? '1' : '0'}
+                  class={`sim-iuran-btn p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    idx < 3
+                      ? 'bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+                      : 'bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#435056] dark:text-slate-400'
+                  }`}
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">{bln}</span>
+                    <span class="sim-iuran-badge text-[10px] font-bold">{idx < 3 ? '✓ LUNAS' : 'Belum'}</span>
+                  </div>
+                  <div class="text-[11px] font-mono mt-1 opacity-80">Rp 40.000</div>
+                </button>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-2 border-t border-[#D3DFE4] dark:border-slate-800">
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[10px] font-bold uppercase text-[#64748B] dark:text-slate-400">Bulan Lunas</div>
+                <div id="sim-iuran-count" class="p3-headline text-lg font-bold text-[#00576C] dark:text-cyan-300 tabular-nums mt-0.5">3 / 6</div>
+              </div>
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[10px] font-bold uppercase text-[#64748B] dark:text-slate-400">Total Masuk</div>
+                <div id="sim-iuran-total" class="p3-headline text-lg font-bold text-[#0F7B5F] dark:text-emerald-300 tabular-nums mt-0.5">Rp 120.000</div>
+              </div>
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[10px] font-bold uppercase text-[#64748B] dark:text-slate-400">Selisih Bank</div>
+                <div class="p3-headline text-lg font-bold text-[#141D21] dark:text-white tabular-nums mt-0.5">Rp 0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isKasir && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Kalkulator HPP &amp; Margin
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Geser Harga &amp; HPP untuk Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Profit Bersih</span> Harian
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Simulasikan 1 menu andalan outlet Anda. Lihat bagaimana Si Paling Kasir langsung menghitung margin bersih per porsi dan estimasi laba 30 hari secara otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 space-y-4 shadow-sm">
+              <div class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Parameter Menu Outlet</div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Harga Jual / Porsi</span>
+                  <span id="sim-k-harga-val" class="font-mono font-bold text-[#00576C] dark:text-cyan-300">Rp 25.000</span>
+                </div>
+                <input id="sim-k-harga" type="range" min="10000" max="60000" step="1000" value="25000" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Modal Bahan (HPP)</span>
+                  <span id="sim-k-hpp-val" class="font-mono font-bold text-[#92400E] dark:text-amber-300">Rp 12.000</span>
+                </div>
+                <input id="sim-k-hpp" type="range" min="4000" max="40000" step="500" value="12000" class="w-full accent-[#0F7B5F] dark:accent-emerald-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Rata-Rata Porsi / Hari</span>
+                  <span id="sim-k-qty-val" class="font-mono font-bold text-[#0F7B5F] dark:text-emerald-300">45 porsi</span>
+                </div>
+                <input id="sim-k-qty" type="range" min="10" max="150" step="5" value="45" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 flex flex-col justify-between shadow-sm">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#0F7B5F] dark:text-emerald-300 uppercase tracking-wider">Hasil Analitik Otomatis</span>
+                  <span id="sim-k-margin-pct" class="px-2.5 py-0.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold tabular-nums">52% Margin</span>
+                </div>
+                <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3.5 border border-[#D3DFE4] dark:border-slate-800">
+                  <div class="text-[11px] text-[#64748B] dark:text-slate-400">Laba Kotor / Porsi</div>
+                  <div id="sim-k-profit-unit" class="p3-headline text-xl font-bold text-[#141D21] dark:text-white tabular-nums mt-0.5">Rp 13.000</div>
+                </div>
+                <div class="rounded-xl bg-[#E1F2F8] dark:bg-cyan-500/15 p-3.5 border border-[#B8DCE8] dark:border-cyan-500/30">
+                  <div class="text-[11px] text-[#003543] dark:text-cyan-200 font-semibold">Estimasi Margin 30 Hari</div>
+                  <div id="sim-k-profit-month" class="p3-headline text-2xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums mt-0.5">Rp 17.550.000</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#D3DFE4] dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400">
+                Plus hemat biaya sewa POS Rp 0/bulan selamanya.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isThreads && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · 4-Agen AI Pipeline
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Pilih Topik &amp; Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Utas Siap Tayang</span> 19:30 WIB
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Klik salah satu topik di samping untuk melihat pratinjau hasil kurasi 4 Agen AI (bebas markdown kaku, di bawah 495 karakter, lengkap dengan rotasi CTA).
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap gap-2" id="sim-t-topics">
+              <button type="button" data-topic="0" class="sim-t-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer">
+                Value · Zero Server Cost
+              </button>
+              <button type="button" data-topic="1" class="sim-t-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Soft-Sell · Rekap Sekolah
+              </button>
+              <button type="button" data-topic="2" class="sim-t-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Hard-Sell · Audit Alur Kerja
+              </button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">
+              <div class="p-2 rounded-lg bg-[#E1F2F8] dark:bg-cyan-500/15 text-[#00576C] dark:text-cyan-300">1. Klasifikator</div>
+              <div class="p-2 rounded-lg bg-[#E1F2F8] dark:bg-cyan-500/15 text-[#00576C] dark:text-cyan-300">2. Kurator RSS</div>
+              <div class="p-2 rounded-lg bg-[#E1F2F8] dark:bg-cyan-500/15 text-[#00576C] dark:text-cyan-300">3. Benang Merah</div>
+              <div class="p-2 rounded-lg bg-[#E3F6EE] dark:bg-emerald-500/15 text-[#0F7B5F] dark:text-emerald-300">4. Siap Publish</div>
+            </div>
+
+            <div id="sim-t-preview" class="space-y-2.5"></div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. BEDAH FUNGSI MODUL + ADAPTIVE LAPTOP / PHONE MOCKUP       -->
+  <!-- ============================================================ -->
+  {accordionFeatures.length > 0 && (
+    <section id="modul" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-10 max-w-2xl">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-[11px] font-bold uppercase tracking-wider mb-3">
+            Bedah Fungsi 1 per 1
+          </span>
+          <h2 class="p3-headline text-[26px] lg:text-[36px] leading-tight font-bold text-[#141D21] dark:text-white text-balance">
+            Lihat Cara Kerja Modul Sistem Secara Utuh
+          </h2>
+          <p class="mt-2.5 p3-body text-base text-[#435056] dark:text-slate-300">
+            Pilih modul di sebelah kiri untuk mengganti tampilan layar produksi (Laptop ThinkPad 16:9 atau Smartphone) beserta manfaat nyatanya.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-2.5" role="tablist">
+            {accordionFeatures.map((feat, idx) => (
+              <button
+                type="button"
+                data-mod-idx={idx}
+                data-mod-img={feat.image}
+                data-mod-tag={feat.imageTag}
+                data-mod-title={feat.title}
+                data-mod-summary={feat.summary}
+                data-mod-bullets={JSON.stringify(feat.bullets)}
+                class={`p3-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer ${
+                  idx === 0
+                    ? 'border-[#00576C] dark:border-cyan-400 bg-[#E1F2F8] dark:bg-cyan-500/15 shadow-sm'
+                    : 'border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-[#00576C]/50 dark:hover:border-slate-700'
+                }`}
+              >
+                <p class={`p3-headline text-sm font-bold ${idx === 0 ? 'text-[#00576C] dark:text-cyan-300' : 'text-[#141D21] dark:text-white'}`}>
+                  {feat.num} · {feat.title}
+                </p>
+                <p class="p3-body text-xs text-[#435056] dark:text-slate-400 mt-1 line-clamp-2">{feat.summary}</p>
+              </button>
+            ))}
+          </div>
+
+          <div class="lg:col-span-7 lg:sticky lg:top-24 rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-7 shadow-sm space-y-5">
+            {(() => {
+              const firstImg = accordionFeatures[0].image.toLowerCase();
+              const firstIsMobile = firstImg.includes('mobile') || firstImg.endsWith('.jpg');
+              const firstIsDesktop = !firstIsMobile;
+              return (
+                <div class="flex flex-col items-center">
+                  <div
+                    id="p3-device-frame"
+                    class={firstIsDesktop
+                      ? 'w-full rounded-t-2xl bg-slate-950 border-[4px] border-slate-700 shadow-2xl overflow-hidden transition-all duration-300'
+                      : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-600 shadow-2xl overflow-hidden transition-all duration-300'}
+                  >
+                    <div id="p3-laptop-topbar" class={`${firstIsDesktop ? 'flex' : 'hidden'} flex-col`}>
+                      <div class="h-3.5 bg-slate-900 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                      </div>
+                      <div class="px-3 py-1.5 bg-slate-800 border-y border-slate-700 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <span id="p3-stage-tag" class="text-[10px] font-mono font-semibold text-cyan-300 truncate">
+                          {accordionFeatures[0].imageTag}
+                        </span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase hidden sm:inline">ThinkPad 14&quot;</span>
+                      </div>
+                    </div>
+
+                    <div id="p3-phone-notch" class={`${firstIsDesktop ? 'hidden' : 'flex'} items-center justify-center py-1`}>
+                      <span class="w-14 h-1.5 rounded-full bg-slate-700"></span>
+                    </div>
+
+                    <div
+                      id="p3-screen-box"
+                      class={firstIsDesktop
+                        ? 'bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
+                        : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center'}
+                    >
+                      <img
+                        id="p3-stage-img"
+                        src={accordionFeatures[0].image}
+                        alt={accordionFeatures[0].title}
+                        class="w-full h-full object-contain object-center transition-opacity duration-200"
+                      />
+                    </div>
+
+                    <div id="p3-phone-cap" class={`${firstIsDesktop ? 'hidden' : 'block'} text-center text-[10px] font-semibold text-cyan-300 pt-1.5 pb-0.5 truncate`}>
+                      {accordionFeatures[0].imageTag}
+                    </div>
+                  </div>
+
+                  <div id="p3-laptop-base" class={`${firstIsDesktop ? 'flex' : 'hidden'} w-[104%] max-w-full flex-col items-center`}>
+                    <div class="w-full h-3.5 rounded-b-xl bg-gradient-to-b from-slate-500 via-slate-600 to-slate-800 shadow-md relative flex justify-center">
+                      <div class="w-16 h-1.5 rounded-b-md bg-slate-900/80"></div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-950 border border-[#D3DFE4] dark:border-slate-800 p-4 sm:p-5">
+              <h3 id="p3-stage-title" class="p3-headline text-base font-bold text-[#141D21] dark:text-white">
+                {accordionFeatures[0].title}
+              </h3>
+              <p id="p3-stage-summary" class="p3-body text-xs sm:text-sm text-[#435056] dark:text-slate-300 mt-1 leading-relaxed">
+                {accordionFeatures[0].summary}
+              </p>
+              <ul id="p3-stage-bullets" class="mt-3.5 space-y-2 text-xs sm:text-sm font-medium text-[#141D21] dark:text-slate-200">
+                {accordionFeatures[0].bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#0F7B5F] dark:text-emerald-400 font-bold mt-0.5">✓</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 6. ROLE EXPLORER                                             -->
+  <!-- ============================================================ -->
+  {roleExplorer.length > 0 && (
+    <section id="peran" class="bg-[#F1F6F8] dark:bg-slate-900/60 border-y border-[#D3DFE4] dark:border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-8 max-w-2xl">
+          <h2 class="p3-headline text-[26px] lg:text-[36px] leading-tight font-bold text-[#141D21] dark:text-white text-balance">
+            Setiap Peran Mendapat Ruang Kerja yang Tepat
+          </h2>
+          <p class="mt-2.5 p3-body text-base text-[#435056] dark:text-slate-300">
+            Pilih peran di bawah ini untuk melihat fitur dan metrik nyata sesuai tanggung jawabnya.
+          </p>
+        </div>
+
+        <div role="tablist" class="inline-flex flex-wrap gap-2 rounded-2xl sm:rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-1.5">
+          {roleExplorer.map((role, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-role-tab={role.id}
+              class={`p3-role-tab min-h-[44px] rounded-full px-5 py-2 p3-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                idx === 0
+                  ? 'bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 font-bold'
+                  : 'text-[#435056] dark:text-slate-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 hover:text-[#00576C] dark:hover:text-white'
+              }`}
+            >
+              {role.label}
+            </button>
+          ))}
+        </div>
+
+        {roleExplorer.map((role, idx) => (
+          <div
+            role="tabpanel"
+            data-role-panel={role.id}
+            class={`p3-role-panel mt-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-950 p-6 lg:p-8 shadow-sm ${idx === 0 ? '' : 'hidden'}`}
+          >
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <h3 class="p3-headline text-xl lg:text-2xl font-bold text-[#141D21] dark:text-white leading-snug">
+                  {role.headline}
+                </h3>
+                <p class="p3-body text-sm lg:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+                  {role.desc}
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                  {role.widgets.map((w) => (
+                    <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 p-3.5">
+                      <p class="p3-label text-[11px] font-semibold text-[#64748B] dark:text-slate-400">{w.label}</p>
+                      <p class="p3-headline text-sm sm:text-lg font-bold text-[#00576C] dark:text-cyan-300 tabular-nums mt-1">{w.value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                  {role.items.map((it) => (
+                    <div class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-[#0F7B5F] dark:text-emerald-400 font-bold">✓</span>
+                      <div>
+                        <p class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">{it.title}</p>
+                        <p class="p3-body text-xs text-[#435056] dark:text-slate-400 leading-relaxed">{it.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="overflow-hidden rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-[#F7FAFC] dark:bg-slate-900 p-3 shadow-sm max-w-sm w-full">
+                  <img
+                    src={role.image}
+                    alt={role.headline}
+                    class="w-full max-h-[360px] object-contain rounded-xl"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 7. GALERI LAYAR PRODUKSI (LIGHTBOX ZOOMABLE)                 -->
+  <!-- ============================================================ -->
+  {screenshots.length > 0 && (
+    <section id="galeri" class="px-4 sm:px-6 py-16 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="p3-headline text-[26px] lg:text-[34px] font-bold text-[#141D21] dark:text-white">
+              Galeri Layar Produksi
+            </h2>
+            <p class="mt-1.5 p3-body text-sm sm:text-base text-[#435056] dark:text-slate-400">
+              Klik layar untuk memperbesar resolusi penuh ({screenshots.length} layar nyata).
+            </p>
+          </div>
+          <span class="p3-label text-xs font-bold text-[#00576C] dark:text-cyan-300">
+            Klik untuk Zoom &amp; Scroll
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {screenshots.map((shot, idx) => (
+            <button
+              type="button"
+              class="p3-shot-card text-left rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-[#00576C] dark:hover:border-cyan-400 transition-all cursor-pointer group shadow-sm"
+              data-idx={idx}
+              data-image={shot.image}
+              data-title={shot.title}
+              data-tag={shot.tag}
+              data-desc={shot.description}
+            >
+              <div class="h-48 bg-[#F1F6F8] dark:bg-slate-950 border-b border-[#D3DFE4] dark:border-slate-800 overflow-hidden relative p-2">
+                <img
+                  src={shot.image}
+                  alt={shot.title}
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-white/95 dark:bg-slate-950/90 border border-[#D3DFE4] dark:border-slate-700 text-[#00576C] dark:text-cyan-300 px-2.5 py-0.5 text-[10px] font-semibold">
+                  Layar {idx + 1} · {shot.tag}
+                </span>
+              </div>
+              <div class="p-4">
+                <h3 class="p3-headline text-sm font-bold text-[#141D21] dark:text-white line-clamp-1">{shot.title}</h3>
+                <p class="mt-1 p3-body text-xs text-[#435056] dark:text-slate-400 line-clamp-2 leading-relaxed">{shot.description}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 8. HARGA TRANSPARAN & 3-STEP ONBOARDING                      -->
+  <!-- ============================================================ -->
+  <section id="harga" class="bg-[#F1F6F8] dark:bg-slate-900/60 border-y border-[#D3DFE4] dark:border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-5 rounded-2xl border border-[#00576C]/30 dark:border-cyan-500/30 bg-white dark:bg-slate-950 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 px-3 py-1 p3-label text-xs font-bold text-[#0F7B5F] dark:text-emerald-300">
+            Zero Server Cost · Rp 0 Sewa VPS
+          </span>
+          <h2 class="mt-4 p3-headline text-2xl font-bold text-[#141D21] dark:text-white">Harga Transparan</h2>
+          <div class="mt-4">
+            <span class="p3-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{heroMeta.priceMain}</span>
+          </div>
+          <p class="mt-2 p3-body text-xs text-[#435056] dark:text-slate-400 leading-relaxed">
+            {heroMeta.priceSub}
+          </p>
+
+          <ul class="mt-6 flex flex-col gap-3">
+            {heroMeta.priceBullets.map((b) => (
+              <li class="flex items-start gap-2.5 p3-body text-sm text-[#141D21] dark:text-slate-200">
+                <span class="text-[#0F7B5F] dark:text-emerald-400 font-bold">✓</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-2.5">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] dark:bg-cyan-400 px-6 py-3 p3-label text-sm font-bold text-white dark:text-slate-950 hover:bg-[#06718B] dark:hover:bg-cyan-300 transition-colors"
+          >
+            <span>Minta Demo &amp; Simulasi Harga (WA)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-950 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div>
+          <h2 class="p3-headline text-2xl font-bold text-[#141D21] dark:text-white">3 Langkah Onboarding &amp; Go-Live</h2>
+          <p class="mt-1.5 p3-body text-sm text-[#435056] dark:text-slate-400">
+            Alur praktis implementasi sistem di instansi atau bisnis Anda:
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3.5">
+            {onboardingSteps.map((step) => (
+              <div class="flex items-start gap-4 rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800">
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00576C] dark:bg-cyan-400 p3-label text-xs font-bold text-white dark:text-slate-950 tabular-nums">
+                  {step.num}
+                </span>
+                <div>
+                  <h3 class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">{step.title}</h3>
+                  <p class="p3-body text-xs text-[#435056] dark:text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-[#FCD34D] dark:border-amber-500/30 bg-[#FFFBEB] dark:bg-amber-500/10 p-4">
+          <div class="text-xs font-bold text-[#92400E] dark:text-amber-300 uppercase tracking-wider mb-1">Batas Jujur Sistem</div>
+          <p class="p3-body text-xs text-[#78350F] dark:text-amber-100/90 leading-relaxed">{heroMeta.honestLimit}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 9. KISAH LAPANGAN & SPESIFIKASI TEKNIS                       -->
+  <!-- ============================================================ -->
+  <section id="kisah" class="px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+    <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span class="inline-flex w-fit items-center rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 px-3 py-1 p3-label text-xs font-bold text-[#00576C] dark:text-cyan-300">
+          {heroMeta.storyBadge}
+        </span>
+        <h2 class="p3-headline text-[26px] lg:text-[34px] leading-tight font-bold text-[#141D21] dark:text-white text-balance">
+          {heroMeta.storyHeadline}
+        </h2>
+        <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+          {heroMeta.storyBody}
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 lg:p-8 shadow-sm">
+        <h3 class="p3-headline text-xl font-bold text-[#141D21] dark:text-white mb-2">Spesifikasi Teknis &amp; Keamanan</h3>
+        <p class="p3-body text-sm text-[#435056] dark:text-slate-400 mb-5">
+          Berjalan penuh di atas ekosistem Google Workspace milik instansi atau bisnis Anda sendiri:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {(project.systemSpecs || []).slice(0, 6).map((spec) => (
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-950 p-3.5 border border-[#D3DFE4] dark:border-slate-800">
+              <p class="p3-label text-[10.5px] font-bold uppercase tracking-wider text-[#00576C] dark:text-cyan-400">{spec.label}</p>
+              <p class="mt-1 p3-headline text-xs font-bold text-[#141D21] dark:text-slate-100 leading-snug">{spec.value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 10. FAQ ACCORDION                                            -->
+  <!-- ============================================================ -->
+  {faqs.length > 0 && (
+    <section id="faq" class="bg-[#F1F6F8] dark:bg-slate-900/50 border-y border-[#D3DFE4] dark:border-slate-800 px-4 sm:px-6 py-16 lg:py-24 relative z-10">
+      <div class="mx-auto max-w-3xl">
+        <div class="mb-10 text-center">
+          <h2 class="p3-headline text-[26px] lg:text-[34px] font-bold text-[#141D21] dark:text-white">
+            Pertanyaan yang Sering Diajukan
+          </h2>
+          <p class="mt-2 p3-body text-sm sm:text-base text-[#435056] dark:text-slate-400">
+            Klarifikasi seputar implementasi, keamanan data, dan skema biaya.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          {faqs.map((faq, idx) => (
+            <details name="p3-faq-group" open={idx === 0} class="group rounded-xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-950">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 p3-headline text-sm sm:text-base font-bold text-[#141D21] dark:text-white hover:bg-[#F7FAFC] dark:hover:bg-slate-900 rounded-xl transition-colors">
+                <span>{faq.question}</span>
+                <span class="text-[#64748B] dark:text-slate-400 transition-transform duration-150 group-open:rotate-180 shrink-0">▼</span>
+              </summary>
+              <div class="border-t border-[#D3DFE4] dark:border-slate-800 px-5 py-4">
+                <p class="p3-body text-sm text-[#435056] dark:text-slate-300 leading-relaxed">{faq.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============================================================ -->
+  <!-- 11. CLOSING CTA & CROSS-SELL                                 -->
+  <!-- ============================================================ -->
+  <section id="konsultasi" class="px-4 sm:px-6 pt-16 pb-12 relative z-10">
+    <div class="mx-auto max-w-[1200px] rounded-2xl bg-gradient-to-r from-[#003543] via-[#00576C] to-[#0F7B5F] dark:from-cyan-950 dark:via-slate-900 dark:to-emerald-950 border border-[#00576C]/30 dark:border-cyan-500/30 px-7 py-10 lg:px-14 lg:py-14">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h2 class="p3-headline text-2xl lg:text-4xl font-bold text-white leading-tight text-balance">
+            Siap Terapkan {(project.title.split(':')[0] || project.title).trim()} di Lapangan?
+          </h2>
+          <p class="mt-3 p3-body text-sm sm:text-base text-cyan-50/90 max-w-prose leading-relaxed">
+            Diskusikan langsung kebutuhan organisasi atau usaha Anda bersama Kang Apri (INKARSA). Dapatkan sesi demo live dan estimasi setup transparan.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <a
+            href={waClosingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-white dark:bg-cyan-400 px-6 py-3 p3-label text-sm font-bold text-[#003543] dark:text-slate-950 hover:bg-cyan-50 dark:hover:bg-cyan-300 transition-colors shadow-sm"
+          >
+            <span>Konsultasi Via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {otherProjects.length > 0 && (
+    <section class="px-4 sm:px-6 py-12 relative z-10">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="p3-headline text-xl sm:text-2xl font-bold text-[#141D21] dark:text-white">
+              Eksplorasi Produk INKARSA Lainnya
+            </h2>
+            <p class="mt-1 p3-body text-sm text-[#435056] dark:text-slate-400">
+              Ekosistem aplikasi produktivitas tanpa biaya sewa server bulanan.
+            </p>
+          </div>
+          <a href="/produk" class="p3-label text-xs font-bold text-[#00576C] dark:text-cyan-300 hover:underline shrink-0">
+            Lihat Semua 21 Produk →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {otherProjects.map((p) => (
+            <a
+              href={`/sistem/${p.slug}`}
+              class="rounded-2xl border border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 hover:border-[#00576C] dark:hover:border-cyan-400 hover:-translate-y-0.5 transition-all block shadow-sm"
+            >
+              <span class="inline-flex rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 px-2.5 py-0.5 p3-label text-[11px] font-bold text-[#00576C] dark:text-cyan-300">
+                {p.category}
+              </span>
+              <h3 class="mt-3 p3-headline text-base font-bold text-[#141D21] dark:text-white leading-snug">{p.title}</h3>
+              <p class="mt-2 p3-body text-xs text-[#435056] dark:text-slate-400 line-clamp-2 leading-relaxed">{p.tagline}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<!-- FULLSCREEN SCROLLABLE LIGHTBOX -->
+<div id="p3-lightbox" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md p-3 sm:p-5 text-white">
+  <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="p3-lb-counter" class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-mono text-cyan-300">1 / 2</span>
+      <span id="p3-lb-tag" class="text-xs font-bold text-slate-300 truncate">Tag</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="p3-lb-zoom-toggle" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-xs font-bold text-white cursor-pointer">
+        Zoom 100% (Scroll)
+      </button>
+      <button type="button" id="p3-lb-close" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">
+        Tutup (ESC)
+      </button>
+    </div>
+  </div>
+
+  <div id="p3-lb-viewport" class="flex-1 min-h-0 flex items-center justify-center relative py-3 overflow-hidden">
+    <button type="button" id="p3-lb-prev" aria-label="Sebelumnya" class="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
+      ‹
+    </button>
+    <button type="button" id="p3-lb-next" aria-label="Selanjutnya" class="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-2xl bg-slate-900/90 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center text-2xl font-bold cursor-pointer">
+      ›
+    </button>
+    <div id="p3-lb-scroll" class="w-full h-full overflow-y-auto overscroll-contain flex items-start justify-center px-12 py-2">
+      <img id="p3-lb-img" src="" alt="Preview layar" class="rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto" />
+    </div>
+  </div>
+
+  <div class="max-w-5xl w-full mx-auto pt-2.5 border-t border-slate-800 shrink-0">
+    <h3 id="p3-lb-title" class="text-sm font-bold text-white">Judul</h3>
+    <p id="p3-lb-desc" class="text-xs text-slate-300 mt-0.5 line-clamp-2">Deskripsi</p>
+  </div>
+</div>
+
+<script is:inline>
+  function initProductLandingV3() {
+    // 1. Radial Observer
+    const radialStage = document.getElementById('p3-radial-stage');
+    if (radialStage && !radialStage.classList.contains('is-inview')) {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              radialStage.classList.add('is-inview');
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        obs.observe(radialStage);
+      } else {
+        radialStage.classList.add('is-inview');
+      }
+    }
+
+    // 2A. Simulator Iuran 43 (Bayar Rapel)
+    const iuranBtns = Array.from(document.querySelectorAll('.sim-iuran-btn'));
+    const iuranCount = document.getElementById('sim-iuran-count');
+    const iuranTotal = document.getElementById('sim-iuran-total');
+    function updateIuranSim() {
+      if (!iuranBtns.length) return;
+      let paid = 0;
+      iuranBtns.forEach((b) => { if (b.dataset.paid === '1') paid++; });
+      if (iuranCount) iuranCount.textContent = paid + ' / ' + iuranBtns.length;
+      if (iuranTotal) iuranTotal.textContent = 'Rp ' + (paid * 40000).toLocaleString('id-ID');
+    }
+    iuranBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const isPaid = btn.dataset.paid === '1';
+        const nextPaid = !isPaid;
+        btn.dataset.paid = nextPaid ? '1' : '0';
+        btn.className = nextPaid
+          ? 'sim-iuran-btn p-3 rounded-xl border text-left transition-all cursor-pointer bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+          : 'sim-iuran-btn p-3 rounded-xl border text-left transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#435056] dark:text-slate-400';
+        const badge = btn.querySelector('.sim-iuran-badge');
+        if (badge) badge.textContent = nextPaid ? '✓ LUNAS' : 'Belum';
+        updateIuranSim();
+      });
+    });
+
+    // 2B. Simulator Kasir (HPP & Margin)
+    const kHarga = document.getElementById('sim-k-harga');
+    const kHpp = document.getElementById('sim-k-hpp');
+    const kQty = document.getElementById('sim-k-qty');
+    function updateKasirSim() {
+      if (!kHarga || !kHpp || !kQty) return;
+      const harga = Number(kHarga.value);
+      const hpp = Math.min(Number(kHpp.value), harga - 1000);
+      const qty = Number(kQty.value);
+      const unitProfit = Math.max(0, harga - hpp);
+      const marginPct = harga > 0 ? Math.round((unitProfit / harga) * 100) : 0;
+      const monthProfit = unitProfit * qty * 30;
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-k-harga-val', 'Rp ' + harga.toLocaleString('id-ID'));
+      setT('sim-k-hpp-val', 'Rp ' + hpp.toLocaleString('id-ID'));
+      setT('sim-k-qty-val', qty + ' porsi');
+      setT('sim-k-margin-pct', marginPct + '% Margin');
+      setT('sim-k-profit-unit', 'Rp ' + unitProfit.toLocaleString('id-ID'));
+      setT('sim-k-profit-month', 'Rp ' + monthProfit.toLocaleString('id-ID'));
+    }
+    [kHarga, kHpp, kQty].forEach((inp) => {
+      if (!inp || inp.dataset.bound === '1') return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('input', updateKasirSim);
+    });
+    updateKasirSim();
+
+    // 2C. Simulator Threads (4-Agen Preview)
+    const tBtns = Array.from(document.querySelectorAll('.sim-t-btn'));
+    const tPreview = document.getElementById('sim-t-preview');
+    const tSamples = [
+      [
+        'Utas 1/3 (Hook): Banyak UMKM sebenarnya tidak butuh software mahal Rp 500rb/bulan. Mereka cuma butuh Google Sheets yang dibungkus jadi antarmuka HP yang rapi.',
+        'Utas 2/3 (Benang Merah): Dengan Google Apps Script, data tetap di Google Drive bisnis sendiri. Staf tinggal tap dari HP tanpa takut rumus Excel rusak.',
+        'Utas 3/3 (Value): Hasilnya biaya server Rp 0 selamanya dan waktu rekap harian hemat 1 sampai 2 jam.',
+      ],
+      [
+        'Utas 1/3 (Hook): Guru BK sering lembur seminggu cuma buat merekap ratusan buku jurnal siswa dari kertas. Padahal di HP cukup 1 menit per siswa.',
+        'Utas 2/3 (Soft-Sell): Setelah pindah ke jurnal digital berbasis Google Sheets, grafik kepatuhan siswa langsung tampil otomatis dan rapor A4 siap cetak.',
+        'Utas 3/3 (CTA Halus): Sekolah bisa coba langsung sandbox demo 871 siswa tanpa perlu daftar akun dulu.',
+      ],
+      [
+        'Utas 1/3 (Hook): Masih sering selisih kas di akhir bulan atau laporan organisasi molor berhari-hari?',
+        'Utas 2/3 (Bukti): Kami sudah terapkan sistem kas & operasional Rp 0 server di 3 satuan sekolah dan outlet F&B harian di Cimahi.',
+        'Utas 3/3 (Hard-Sell): Klik link di bio untuk ambil sesi Audit Alur Kerja Gratis bersama Kang Apri.',
+      ],
+    ];
+    function renderThreadsSim(idx) {
+      if (!tPreview) return;
+      const list = tSamples[idx] || tSamples[0];
+      tPreview.textContent = '';
+      list.forEach((txt) => {
+        const div = document.createElement('div');
+        div.className = 'p-3.5 rounded-xl bg-[#F7FAFC] dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 text-xs text-[#141D21] dark:text-slate-200 leading-relaxed';
+        div.textContent = txt;
+        tPreview.appendChild(div);
+      });
+    }
+    tBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.topic || 0);
+        tBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-t-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-t-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        renderThreadsSim(idx);
+      });
+    });
+    renderThreadsSim(0);
+
+    // 3. Module Switcher
+    const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
+    const stageImg = document.getElementById('p3-stage-img');
+    const stageTag = document.getElementById('p3-stage-tag');
+    const stageTitle = document.getElementById('p3-stage-title');
+    const stageSummary = document.getElementById('p3-stage-summary');
+    const stageBullets = document.getElementById('p3-stage-bullets');
+
+    modBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        modBtns.forEach((other) => {
+          const act = other === btn;
+          other.className = act
+            ? 'p3-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer border-[#00576C] dark:border-cyan-400 bg-[#E1F2F8] dark:bg-cyan-500/15 shadow-sm'
+            : 'p3-mod-btn text-left rounded-xl border p-4 transition-colors cursor-pointer border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-[#00576C]/50 dark:hover:border-slate-700';
+          const titleEl = other.querySelector('p');
+          if (titleEl) titleEl.className = act ? 'p3-headline text-sm font-bold text-[#00576C] dark:text-cyan-300' : 'p3-headline text-sm font-bold text-[#141D21] dark:text-white';
+        });
+
+        const imgSrc = btn.dataset.modImg || '';
+        const tagTxt = btn.dataset.modTag || '';
+        const titleTxt = btn.dataset.modTitle || '';
+        const summaryTxt = btn.dataset.modSummary || '';
+        const bulletsRaw = btn.dataset.modBullets || '[]';
+        const low = imgSrc.toLowerCase();
+        const isDesktop = !(low.includes('mobile') || low.endsWith('.jpg'));
+
+        const deviceFrame = document.getElementById('p3-device-frame');
+        const laptopTopbar = document.getElementById('p3-laptop-topbar');
+        const laptopBase = document.getElementById('p3-laptop-base');
+        const phoneNotch = document.getElementById('p3-phone-notch');
+        const phoneCap = document.getElementById('p3-phone-cap');
+        const screenBox = document.getElementById('p3-screen-box');
+
+        if (deviceFrame && screenBox) {
+          deviceFrame.className = isDesktop
+            ? 'w-full rounded-t-2xl bg-slate-950 border-[4px] border-slate-700 shadow-2xl overflow-hidden transition-all duration-300'
+            : 'w-[240px] sm:w-[265px] rounded-[34px] p-2 bg-slate-950 border-[3px] border-slate-600 shadow-2xl overflow-hidden transition-all duration-300';
+          screenBox.className = isDesktop
+            ? 'bg-slate-950 aspect-video overflow-hidden flex items-center justify-center'
+            : 'bg-slate-950 rounded-[24px] overflow-hidden aspect-[9/19] flex items-center justify-center';
+        }
+        if (laptopTopbar) { laptopTopbar.classList.toggle('hidden', !isDesktop); laptopTopbar.classList.toggle('flex', isDesktop); }
+        if (laptopBase) { laptopBase.classList.toggle('hidden', !isDesktop); laptopBase.classList.toggle('flex', isDesktop); }
+        if (phoneNotch) { phoneNotch.classList.toggle('hidden', isDesktop); phoneNotch.classList.toggle('flex', !isDesktop); }
+        if (phoneCap) { phoneCap.classList.toggle('hidden', isDesktop); phoneCap.textContent = tagTxt; }
+
+        if (stageImg && imgSrc) {
+          stageImg.style.opacity = '0.35';
+          setTimeout(() => {
+            stageImg.setAttribute('src', imgSrc);
+            stageImg.setAttribute('alt', titleTxt);
+            stageImg.style.opacity = '1';
+          }, 100);
+        }
+        if (stageTag) stageTag.textContent = tagTxt;
+        if (stageTitle) stageTitle.textContent = titleTxt;
+        if (stageSummary) stageSummary.textContent = summaryTxt;
+        if (stageBullets) {
+          try {
+            const arr = JSON.parse(bulletsRaw);
+            stageBullets.textContent = '';
+            arr.forEach((b) => {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-2';
+              const chk = document.createElement('span');
+              chk.className = 'text-[#0F7B5F] dark:text-emerald-400 font-bold mt-0.5';
+              chk.textContent = '✓';
+              const sp = document.createElement('span');
+              sp.textContent = b;
+              li.appendChild(chk);
+              li.appendChild(sp);
+              stageBullets.appendChild(li);
+            });
+          } catch (e) {}
+        }
+      });
+    });
+
+    // 4. Role Explorer Tabs
+    const roleTabs = Array.from(document.querySelectorAll('.p3-role-tab'));
+    const rolePanels = Array.from(document.querySelectorAll('.p3-role-panel'));
+    roleTabs.forEach((tab) => {
+      if (tab.dataset.bound === '1') return;
+      tab.dataset.bound = '1';
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.roleTab;
+        roleTabs.forEach((t) => {
+          const act = t === tab;
+          t.setAttribute('aria-selected', String(act));
+          t.className = act
+            ? 'p3-role-tab min-h-[44px] rounded-full px-5 py-2 p3-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 font-bold'
+            : 'p3-role-tab min-h-[44px] rounded-full px-5 py-2 p3-label text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-[#435056] dark:text-slate-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 hover:text-[#00576C] dark:hover:text-white';
+        });
+        rolePanels.forEach((p) => p.classList.toggle('hidden', p.dataset.rolePanel !== target));
+      });
+    });
+
+    // 5. Lightbox
+    const lb = document.getElementById('p3-lightbox');
+    const lbImg = document.getElementById('p3-lb-img');
+    const lbTitle = document.getElementById('p3-lb-title');
+    const lbDesc = document.getElementById('p3-lb-desc');
+    const lbTag = document.getElementById('p3-lb-tag');
+    const lbCounter = document.getElementById('p3-lb-counter');
+    const lbScroll = document.getElementById('p3-lb-scroll');
+    const lbZoomToggle = document.getElementById('p3-lb-zoom-toggle');
+    const lbClose = document.getElementById('p3-lb-close');
+    const lbPrev = document.getElementById('p3-lb-prev');
+    const lbNext = document.getElementById('p3-lb-next');
+    const lbViewport = document.getElementById('p3-lb-viewport');
+    const shotCards = Array.from(document.querySelectorAll('.p3-shot-card'));
+    let currentIdx = 0;
+    let isZoomed = false;
+
+    function applyLbZoom() {
+      if (!lbImg) return;
+      const card = shotCards[currentIdx];
+      const img = card ? (card.dataset.image || '') : '';
+      const isMobile = img.toLowerCase().includes('mobile') || img.toLowerCase().endsWith('.jpg');
+      if (isZoomed) {
+        lbImg.className = isMobile
+          ? 'rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-[360px] sm:w-[440px] max-w-none h-auto block'
+          : 'rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl w-full max-w-5xl h-auto block';
+        if (lbZoomToggle) lbZoomToggle.textContent = 'Fit Layar (Utuh)';
+      } else {
+        lbImg.className = 'rounded-2xl border-2 border-slate-700 bg-slate-900 shadow-2xl max-h-[72vh] w-auto max-w-full object-contain block my-auto';
+        if (lbZoomToggle) lbZoomToggle.textContent = 'Zoom 100% (Scroll)';
+      }
+      if (lbScroll) lbScroll.scrollTop = 0;
+    }
+
+    function updateLb(idx) {
+      if (!shotCards.length) return;
+      if (idx < 0) idx = shotCards.length - 1;
+      if (idx >= shotCards.length) idx = 0;
+      currentIdx = idx;
+      isZoomed = false;
+      const card = shotCards[idx];
+      const img = card.dataset.image || '';
+      if (lbImg) { lbImg.src = img; lbImg.alt = card.dataset.title || ''; }
+      if (lbTitle) lbTitle.textContent = card.dataset.title || '';
+      if (lbDesc) lbDesc.textContent = card.dataset.desc || '';
+      if (lbTag) lbTag.textContent = card.dataset.tag || '';
+      if (lbCounter) lbCounter.textContent = (idx + 1) + ' / ' + shotCards.length;
+      applyLbZoom();
+    }
+
+    if (lbZoomToggle && lbZoomToggle.dataset.bound !== '1') {
+      lbZoomToggle.dataset.bound = '1';
+      lbZoomToggle.addEventListener('click', () => { isZoomed = !isZoomed; applyLbZoom(); });
+    }
+    if (lb && lbScroll && lb.dataset.wheelBound !== '1') {
+      lb.dataset.wheelBound = '1';
+      lb.addEventListener('wheel', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (!isZoomed && Math.abs(e.deltaY) > 0) { isZoomed = true; applyLbZoom(); }
+        e.preventDefault();
+        lbScroll.scrollTop += e.deltaY;
+      }, { passive: false });
+    }
+    function closeLb() {
+      if (!lb) return;
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    shotCards.forEach((card, idx) => {
+      if (card.dataset.bound === '1') return;
+      card.dataset.bound = '1';
+      card.addEventListener('click', () => {
+        updateLb(idx);
+        if (lb) { lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+      });
+    });
+    if (lbClose && lbClose.dataset.bound !== '1') { lbClose.dataset.bound = '1'; lbClose.addEventListener('click', closeLb); }
+    if (lbPrev && lbPrev.dataset.bound !== '1') { lbPrev.dataset.bound = '1'; lbPrev.addEventListener('click', (e) => { e.stopPropagation(); updateLb(currentIdx - 1); }); }
+    if (lbNext && lbNext.dataset.bound !== '1') { lbNext.dataset.bound = '1'; lbNext.addEventListener('click', (e) => { e.stopPropagation(); updateLb(currentIdx + 1); }); }
+    if (lb && lb.dataset.bound !== '1') { lb.dataset.bound = '1'; lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbViewport) closeLb(); }); }
+
+    if (!window.__p3V3KeyBound) {
+      window.__p3V3KeyBound = true;
+      window.addEventListener('keydown', (e) => {
+        if (!lb || lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') updateLb(currentIdx - 1);
+        if (e.key === 'ArrowRight') updateLb(currentIdx + 1);
+      });
+    }
+  }
+
+  initProductLandingV3();
+  document.addEventListener('astro:page-load', initProductLandingV3);
+</script>
+
+<style>
+  .p3-v3, .p3-body { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; }
+  .p3-headline, .p3-label { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+  .p3-serif { font-family: 'Instrument Serif', Georgia, serif; }
+  .p3-v3 img { image-rendering: auto; }
+
+  .p3-radial-rings {
+    background-image: repeating-radial-gradient(
+      circle at 50% 52%,
+      rgba(0, 87, 108, 0.1) 0,
+      rgba(0, 87, 108, 0.1) 1px,
+      transparent 1px,
+      transparent 46px
+    );
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 52%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 52%, #000 35%, transparent 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .p3-radial-burst-outer {
+      opacity: 0;
+      transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(0.45);
+      transition:
+        transform 0.85s cubic-bezier(0.34, 1.35, 0.64, 1) var(--burst-delay, 0ms),
+        opacity 0.45s ease-out var(--burst-delay, 0ms);
+      will-change: transform, opacity;
+    }
+    .p3-radial-stage.is-inview .p3-radial-burst-outer {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    .p3-radial-stage.is-inview .p3-radial-float-inner {
+      animation: p3GentleFloat 7s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+  }
+
+  @keyframes p3GentleFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    25% { transform: translate(5px, -7px) rotate(1deg); }
+    50% { transform: translate(-2px, -11px) rotate(-0.8deg); }
+    75% { transform: translate(-5px, -5px) rotate(-1.2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p3-radial-burst-outer { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .p3-radial-float-inner { animation: none !important; }
+  }
+</style>

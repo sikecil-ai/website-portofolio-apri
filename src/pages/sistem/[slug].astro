@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import G7kaihLandingV3 from '../../components/G7kaihLandingV3.astro';
 import TacticalDarkLandingV3 from '../../components/TacticalDarkLandingV3.astro';
+import ProductLandingV3 from '../../components/ProductLandingV3.astro';
 import { projects } from '../../data/projects';
 import { siteConfig } from '../../data/siteConfig';
 import { PRODUCT_CATALOG } from '../../data/productCatalog';
@@ -54,6 +55,13 @@ const waClosingUrl = `https://wa.me/6282118313655?text=${encodeURIComponent(waCl
     />
   ) : (project.slug === 'komando-sistem-manajemen-paskibra' || project.slug === 'si-paling-rekap-tabulasi-kejuaraan') ? (
     <TacticalDarkLandingV3
+      project={project}
+      catalogItem={catalogItem}
+      otherProjects={otherProjects}
+      waClosingUrl={waClosingUrl}
+    />
+  ) : (project.slug === 'iuran-kas-digital-pelantikan-43' || project.slug === 'si-paling-kasir-fnb-pos-inventory' || project.slug === 'si-paling-threads-auto-publisher') ? (
+    <ProductLandingV3
       project={project}
       catalogItem={catalogItem}
       otherProjects={otherProjects}
