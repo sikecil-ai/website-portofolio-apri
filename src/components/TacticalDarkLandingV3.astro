@@ -1318,34 +1318,78 @@ const heroMeta = isKomando
   }
   /* Full Light Mode Adaptive Overrides when html does NOT have .dark */
   :global(html:not(.dark)) .td-v3 section.bg-slate-900\/60,
-  :global(html:not(.dark)) .td-v3 section.bg-slate-900\/50 {
+  :global(html:not(.dark)) .td-v3 section.bg-slate-900\/50,
+  :global(html:not(.dark)) .td-v3 section.bg-slate-900\/40 {
     background-color: #f1f6f8;
     border-color: #d3dfe4;
   }
   :global(html:not(.dark)) .td-v3 .bg-slate-900\/90,
   :global(html:not(.dark)) .td-v3 .bg-slate-900\/80,
+  :global(html:not(.dark)) .td-v3 .bg-slate-900\/70,
   :global(html:not(.dark)) .td-v3 .bg-slate-900,
   :global(html:not(.dark)) .td-v3 .bg-slate-950,
-  :global(html:not(.dark)) .td-v3 .bg-slate-950\/90 {
+  :global(html:not(.dark)) .td-v3 .bg-slate-950\/90,
+  :global(html:not(.dark)) .td-v3 .bg-slate-950\/80,
+  :global(html:not(.dark)) .td-v3 .bg-slate-950\/60 {
     background-color: #ffffff;
     border-color: #d3dfe4;
   }
+  :global(html:not(.dark)) .td-v3 .bg-amber-950\/30,
+  :global(html:not(.dark)) .td-v3 .bg-amber-950\/40,
+  :global(html:not(.dark)) .td-v3 .bg-amber-500\/10 {
+    background-color: #fffbeb;
+    border-color: #fcd34d;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-emerald-950\/30,
+  :global(html:not(.dark)) .td-v3 .bg-emerald-950\/40,
+  :global(html:not(.dark)) .td-v3 .bg-emerald-500\/10 {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-cyan-950\/30,
+  :global(html:not(.dark)) .td-v3 .bg-cyan-950\/40,
+  :global(html:not(.dark)) .td-v3 .bg-cyan-500\/10,
+  :global(html:not(.dark)) .td-v3 .bg-cyan-500\/15 {
+    background-color: #e1f2f8;
+    border-color: #b8dce8;
+  }
   :global(html:not(.dark)) .td-v3 .text-white {
-    color: #0f172a;
+    color: #141d21;
+  }
+  :global(html:not(.dark)) .td-v3 .bg-\[\#00576C\],
+  :global(html:not(.dark)) .td-v3 .bg-\[\#00576C\] .text-white,
+  :global(html:not(.dark)) .td-v3 .bg-\[\#141D21\],
+  :global(html:not(.dark)) .td-v3 .bg-\[\#0F7B5F\],
+  :global(html:not(.dark)) .td-v3 .bg-slate-900.text-white {
+    color: #ffffff !important;
   }
   :global(html:not(.dark)) .td-v3 .text-slate-300,
   :global(html:not(.dark)) .td-v3 .text-slate-200 {
     color: #334155;
   }
   :global(html:not(.dark)) .td-v3 .text-slate-400 {
-    color: #475569;
+    color: #435056;
   }
-  :global(html:not(.dark)) .td-v3 .text-cyan-300 {
+  :global(html:not(.dark)) .td-v3 .text-cyan-200,
+  :global(html:not(.dark)) .td-v3 .text-cyan-300,
+  :global(html:not(.dark)) .td-v3 .text-cyan-400 {
     color: #00576c;
+  }
+  :global(html:not(.dark)) .td-v3 .text-emerald-200,
+  :global(html:not(.dark)) .td-v3 .text-emerald-300,
+  :global(html:not(.dark)) .td-v3 .text-emerald-400 {
+    color: #0f7b5f;
+  }
+  :global(html:not(.dark)) .td-v3 .text-amber-100,
+  :global(html:not(.dark)) .td-v3 .text-amber-200,
+  :global(html:not(.dark)) .td-v3 .text-amber-300,
+  :global(html:not(.dark)) .td-v3 .text-amber-400 {
+    color: #92400e;
   }
   :global(html:not(.dark)) .td-v3 .border-slate-800,
   :global(html:not(.dark)) .td-v3 .border-slate-700,
-  :global(html:not(.dark)) .td-v3 .border-slate-700\/90 {
+  :global(html:not(.dark)) .td-v3 .border-slate-700\/90,
+  :global(html:not(.dark)) .td-v3 .border-slate-800\/80 {
     border-color: #d3dfe4;
   }
   /* Keep device bezels & closing banner crisp dark even in Light Mode */
@@ -1354,6 +1398,10 @@ const heroMeta = isKomando
   :global(html:not(.dark)) .td-v3 #td-laptop-topbar {
     background-color: #0f172a;
     border-color: #334155;
+  }
+  :global(html:not(.dark)) .td-v3 #td-device-frame .text-cyan-300,
+  :global(html:not(.dark)) .td-v3 #td-laptop-topbar .text-cyan-300 {
+    color: #a5f3fc;
   }
   :global(html:not(.dark)) .td-v3 #konsultasi .text-white {
     color: #ffffff;
