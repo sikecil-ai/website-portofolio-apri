@@ -20,6 +20,7 @@ const onboardingSteps = project.onboardingGuide?.steps || [];
 const isIuran = project.slug === 'iuran-kas-digital-pelantikan-43';
 const isKasir = project.slug === 'si-paling-kasir-fnb-pos-inventory';
 const isThreads = project.slug === 'si-paling-threads-auto-publisher';
+const isTahfidz = project.slug === 'tahfidz-pro-sistem-hafalan-quran';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -137,7 +138,41 @@ const heroMeta: HeroMetaConfig = isIuran
         ],
       };
 
-const secondaryHref = isThreads
+const tahfidzHeroMeta: HeroMetaConfig = {
+  eyebrow: 'SaaS Mutaba\'ah, Ujian Hafalan & Syahadah A4 · Zero Server Cost',
+  titleStart: 'Sistem Mutaba\'ah',
+  titleItalic: 'Tahfidz 3-Ketukan',
+  titleEnd: '& Cetak Syahadah A4',
+  subtitle:
+    'Ubah buku mutaba\'ah kertas menjadi aplikasi setoran Ziyadah/Muraja\'ah 3 ketukan untuk ustadz, pantauan wali santri tanpa password rumit, kalkulator ujian hafalan otomatis, dan cetak Syahadah A4 resmi.',
+  primaryCta: 'Jadwalkan Demo Lembaga',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-tahfidz-pro.png',
+  heroAlt: 'Ustadz muda berbaju koko putih dan santriwati berhijab syar\'i tersenyum menggunakan aplikasi Tahfidz Pro di HP',
+  trust: [
+    { val: '3 Ketukan', title: 'Input Setoran Ustadz', desc: 'Catat Ziyadah & Muraja\'ah dalam hitungan detik saat menyimak halaqah.' },
+    { val: '114 Surah', title: 'Peta Visual 30 Juz', desc: 'Metadata Al-Qur\'an lengkap dengan progres per juz untuk santri dan mudir.' },
+    { val: '< 10 ms', title: 'Kalkulator Ujian Juz', desc: 'Nilai akhir & predikat Mumtaz hingga Rosib otomatis siap cetak Syahadah A4.' },
+    { val: 'Rp 0', title: 'Biaya Sewa Server', desc: 'Database 7 sheet SSOT terisolasi di Google Workspace lembaga sendiri.' },
+  ],
+  storyBadge: 'Cerita Lapangan · Rumah Tahfidz, Madrasah & Pesantren',
+  storyHeadline: 'Membebaskan Ustadz dari Tumpukan Buku Mutaba\'ah & Rekap Ujian Manual',
+  storyBody:
+    'Di banyak Rumah Tahfidz dan madrasah, catatan setoran masih tersebar di buku mutaba\'ah kertas yang rawan hilang serta file Excel terpisah saat ujian juz. Tahfidz Pro mengadopsi 100% alur halaqah nyata menjadi aplikasi ringan (< 1,5 detik) dengan LockService anti-tabrakan dan portal pantauan wali santri cukup pakai NISN/WA.',
+  honestLimit:
+    'Optimal untuk Rumah Tahfidz, MI/MTs/MA, dan Pesantren skala 10 hingga 500 santri aktif per lembaga. Untuk pesantren besar di atas 2.000 santri dengan akses serentak sangat tinggi, disarankan migrasi database ke PostgreSQL/Supabase.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Sekali Setup + Bebas Biaya Server Bulanan (atau Rp 2rb-5rb/santri/bln)',
+  priceBullets: [
+    'Database 7 Sheet SSOT terisolasi di Google Drive resmi lembaga/yayasan',
+    'Portal Ustadz (PIN), Peta 30 Juz Santri, Portal Wali (NISN/WA) & Syahadah A4',
+    'Pendampingan import data santri awal & training para mudarris',
+  ],
+};
+
+const activeHeroMeta = isTahfidz ? tahfidzHeroMeta : heroMeta;
+
+const secondaryHref = (isThreads || isTahfidz)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -177,21 +212,21 @@ const secondaryExternal = secondaryHref.startsWith('http');
           <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-3.5 py-1">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="p3-label text-xs font-semibold text-[#435056] dark:text-slate-200">
-              {heroMeta.eyebrow}
+              {activeHeroMeta.eyebrow}
             </span>
           </div>
         </div>
 
         <h1 class="p3-headline text-[32px] leading-[1.18] lg:text-[48px] lg:leading-[1.14] font-bold tracking-[-0.02em] text-[#141D21] dark:text-white text-balance">
-          {heroMeta.titleStart}{' '}
+          {activeHeroMeta.titleStart}{' '}
           <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300 text-[36px] lg:text-[54px] leading-[1.08] inline-block pl-1.5 pr-1">
-            {heroMeta.titleItalic}
+            {activeHeroMeta.titleItalic}
           </span>{' '}
-          {heroMeta.titleEnd}
+          {activeHeroMeta.titleEnd}
         </h1>
 
         <p class="p3-body text-base lg:text-[17px] leading-[1.6] text-[#435056] dark:text-slate-300 max-w-prose">
-          {heroMeta.subtitle}
+          {activeHeroMeta.subtitle}
         </p>
 
         <!-- Focused CTA Row (3 tombol rapi 1 baris, 1-on-1 G-7KAIH) -->
@@ -202,7 +237,7 @@ const secondaryExternal = secondaryHref.startsWith('http');
             rel="noopener noreferrer"
             class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#00576C] dark:bg-cyan-400 px-6 py-3 p3-label text-sm font-semibold text-white dark:text-slate-950 shadow-sm hover:bg-[#06718B] dark:hover:bg-cyan-300 transition-colors"
           >
-            <span>{heroMeta.primaryCta}</span>
+            <span>{activeHeroMeta.primaryCta}</span>
           </a>
 
           <a
@@ -211,7 +246,7 @@ const secondaryExternal = secondaryHref.startsWith('http');
             rel={secondaryExternal ? 'noopener noreferrer' : undefined}
             class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#00576C]/30 dark:border-cyan-500/40 bg-[#E1F2F8] dark:bg-cyan-950/60 px-5 py-3 p3-label text-sm font-semibold text-[#003543] dark:text-cyan-200 hover:bg-[#d2eaf3] dark:hover:bg-cyan-900/60 transition-colors"
           >
-            <span>{heroMeta.secondaryCta}</span>
+            <span>{activeHeroMeta.secondaryCta}</span>
           </a>
 
           <a
@@ -241,8 +276,8 @@ const secondaryExternal = secondaryHref.startsWith('http');
         <div class="relative w-full max-w-[540px] flex items-end justify-center lg:justify-end">
           <div class="pointer-events-none absolute bottom-4 right-8 w-72 h-72 rounded-full bg-[#00576C]/10 dark:bg-cyan-500/15 blur-3xl" aria-hidden="true"></div>
           <img
-            src={heroMeta.heroImg}
-            alt={heroMeta.heroAlt}
+            src={activeHeroMeta.heroImg}
+            alt={activeHeroMeta.heroAlt}
             loading="eager"
             decoding="async"
             class="relative z-10 h-[340px] sm:h-[420px] lg:h-[460px] w-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.16)]"
@@ -257,7 +292,7 @@ const secondaryExternal = secondaryHref.startsWith('http');
   <!-- ============================================================ -->
   <section class="border-y border-[#D3DFE4] dark:border-slate-800 bg-white dark:bg-slate-900/60 px-4 sm:px-6 py-10 lg:py-12 relative z-10">
     <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-      {heroMeta.trust.map((item) => (
+      {activeHeroMeta.trust.map((item) => (
         <div class="flex flex-col gap-1">
           <span class="p3-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{item.val}</span>
           <span class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">{item.title}</span>
@@ -517,6 +552,62 @@ const secondaryExternal = secondaryHref.startsWith('http');
             </div>
 
             <div id="sim-t-preview" class="space-y-2.5"></div>
+          </div>
+        </div>
+      )}
+
+      {isTahfidz && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Kalkulator Ujian Juz
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Uji Rumus <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Nilai Hafalan</span> &amp; Predikat Syahadah
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Geser jumlah kesalahan <strong>Kelancaran (Tahfidz)</strong> dan <strong>Tajwid/Makhroj</strong> pada ujian tasmi' 1 Juz di samping. Lihat skor akhir dan predikat Syahadah A4 terhitung di bawah 10 ms.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 space-y-4 shadow-sm">
+              <div class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Penilaian Ujian · Juz 30</div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Kesalahan Kelancaran (-2/kali)</span>
+                  <span id="sim-tf-lancar-val" class="font-mono font-bold text-[#00576C] dark:text-cyan-300">2 kali</span>
+                </div>
+                <input id="sim-tf-lancar" type="range" min="0" max="20" step="1" value="2" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Kesalahan Tajwid (-1/kali)</span>
+                  <span id="sim-tf-tajwid-val" class="font-mono font-bold text-[#92400E] dark:text-amber-300">3 kali</span>
+                </div>
+                <input id="sim-tf-tajwid" type="range" min="0" max="20" step="1" value="3" class="w-full accent-[#0F7B5F] dark:accent-emerald-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 flex flex-col justify-between shadow-sm">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#0F7B5F] dark:text-emerald-300 uppercase tracking-wider">Hasil Ujian Otomatis</span>
+                  <span id="sim-tf-status" class="px-2.5 py-0.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold">LULUS</span>
+                </div>
+                <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3.5 border border-[#D3DFE4] dark:border-slate-800 flex items-baseline justify-between">
+                  <span class="text-xs text-[#64748B] dark:text-slate-400">Nilai Akhir</span>
+                  <span id="sim-tf-score" class="p3-headline text-3xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">93</span>
+                </div>
+                <div class="rounded-xl bg-[#E1F2F8] dark:bg-cyan-500/15 p-3.5 border border-[#B8DCE8] dark:border-cyan-500/30">
+                  <div class="text-[11px] text-[#003543] dark:text-cyan-200 font-semibold">Predikat Syahadah A4</div>
+                  <div id="sim-tf-predikat" class="p3-headline text-xl font-bold text-[#00576C] dark:text-cyan-300 mt-0.5">Mumtaz (Istimewa)</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#D3DFE4] dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400">
+                Langsung siap cetak Syahadah A4 berbingkai kaligrafi resmi lembaga.
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -802,14 +893,14 @@ const secondaryExternal = secondaryHref.startsWith('http');
           </span>
           <h2 class="mt-4 p3-headline text-2xl font-bold text-[#141D21] dark:text-white">Harga Transparan</h2>
           <div class="mt-4">
-            <span class="p3-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{heroMeta.priceMain}</span>
+            <span class="p3-headline text-3xl lg:text-4xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums">{activeHeroMeta.priceMain}</span>
           </div>
           <p class="mt-2 p3-body text-xs text-[#435056] dark:text-slate-400 leading-relaxed">
-            {heroMeta.priceSub}
+            {activeHeroMeta.priceSub}
           </p>
 
           <ul class="mt-6 flex flex-col gap-3">
-            {heroMeta.priceBullets.map((b) => (
+            {activeHeroMeta.priceBullets.map((b) => (
               <li class="flex items-start gap-2.5 p3-body text-sm text-[#141D21] dark:text-slate-200">
                 <span class="text-[#0F7B5F] dark:text-emerald-400 font-bold">✓</span>
                 <span>{b}</span>
@@ -854,7 +945,7 @@ const secondaryExternal = secondaryHref.startsWith('http');
 
         <div class="mt-6 rounded-xl border border-[#FCD34D] dark:border-amber-500/30 bg-[#FFFBEB] dark:bg-amber-500/10 p-4">
           <div class="text-xs font-bold text-[#92400E] dark:text-amber-300 uppercase tracking-wider mb-1">Batas Jujur Sistem</div>
-          <p class="p3-body text-xs text-[#78350F] dark:text-amber-100/90 leading-relaxed">{heroMeta.honestLimit}</p>
+          <p class="p3-body text-xs text-[#78350F] dark:text-amber-100/90 leading-relaxed">{activeHeroMeta.honestLimit}</p>
         </div>
       </div>
     </div>
@@ -867,13 +958,13 @@ const secondaryExternal = secondaryHref.startsWith('http');
     <div class="mx-auto max-w-[1200px] grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
       <div class="lg:col-span-6 flex flex-col gap-5">
         <span class="inline-flex w-fit items-center rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 px-3 py-1 p3-label text-xs font-bold text-[#00576C] dark:text-cyan-300">
-          {heroMeta.storyBadge}
+          {activeHeroMeta.storyBadge}
         </span>
         <h2 class="p3-headline text-[26px] lg:text-[34px] leading-tight font-bold text-[#141D21] dark:text-white text-balance">
-          {heroMeta.storyHeadline}
+          {activeHeroMeta.storyHeadline}
         </h2>
         <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
-          {heroMeta.storyBody}
+          {activeHeroMeta.storyBody}
         </p>
       </div>
 
@@ -1145,6 +1236,40 @@ const secondaryExternal = secondaryHref.startsWith('http');
       });
     });
     renderThreadsSim(0);
+
+    // 2D. Simulator Tahfidz Pro (Kalkulator Ujian Juz)
+    const tfLancar = document.getElementById('sim-tf-lancar');
+    const tfTajwid = document.getElementById('sim-tf-tajwid');
+    function updateTahfidzSim() {
+      if (!tfLancar || !tfTajwid) return;
+      const errL = Number(tfLancar.value);
+      const errT = Number(tfTajwid.value);
+      const score = Math.max(0, 100 - errL * 2 - errT);
+      let pred = 'Rosib (Mengulang)';
+      let lulus = false;
+      if (score >= 90) { pred = 'Mumtaz (Istimewa)'; lulus = true; }
+      else if (score >= 80) { pred = 'Jayyid Jiddan (Sangat Baik)'; lulus = true; }
+      else if (score >= 70) { pred = 'Jayyid (Baik)'; lulus = true; }
+      else if (score >= 60) { pred = 'Maqbul (Cukup)'; lulus = true; }
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-tf-lancar-val', errL + ' kali');
+      setT('sim-tf-tajwid-val', errT + ' kali');
+      setT('sim-tf-score', String(score));
+      setT('sim-tf-predikat', pred);
+      const stEl = document.getElementById('sim-tf-status');
+      if (stEl) {
+        stEl.textContent = lulus ? 'LULUS · SIAP SYAHADAH' : 'MURAJA\'AH ULANG';
+        stEl.className = lulus
+          ? 'px-2.5 py-0.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold'
+          : 'px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold';
+      }
+    }
+    [tfLancar, tfTajwid].forEach((inp) => {
+      if (!inp || inp.dataset.bound === '1') return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('input', updateTahfidzSim);
+    });
+    updateTahfidzSim();
 
     // 3. Module Switcher
     const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
