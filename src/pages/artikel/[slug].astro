@@ -204,25 +204,22 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
 ---
 
 <Layout seo={seoProps}>
-  <div class="pt-28 pb-24 relative overflow-hidden">
-    <!-- Ambient Glows -->
-    <div class="ambient-glow bg-purple-500/15 top-20 -left-20 w-96 h-96 animate-pulse-glow"></div>
-    <div class="ambient-glow bg-brand-500/10 top-1/2 -right-20 w-96 h-96 animate-pulse-glow" style="animation-delay: 2s;"></div>
+  <div class="pt-28 pb-24 relative overflow-hidden bg-[#F7FAFC] dark:bg-[#070B14] transition-colors">
 
     <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="mb-6 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
         <div class="flex items-center gap-2 truncate">
-          <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors shrink-0">Beranda</a>
+          <a href="/" class="hover:text-[#00576C] dark:hover:text-[#6EE7B7] transition-colors shrink-0">Beranda</a>
           <span>/</span>
-          <a href="/artikel" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors shrink-0">Artikel</a>
+          <a href="/artikel" class="hover:text-[#00576C] dark:hover:text-[#6EE7B7] transition-colors shrink-0">Artikel</a>
           <span>/</span>
           <span class="text-slate-800 dark:text-slate-200 truncate">{article.category}</span>
         </div>
         <a
           href="/artikel"
-          class="shrink-0 text-xs font-semibold text-cyan-600 dark:hover:text-cyan-400 hover:underline"
+          class="shrink-0 text-xs font-bold text-[#00576C] dark:text-[#6EE7B7] hover:underline"
         >
           Semua Artikel →
         </a>
@@ -231,11 +228,11 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
       <!-- Read Time & Real GoatCounter Views Badge -->
       <div class="mb-8 flex items-center justify-end">
         <div class="flex items-center gap-2">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">
             <span>⏱️</span>
             <span>{article.readTime}</span>
           </div>
-          <div id="real-views-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-xs font-mono text-brand-600 dark:text-brand-400">
+          <div id="real-views-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-[#00576C]/30 border border-[#00576C]/20 dark:border-[#6EE7B7]/25 text-xs font-mono text-[#00576C] dark:text-[#6EE7B7]">
             <span>👁️</span>
             <span id="real-views-text">Dibaca <strong id="gc-count">1</strong> kali</span>
           </div>
@@ -246,30 +243,28 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
       <header class="mb-10 pb-8 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2.5 mb-4 flex-wrap">
           <span class="text-3xl">{article.coverEmoji}</span>
-          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-800">
+          <span class="px-3 py-1 text-xs font-bold rounded-full bg-[#E1F2F8] dark:bg-[#00576C]/30 text-[#00576C] dark:text-[#6EE7B7] border border-[#00576C]/20 dark:border-[#6EE7B7]/25">
             {article.category}
           </span>
           <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">• Dipublikasikan: {article.publishedDate}</span>
         </div>
 
-        <h1 class="type-h1 mb-6">
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
           {article.title}
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed italic mb-8 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border-l-4 border-brand-500">
+        <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed italic mb-8 p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-[#00576C] dark:border-l-[#6EE7B7]">
           "{article.excerpt}"
         </p>
 
         <!-- Complete Editorial Metadata Box (Author, Editor, Published, Updated) -->
-        <div class="p-5 rounded-2xl glass-card border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 mb-8">
+        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm mb-8">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             
             <!-- Author Info -->
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-purple-600 to-cyan-500 p-0.5 shadow-sm flex-shrink-0">
-                <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-white font-bold text-xs font-mono">
-                  KA
-                </div>
+              <div class="w-10 h-10 rounded-xl bg-[#00576C] text-white flex items-center justify-center font-bold text-xs font-mono shadow-sm flex-shrink-0">
+                KA
               </div>
               <div>
                 <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Penulis</span>
@@ -436,7 +431,7 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
           <button
             type="button"
             id="btn-share-instagram-bottom"
-            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:opacity-90 text-xs font-bold flex items-center gap-1.5 transition-all shadow-md shadow-pink-500/20"
+            class="px-3.5 py-2 rounded-xl bg-[#00576C] text-white hover:bg-[#004455] text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
           >
             <span>📸</span>
             <span>Instagram</span>
@@ -548,43 +543,53 @@ const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
         </div>
       )}
 
-      <!-- Bottom WhatsApp CTA Box -->
-      <div class="p-8 sm:p-10 rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left mb-16 shadow-sm">
+      <!-- Bottom WhatsApp & Katalog Produk CTA Box -->
+      <div class="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left mb-16 shadow-sm">
         <div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#00576C] dark:text-[#6EE7B7] mb-1.5">Langkah Selanjutnya</span>
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
             Ingin Menerapkan Solusi Ini di Sekolah, Acara, atau Bisnis Anda?
           </h3>
           <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md">
             Ambil Audit Alur Kerja Gratis bersama Kang Apri (M. Apriyanto Wijaya, S.Tr.), selesai 1 hari kerja, dapat peta solusi 1 lembar tanpa komitmen.
           </p>
         </div>
-        <a
-          href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya baru saja membaca artikel "${article.title}" dan tertarik ambil Audit Alur Kerja Gratis.`)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="py-3.5 px-6 min-h-[46px] rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm whitespace-nowrap shadow-md shadow-emerald-600/20 inline-flex items-center justify-center gap-2 transition-all"
-        >
-          <span class="text-base">💬</span>
-          <span>Audit Alur Kerja Gratis</span>
-        </a>
+        <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <a
+            href={`https://wa.me/6282118313655?text=${encodeURIComponent(`Halo Kang Apri, saya baru saja membaca artikel "${article.title}" dan tertarik ambil Audit Alur Kerja Gratis.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3.5 px-6 min-h-[46px] rounded-xl bg-[#00576C] hover:bg-[#004455] text-white font-semibold text-sm whitespace-nowrap shadow-sm inline-flex items-center justify-center gap-2 transition-all"
+          >
+            <span class="text-base">💬</span>
+            <span>Audit Alur Kerja Gratis</span>
+          </a>
+          <a
+            href="/produk"
+            class="py-3.5 px-5 min-h-[46px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-sm whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-all"
+          >
+            <span>Lihat 21 Produk</span>
+            <span>→</span>
+          </a>
+        </div>
       </div>
 
       <!-- Related Articles Section -->
       {relatedArticles.length > 0 && (
         <div class="pt-10 border-t border-slate-200 dark:border-slate-800">
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-6">Cerita Studi Kasus Lainnya</h3>
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-6">Cerita Studi Kasus Lainnya</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedArticles.map((rel) => (
               <a
                 href={`/artikel/${rel.slug}`}
-                class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 block group hover:border-purple-500/50 transition-all"
+                class="rounded-2xl p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 block group hover:border-[#00576C]/50 dark:hover:border-[#6EE7B7]/40 transition-all shadow-sm"
               >
                 <span class="text-2xl block mb-2">{rel.coverEmoji}</span>
-                <span class="text-[10px] font-semibold text-purple-600 dark:text-purple-400 block mb-1">{rel.category}</span>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors line-clamp-2 mb-2">
+                <span class="text-[10px] font-bold text-[#00576C] dark:text-[#6EE7B7] block mb-1">{rel.category}</span>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#00576C] dark:group-hover:text-[#6EE7B7] transition-colors line-clamp-2 mb-2">
                   {rel.title}
                 </h4>
-                <span class="text-[11px] text-brand-600 font-semibold">Baca Cerita →</span>
+                <span class="text-[11px] text-[#0F7B5F] dark:text-[#6EE7B7] font-semibold">Baca Cerita →</span>
               </a>
             ))}
           </div>

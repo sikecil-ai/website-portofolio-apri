@@ -2,11 +2,7 @@
 import { siteConfig } from '../data/siteConfig';
 ---
 
-<section id="beranda" class="relative pt-24 pb-16 sm:pt-32 md:pt-40 md:pb-28 overflow-hidden">
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow bg-cyan-500/15 top-20 -left-20 w-72 h-72 sm:w-96 sm:h-96 animate-pulse-glow"></div>
-  <div class="ambient-glow bg-blue-500/10 top-40 -right-20 w-80 h-80 sm:w-[30rem] sm:h-[30rem] animate-pulse-glow" style="animation-delay: 2s;"></div>
-
+<section id="beranda" class="relative pt-24 pb-16 sm:pt-32 md:pt-36 md:pb-24 overflow-hidden bg-[#F7FAFC] dark:bg-[#070B14] transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
       
@@ -15,27 +11,27 @@ import { siteConfig } from '../data/siteConfig';
         
         <!-- Status Indicator & Compact Profile Badge -->
         <div class="flex items-center gap-2 mb-5 animate-fade-in w-full sm:w-auto">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 shadow-sm max-w-full">
-            <div class="relative w-5 h-5 rounded-full overflow-hidden shrink-0 border border-emerald-500/50">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E1F2F8] dark:bg-[#00576C]/30 border border-[#00576C]/20 dark:border-[#6EE7B7]/25 shadow-sm max-w-full">
+            <div class="relative w-5 h-5 rounded-full overflow-hidden shrink-0 border border-[#0F7B5F]/50">
               <img src="/images/avatar.svg" alt="Kang Apri - Founder INKARSA" width="20" height="20" class="w-full h-full object-cover" />
             </div>
             <span class="relative flex h-2 w-2 shrink-0">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F7B5F] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0F7B5F]"></span>
             </span>
-            <span class="text-xs font-black tracking-wide text-[#142D43] dark:text-slate-100 shrink-0">
+            <span class="text-xs font-black tracking-wide text-[#00576C] dark:text-white shrink-0">
               INKARSA
             </span>
-            <span class="text-slate-300 dark:text-slate-600 hidden xs:inline">•</span>
-            <span class="text-[11px] sm:text-xs font-semibold text-[#315C50] dark:text-emerald-400 truncate">
+            <span class="text-[#00576C]/40 dark:text-slate-600 hidden xs:inline">•</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-[#0F7B5F] dark:text-[#6EE7B7] truncate">
               oleh Kang Apri · Cimahi
             </span>
           </div>
         </div>
 
         <!-- Main Headline: Clear in 10 Seconds -->
-        <h1 class="type-h1 mb-4 w-full">
-          Rekap Masih Manual di Kertas atau Excel? <span class="text-gradient-cyan">Kami Ubah Jadi Aplikasi di HP, Tanpa Sewa Server.</span>
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5 w-full">
+          Rekap Masih Manual di Kertas atau Excel? <span class="font-serif-editorial italic font-normal text-[#00576C] dark:text-[#6EE7B7] inline-block pr-1">Kami Ubah Jadi Aplikasi di HP, Tanpa Sewa Server.</span>
         </h1>
 
         <!-- Subtitle Description: Who it's for & What gets solved -->
@@ -50,12 +46,12 @@ import { siteConfig } from '../data/siteConfig';
             target="_blank"
             rel="noopener noreferrer"
             data-wa-package="hero-diagnosa"
-            class="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all"
+            class="w-full sm:w-auto text-center px-6 py-3.5 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#00576C] hover:bg-[#004455] text-white font-semibold text-xs sm:text-sm shadow-sm transition-all"
           >
             <span>💬 Audit Alur Kerja Gratis</span>
           </a>
 
-          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+          <a href="/demo" class="w-full sm:w-auto text-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold text-xs sm:text-sm hover:border-[#00576C]/50 dark:hover:border-[#6EE7B7]/50 transition-colors flex items-center justify-center gap-2">
             <span>⚡ Coba Demo Interaktif (Data Simulasi)</span>
           </a>
         </div>
@@ -64,9 +60,9 @@ import { siteConfig } from '../data/siteConfig';
         </p>
 
         <!-- Verifiable Factual Proof Row -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 w-full max-w-xl mb-3">
+        <div class="grid grid-cols-3 gap-2 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 w-full max-w-xl mb-3 shadow-sm">
           <div class="text-center sm:text-left min-w-0">
-            <span class="block text-sm sm:text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 truncate">871 Siswa</span>
+            <span class="block text-sm sm:text-2xl font-extrabold text-[#00576C] dark:text-[#6EE7B7] truncate">871 Siswa</span>
             <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Aktif di MAN Cimahi</span>
           </div>
           <div class="text-center sm:text-left min-w-0 border-x border-slate-200 dark:border-slate-800 px-1 sm:px-0 sm:border-x-0">
@@ -74,14 +70,14 @@ import { siteConfig } from '../data/siteConfig';
             <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Peserta FORBASI 2026</span>
           </div>
           <div class="text-center sm:text-left min-w-0">
-            <span class="block text-sm sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 truncate">Rp 0</span>
+            <span class="block text-sm sm:text-2xl font-extrabold text-[#0F7B5F] dark:text-emerald-400 truncate">Rp 0</span>
             <span class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-tight">Biaya Sewa Server*</span>
           </div>
         </div>
 
         <!-- Social Proof Trust Tagline -->
         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
-          <span class="text-emerald-500 font-bold">✓</span>
+          <span class="text-[#0F7B5F] dark:text-[#6EE7B7] font-bold">✓</span>
           <span>Dipakai langsung di <strong>MAN Kota Cimahi</strong>, <strong>SMPN 3 Cimahi</strong>, &amp; <strong>Kejurcab FORBASI 2026</strong></span>
         </p>
 
@@ -90,9 +86,9 @@ import { siteConfig } from '../data/siteConfig';
       <!-- Right Visual Column (Desktop Only) -->
       <div class="hidden lg:flex lg:col-span-5 justify-center relative">
         <div class="relative w-72 sm:w-88 md:w-96 aspect-square">
-          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/25 via-blue-500/15 to-emerald-500/20 blur-2xl opacity-80"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-[#00576C]/20 via-[#E1F2F8]/30 to-[#0F7B5F]/20 blur-2xl opacity-80"></div>
 
-          <div class="relative w-full h-full rounded-3xl p-4 bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xl backdrop-blur-xl flex items-center justify-center animate-float-gentle">
+          <div class="relative w-full h-full rounded-3xl p-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl flex items-center justify-center animate-float-gentle">
             <img
               src="/images/avatar.svg"
               alt="Kang Apri - Founder INKARSA"
@@ -103,17 +99,17 @@ import { siteConfig } from '../data/siteConfig';
             />
 
             <div class="absolute -top-3 -left-2 sm:-left-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="w-2 h-2 rounded-full bg-[#0F7B5F]"></span>
               <span>Nyaman di Layar HP</span>
             </div>
 
             <div class="absolute -bottom-3 -right-2 sm:-right-3 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-2">
-              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span class="w-2 h-2 rounded-full bg-[#00576C]"></span>
               <span>Data di Google Anda</span>
             </div>
 
             <div class="absolute top-1/2 -right-4 sm:-right-6 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md animate-float-delayed-3">
-              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span class="w-2 h-2 rounded-full bg-[#0F7B5F]"></span>
               <span>Siap Cetak PDF</span>
             </div>
           </div>
