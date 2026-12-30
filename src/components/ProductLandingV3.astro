@@ -29,6 +29,8 @@ const isSaasHub = project.slug === 'saas-portal-hub-multi-tenant';
 const isApex = project.slug === 'apex-node-executive-command-center';
 const isFaceless = project.slug === 'facelesstube-studio-us-youtube-shorts';
 const isStickman = project.slug === 'abadpedia-stickman-youtube-studio';
+const isTacRun = project.slug === 'tac-run-kompi-4-monitoring-lari';
+const isKantorHub = project.slug === 'kantor-hub-ai-3-kantor-otonom';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -434,6 +436,70 @@ const stickmanHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const tacRunHeroMeta: HeroMetaConfig = {
+  eyebrow: 'TAC-RUN v2.6 · Validasi Login NRP · Ambang 5,0 KM · Cetak A4 1-Klik',
+  titleStart: 'Monitoring Lari Taktis',
+  titleItalic: 'Target 5,0 KM',
+  titleEnd: '& Laporan Kepatuhan A4',
+  subtitle:
+    'Gantikan rekap chat berantai di grup WA dengan aplikasi pelaporan lari berbasis validasi NRP/NRA, grafik kontribusi kompi mingguan (Mg 1-5), pencatatan alasan dinas, dan cetak laporan bulanan A4 siap tanda tangan.',
+  primaryCta: 'Konsultasi Aplikasi Lapangan',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-tac-run.png',
+  heroAlt: 'Pembina kebugaran fisik mengecek laporan capaian lari 5,0 km di aplikasi TAC-RUN',
+  trust: [
+    { val: '5,0 KM', title: 'Ambang Target Baku', desc: 'Evaluasi otomatis status TERCAPAI atau TIDAK TERCAPAI per minggu.' },
+    { val: 'NRP/NRA', title: 'Login Cepat Personel', desc: 'Tanpa registrasi berbelit, langsung tervalidasi terhadap Data_Personil.' },
+    { val: 'Mg 1-5', title: 'Grafik Kompi Live', desc: 'Pantau tren mingguan, jarak kumulatif, dan keterangan tugas jaga/medis.' },
+    { val: '1-Klik A4', title: 'Laporan Siap TTD', desc: 'Cetak laporan kepatuhan bulanan resmi A4 dengan biaya server Rp 0.' },
+  ],
+  storyBadge: 'Cerita Lapangan · Kompi 4 Batalyon D Pelopor',
+  storyHeadline: 'Aplikasi Pelaporan Lapangan yang Ramping, Tegas & Siap Cetak A4',
+  storyBody:
+    'Rekap fisik personel dari pesan chat berantai atau absen kertas membuat komandan sulit melihat tren mingguan dan kendala dinas jaga. TAC-RUN menyederhanakan semuanya ke 2 tabel Google Sheets ramping (Data_Personil & Log_Aktivitas) dengan aturan target 5,0 km dan tombol cetak bulanan A4.',
+  honestLimit:
+    'Optimal untuk satuan tugas, kompi, klub lari, atau unit lapangan skala 30 hingga 500 personel. Jika membutuhkan pelacakan GPS rute lari real-time layaknya Strava, diperlukan integrasi aplikasi mobile GPS native terpisah.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Custom Sistem Evaluasi Fisik Kesatuan/Klub (Rp 0 Sewa Server)',
+  priceBullets: [
+    'Setup Web App Mobile + Desktop & 2 tabel Sheets terisolasi milik instansi',
+    'Kustomisasi ambang target (5,0 km / lainnya), validasi ID & kop cetak A4',
+    'Panduan penggunaan admin operasional & uji input serentak anggota',
+  ],
+};
+
+const kantorHubHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Google Antigravity Monorepo · 3 Kantor Terisolasi · Pagar ACC Manusia',
+  titleStart: '3 Kantor Agen AI',
+  titleItalic: 'Terisolasi & Patuh SOP',
+  titleEnd: 'dengan Pagar ACC',
+  subtitle:
+    'Akhiri chat AI gado-gado yang sering lupa koreksi. Pisahkan kerja CRM/Lead, Produksi Video, dan Redaksi Web/SEO ke 3 kantor agen dengan memori revisi permanen (RULES_LOG.md) dan pagar persetujuan Human-in-the-Loop.',
+  primaryCta: 'Konsultasi Alur Kerja AI',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-kantor-hub-ai.png',
+  heroAlt: 'Arsitek sistem AI memantau 3 kantor agen terisolasi dan pagar persetujuan manusia',
+  trust: [
+    { val: '3 Kantor', title: 'Konteks Terkunci Fisik', desc: '01-CRM/Lead, 02-Video Studio, dan 03-Web/SEO/Threads tidak saling campur.' },
+    { val: 'RULES_LOG', title: 'Memori Koreksi Abadi', desc: 'Setiap revisi pemilik dicatat permanen agar kesalahan tidak pernah terulang.' },
+    { val: '4 Folder', title: 'Pagar ACC Manusia', desc: 'INBOX -> WORKING -> OUTBOX_REVIEW -> APPROVED menjaga kendali penuh.' },
+    { val: '3 Port', title: 'Visual Pixel Office', desc: 'Pantau aktivitas dan antrean ketiga kantor agen dari jembatan lokal rapi.' },
+  ],
+  storyBadge: 'Operasional Harian · Google Antigravity + Pixel Office',
+  storyHeadline: 'Berhenti Memakai AI Sebagai 1 Ruang Obrolan Gado-Gado',
+  storyBody:
+    'Membahas prospek WhatsApp, skrip video, dan artikel SEO di satu chat yang sama membuat AI sering lupa aturan dan salah kutip harga. Kantor Hub AI mengunci konteks tiap divisi ke 3 kantor terpisah lengkap dengan GLOBAL_GUARDRAILS.md, RULES_LOG.md, dan antrean OUTBOX_REVIEW sebelum rilis.',
+  honestLimit:
+    'Dirancang untuk founder, solopreneur, dan tim operasional yang siap menerapkan disiplin SOP folder berbasis Google Antigravity / repositori lokal. Membutuhkan keterlibatan manusia pada tahap review di OUTBOX_REVIEW.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+  priceSub: catalogItem?.priceNote || 'Arsitektur Kantor AI Khusus Tim Operasional & SOP Bisnis',
+  priceBullets: [
+    'Perancangan monorepo 3+ kantor agen terisolasi sesuai divisi bisnis Anda',
+    'Penyusunan GLOBAL_GUARDRAILS.md, RULES_LOG.md & pipeline INBOX-APPROVED',
+    'Training pemilik usaha & tim untuk menjalankan review cepat di OUTBOX_REVIEW',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -452,9 +518,13 @@ const activeHeroMeta = isTahfidz
                 ? facelessHeroMeta
                 : isStickman
                   ? stickmanHeroMeta
-                  : heroMeta;
+                  : isTacRun
+                    ? tacRunHeroMeta
+                    : isKantorHub
+                      ? kantorHubHeroMeta
+                      : heroMeta;
 
-const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman)
+const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -1251,6 +1321,85 @@ const secondaryExternal = secondaryHref.startsWith('http');
               <div class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Contoh Judul Episode</div>
               <div id="sim-st-title" class="p3-headline text-base font-bold text-[#141D21] dark:text-white">Ep. 01: Kenapa Anggota Paskibra Rela Latihan Panas Sampai Pingsan?</div>
               <div id="sim-st-hook" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Hook 3 Detik: "Bayangin berdiri tegap di bawah matahari jam 12 siang tanpa gerak sedikit pun. Bukan soal gaya, ternyata ada satu alasan mental yang jarang orang tahu..."</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isTacRun && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Validasi Target 5,0 KM
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Geser Jarak Lari &amp; Cek <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Status Kepatuhan</span> A4
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Simulasikan input jarak tempuh mingguan personel di samping. Sistem otomatis mengevaluasi ambang baku <strong>5,0 km</strong> dan memperbarui status laporan bulanan A4.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="font-bold text-[#141D21] dark:text-slate-200">Jarak Tempuh Lari Mingguan (Target: 5,0 km)</span>
+                <span id="sim-tr-km-val" class="font-mono font-bold text-[#00576C] dark:text-cyan-300">5.4 km</span>
+              </div>
+              <input id="sim-tr-km" type="range" min="0" max="12" step="0.2" value="5.4" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div id="sim-tr-box" class="rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-4 border border-[#A7F3D0] dark:border-emerald-500/30">
+                <div class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Status Kepatuhan</div>
+                <div id="sim-tr-status" class="p3-headline text-xl font-bold text-[#064E3B] dark:text-emerald-200 mt-1">TERCAPAI ✓</div>
+                <div id="sim-tr-note" class="text-xs text-[#064E3B]/80 dark:text-emerald-200/80 mt-0.5">Melampaui ambang baku 5,0 km (+0.4 km).</div>
+              </div>
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[10px] font-bold uppercase text-[#64748B] dark:text-slate-400">Capaian Target</div>
+                <div id="sim-tr-pct" class="p3-headline text-2xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums mt-1">108%</div>
+                <div class="text-xs text-[#435056] dark:text-slate-400 mt-0.5">Masuk otomatis ke grafik kompi &amp; cetak A4.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isKantorHub && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Pagar ACC Human-in-the-Loop
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Uji Alur Kerja <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">INBOX → APPROVED</span> di 3 Kantor AI
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Pilih salah satu kantor terisolasi lalu klik tombol tahap di samping untuk melihat bagaimana pagar persetujuan manusia menjaga kualitas sebelum rilis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {['1. INBOX/', '2. WORKING/', '3. OUTBOX_REVIEW/', '4. APPROVED/'].map((st, idx) => (
+                <button
+                  type="button"
+                  data-kh-step={idx}
+                  class={`sim-kh-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer ${
+                    idx === 2
+                      ? 'bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+                      : 'bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700'
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800 space-y-1.5">
+              <div id="sim-kh-badge" class="text-[10px] font-bold uppercase text-[#92400E] dark:text-amber-300">TAHAP 3 · MENUNGGU ACC PEMILIK USAHA</div>
+              <div id="sim-kh-title" class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">Draf Balasan WA Prospek Sekolah Siap Ditinjau (01-kantor-inkarsa)</div>
+              <p id="sim-kh-desc" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Agen sudah membaca GLOBAL_GUARDRAILS.md &amp; RULES_LOG.md, menyusun draf sopan sesuai harga resmi, dan berhenti di OUTBOX_REVIEW/ sampai Anda klik ACC.</p>
             </div>
           </div>
         </div>
@@ -2172,6 +2321,76 @@ const secondaryExternal = secondaryHref.startsWith('http');
         setT('sim-st-hook', item.hook);
       });
     });
+
+    // 2M. Simulator TAC-RUN Kompi 4 (Target 5,0 KM)
+    const trKm = document.getElementById('sim-tr-km');
+    function updateTacRunSim() {
+      if (!trKm) return;
+      const km = Number(trKm.value);
+      const pct = Math.round((km / 5.0) * 100);
+      const pass = km >= 5.0;
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-tr-km-val', km.toFixed(1) + ' km');
+      setT('sim-tr-pct', pct + '%');
+      setT('sim-tr-status', pass ? 'TERCAPAI ✓' : 'TIDAK TERCAPAI');
+      setT('sim-tr-note', pass
+        ? `Melampaui ambang baku 5,0 km (+${(km - 5.0).toFixed(1)} km).`
+        : `Kurang ${(5.0 - km).toFixed(1)} km dari target; wajib catat alasan dinas/medis.`);
+      const box = document.getElementById('sim-tr-box');
+      if (box) {
+        box.className = pass
+          ? 'rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-4 border border-[#A7F3D0] dark:border-emerald-500/30'
+          : 'rounded-xl bg-[#FFFBEB] dark:bg-amber-500/15 p-4 border border-[#FCD34D] dark:border-amber-500/30';
+      }
+    }
+    if (trKm && trKm.dataset.bound !== '1') {
+      trKm.dataset.bound = '1';
+      trKm.addEventListener('input', updateTacRunSim);
+    }
+    updateTacRunSim();
+
+    // 2N. Simulator Kantor Hub AI (INBOX -> APPROVED)
+    const khBtns = Array.from(document.querySelectorAll('.sim-kh-btn'));
+    const khSteps = [
+      {
+        badge: 'TAHAP 1 · BAHAN MENTAH MASUK',
+        title: 'Transkrip Chat WA Calon Klien Masuk ke INBOX/',
+        desc: 'Pemilik usaha cukup meletakkan bahan mentah ke folder INBOX/ kantor terkait (CRM, Video, atau Web/SEO) tanpa mencampur konteks.',
+      },
+      {
+        badge: 'TAHAP 2 · AGEN MEMBACA RULES_LOG & MEMPROSES',
+        title: 'Agen Menjalankan SOP di WORKING/ Sesuai Guardrails',
+        desc: 'Sebelum bekerja, agen wajib membaca GLOBAL_GUARDRAILS.md dan RULES_LOG.md agar tidak mengulang kesalahan revisi sebelumnya.',
+      },
+      {
+        badge: 'TAHAP 3 · MENUNGGU ACC PEMILIK USAHA',
+        title: 'Draf Balasan WA Prospek Sekolah Siap Ditinjau (01-kantor-inkarsa)',
+        desc: 'Agen menyusun draf sesuai harga resmi dan berhenti di OUTBOX_REVIEW/ sampai Anda memeriksa dan memberi persetujuan akhir.',
+      },
+      {
+        badge: 'TAHAP 4 · DISAHKAN & SIAP RILIS ✓',
+        title: 'Berkas Dipindah ke APPROVED/ dan Siap Dipublikasikan',
+        desc: 'Setelah ACC manusia, draf sah dikirim ke klien atau dipublikasikan, dan bila ada koreksi baru langsung dicatat permanen ke RULES_LOG.md.',
+      },
+    ];
+    khBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.khStep || 0);
+        const item = khSteps[idx] || khSteps[0];
+        khBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-kh-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+            : 'sim-kh-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-kh-badge', item.badge);
+        setT('sim-kh-title', item.title);
+        setT('sim-kh-desc', item.desc);
+      });
+    });
       });
     });
     updateApexSim();
@@ -2253,6 +2472,76 @@ const secondaryExternal = secondaryHref.startsWith('http');
         const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         setT('sim-st-title', item.title);
         setT('sim-st-hook', item.hook);
+      });
+    });
+
+    // 2M. Simulator TAC-RUN Kompi 4 (Target 5,0 KM)
+    const trKm = document.getElementById('sim-tr-km');
+    function updateTacRunSim() {
+      if (!trKm) return;
+      const km = Number(trKm.value);
+      const pct = Math.round((km / 5.0) * 100);
+      const pass = km >= 5.0;
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-tr-km-val', km.toFixed(1) + ' km');
+      setT('sim-tr-pct', pct + '%');
+      setT('sim-tr-status', pass ? 'TERCAPAI ✓' : 'TIDAK TERCAPAI');
+      setT('sim-tr-note', pass
+        ? `Melampaui ambang baku 5,0 km (+${(km - 5.0).toFixed(1)} km).`
+        : `Kurang ${(5.0 - km).toFixed(1)} km dari target; wajib catat alasan dinas/medis.`);
+      const box = document.getElementById('sim-tr-box');
+      if (box) {
+        box.className = pass
+          ? 'rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-4 border border-[#A7F3D0] dark:border-emerald-500/30'
+          : 'rounded-xl bg-[#FFFBEB] dark:bg-amber-500/15 p-4 border border-[#FCD34D] dark:border-amber-500/30';
+      }
+    }
+    if (trKm && trKm.dataset.bound !== '1') {
+      trKm.dataset.bound = '1';
+      trKm.addEventListener('input', updateTacRunSim);
+    }
+    updateTacRunSim();
+
+    // 2N. Simulator Kantor Hub AI (INBOX -> APPROVED)
+    const khBtns = Array.from(document.querySelectorAll('.sim-kh-btn'));
+    const khSteps = [
+      {
+        badge: 'TAHAP 1 · BAHAN MENTAH MASUK',
+        title: 'Transkrip Chat WA Calon Klien Masuk ke INBOX/',
+        desc: 'Pemilik usaha cukup meletakkan bahan mentah ke folder INBOX/ kantor terkait (CRM, Video, atau Web/SEO) tanpa mencampur konteks.',
+      },
+      {
+        badge: 'TAHAP 2 · AGEN MEMBACA RULES_LOG & MEMPROSES',
+        title: 'Agen Menjalankan SOP di WORKING/ Sesuai Guardrails',
+        desc: 'Sebelum bekerja, agen wajib membaca GLOBAL_GUARDRAILS.md dan RULES_LOG.md agar tidak mengulang kesalahan revisi sebelumnya.',
+      },
+      {
+        badge: 'TAHAP 3 · MENUNGGU ACC PEMILIK USAHA',
+        title: 'Draf Balasan WA Prospek Sekolah Siap Ditinjau (01-kantor-inkarsa)',
+        desc: 'Agen menyusun draf sesuai harga resmi dan berhenti di OUTBOX_REVIEW/ sampai Anda memeriksa dan memberi persetujuan akhir.',
+      },
+      {
+        badge: 'TAHAP 4 · DISAHKAN & SIAP RILIS ✓',
+        title: 'Berkas Dipindah ke APPROVED/ dan Siap Dipublikasikan',
+        desc: 'Setelah ACC manusia, draf sah dikirim ke klien atau dipublikasikan, dan bila ada koreksi baru langsung dicatat permanen ke RULES_LOG.md.',
+      },
+    ];
+    khBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.khStep || 0);
+        const item = khSteps[idx] || khSteps[0];
+        khBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-kh-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+            : 'sim-kh-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-kh-badge', item.badge);
+        setT('sim-kh-title', item.title);
+        setT('sim-kh-desc', item.desc);
       });
     });
 
