@@ -27,6 +27,8 @@ const isRobot = project.slug === 'ai-content-factory-robot-pembuat-materi';
 const isNoviar = project.slug === 'noviar-partners-website-firma-hukum';
 const isSaasHub = project.slug === 'saas-portal-hub-multi-tenant';
 const isApex = project.slug === 'apex-node-executive-command-center';
+const isFaceless = project.slug === 'facelesstube-studio-us-youtube-shorts';
+const isStickman = project.slug === 'abadpedia-stickman-youtube-studio';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -368,6 +370,70 @@ const apexHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const facelessHeroMeta: HeroMetaConfig = {
+  eyebrow: '3-Column Creator Workbench · Edge-TTS 4 Suara · US Prime-Time EST->WIB',
+  titleStart: 'Otomasi YouTube Shorts',
+  titleItalic: 'Market US',
+  titleEnd: 'Tanpa Sewa VPS',
+  subtitle:
+    'Riset topik, tulis naskah bahasa Inggris natural (~130 kata), pilih 4 suara Edge-TTS, cek live preview 9:16, dan jadwalkan jam tayang US Prime-Time (EST ke WIB) dari satu dashboard Google Apps Script.',
+  primaryCta: 'Konsultasi Studio Shorts',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-facelesstube-us.png',
+  heroAlt: 'Kreator video digital Indonesia mengelola antrean YouTube Shorts lewat FacelessTube Studio US',
+  trust: [
+    { val: '3 Kolom', title: 'Creator Workbench', desc: 'Ingestion Niche, Script & Voice Engine, hingga Live Preview 9:16 terpadu.' },
+    { val: '4 Suara', title: 'Edge-TTS Natural', desc: 'Christopher, Guy, Jenny, dan Aria berbahasa Inggris jernih & ekspresif.' },
+    { val: 'EST -> WIB', title: 'US Prime-Time Otomatis', desc: 'Konversi jadwal tayang penonton Amerika tanpa harus begadang tengah malam.' },
+    { val: 'Max 5/Hr', title: 'YouTube Quota Guard', desc: 'Pembatas aman kuota API YouTube plus dashboard Rp 0 server bulanan.' },
+  ],
+  storyBadge: 'Pipeline Kreator Internasional · FacelessTube Studio US',
+  storyHeadline: 'Memangkas 2 Jam Kerja Manual Per Video Shorts Jadi Alur Terkendali',
+  storyBody:
+    'Memproduksi YouTube Shorts harian untuk pasar bahasa Inggris butuh riset topik, penulisan hook, dubbing natural, B-Roll vertikal, dan ketepatan jam tayang EST. FacelessTube Studio US menyatukan Gemini API, Pexels API, Edge-TTS, dan YouTube Data API v3 ke dalam 1 dashboard Rp 0 server.',
+  honestLimit:
+    'Dibatasi aman maksimal 5 upload per hari per project API YouTube demi menjaga kuota. Rendering video MP4 berat membutuhkan worker FFmpeg Python lokal/VPS terpisah (render_engine.py).',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Setup Pipeline Otomasi Kreator + Koneksi API (Rp 0 Dashboard)',
+  priceBullets: [
+    'Instalasi 3-Column Workbench GAS + 5 tabel Google Sheets & folder Drive',
+    'Setup koneksi Gemini API, Pexels API, Edge-TTS 4 suara & YouTube API v3',
+    'Panduan konversi jadwal EST->WIB, Quota Guard, dan opsi FFmpeg worker',
+  ],
+};
+
+const stickmanHeroMeta: HeroMetaConfig = {
+  eyebrow: '100% Faceless · Terstruktur di 4 Episode Nyata · YT / Reels / TikTok',
+  titleStart: 'Pipeline Video',
+  titleItalic: 'Stickman Edukasi',
+  titleEnd: 'Tanpa Tampil Kamera',
+  subtitle:
+    'Ubah sejarah Nusantara, legenda lokal, dan trivia viral menjadi konten storytelling stickman berretensi tinggi dengan struktur folder modular per episode, tanpa perlu jago gambar atau syuting wajah.',
+  primaryCta: 'Konsultasi Pipeline Konten',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-robot-materi.png',
+  heroAlt: 'Kreator edukasi muda Indonesia merancang konten storytelling stickman di Abadpedia Studio',
+  trust: [
+    { val: '100%', title: 'Mode Faceless', desc: 'Bangun channel edukasi tanpa harus tampil di depan kamera atau studio syuting.' },
+    { val: '4 Episode', title: 'Struktur Teruji Nyata', desc: 'Paskibra, Hari Guru, Tangkuban Perahu, hingga Emas Papua siap jadi acuan.' },
+    { val: 'Modular', title: 'Aset Stickman Ringan', desc: 'Tidak wajib jago gambar tangan; alur cepat diulang dari laptop standar.' },
+    { val: 'Multi', title: 'YT · Reels · TikTok', desc: 'Satu riset cerita bisa dikemas untuk format panjang maupun klip vertikal.' },
+  ],
+  storyBadge: 'Pipeline Kreatif · Abadpedia Stickman Studio',
+  storyHeadline: 'Membuat Topik Sejarah & Fakta Berat Jadi Ringan Ditonton Sampai Habis',
+  storyBody:
+    'Banyak calon kreator ingin membangun channel edukasi tetapi berhenti di tengah jalan karena tidak percaya diri tampil di kamera atau kewalahan membuat animasi rumit. Gaya storytelling stickman yang terstruktur per episode di Google Drive membuat produksi jauh lebih ringan, orisinal, dan konsisten.',
+  honestLimit:
+    'Produk ini adalah pipeline dan paket aset produksi konten kreatif (bukan aplikasi web SaaS ber-login). Pertumbuhan views dan monetisasi channel tetap bergantung pada konsistensi upload serta kualitas riset topik kreator.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Setup Studio Video Edukasi Faceless & Struktur Pipeline Episode',
+  priceBullets: [
+    'Struktur folder produksi modular Google Drive mengacu 4 episode nyata',
+    'Formula naskah Hook-Story-Ending + aset stickman modular siap pakai',
+    'Panduan alur voiceover, editing ringan, dan packaging thumbnail kontras',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -382,9 +448,13 @@ const activeHeroMeta = isTahfidz
             ? saasHubHeroMeta
             : isApex
               ? apexHeroMeta
-              : heroMeta;
+              : isFaceless
+                ? facelessHeroMeta
+                : isStickman
+                  ? stickmanHeroMeta
+                  : heroMeta;
 
-const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex)
+const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -1096,6 +1166,91 @@ const secondaryExternal = secondaryHref.startsWith('http');
                   <span class="sim-ap-badge text-[10px] font-bold shrink-0">{t.done ? '✓ Tuntas' : t.dur}</span>
                 </button>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isFaceless && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Script &amp; US Prime-Time
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Pilih Niche &amp; Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Preview 9:16</span> + Jam WIB
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Klik niche pasar US di samping untuk melihat draf 3 bagian (Hook, Story, Loop ~130 kata), pilihan suara Edge-TTS, dan konversi jam tayang EST ke WIB otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-ft-idx="0" class="sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer">
+                Niche: Mind-Blowing Facts
+              </button>
+              <button type="button" data-ft-idx="1" class="sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Niche: History Mystery
+              </button>
+              <button type="button" data-ft-idx="2" class="sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Niche: Daily Stoic
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-8 rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800 space-y-2">
+                <div class="text-[10px] font-bold uppercase text-[#00576C] dark:text-cyan-300">Draft Script (~50 Detik)</div>
+                <p id="sim-ft-hook" class="text-xs font-bold text-[#141D21] dark:text-white">Hook: "Why do commercial airplanes leave white lines across the sky, and why do some disappear in seconds?"</p>
+                <p id="sim-ft-body" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Story: High-altitude jet exhaust meets freezing air, forming ice-crystal contrails. Humidity decides whether they vanish fast or linger for hours...</p>
+                <p id="sim-ft-loop" class="text-[11px] font-semibold text-[#0F7B5F] dark:text-emerald-300">Loop: "...and that is the exact reason why..."</p>
+              </div>
+              <div class="sm:col-span-4 rounded-xl bg-[#E1F2F8] dark:bg-cyan-500/15 p-4 border border-[#B8DCE8] dark:border-cyan-500/30 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-[#003543] dark:text-cyan-200">Voice &amp; Schedule</div>
+                  <div id="sim-ft-voice" class="text-xs font-bold text-[#00576C] dark:text-cyan-300 mt-1.5">Edge-TTS: Christopher (US)</div>
+                </div>
+                <div class="pt-2 border-t border-[#B8DCE8] dark:border-cyan-500/30 mt-3">
+                  <div class="text-[10px] text-[#003543]/80 dark:text-cyan-200/80">US Prime-Time</div>
+                  <div id="sim-ft-time" class="text-xs font-mono font-bold text-[#141D21] dark:text-white">18:00 EST → 06:00 WIB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isStickman && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Generator Ide Stickman
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Pilih Kategori &amp; Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Hook Storytelling</span> Stickman
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Klik kategori cerita di samping untuk melihat contoh judul dan formula hook 3 detik pertama bergaya Abadpedia Stickman.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-st-idx="0" class="sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer">
+                Kehidupan Sekolah / Paskibra
+              </button>
+              <button type="button" data-st-idx="1" class="sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Legenda Nusantara
+              </button>
+              <button type="button" data-st-idx="2" class="sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Trivia Geografi &amp; Fakta
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800 space-y-2">
+              <div class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Contoh Judul Episode</div>
+              <div id="sim-st-title" class="p3-headline text-base font-bold text-[#141D21] dark:text-white">Ep. 01: Kenapa Anggota Paskibra Rela Latihan Panas Sampai Pingsan?</div>
+              <div id="sim-st-hook" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Hook 3 Detik: "Bayangin berdiri tegap di bawah matahari jam 12 siang tanpa gerak sedikit pun. Bukan soal gaya, ternyata ada satu alasan mental yang jarang orang tahu..."</div>
             </div>
           </div>
         </div>
@@ -1937,9 +2092,169 @@ const secondaryExternal = secondaryHref.startsWith('http');
         const badge = btn.querySelector('.sim-ap-badge');
         if (badge) badge.textContent = nextDone ? '✓ Tuntas' : 'Klik Tuntaskan';
         updateApexSim();
+
+    // 2K. Simulator FacelessTube Studio US
+    const ftBtns = Array.from(document.querySelectorAll('.sim-ft-btn'));
+    const ftSamples = [
+      {
+        hook: 'Hook: "Why do commercial airplanes leave white lines across the sky, and why do some disappear in seconds?"',
+        body: 'Story: High-altitude jet exhaust meets freezing air, forming ice-crystal contrails. Humidity decides whether they vanish fast or linger for hours...',
+        loop: 'Loop: "...and that is the exact reason why..."',
+        voice: 'Edge-TTS: Christopher (US)',
+        time: '18:00 EST → 06:00 WIB',
+      },
+      {
+        hook: 'Hook: "In 1911, one man walked out of the Louvre with the Mona Lisa hidden under his coat, and nobody noticed for 24 hours."',
+        body: 'Story: Vincenzo Peruggia worked inside the museum, waited for closing day, unhooked the frame, and calmly walked out the side door...',
+        loop: 'Loop: "...making you wonder how easy it really was in 1911."',
+        voice: 'Edge-TTS: Guy (US)',
+        time: '20:00 EST → 08:00 WIB',
+      },
+      {
+        hook: 'Hook: "Marcus Aurelius ruled the Roman Empire, yet every morning he reminded himself of one brutal truth."',
+        body: 'Story: You cannot control who frustrates you today, only how calmly you respond. That 10-second pause protects your entire day...',
+        loop: 'Loop: "...which brings us back to why Marcus wrote this every morning."',
+        voice: 'Edge-TTS: Aria (US)',
+        time: '07:00 EST → 19:00 WIB',
+      },
+    ];
+    ftBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ftIdx || 0);
+        const item = ftSamples[idx] || ftSamples[0];
+        ftBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-ft-hook', item.hook);
+        setT('sim-ft-body', item.body);
+        setT('sim-ft-loop', item.loop);
+        setT('sim-ft-voice', item.voice);
+        setT('sim-ft-time', item.time);
+      });
+    });
+
+    // 2L. Simulator Abadpedia Stickman Studio
+    const stBtns = Array.from(document.querySelectorAll('.sim-st-btn'));
+    const stSamples = [
+      {
+        title: 'Ep. 01: Kenapa Anggota Paskibra Rela Latihan Panas Sampai Pingsan?',
+        hook: 'Hook 3 Detik: "Bayangin berdiri tegap di bawah matahari jam 12 siang tanpa gerak sedikit pun. Bukan soal gaya, ternyata ada satu alasan mental yang jarang orang tahu..."',
+      },
+      {
+        title: 'Ep. 03: Asal Mula Tangkuban Perahu (Versi Storytelling Stickman)',
+        hook: 'Hook 3 Detik: "Cuma dikasih waktu satu malam buat bikin danau dan perahu raksasa, Sangkuriang hampir berhasil sampai satu trik sederhana menggagalkan semuanya..."',
+      },
+      {
+        title: 'Ep. 04: Kenapa di Papua Ada Cadangan Emas Sebanyak Itu?',
+        hook: 'Hook 3 Detik: "Jutaan tahun lalu sebelum manusia ada, dua lempeng raksasa bertabrakan di timur Indonesia dan mendorong harta karun ini naik ke puncak gunung..."',
+      },
+    ];
+    stBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.stIdx || 0);
+        const item = stSamples[idx] || stSamples[0];
+        stBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-st-title', item.title);
+        setT('sim-st-hook', item.hook);
+      });
+    });
       });
     });
     updateApexSim();
+
+    // 2K. Simulator FacelessTube Studio US
+    const ftBtns = Array.from(document.querySelectorAll('.sim-ft-btn'));
+    const ftSamples = [
+      {
+        hook: 'Hook: "Why do commercial airplanes leave white lines across the sky, and why do some disappear in seconds?"',
+        body: 'Story: High-altitude jet exhaust meets freezing air, forming ice-crystal contrails. Humidity decides whether they vanish fast or linger for hours...',
+        loop: 'Loop: "...and that is the exact reason why..."',
+        voice: 'Edge-TTS: Christopher (US)',
+        time: '18:00 EST → 06:00 WIB',
+      },
+      {
+        hook: 'Hook: "In 1911, one man walked out of the Louvre with the Mona Lisa hidden under his coat, and nobody noticed for 24 hours."',
+        body: 'Story: Vincenzo Peruggia worked inside the museum, waited for closing day, unhooked the frame, and calmly walked out the side door...',
+        loop: 'Loop: "...making you wonder how easy it really was in 1911."',
+        voice: 'Edge-TTS: Guy (US)',
+        time: '20:00 EST → 08:00 WIB',
+      },
+      {
+        hook: 'Hook: "Marcus Aurelius ruled the Roman Empire, yet every morning he reminded himself of one brutal truth."',
+        body: 'Story: You cannot control who frustrates you today, only how calmly you respond. That 10-second pause protects your entire day...',
+        loop: 'Loop: "...which brings us back to why Marcus wrote this every morning."',
+        voice: 'Edge-TTS: Aria (US)',
+        time: '07:00 EST → 19:00 WIB',
+      },
+    ];
+    ftBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ftIdx || 0);
+        const item = ftSamples[idx] || ftSamples[0];
+        ftBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-ft-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-ft-hook', item.hook);
+        setT('sim-ft-body', item.body);
+        setT('sim-ft-loop', item.loop);
+        setT('sim-ft-voice', item.voice);
+        setT('sim-ft-time', item.time);
+      });
+    });
+
+    // 2L. Simulator Abadpedia Stickman Studio
+    const stBtns = Array.from(document.querySelectorAll('.sim-st-btn'));
+    const stSamples = [
+      {
+        title: 'Ep. 01: Kenapa Anggota Paskibra Rela Latihan Panas Sampai Pingsan?',
+        hook: 'Hook 3 Detik: "Bayangin berdiri tegap di bawah matahari jam 12 siang tanpa gerak sedikit pun. Bukan soal gaya, ternyata ada satu alasan mental yang jarang orang tahu..."',
+      },
+      {
+        title: 'Ep. 03: Asal Mula Tangkuban Perahu (Versi Storytelling Stickman)',
+        hook: 'Hook 3 Detik: "Cuma dikasih waktu satu malam buat bikin danau dan perahu raksasa, Sangkuriang hampir berhasil sampai satu trik sederhana menggagalkan semuanya..."',
+      },
+      {
+        title: 'Ep. 04: Kenapa di Papua Ada Cadangan Emas Sebanyak Itu?',
+        hook: 'Hook 3 Detik: "Jutaan tahun lalu sebelum manusia ada, dua lempeng raksasa bertabrakan di timur Indonesia dan mendorong harta karun ini naik ke puncak gunung..."',
+      },
+    ];
+    stBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.stIdx || 0);
+        const item = stSamples[idx] || stSamples[0];
+        stBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-st-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-st-title', item.title);
+        setT('sim-st-hook', item.hook);
+      });
+    });
 
     // 3. Module Switcher
     const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
