@@ -31,6 +31,8 @@ const isFaceless = project.slug === 'facelesstube-studio-us-youtube-shorts';
 const isStickman = project.slug === 'abadpedia-stickman-youtube-studio';
 const isTacRun = project.slug === 'tac-run-kompi-4-monitoring-lari';
 const isKantorHub = project.slug === 'kantor-hub-ai-3-kantor-otonom';
+const isSalesman = project.slug === 'inkarsa-web-studio-salesman';
+const isTiktok = project.slug === 'tiktok-affiliate-ai-studio';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -500,6 +502,70 @@ const kantorHubHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const salesmanHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Astro 5 SSG + Pemindai Google Maps + InkarsaSalesman.apk · Rp 0 Hosting',
+  titleStart: 'Web UMKM Lokal &',
+  titleItalic: 'Pratinjau Nyata',
+  titleEnd: 'Langsung Order WA',
+  subtitle:
+    'Membalik cara menawarkan website UMKM: pindai usaha lokal berulasan tinggi di Google Maps, rakit pratinjau storefront dari foto asli usaha lebih dulu, lengkap dengan CRM Google Sheets dan APK Growth OS.',
+  primaryCta: 'Pesan / Konsultasi Web',
+  secondaryCta: 'Buka Web Studio Live',
+  heroImg: '/images/heroes/hero-salesman-studio.png',
+  heroAlt: 'Tim INKARSA Web Studio menunjukkan pratinjau website UMKM lokal di smartphone',
+  trust: [
+    { val: '5/Hari', title: 'Pipeline Usaha Lokal', desc: 'Ritme proaktif menyaring usaha bintang 4,8-5,0 tanpa website resmi.' },
+    { val: 'Foto Asli', title: 'Pratinjau Tanpa Dummy', desc: 'Pemilik usaha melihat wujud website miliknya dulu sebelum bayar.' },
+    { val: 'Rp 500rb', title: 'Paket UMKM Mulai', desc: 'Terima beres halaman cepat Astro SSG dengan tombol order langsung WA.' },
+    { val: 'Rp 0', title: 'Hosting Selamanya', desc: 'Bebas biaya sewa server bulanan + APK Android Growth OS untuk tim.' },
+  ],
+  storyBadge: 'Cerita Lapangan · Cibeber, UNJANI & Cimahi Selatan',
+  storyHeadline: 'Pemilik Bengkel & Usaha Lokal Butuh Bukti Jadi, Bukan Brosur Kosong',
+  storyBody:
+    'Ratusan usaha bermutu tinggi di Google Maps (bengkel las, AC mobil, klinik, katering) belum punya website resmi, namun selalu menolak tawaran brosur teks. 17 Salesman merakit pratinjau halaman web memakai foto dan ulasan asli mereka lebih dulu sehingga percakapan langsung hangat.',
+  honestLimit:
+    'Misi kontrol pemindai /ops sengaja dikunci hanya berjalan di lingkungan pengembangan lokal demi menjaga etika dan kerahasiaan data prospek. Storefront hasil jadi optimal untuk UMKM jasa, kuliner, dan toko lokal.',
+  priceMain: catalogItem?.priceLabel || 'Rp 500.000 - Rp 1.200.000',
+  priceSub: catalogItem?.priceNote || 'Paket Website UMKM Terima Beres (Hosting Rp 0 Selamanya)',
+  priceBullets: [
+    'Pratinjau website nyata memakai foto & informasi asli usaha Anda sebelum deal',
+    'Website cepat Astro 5 SSG + integrasi Google Maps & tombol order WhatsApp',
+    'Tersedia juga setup sistem CRM & APK Growth OS untuk agensi web lokal',
+  ],
+};
+
+const tiktokHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Next.js + Gemini Interactions API + Edge TTS Gratis + Remotion 1080x1920',
+  titleStart: 'Render Video 9:16',
+  titleItalic: 'Berjangkar Foto Asli',
+  titleEnd: 'Untuk TikTok Affiliate',
+  subtitle:
+    'Ubah 1 sampai 5 foto produk fisik nyata menjadi video vertikal MP4 1080x1920 tajam dalam 4 langkah lurus. Tanpa mengubah kemasan produk, tanpa password TikTok, dan Rp 0 biaya langganan render.',
+  primaryCta: 'Konsultasi Studio Video',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-tiktok-studio.png',
+  heroAlt: 'Kreator TikTok Affiliate muda Indonesia memantau render video 9:16 di HP',
+  trust: [
+    { val: '1-5 Foto', title: 'Jangkar Produk Asli', desc: 'Kemasan & warna produk di video 100% akurat tanpa halusinasi AI.' },
+    { val: '4 Langkah', title: 'Alur Lurus ke MP4', desc: 'Profil Handle -> Foto Asli -> Storyboard Gemini -> Render Remotion.' },
+    { val: '1080x1920', title: 'Render Lokal Tajam', desc: 'Ditenagai Remotion AffiliateVideo.tsx + Edge TTS Bahasa Indonesia gratis.' },
+    { val: 'AIGC Safe', title: 'Checklist Kepatuhan', desc: 'Tanpa password akun TikTok + panduan label AIGC siap unggah.' },
+  ],
+  storyBadge: 'Studio Produksi Lokal · Next.js + Remotion',
+  storyHeadline: 'Solusi Keranjang Kuning Konsisten Tanpa Edit Manual Berjam-Jam',
+  storyBody:
+    'Banyak generator video AI instan merusak wujud kemasan produk fisik sehingga memicu komplain pembeli, sementara edit manual di HP menguras waktu. TikTok Affiliate AI Studio menggabungkan foto produk asli, storyboard Gemini, Edge TTS gratis, dan render MP4 lokal Remotion.',
+  honestLimit:
+    'Dirancang sebagai aplikasi desktop lokal (berjalan di komputer/laptop kreator agar biaya render Rp 0). Kecepatan render MP4 1080x1920 mengikuti spesifikasi CPU/RAM perangkat lokal yang digunakan.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Setup Studio Video Vertikal Lokal (Tanpa Langganan Render Bulanan)',
+  priceBullets: [
+    'Instalasi penuh Next.js + Gemini Interactions API + Edge TTS + Remotion lokal',
+    'Template render MP4 1080x1920 (AffiliateVideo.tsx) berjangkar foto produk asli',
+    'Panduan alur 4 langkah, persona suara Indonesia, & checklist kepatuhan AIGC',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -522,9 +588,13 @@ const activeHeroMeta = isTahfidz
                     ? tacRunHeroMeta
                     : isKantorHub
                       ? kantorHubHeroMeta
-                      : heroMeta;
+                      : isSalesman
+                        ? salesmanHeroMeta
+                        : isTiktok
+                          ? tiktokHeroMeta
+                          : heroMeta;
 
-const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub)
+const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub || isTiktok)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -1400,6 +1470,88 @@ const secondaryExternal = secondaryHref.startsWith('http');
               <div id="sim-kh-badge" class="text-[10px] font-bold uppercase text-[#92400E] dark:text-amber-300">TAHAP 3 · MENUNGGU ACC PEMILIK USAHA</div>
               <div id="sim-kh-title" class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">Draf Balasan WA Prospek Sekolah Siap Ditinjau (01-kantor-inkarsa)</div>
               <p id="sim-kh-desc" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Agen sudah membaca GLOBAL_GUARDRAILS.md &amp; RULES_LOG.md, menyusun draf sopan sesuai harga resmi, dan berhenti di OUTBOX_REVIEW/ sampai Anda klik ACC.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isSalesman && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Generator Preview UMKM
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Ketik Nama Usaha &amp; Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Kartu Storefront</span> Instan
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Uji bagaimana INKARSA Web Studio membentuk tautan pratinjau usaha lokal lengkap dengan tombol pesan WhatsApp otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sim-sm-name" class="block text-xs font-bold text-[#141D21] dark:text-slate-200 mb-1.5">Nama Usaha Lokal</label>
+                <input id="sim-sm-name" type="text" value="Bengkel AC Jaya Cibeber" class="w-full rounded-xl border border-[#D3DFE4] dark:border-slate-700 bg-[#F7FAFC] dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-[#141D21] dark:text-white" />
+              </div>
+              <div>
+                <label for="sim-sm-cat" class="block text-xs font-bold text-[#141D21] dark:text-slate-200 mb-1.5">Kategori Usaha</label>
+                <select id="sim-sm-cat" class="w-full rounded-xl border border-[#D3DFE4] dark:border-slate-700 bg-[#F7FAFC] dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-[#141D21] dark:text-white">
+                  <option value="Servis & Bengkel">Servis &amp; Bengkel</option>
+                  <option value="Kuliner & Katering">Kuliner &amp; Katering</option>
+                  <option value="Klinik & Jasa Kesehatan">Klinik &amp; Jasa Kesehatan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span id="sim-sm-badge" class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Servis &amp; Bengkel · Astro SSG Rp 0</span>
+                <div id="sim-sm-title" class="p3-headline text-base font-bold text-[#141D21] dark:text-white mt-0.5">Bengkel AC Jaya Cibeber</div>
+                <div id="sim-sm-url" class="text-[11px] font-mono text-[#00576C] dark:text-cyan-300 mt-0.5">inkarsa-web.vercel.app/bengkel-ac-jaya-cibeber</div>
+              </div>
+              <span class="px-3.5 py-2 rounded-full bg-[#0F7B5F] text-white text-xs font-bold text-center shrink-0">Order via WA ✓</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isTiktok && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · 4 Langkah ke MP4 9:16
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Lihat Alur <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Foto Asli → MP4</span> Tanpa Halusinasi
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Klik tiap langkah di samping untuk melihat bagaimana TikTok Affiliate AI Studio menjaga keaslian produk fisik hingga siap unggah dengan checklist AIGC.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {['0. Profil Handle', '1. Foto Produk', '2. Storyboard', '3. Render MP4'].map((st, idx) => (
+                <button
+                  type="button"
+                  data-tt-step={idx}
+                  class={`sim-tt-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer ${
+                    idx === 1
+                      ? 'bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+                      : 'bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700'
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+
+            <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800 space-y-1.5">
+              <div id="sim-tt-badge" class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">LANGKAH 1 · JANGKAR FOTO PRODUK ASLI</div>
+              <div id="sim-tt-title" class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">Unggah 1-5 Foto Nyata Tanpa Mengubah Kemasan</div>
+              <p id="sim-tt-desc" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Foto asli produk dikunci sebagai jangkar visual tiap adegan sehingga warna, ukuran, dan kemasan 100% sesuai barang yang diterima pembeli.</p>
             </div>
           </div>
         </div>
@@ -2391,6 +2543,69 @@ const secondaryExternal = secondaryHref.startsWith('http');
         setT('sim-kh-desc', item.desc);
       });
     });
+
+    // 2O. Simulator INKARSA Web Studio (17 Salesman)
+    const smName = document.getElementById('sim-sm-name');
+    const smCat = document.getElementById('sim-sm-cat');
+    function updateSalesmanSim() {
+      if (!smName || !smCat) return;
+      const name = smName.value.trim() || 'Bengkel AC Jaya Cibeber';
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'umkm-lokal';
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-sm-title', name);
+      setT('sim-sm-badge', smCat.value + ' · Astro SSG Rp 0');
+      setT('sim-sm-url', 'inkarsa-web.vercel.app/' + slug);
+    }
+    [smName, smCat].forEach((el) => {
+      if (!el || el.dataset.bound === '1') return;
+      el.dataset.bound = '1';
+      el.addEventListener('input', updateSalesmanSim);
+      el.addEventListener('change', updateSalesmanSim);
+    });
+    updateSalesmanSim();
+
+    // 2P. Simulator TikTok Affiliate AI Studio (4 Langkah)
+    const ttBtns = Array.from(document.querySelectorAll('.sim-tt-btn'));
+    const ttSteps = [
+      {
+        badge: 'LANGKAH 0 · PROFIL AKUN AMAN TANPA PASSWORD',
+        title: 'Tempel Handle TikTok, Persona & Suara Edge TTS Gratis',
+        desc: 'Cukup masukkan handle akun, niche utama, pilihan suara narator Indonesia Edge TTS gratis, dan hashtag wajib tanpa pernah memasukkan password akun.',
+      },
+      {
+        badge: 'LANGKAH 1 · JANGKAR FOTO PRODUK ASLI',
+        title: 'Unggah 1-5 Foto Nyata Tanpa Mengubah Kemasan',
+        desc: 'Foto asli produk dikunci sebagai jangkar visual tiap adegan sehingga warna, ukuran, dan kemasan 100% sesuai barang yang diterima pembeli.',
+      },
+      {
+        badge: 'LANGKAH 2 · STORYBOARD GEMINI & LIVE PREVIEW 9:16',
+        title: 'Skrip Cepat Per Adegan + Putar Pratinjau di Browser',
+        desc: 'Gemini Interactions API menyusun skrip hook-manfaat-CTA, dipadukan audio Edge TTS yang bisa diputar pratinjau vertikalnya sebelum render.',
+      },
+      {
+        badge: 'LANGKAH 3 · RENDER MP4 1080x1920 & CHECKLIST AIGC',
+        title: 'Kompilasi Lokal Remotion (AffiliateVideo.tsx) Siap Unggah',
+        desc: 'Seluruh aset dirender tajam 1080x1920 di komputer lokal (Rp 0 biaya render), lengkap dengan salin caption, tagar, dan checklist kepatuhan AIGC.',
+      },
+    ];
+    ttBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ttStep || 0);
+        const item = ttSteps[idx] || ttSteps[0];
+        ttBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-tt-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+            : 'sim-tt-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-tt-badge', item.badge);
+        setT('sim-tt-title', item.title);
+        setT('sim-tt-desc', item.desc);
+      });
+    });
       });
     });
     updateApexSim();
@@ -2542,6 +2757,69 @@ const secondaryExternal = secondaryHref.startsWith('http');
         setT('sim-kh-badge', item.badge);
         setT('sim-kh-title', item.title);
         setT('sim-kh-desc', item.desc);
+      });
+    });
+
+    // 2O. Simulator INKARSA Web Studio (17 Salesman)
+    const smName = document.getElementById('sim-sm-name');
+    const smCat = document.getElementById('sim-sm-cat');
+    function updateSalesmanSim() {
+      if (!smName || !smCat) return;
+      const name = smName.value.trim() || 'Bengkel AC Jaya Cibeber';
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'umkm-lokal';
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-sm-title', name);
+      setT('sim-sm-badge', smCat.value + ' · Astro SSG Rp 0');
+      setT('sim-sm-url', 'inkarsa-web.vercel.app/' + slug);
+    }
+    [smName, smCat].forEach((el) => {
+      if (!el || el.dataset.bound === '1') return;
+      el.dataset.bound = '1';
+      el.addEventListener('input', updateSalesmanSim);
+      el.addEventListener('change', updateSalesmanSim);
+    });
+    updateSalesmanSim();
+
+    // 2P. Simulator TikTok Affiliate AI Studio (4 Langkah)
+    const ttBtns = Array.from(document.querySelectorAll('.sim-tt-btn'));
+    const ttSteps = [
+      {
+        badge: 'LANGKAH 0 · PROFIL AKUN AMAN TANPA PASSWORD',
+        title: 'Tempel Handle TikTok, Persona & Suara Edge TTS Gratis',
+        desc: 'Cukup masukkan handle akun, niche utama, pilihan suara narator Indonesia Edge TTS gratis, dan hashtag wajib tanpa pernah memasukkan password akun.',
+      },
+      {
+        badge: 'LANGKAH 1 · JANGKAR FOTO PRODUK ASLI',
+        title: 'Unggah 1-5 Foto Nyata Tanpa Mengubah Kemasan',
+        desc: 'Foto asli produk dikunci sebagai jangkar visual tiap adegan sehingga warna, ukuran, dan kemasan 100% sesuai barang yang diterima pembeli.',
+      },
+      {
+        badge: 'LANGKAH 2 · STORYBOARD GEMINI & LIVE PREVIEW 9:16',
+        title: 'Skrip Cepat Per Adegan + Putar Pratinjau di Browser',
+        desc: 'Gemini Interactions API menyusun skrip hook-manfaat-CTA, dipadukan audio Edge TTS yang bisa diputar pratinjau vertikalnya sebelum render.',
+      },
+      {
+        badge: 'LANGKAH 3 · RENDER MP4 1080x1920 & CHECKLIST AIGC',
+        title: 'Kompilasi Lokal Remotion (AffiliateVideo.tsx) Siap Unggah',
+        desc: 'Seluruh aset dirender tajam 1080x1920 di komputer lokal (Rp 0 biaya render), lengkap dengan salin caption, tagar, dan checklist kepatuhan AIGC.',
+      },
+    ];
+    ttBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.ttStep || 0);
+        const item = ttSteps[idx] || ttSteps[0];
+        ttBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-tt-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 border-[#00576C] dark:border-cyan-400'
+            : 'sim-tt-btn p-2.5 rounded-xl border text-center text-[11px] font-bold transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 text-[#435056] dark:text-slate-300 border-[#D3DFE4] dark:border-slate-700';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-tt-badge', item.badge);
+        setT('sim-tt-title', item.title);
+        setT('sim-tt-desc', item.desc);
       });
     });
 
