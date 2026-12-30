@@ -4161,6 +4161,170 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: '20',
+    title: 'Instagram Handsfree: Alur Otomasi Produksi & Publikasi Konten',
+    slug: 'instagram-handsfree-automation',
+    tagline: 'Alur kerja otomasi produksi dan penjadwalan konten Instagram agar akun brand konsisten tayang tanpa unggah manual berulang setiap hari.',
+    description: 'Sistem alur kerja (workflow automation) yang menata bank ide, aset visual di Google Drive, draf caption terstruktur di Google Sheets, dan jadwal publikasi otomatis untuk menjaga konsistensi akun Instagram bisnis maupun personal brand.',
+    fullDescription: 'Dirancang bagi pemilik bisnis, UMKM, dan kreator yang ingin akun Instagram tetap hidup dan rapi tanpa harus mengunggah konten secara manual setiap hari di jam sibuk. Seluruh aset, kalender konten, dan tahap review dipusatkan di ekosistem Google Workspace milik brand Anda sendiri.',
+    category: 'AI & Konten Otomatis',
+    tags: ['Automation Workflow', 'Kalender Konten Sheets', 'Arsip Aset Drive', 'Jadwal Publikasi', 'Zero Server Cost'],
+    image: '/images/og-autocontent.png',
+    heroDesktopImage: '/images/og-autocontent.png',
+    heroMobileImage: '/images/og-autocontent.png',
+    demoUrl: 'https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20dengan%20Instagram%20Handsfree%20Automation%20untuk%20brand%20kami.',
+    repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
+    featured: true,
+    date: '2026',
+    role: 'Content Automation Architect',
+    stats: [
+      { label: 'Alur Kerja', value: 'Handsfree Terjadwal' },
+      { label: 'Pusat Aset', value: 'Sheets + Google Drive' },
+      { label: 'Kontrol Mutu', value: 'Review Sebelum Tayang' },
+    ],
+    features: [
+      'Kalender konten terpusat di Google Sheets untuk mengatur antrean feed, carousel, dan Reels',
+      'Penyimpanan aset visual & caption terstruktur di Google Drive milik brand sendiri',
+      'Penjadwalan publikasi otomatis sesuai jam prime-time audiens tanpa unggah manual berulang',
+      'Tahap persetujuan (status Approved) agar pemilik brand tetap memegang kendali penuh',
+    ],
+    radialShowcase: {
+      badge: 'Workflow Automation · Kalender & Publikasi Konten Brand',
+      title: 'Akun Instagram Tetap Konsisten Tayang Tanpa Unggah Manual Tiap Hari',
+      subtitle: 'Hentikan rutinitas terburu-buru cari bahan dan unggah manual di jam sibuk. Susun sekali per pekan di kalender Sheets, biarkan alur otomasi mengeksekusi jadwalnya.',
+      centerImage: '/images/og-autocontent.png',
+      centerCaption: 'Instagram Handsfree · Content Pipeline',
+      cards: [
+        { icon: '🗓️', title: 'Kalender Konten Sheets', desc: 'Atur jadwal tayang mingguan, pilar topik, dan status kesiapan dalam 1 tabel rapi.', metric: 'Terjadwal' },
+        { icon: '📁', title: 'Bank Aset Google Drive', desc: 'Seluruh gambar feed, slide carousel, dan klip Reels terarsip rapi per tanggal.', metric: 'Drive Milik Brand' },
+        { icon: '✍️', title: 'Draft Caption & Tagar', desc: 'Struktur caption humanis dan kelompok tagar relevan disiapkan seragam per pilar.', metric: 'Konsisten' },
+        { icon: '✅', title: 'Kontrol Status Approved', desc: 'Hanya konten berstatus siap tayang yang masuk antrean publikasi otomatis.', metric: 'Aman Terkendali' },
+        { icon: '⏰', title: 'Publikasi Tepat Waktu', desc: 'Menjaga ritme unggah di jam ramai audiens meski pemilik bisnis sedang sibuk.', metric: 'Handsfree' },
+        { icon: '♻️', title: 'Siap Repurpose Konten', desc: 'Arsip caption dan visual mudah didaur ulang ke Threads, TikTok, atau website.', metric: 'Multi-Channel' },
+      ],
+    },
+    accordionFeatures: [
+      {
+        num: '01',
+        title: 'Perencanaan Pilar Konten & Antrean Google Sheets',
+        summary: 'Mengelompokkan konten ke pilar edukasi, cerita lapangan, dan penawaran agar feed Instagram seimbang dan tidak terasa monoton.',
+        image: '/images/og-autocontent.png',
+        imageTag: 'Workflow · Kalender Konten',
+        bullets: [
+          'Satu baris spreadsheet mewakili satu jadwal publikasi lengkap dengan statusnya',
+          'Memudahkan persiapan batch konten mingguan dalam satu sesi kerja fokus',
+          'Seluruh data kalender tersimpan di Google Workspace milik usaha Anda',
+        ],
+      },
+      {
+        num: '02',
+        title: 'Integrasi Bank Aset Visual Drive & Review Caption',
+        summary: 'Menghubungkan tautan aset visual di Google Drive dengan draf caption sehingga pemilik brand cukup meninjau sebelum status diubah ke Approved.',
+        image: '/images/og-autocontent.png',
+        imageTag: 'Workflow · Aset & Review',
+        bullets: [
+          'Menghilangkan drama file desain tercecer di chat WhatsApp',
+          'Review cepat dari HP maupun laptop sebelum konten masuk antrean tayang',
+          'Struktur caption dan CTA konsisten mengikuti karakter brand Anda',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Eksekusi Jadwal Publikasi Handsfree & Evaluasi',
+        summary: 'Menjalankan antrean publikasi terjadwal secara tertib serta mencatat log status tayang sebagai bahan evaluasi bulanan.',
+        image: '/images/og-autocontent.png',
+        imageTag: 'Workflow · Auto-Publish Log',
+        bullets: [
+          'Menjaga akun tetap aktif bahkan saat pemilik usaha fokus melayani klien',
+          'Riwayat tayang tercatat otomatis untuk mengevaluasi pilar topik terkuat',
+          'Dapat dikustomisasi sesuai alur kerja tim konten internal Anda',
+        ],
+      },
+    ],
+    roleExplorer: [
+      {
+        id: 'owner-brand',
+        label: 'Pemilik Bisnis / Brand',
+        headline: 'Akun Instagram Tetap Rapi & Aktif Tanpa Menyita Jam Operasional',
+        desc: 'Cukup tinjau dan setujui antrean konten mingguan dari satu tabel, lalu fokus penuh melayani pelanggan dan mengembangkan bisnis.',
+        image: '/images/og-autocontent.png',
+        widgets: [
+          { label: 'Ritme', value: 'Batch Mingguan' },
+          { label: 'Kontrol', value: 'Status Approved' },
+          { label: 'Aset', value: 'Google Drive' },
+        ],
+        items: [
+          { title: 'Bebas Lupa Posting', desc: 'Jadwal tayang tetap berjalan meski sedang padat di lapangan.' },
+          { title: 'Data Milik Sendiri', desc: 'Seluruh bank ide, caption, dan visual terarsip aman di akun bisnis.' },
+        ],
+      },
+      {
+        id: 'tim-sosmed',
+        label: 'Tim Media Sosial / Kreator',
+        headline: 'Kurangi Kerja Repetitif Unggah Manual Berulang',
+        desc: 'Fokus pada kualitas visual dan pesan cerita, sementara manajemen jadwal dan arsip berjalan tertib lewat satu alur otomasi.',
+        image: '/images/og-autocontent.png',
+        widgets: [
+          { label: 'Alur', value: '1-Pintu Sheets' },
+          { label: 'Repurpose', value: 'IG + Threads' },
+          { label: 'Log', value: 'Otomatis' },
+        ],
+        items: [
+          { title: 'Anti File Tercecer', desc: 'Aset visual di Drive langsung terhubung ke baris kalender konten.' },
+          { title: 'Mudah Didelegasikan', desc: 'SOP kerja jelas bagi desainer, penulis caption, dan admin.' },
+        ],
+      },
+    ],
+    systemSpecs: [
+      { label: 'Basis Alur Kerja', value: 'Custom Automation Workflow (Google Sheets + Drive)' },
+      { label: 'Manajemen Antrean', value: 'Kalender Konten Terstruktur + Status Approval' },
+      { label: 'Penyimpanan Aset', value: 'Google Drive Organisasi / Brand Sendiri' },
+      { label: 'Format Didukung', value: 'Single Feed, Carousel, dan Video Pendek / Reels' },
+      { label: 'Kontrol Keamanan', value: 'Review Manusia Sebelum Tayang (Approved Gate)' },
+      { label: 'Skema Implementasi', value: 'Audit Alur Kerja & Setup Custom Sesuai Brand' },
+    ],
+    onboardingGuide: {
+      steps: [
+        { num: '01', title: 'Audit Alur Konten & Pilar Brand Anda', desc: 'Diskusikan frekuensi tayang, jenis aset visual, dan gaya komunikasi brand bersama Kang Apri.' },
+        { num: '02', title: 'Setup Kalender Sheets, Struktur Drive & Otomasi', desc: 'Tim INKARSA merakit template antrean konten, folder aset Drive, serta alur penjadwalan otomatis.' },
+        { num: '03', title: 'Uji Batch Mingguan & Serah Terima SOP', desc: 'Simulasi penuh satu pekan jadwal konten lengkap dengan panduan operasional singkat.' },
+      ],
+    },
+    screenshots: [
+      {
+        title: 'Arsitektur Alur Kerja Instagram Handsfree Automation',
+        description: 'Ringkasan pipeline otomasi konten mulai dari kalender Google Sheets, arsip aset Drive, hingga publikasi terjadwal.',
+        tag: 'Automation Workflow',
+        statsHighlight: 'Handsfree Terjadwal',
+        image: '/images/og-autocontent.png',
+      },
+    ],
+    technologies: [
+      { name: 'Google Sheets Calendar' },
+      { name: 'Google Drive Assets' },
+      { name: 'Automation Workflow' },
+      { name: 'Approved Gate' },
+    ],
+    faqs: [
+      {
+        question: 'Apakah semua konten langsung tayang tanpa persetujuan saya?',
+        answer: 'Tidak. Alur kerja dilengkapi kolom status persetujuan (Approved) sehingga hanya konten yang sudah Anda periksa dan setujui yang masuk antrean tayang.',
+      },
+      {
+        question: 'Apakah alur kerja ini bisa disesuaikan dengan jumlah postingan brand kami?',
+        answer: 'Sangat bisa. Frekuensi tayang (misal 3x seminggu atau harian) dan pembagian pilar konten diatur fleksibel mengikuti target bisnis Anda.',
+      },
+      {
+        question: 'Di mana file gambar dan video konten kami disimpan?',
+        answer: 'Seluruh aset visual, naskah caption, dan riwayat kalender tersimpan 100% di Google Drive dan Google Sheets milik bisnis Anda sendiri.',
+      },
+      {
+        question: 'Bagaimana langkah awal jika ingin memesan setup alur ini?',
+        answer: 'Silakan klik tombol Audit Gratis WA untuk mendiskusikan kondisi akun dan alur produksi tim Anda saat ini bersama Kang Apri.',
+      },
+    ],
+  },
 ];
 
 

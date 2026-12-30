@@ -33,6 +33,7 @@ const isTacRun = project.slug === 'tac-run-kompi-4-monitoring-lari';
 const isKantorHub = project.slug === 'kantor-hub-ai-3-kantor-otonom';
 const isSalesman = project.slug === 'inkarsa-web-studio-salesman';
 const isTiktok = project.slug === 'tiktok-affiliate-ai-studio';
+const isIgHandsfree = project.slug === 'instagram-handsfree-automation';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -566,6 +567,38 @@ const tiktokHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const igHandsfreeHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Automation Workflow · Kalender Sheets + Bank Aset Drive + Approved Gate',
+  titleStart: 'Otomasi Konten',
+  titleItalic: 'Instagram Handsfree',
+  titleEnd: 'Konsisten Tanpa Ribet',
+  subtitle:
+    'Atur kalender konten mingguan di Google Sheets, simpan aset visual rapi di Google Drive, tinjau lewat status Approved, dan jaga akun Instagram brand Anda tetap konsisten tayang tanpa unggah manual berulang.',
+  primaryCta: 'Ambil Audit Alur Gratis',
+  secondaryCta: 'Lihat Simulasi Jadwal',
+  heroImg: '/images/heroes/hero-tiktok-studio.png',
+  heroAlt: 'Kreator brand Indonesia memantau jadwal publikasi konten Instagram Handsfree di HP',
+  trust: [
+    { val: '1-Pintu', title: 'Kalender Sheets', desc: 'Rencanakan pilar edukasi, cerita lapangan, dan penawaran dalam 1 tabel.' },
+    { val: 'Drive', title: 'Bank Aset Terarsip', desc: 'Desain feed, carousel, dan klip Reels tersimpan rapi di akun brand sendiri.' },
+    { val: 'Approved', title: 'Kontrol Penuh Owner', desc: 'Hanya konten yang lulus review Anda yang meluncur ke jadwal tayang.' },
+    { val: 'Custom', title: 'Sesuai Ritme Brand', desc: 'Fleksibel untuk jadwal 3x seminggu hingga harian tanpa biaya server.' },
+  ],
+  storyBadge: 'Workflow Automation · Konsistensi Konten Brand',
+  storyHeadline: 'Menjaga Akun Brand Tetap Hidup di Tengah Padatnya Operasional',
+  storyBody:
+    'Banyak pemilik UMKM dan kreator berhenti konsisten di Instagram bukan karena kehabisan produk, melainkan lelah mengunggah manual setiap hari dan mencari file desain yang tercecer di chat. Instagram Handsfree merapikan seluruh alur dari bank ide sampai antrean tayang dalam satu sistem milik Anda.',
+  honestLimit:
+    'Dirancang sebagai setup alur kerja otomasi kustom (workflow automation) berbasis Google Workspace. Kualitas visual dan pesan brand tetap membutuhkan bahan foto/cerita asli dari bisnis Anda agar akun terasa otentik.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Setup Alur Otomasi Konten Brand (Sesuai Kebutuhan Tim)',
+  priceBullets: [
+    'Audit alur produksi konten saat ini + perancangan kalender Google Sheets',
+    'Struktur folder bank aset Google Drive & gerbang persetujuan Approved',
+    'Panduan operasional batch mingguan agar tim kecil tetap konsisten tayang',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -592,11 +625,15 @@ const activeHeroMeta = isTahfidz
                         ? salesmanHeroMeta
                         : isTiktok
                           ? tiktokHeroMeta
-                          : heroMeta;
+                          : isIgHandsfree
+                            ? igHandsfreeHeroMeta
+                            : heroMeta;
 
-const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub || isTiktok)
-  ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
-  : (project.demoUrl || '#simulasi');
+const secondaryHref = isIgHandsfree
+  ? '#simulasi'
+  : (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub || isTiktok)
+    ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
+    : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
 ---
 
@@ -1552,6 +1589,56 @@ const secondaryExternal = secondaryHref.startsWith('http');
               <div id="sim-tt-badge" class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">LANGKAH 1 · JANGKAR FOTO PRODUK ASLI</div>
               <div id="sim-tt-title" class="p3-headline text-sm font-bold text-[#141D21] dark:text-white">Unggah 1-5 Foto Nyata Tanpa Mengubah Kemasan</div>
               <p id="sim-tt-desc" class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">Foto asli produk dikunci sebagai jangkar visual tiap adegan sehingga warna, ukuran, dan kemasan 100% sesuai barang yang diterima pembeli.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isIgHandsfree && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Antrean Approved Mingguan
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Klik <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Approve Konten</span> untuk Jadwal Otomatis
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Ketuk kartu jadwal di samping untuk mengubah status dari <strong>Draft</strong> menjadi <strong>Approved (Siap Tayang)</strong>. Hanya konten berstatus Approved yang dieksekusi antrean.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#D3DFE4] dark:border-slate-800">
+              <span class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Antrean Konten Pekan Ini</span>
+              <span id="sim-ig-count" class="px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold tabular-nums">
+                2 / 4 Approved
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {[
+                { day: 'Senin · 19:00', topic: 'Carousel Edukasi Produk', approved: true },
+                { day: 'Rabu · 12:00', topic: 'Reels Cerita Lapangan', approved: true },
+                { day: 'Jumat · 19:00', topic: 'Studi Kasus Klien Nyata', approved: false },
+                { day: 'Minggu · 10:00', topic: 'Penawaran & CTA WhatsApp', approved: false },
+              ].map((slot) => (
+                <button
+                  type="button"
+                  data-approved={slot.approved ? '1' : '0'}
+                  class={`sim-ig-slot p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    slot.approved
+                      ? 'bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+                      : 'bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#141D21] dark:text-slate-300'
+                  }`}
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase opacity-80">{slot.day}</span>
+                    <span class="sim-ig-badge text-[10px] font-bold">{slot.approved ? '✓ Approved' : 'Draft'}</span>
+                  </div>
+                  <div class="text-xs font-bold mt-1">{slot.topic}</div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -2606,6 +2693,31 @@ const secondaryExternal = secondaryHref.startsWith('http');
         setT('sim-tt-desc', item.desc);
       });
     });
+
+    // 2Q. Simulator Instagram Handsfree (Approved Queue)
+    const igSlots = Array.from(document.querySelectorAll('.sim-ig-slot'));
+    const igCount = document.getElementById('sim-ig-count');
+    function updateIgSim() {
+      if (!igSlots.length || !igCount) return;
+      let ok = 0;
+      igSlots.forEach((b) => { if (b.dataset.approved === '1') ok++; });
+      igCount.textContent = ok + ' / ' + igSlots.length + ' Approved';
+    }
+    igSlots.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const nextOk = btn.dataset.approved !== '1';
+        btn.dataset.approved = nextOk ? '1' : '0';
+        btn.className = nextOk
+          ? 'sim-ig-slot p-3.5 rounded-xl border text-left transition-all cursor-pointer bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+          : 'sim-ig-slot p-3.5 rounded-xl border text-left transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#141D21] dark:text-slate-300';
+        const badge = btn.querySelector('.sim-ig-badge');
+        if (badge) badge.textContent = nextOk ? '✓ Approved' : 'Draft';
+        updateIgSim();
+      });
+    });
+    updateIgSim();
       });
     });
     updateApexSim();
@@ -2822,6 +2934,31 @@ const secondaryExternal = secondaryHref.startsWith('http');
         setT('sim-tt-desc', item.desc);
       });
     });
+
+    // 2Q. Simulator Instagram Handsfree (Approved Queue)
+    const igSlots = Array.from(document.querySelectorAll('.sim-ig-slot'));
+    const igCount = document.getElementById('sim-ig-count');
+    function updateIgSim() {
+      if (!igSlots.length || !igCount) return;
+      let ok = 0;
+      igSlots.forEach((b) => { if (b.dataset.approved === '1') ok++; });
+      igCount.textContent = ok + ' / ' + igSlots.length + ' Approved';
+    }
+    igSlots.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const nextOk = btn.dataset.approved !== '1';
+        btn.dataset.approved = nextOk ? '1' : '0';
+        btn.className = nextOk
+          ? 'sim-ig-slot p-3.5 rounded-xl border text-left transition-all cursor-pointer bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+          : 'sim-ig-slot p-3.5 rounded-xl border text-left transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#141D21] dark:text-slate-300';
+        const badge = btn.querySelector('.sim-ig-badge');
+        if (badge) badge.textContent = nextOk ? '✓ Approved' : 'Draft';
+        updateIgSim();
+      });
+    });
+    updateIgSim();
 
     // 3. Module Switcher
     const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
