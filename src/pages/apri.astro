@@ -4,90 +4,111 @@ import MobileBottomBar from '../components/MobileBottomBar.astro';
 import { siteConfig } from '../data/siteConfig';
 import { PRODUCT_CATALOG } from '../data/productCatalog';
 
-const liveCount = PRODUCT_CATALOG.filter((p) => p.isDedicatedPage).length;
+const totalProducts = PRODUCT_CATALOG.length;
 
 const bentoStats = [
   {
     value: '17+ Tahun',
     label: 'Pengabdian Pembina Paskibra',
-    note: 'Aktif membina di MAN & SMPN 3 Cimahi sejak 2009.',
-    accent: 'text-cyan-700 dark:text-cyan-400',
+    note: 'Aktif membina di MAN Kota Cimahi & SMPN 3 Cimahi sejak 2009.',
+    accent: 'text-[#00576C] dark:text-cyan-300',
   },
   {
-    value: `${PRODUCT_CATALOG.length} Produk`,
+    value: `${totalProducts} Produk`,
     label: 'Ekosistem Sistem (00-20)',
-    note: `${liveCount} halaman sistem live, sisanya terdata di /produk.`,
-    accent: 'text-emerald-700 dark:text-emerald-400',
+    note: 'Seluruh 21 produk sudah memiliki halaman khusus & katalog transparan di /produk.',
+    accent: 'text-[#0F7B5F] dark:text-emerald-300',
   },
   {
     value: '871 Siswa',
     label: 'Pengguna Aktif G-7KAIH',
-    note: 'Implementasi nyata harian di MAN Kota Cimahi.',
-    accent: 'text-indigo-700 dark:text-indigo-400',
+    note: 'Implementasi jurnal harian nyata di MAN Kota Cimahi.',
+    accent: 'text-[#00576C] dark:text-cyan-300',
   },
   {
     value: '1.600+ Orang',
     label: 'Peserta & Pelatih Lomba',
     note: 'Teruji di Kejurcab FORBASI Kota Cimahi 2026 (64 tim).',
-    accent: 'text-amber-700 dark:text-amber-400',
+    accent: 'text-[#0F7B5F] dark:text-emerald-300',
   },
 ];
 
-const threeRoles = [
+const threeChapters = [
   {
-    step: 'BABAK 01',
-    title: '17 Tahun di Lapangan Pembinaan Paskibra',
-    desc: 'Sejak 2009 membina Paskibra di Kota Cimahi (MAN Cimahi & SMPN 3 Cimahi). Dari tumpukan buku absen, rekap nilai lomba yang ngaret berjam-jam, hingga laporan SPJ yang dulu makan waktu lama, lahirlah KOMANDO, Si Paling Rekap, Iuran 43, dan Pelantikan 43.',
-    tags: ['MAN Kota Cimahi', 'SMPN 3 Cimahi', 'FORBASI Cimahi'],
+    step: 'BABAK 01 · 2009 - SEKARANG',
+    eyebrow: 'Lapangan Paskibra & Otak Dashboard',
+    title: 'Dari Template Kertas Kosong & Tempel Foto Manual Hingga Lahirnya KOMANDO',
+    quote:
+      '"Di kepala saya sejak awal memang sudah otak dashboard: dari satu data absen, seharusnya langsung kelihatan siapa hadir, kelas berapa, di mana, dan sudah berapa lama, tanpa harus lembur merekap."',
+    paragraphs: [
+      'Momen paling melelahkan di lapangan dulu justru bukan saat melatih baris-berbaris, melainkan saat mengejar laporan kegiatan. Dulu, setiap kali menyusun laporan, kami harus mencetak template kosong, anak-anak menulis tangan, lalu menempel foto dokumentasi satu per satu. Begitu sekolah meminta rekap absen atau perkembangan anggota, prosesnya selalu memakan waktu lama.',
+      'Dari rasa gerah itulah KOMANDO lahir. Awalnya sangat sederhana, hanya untuk mencatat absen. Lambat laun berkembang menjadi rapor anggota dengan 5 aspek penilaian, lalu merembet ke modul HRD, dokumentasi, bendahara, jadwal latihan, laporan materi, hingga kop surat yang bisa diatur sendiri dan langsung dikirim ke grup. Semuanya tumbuh alami mengikuti kebutuhan lapangan sampai utuh dari hulu ke hilir.',
+      'Pola yang sama melahirkan Si Paling Rekap (dari keinginan mengolah data lomba secara akurat agar tim sendiri tahu kelebihan dan kekurangannya, sekaligus menyukseskan Kejurcab FORBASI Kota Cimahi) serta aplikasi pembukuan Iuran & Pelantikan 43 yang terinspirasi dari pengalaman dompet digital seperti ShopeePay dan DANA: begitu data masuk, struk atau kuitansi langsung siap cetak tanpa selisih.',
+    ],
+    tags: ['KOMANDO', 'Si Paling Rekap', 'Iuran & Pelantikan 43', 'MAN & SMPN 3 Cimahi'],
   },
   {
-    step: 'BABAK 02',
-    title: 'Dapur Nyata UMKM & Sistem Kasir Tanpa Sewa',
-    desc: 'Sebagai owner dan arsitek operasional Megumi Hotplate Cimahi, semua eksperimen kasir smartphone, hitung HPP bumbu harian, dan kontrol stok diuji langsung di transaksi nyata setiap hari. Bukan sekadar teori di balik meja.',
-    tags: ['Megumi Hotplate', 'POS & HPP Otomatis', 'Zero Server Cost'],
+    step: 'BABAK 02 · CRM SOFTWARE HOUSE -> DAPUR MEGUMI HOTPLATE',
+    eyebrow: 'Prinsip Turun Tangan & Zero Server Cost',
+    title: 'Tidak Mau Hanya Memandori Hal yang Tidak Saya Bisa, Hingga Menguji Kasir di Dapur Sendiri',
+    quote:
+      '"Dulu saya hanya jadi jembatan antara engineer dan klien. Begitu progres macet di hal-hal kecil dan saya tidak bisa turun tangan sendiri, di situ saya berprinsip: saya tidak mau memandori sesuatu yang saya sendiri tidak bisa. Saya harus belajar sampai tuntas."',
+    paragraphs: [
+      'Sebelum membangun ekosistem sendiri, saya pernah menjadi CRM di software house dan memegang proyek-proyek besar. Peran saya menerjemahkan bahasa teknis para engineer menjadi bahasa yang lebih manusiawi bagi klien. Cara itu berhasil menjaga kepercayaan klien, tetapi ada satu hal yang selalu mengganjal: ketika progres teknis tersendat pada detail kecil, saya tidak punya kemampuan untuk langsung turun tangan menyelesaikannya.',
+      'Prinsip itulah yang mendorong saya belajar teknis secara serius sampai benar-benar bisa menuntaskan masalah dari nol hingga selesai. Begitu naik level memegang operasional kedai Megumi Hotplate Cimahi, ilmu itu langsung diuji di lapangan nyata. Saya membangun sendiri aplikasi kasir yang awalnya dipakai untuk stock opname dan memastikan uang hasil jualan tidak berceceran, hingga berkembang menjadi sistem POS dan HPP yang utuh.',
+      'Di fase ini juga keyakinan tentang Zero Server Cost (Rp 0/bulan) menguat. Bagi saya, teknologi yang semakin canggih seharusnya semakin murah dan bisa diakses siapa saja. Ketika menyadari Google sudah menyiapkan infrastruktur tangguh lewat Google Sheets dan Google Apps Script tanpa biaya sewa server bulanan, tidak ada alasan untuk membebani sekolah dan UMKM dengan tagihan langganan mahal. Selama dipakai untuk kebaikan, infrastruktur itu layak dimanfaatkan semaksimal mungkin.',
+    ],
+    tags: ['CRM Software House', 'Megumi Hotplate Cimahi', 'Si Paling Kasir', 'Zero Server Cost Rp 0'],
   },
   {
-    step: 'BABAK 03',
-    title: 'Founder INKARSA (Inovasi Karya Semesta Raya)',
-    desc: 'Berbekal pengalaman sebelumnya di CRM dan software house, kini membangun studio teknologi INKARSA di Cibeber, Kota Cimahi untuk membantu sekolah, organisasi, dan UMKM merapikan alur kerja lewat Google Workspace, Apps Script, Astro, dan Hybrid Android APK.',
-    tags: ['Studio INKARSA', 'Google Workspace + APK', 'Kota Cimahi'],
+    step: 'BABAK 03 · LAHIRNYA INKARSA',
+    eyebrow: 'Inovasi Karya Semesta Raya & Disiplin AREL',
+    title: 'Menyaring 150 Nama Sampai Bertemu INKARSA & Jalan Pengabdian Pendidikan',
+    quote:
+      '"Begitu mendengar kata INKARSA, kedekatan saya dengan dunia pendidikan langsung memanggil filosofi Ing Ngarsa Sung Tuladha. Saya ingin hadir di barisan depan untuk memberi manfaat nyata bagi sebanyak mungkin orang."',
+    paragraphs: [
+      'Mencari nama studio ini bukan keputusan spontan. Saya menguji 50 sampai 150 alternatif nama, mengecek ketersediaan dan rekam jejaknya, sampai akhirnya berhenti pada satu nama yang terasa tepat: INKARSA (Inovasi Karya Semesta Raya). Bunyinya langsung terhubung dengan filosofi kepemimpinan Ki Hadjar Dewantara yang sejak lama akrab di dunia pembinaan pendidikan.',
+      'Di balik setiap aplikasi yang dibangun bersama AI, metode kepemimpinan lapangan dan pola pikir Debater tetap menjadi tulang punggungnya. Setiap perintah selalu dimulai dari kejelasan tugas (siapa, apa, kapan, di mana, bagaimana, dan ekspektasi hasilnya) supaya rancangan kode tidak melenceng. Ketika ada kekurangan, sistem diuji lewat alur AREL (Assertion, Reasoning, Evidence, Linkback) agar setiap keputusan runut, rinci, dan berbasis bukti.',
+      'Membangun karya yang benar-benar terpakai di lapangan tidak mungkin selesai dalam sehari dua hari. INKARSA adalah komitmen jangka panjang agar sekolah, organisasi, dan pelaku usaha di Cimahi maupun seluruh Indonesia bisa memiliki sistem digital yang rapi, mandiri, dan memberi manfaat nyata.',
+    ],
+    tags: ['INKARSA', 'Filosofi Ki Hadjar Dewantara', 'Debater AREL Workflow', '21 Produk Live'],
   },
 ];
 
 const coreValues = [
   {
-    title: 'Teknologi Harus Membumi',
-    desc: 'Tidak perlu VPS mahal atau software rumit. Alat yang sudah familiar seperti Google Sheets bisa diubah jadi aplikasi HP rapi tanpa biaya server bulanan.',
+    title: 'Teknologi Makin Canggih Harus Makin Murah',
+    desc: 'Memanfaatkan ekosistem Google Workspace & Apps Script (Rp 0 biaya server) agar sekolah dan UMKM tidak tercekik biaya langganan bulanan.',
   },
   {
-    title: 'Data Lapangan, Bukan Janji Brosur',
-    desc: 'Setiap fitur diuji langsung oleh guru, bendahara, panitia lomba, atau kasir. Tanpa angka karangan dan tanpa testimoni palsu.',
+    title: 'Jelas Ekspektasi & Teruji Alur AREL',
+    desc: 'Setiap fitur dirancang dengan tujuan yang tegas, alasan yang runut, dan bukti lapangan nyata, bukan sekadar tampilan indah di brosur.',
   },
   {
-    title: 'Mandiri & Berkelanjutan',
-    desc: 'Database berada di akun Google milik instansi atau bisnis sendiri. Setiap serah terima disertai SOP, panduan cetak, dan pendampingan sampai jalan.',
+    title: 'Mandiri & Menjadi Manfaat Jangka Panjang',
+    desc: 'Database berada penuh di akun Google milik instansi atau usaha sendiri, lengkap dengan SOP dan pendampingan sampai tim benar-benar mahir.',
   },
 ];
 
 const nowFocus = [
   {
-    status: 'Sedang Berjalan',
-    title: 'Kalibrasi Direktori 21 Sistem INKARSA (/produk)',
-    desc: 'Merapikan seluruh katalog kode 00 sampai 20 lengkap dengan harga transparan, jalur funnel jelas, dan pembaruan fitur lapangan terbaru.',
+    status: '21/21 Live',
+    title: 'Ekosistem 21 Produk INKARSA (/produk)',
+    desc: 'Seluruh 21 produk bernomor 00 sampai 20 kini sudah memiliki halaman khusus dengan standar editorial seragam, simulasi interaktif, dan harga transparan.',
     href: '/produk',
-    cta: 'Lihat /produk',
+    cta: 'Buka Direktori /produk',
   },
   {
-    status: 'Produksi Konten',
-    title: 'INKARSA Academy: 20 Video Pendek Bertingkat (/belajar)',
+    status: 'Produksi Video',
+    title: 'INKARSA Academy: 20 Video Pendek (/belajar)',
     desc: 'Menyusun kurikulum 4 level berdurasi 5-8 menit per video agar siapa saja bisa belajar mengubah 1 Google Sheets menjadi Web App dan APK Android.',
     href: '/belajar',
     cta: 'Buka /belajar',
   },
   {
     status: 'Standar Produk',
-    title: 'Penerapan DNA INKARSA 2027 & Hybrid APK OTA',
-    desc: 'Menyeragamkan 10 standar baku (Skeleton Loading, Bottom Nav, Bottom Sheet, Outbox 0ms, SHA-256, dan update OTA) di seluruh aplikasi.',
+    title: 'Penerapan DNA INKARSA & Hybrid APK OTA',
+    desc: 'Menyeragamkan standar aplikasi lapangan (Outbox 0ms, SHA-256, cetak laporan A4 resmi, dan update OTA) di seluruh aplikasi Android INKARSA.',
     href: '/dna',
     cta: 'Pelajari /dna',
   },
@@ -102,14 +123,14 @@ const personSchema = {
   url: canonicalURL,
   name: 'Mengenal Lebih Dekat M. Apriyanto Wijaya, S.Tr. (Kang Apri)',
   description:
-    'Profil personal, rekam jejak lapangan, angka nyata, nilai kerja, dan fokus saat ini dari M. Apriyanto Wijaya, S.Tr. (Kang Apri), Founder INKARSA di Kota Cimahi.',
+    'Cerita personal 3 babak, rekam jejak lapangan, prinsip Zero Server Cost, dan fokus karya dari M. Apriyanto Wijaya, S.Tr. (Kang Apri), Founder INKARSA di Kota Cimahi.',
   inLanguage: 'id-ID',
 };
 
 const seoProps = {
   title: 'Mengenal Kang Apri (M. Apriyanto Wijaya, S.Tr.) | Founder INKARSA',
   description:
-    'Profil M. Apriyanto Wijaya, S.Tr. (Kang Apri): 17 tahun membina Paskibra, owner Megumi Hotplate, dan Founder INKARSA di Kota Cimahi.',
+    'Cerita 3 babak M. Apriyanto Wijaya, S.Tr. (Kang Apri): 17 tahun membina Paskibra, dari CRM software house ke Megumi Hotplate, hingga mendirikan INKARSA di Kota Cimahi.',
   canonicalURL,
   type: 'profile' as const,
   extraSchemas: [personSchema],
@@ -117,78 +138,81 @@ const seoProps = {
 ---
 
 <Layout seo={seoProps}>
-  <div class="pt-24 sm:pt-28 pb-24 relative overflow-x-hidden">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+  <div class="pt-24 sm:pt-28 pb-24 bg-[#F7FAFC] dark:bg-[#070B14] text-[#141D21] dark:text-slate-100 relative overflow-x-hidden transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
 
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-        <a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
+        <a href="/" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Beranda</a>
         <span>/</span>
-        <a href="/inkarsa" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Tentang</a>
+        <a href="/inkarsa" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Tentang</a>
         <span>/</span>
-        <span class="text-slate-800 dark:text-slate-200 font-semibold">Mengenal Kang Apri</span>
+        <span class="text-[#141D21] dark:text-slate-200 font-semibold">Mengenal Kang Apri</span>
       </nav>
 
-      <!-- Hero Profile Card -->
-      <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+      <!-- Hero Profile Card (1-on-1 G-7KAIH Editorial) -->
+      <section class="rounded-3xl bg-white dark:bg-slate-900/90 border border-[#D3DFE4] dark:border-slate-800 p-6 sm:p-10 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
           <div class="md:col-span-8 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-              <span>👋</span>
-              <span>Profil Praktisi Lapangan · Kota Cimahi</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-950/70 border border-[#0F7B5F]/20 dark:border-emerald-800 text-[#064E3B] dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Praktisi Lapangan · Kota Cimahi</span>
             </div>
 
-            <h1 class="type-h1">
-              M. Apriyanto Wijaya, S.Tr. <span class="text-gradient-cyan">(Kang Apri)</span>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#141D21] dark:text-white leading-[1.15]">
+              M. Apriyanto Wijaya, S.Tr.{' '}
+              <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-300 inline-block pl-1 pr-1">
+                (Kang Apri)
+              </span>
             </h1>
 
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Founder <strong>INKARSA (Inovasi Karya Semesta Raya)</strong>, pembina Paskibra di Kota Cimahi sejak 2009, sekaligus owner operasional <strong>Megumi Hotplate Cimahi</strong>. Fokus mengubah alur kerja manual dan spreadsheet ruwet menjadi aplikasi web &amp; Android yang ringan tanpa biaya sewa server bulanan.
+            <p class="text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Founder <strong class="text-[#141D21] dark:text-white">INKARSA (Inovasi Karya Semesta Raya)</strong>, pembina Paskibra di Kota Cimahi sejak 2009, sekaligus pengelola operasional <strong class="text-[#141D21] dark:text-white">Megumi Hotplate Cimahi</strong>. Berangkat dari keyakinan bahwa teknologi yang makin canggih harus makin murah, saya membangun 21 sistem web &amp; Android tanpa biaya sewa server bulanan.
             </p>
 
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20membaca%20halaman%20profil%20/apri%20dan%20ingin%20berkenalan%20atau%20berdiskusi."
+                href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baru%20membaca%20cerita%203%20babak%20di%20/apri%20dan%20ingin%20berkenalan%20atau%20berdiskusi."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
+                class="min-h-[46px] px-6 py-3 rounded-full bg-[#00576C] hover:bg-[#06718B] dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
               >
-                <span>💬 Sapa via WhatsApp</span>
+                <span>Sapa Kang Apri via WhatsApp</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/kangaapri/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
+                href="/produk"
+                class="min-h-[46px] px-5 py-3 rounded-full border border-[#00576C]/30 dark:border-cyan-500/40 bg-[#E1F2F8] dark:bg-cyan-950/60 text-[#003543] dark:text-cyan-200 hover:bg-[#d2eaf3] font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>LinkedIn</span>
-                <span>↗</span>
+                <span>Jelajahi 21 Produk</span>
               </a>
-              <a
-                href="https://www.threads.net/@kangaapri"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-cyan-500 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
-              >
-                <span>Threads @kangaapri</span>
-                <span>↗</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-[#D3DFE4] dark:border-slate-800 text-xs font-semibold">
+              <a href="https://www.linkedin.com/in/kangaapri/" target="_blank" rel="noopener noreferrer" class="text-[#00576C] dark:text-cyan-300 hover:underline">
+                LinkedIn ↗
+              </a>
+              <a href="https://www.threads.net/@kangaapri" target="_blank" rel="noopener noreferrer" class="text-[#00576C] dark:text-cyan-300 hover:underline">
+                Threads @kangaapri ↗
+              </a>
+              <a href="/inkarsa" class="text-[#435056] dark:text-slate-400 hover:text-[#00576C] dark:hover:text-cyan-300 hover:underline">
+                Profil Studio INKARSA
               </a>
             </div>
           </div>
 
-          <div class="md:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+          <div class="md:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-[#F1F6F8] dark:bg-slate-950/70 border border-[#D3DFE4] dark:border-slate-800">
             <img
               src="/images/avatar.svg"
               alt="M. Apriyanto Wijaya (Kang Apri)"
               width="96"
               height="96"
-              class="w-24 h-24 rounded-full border-2 border-cyan-500/40 bg-white dark:bg-slate-900 p-1 mb-3 shadow-sm"
+              class="w-24 h-24 rounded-full border-2 border-[#00576C]/40 dark:border-cyan-500/40 bg-white dark:bg-slate-900 p-1 mb-3 shadow-sm"
             />
-            <div class="text-sm font-extrabold text-slate-900 dark:text-white">Kang Apri</div>
-            <div class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">
+            <div class="text-sm font-extrabold text-[#141D21] dark:text-white">Kang Apri</div>
+            <div class="text-xs font-semibold text-[#00576C] dark:text-cyan-400 mt-0.5">
               Zero Server Cost Architect
             </div>
-            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 w-full text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+            <div class="mt-3 pt-3 border-t border-[#D3DFE4] dark:border-slate-800 w-full text-[11px] text-[#435056] dark:text-slate-400 space-y-1">
               <div>Cibeber, Kota Cimahi, Jawa Barat</div>
               <div class="font-mono">+62 821-1831-3655</div>
             </div>
@@ -199,24 +223,26 @@ const seoProps = {
       <!-- Bento Angka Nyata -->
       <section class="space-y-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#00576C] dark:text-cyan-400">
             Jejak Terukur
           </span>
-          <h2 class="type-h2 mt-1">Bento Angka Nyata di Lapangan</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141D21] dark:text-white mt-1">
+            Bento Angka Nyata di Lapangan
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {bentoStats.map((stat) => (
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 shadow-sm flex flex-col justify-between">
               <div>
                 <div class={`text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${stat.accent}`}>
                   {stat.value}
                 </div>
-                <div class="text-xs font-extrabold text-slate-900 dark:text-white mt-1">
+                <div class="text-xs font-extrabold text-[#141D21] dark:text-white mt-1">
                   {stat.label}
                 </div>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+              <p class="text-xs text-[#435056] dark:text-slate-400 mt-3 leading-relaxed">
                 {stat.note}
               </p>
             </div>
@@ -224,34 +250,53 @@ const seoProps = {
         </div>
       </section>
 
-      <!-- 3 Babak Perjalanan Lapangan -->
-      <section class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-              3 Babak Lapangan
+      <!-- Cerita Personal 3 Babak (Editorial Storytelling) -->
+      <section id="cerita-3-babak" class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F7B5F] dark:text-emerald-400">
+            Cerita Personal 3 Babak
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141D21] dark:text-white mt-1 leading-tight">
+            Dari Lapangan Upacara &amp; Dapur Usaha ke{' '}
+            <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-300">
+              Studio INKARSA
             </span>
-            <h2 class="type-h2 mt-1">Dari Lapangan Upacara &amp; Dapur Usaha ke Studio Sistem</h2>
-          </div>
+          </h2>
+          <p class="text-sm text-[#435056] dark:text-slate-300 mt-2 leading-relaxed">
+            Kisah asli di balik kenapa setiap aplikasi di sini dibangun untuk menyelesaikan pekerjaan nyata, bukan sekadar kumpulan teori.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {threeRoles.map((item) => (
-            <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-extrabold text-cyan-700 dark:text-cyan-400 mb-3">
-                  {item.step}
+        <div class="space-y-6">
+          {threeChapters.map((ch) => (
+            <article class="rounded-3xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 p-6 sm:p-8 lg:p-9 shadow-sm space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-950/60 border border-[#B8DCE8] dark:border-cyan-800 text-[#00576C] dark:text-cyan-300 font-mono text-[11px] font-bold">
+                  {ch.step}
                 </span>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 leading-snug">
-                  {item.title}
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {item.desc}
-                </p>
+                <span class="text-xs font-bold text-[#0F7B5F] dark:text-emerald-400">
+                  {ch.eyebrow}
+                </span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                {item.tags.map((t) => (
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#141D21] dark:text-white leading-snug">
+                {ch.title}
+              </h3>
+
+              <!-- Authentic Pull Quote -->
+              <blockquote class="rounded-2xl bg-[#F1F6F8] dark:bg-slate-950 border-l-4 border-[#00576C] dark:border-cyan-400 p-4 sm:p-5 text-sm sm:text-[15px] italic text-[#141D21] dark:text-slate-200 leading-relaxed">
+                {ch.quote}
+              </blockquote>
+
+              <div class="space-y-3.5 text-sm sm:text-[15px] text-[#435056] dark:text-slate-300 leading-relaxed">
+                {ch.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-3 border-t border-[#D3DFE4] dark:border-slate-800">
+                {ch.tags.map((t) => (
+                  <span class="px-2.5 py-1 rounded-lg bg-[#F7FAFC] dark:bg-slate-800 border border-[#D3DFE4] dark:border-slate-700 text-[11px] font-semibold text-[#435056] dark:text-slate-300">
                     {t}
                   </span>
                 ))}
@@ -262,24 +307,26 @@ const seoProps = {
       </section>
 
       <!-- Nilai Hidup & Prinsip Kerja -->
-      <section class="rounded-3xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+      <section class="rounded-3xl bg-[#F1F6F8] dark:bg-slate-900/70 border border-[#D3DFE4] dark:border-slate-800 p-6 sm:p-8 space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#00576C] dark:text-cyan-400">
             Prinsip Kerja
           </span>
-          <h2 class="type-h2 mt-1">3 Nilai yang Dijaga di Setiap Proyek</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141D21] dark:text-white mt-1">
+            3 Nilai yang Dijaga di Setiap Proyek
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           {coreValues.map((v, i) => (
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="text-xs font-mono font-black text-emerald-700 dark:text-emerald-400 mb-2">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 shadow-sm">
+              <div class="text-xs font-mono font-black text-[#0F7B5F] dark:text-emerald-400 mb-2">
                 0{i + 1}
               </div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-1.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-[#141D21] dark:text-white mb-1.5">
                 {v.title}
               </h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#435056] dark:text-slate-300 leading-relaxed">
                 {v.desc}
               </p>
             </div>
@@ -290,33 +337,57 @@ const seoProps = {
       <!-- Now Section: Sekarang Sedang Fokus Apa -->
       <section class="space-y-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F7B5F] dark:text-emerald-400">
             Now Section
           </span>
-          <h2 class="type-h2 mt-1">Sekarang Sedang Fokus Apa?</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141D21] dark:text-white mt-1">
+            Sekarang Sedang Fokus Apa?
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           {nowFocus.map((item) => (
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 shadow-sm flex flex-col justify-between">
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E3F6EE] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800 text-[#0F7B5F] dark:text-emerald-300 text-[10px] font-extrabold mb-2.5">
                   {item.status}
                 </span>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-1.5">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#141D21] dark:text-white mb-1.5">
                   {item.title}
                 </h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p class="text-xs text-[#435056] dark:text-slate-300 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <a href={item.href} class="text-xs font-extrabold text-cyan-700 dark:text-cyan-400 hover:underline">
+              <div class="mt-4 pt-3 border-t border-[#D3DFE4] dark:border-slate-800">
+                <a href={item.href} class="text-xs font-extrabold text-[#00576C] dark:text-cyan-400 hover:underline">
                   {item.cta} →
                 </a>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <!-- Closing Invitation Banner -->
+      <section class="rounded-3xl bg-gradient-to-r from-[#003543] via-[#00576C] to-[#0F7B5F] dark:from-cyan-950 dark:via-slate-900 dark:to-emerald-950 border border-[#00576C]/30 dark:border-cyan-500/30 p-7 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl text-center md:text-left">
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Punya Alur Kerja Manual yang Ingin Dirapikan?
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-50/90 leading-relaxed">
+            Mari ngobrol santai dulu lewat WhatsApp. Ceritakan kondisi di sekolah, organisasi, atau usaha Anda, kita bedah bareng solusinya.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a
+            href="https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20setelah%20membaca%20cerita%20di%20/apri,%20saya%20ingin%20diskusi%20soal%20sistem%20untuk%20kebutuhan%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] px-6 py-3 rounded-full bg-white dark:bg-cyan-400 text-[#003543] dark:text-slate-950 hover:bg-cyan-50 font-bold text-xs sm:text-sm inline-flex items-center justify-center transition-colors shadow-sm"
+          >
+            <span>Ngobrol via WhatsApp</span>
+          </a>
         </div>
       </section>
 
