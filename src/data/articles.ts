@@ -2463,7 +2463,7 @@ Banyak orang mencoba vibecoding lalu berakhir frustrasi, kodenya penuh bug, dan 
 
 Ujian terberat vibecoding bukan saat duduk santai di kamar ber-AC, melainkan saat sistem diuji langsung di lapangan dengan taruhan reputasi.
 
-Proyek mahakarya pertama saya adalah **KOMANDO**, aplikasi manajemen organisasi Paskibra. Laporan administrasi dan penilaian yang biasanya butuh waktu **1 bulan penuh** untuk diselesaikan pengurus, dipangkas menjadi **5 menit siap print!**
+Proyek produk unggulan pertama saya adalah **KOMANDO**, aplikasi manajemen organisasi Paskibra. Laporan administrasi dan penilaian yang biasanya butuh waktu **1 bulan penuh** untuk diselesaikan pengurus, dipangkas menjadi **5 menit siap print!**
 
 Lalu tibalah kejuaraan **FORBASI Cabang Kota Cimahi**. Kami menggunakan sistem **Si Paling Rekap**. 
 
@@ -2655,7 +2655,7 @@ Yuk bagikan ceritamu atau ngobrol santai langsung bareng Kang Apri via WhatsApp 
     tags: ['G-7KAIH', 'MAN Kota Cimahi', 'Otomasi Madrasah', 'Google Apps Script', 'Habit Tracker', 'Sedekah Alumni', 'Gemini Pro'],
     content: `Bagi saya, sekolah bukan sekadar tempat menuntut ilmu lalu dilupakan begitu saja setelah wisuda kelulusan. Sampai hari ini, saya masih rutin menyempatkan diri mampir ke almamater tercinta, **MAN Kota Cimahi (Mankoci)**. Entah sekadar menyapa bapak dan ibu guru untuk merawat silaturahmi, maupun mendampingi adik-adik latihan Paskibra di lapangan upacara.
 
-Dari kebiasaan silaturahmi itulah, sebuah mahakarya sistem lahir.
+Dari kebiasaan silaturahmi itulah, sebuah produk sistem lahir.
 
 Suatu hari, saya mengobrol santai dengan **Pak Kholis Aliyudin, M.Si.**, guru Bimbingan Konseling (BK) saya sejak zaman sekolah dulu. Saya bercerita jujur tentang kesibukan saya di bidang otomasi sistem dan kemampuan membangun aplikasi berbasis ekosistem cloud. Mendengar cerita itu, mata Pak Kholis langsung berbinar. Beliau mengutarakan sebuah keresahan besar yang sedang dihadapi madrasah terkait program karakter bertajuk: **Gerakan 7 Kebiasaan Anak Indonesia Hebat (G-7KAIH)**.
 

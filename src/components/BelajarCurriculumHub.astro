@@ -39,13 +39,13 @@ const accentStyles: Record<
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
       <div>
         <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-400 mb-1">
-          Peta Jalur Belajar · {totalEpisodes} Video Pendek (±5–8 Menit/Video)
+          Peta Jalur Belajar · {totalEpisodes} Video Pendek (±5-8 Menit/Video)
         </div>
         <h2 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white">
           Silabus Bertingkat Sesuai Kemampuan &amp; Kemauan
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Video singkat, padat, dan langsung praktik (bukan berjam-jam). Level 1 aktif sekarang; Level 2–4 dirilis bertahap.
+          Video singkat, padat, dan langsung praktik (bukan berjam-jam). Level 1 aktif sekarang; Level 2-4 dirilis bertahap.
         </p>
       </div>
       <a
@@ -85,7 +85,7 @@ const accentStyles: Record<
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                {lvl.badge} — {lvl.tierName}
+                {lvl.badge} - {lvl.tierName}
               </span>
               <span class={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                 lvl.status === 'ready'
@@ -142,7 +142,7 @@ const accentStyles: Record<
           Skema Adil · Bisa Upgrade Bayar Selisih Kapan Saja
         </div>
         <p id="upgrade-selisih-copy" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-0.5 leading-relaxed">
-          Mulai aman dari <strong>Level 1 (Rp 29.000)</strong> dulu. Kalau nanti cocok dan mau naik ke Level 2 atau All-Access, <strong>cukup tambah selisih harganya saja</strong> — tidak perlu bayar dua kali.
+          Mulai aman dari <strong>Level 1 (Rp 29.000)</strong> dulu. Kalau nanti cocok dan mau naik ke Level 2 atau All-Access, <strong>cukup tambah selisih harganya saja</strong> - tidak perlu bayar dua kali.
         </p>
       </div>
       <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 shrink-0 self-start sm:self-center">
@@ -353,28 +353,28 @@ const accentStyles: Record<
       if (level === 1) {
         if (copyEl) {
           copyEl.innerHTML =
-            '<strong>Akses Level 1 kamu sudah aktif!</strong> Di bawah ini hanya tampil level lanjutan — kalau mau naik ke Level 2 atau All-Access, <strong>cukup bayar selisihnya saja</strong>.';
+            '<strong>Akses Level 1 kamu sudah aktif!</strong> Di bawah ini hanya tampil level lanjutan, kalau mau naik ke Level 2 atau All-Access, <strong>cukup bayar selisihnya saja</strong>.';
         }
         if (bundlePriceEl) bundlePriceEl.textContent = '+Rp 120.000';
         if (bundleNoteEl) bundleNoteEl.textContent = 'Harga khusus upgrade selisih dari Level 1 (sudah dikurangi Rp 29.000)';
       } else if (level === 2) {
         if (copyEl) {
           copyEl.innerHTML =
-            '<strong>Akses Level 1–2 kamu sudah aktif!</strong> Tinggal Level 3 &amp; 4 di bawah ini jika ingin upgrade bayar selisih.';
+            '<strong>Akses Level 1-2 kamu sudah aktif!</strong> Tinggal Level 3 &amp; 4 di bawah ini jika ingin upgrade bayar selisih.';
         }
         if (bundlePriceEl) bundlePriceEl.textContent = '+Rp 90.000';
         if (bundleNoteEl) bundleNoteEl.textContent = 'Harga khusus upgrade selisih ke All-Access dari Level 2';
       } else if (level === 3) {
         if (copyEl) {
           copyEl.innerHTML =
-            '<strong>Akses Level 1–3 kamu sudah aktif!</strong> Tinggal Level 4 (APK Android + OTA) jika ingin melengkapi seluruh seri.';
+            '<strong>Akses Level 1-3 kamu sudah aktif!</strong> Tinggal Level 4 (APK Android + OTA) jika ingin melengkapi seluruh seri.';
         }
         if (bundlePriceEl) bundlePriceEl.textContent = '+Rp 50.000';
         if (bundleNoteEl) bundleNoteEl.textContent = 'Harga khusus upgrade selisih ke All-Access dari Level 3';
       } else {
         if (copyEl) {
           copyEl.innerHTML =
-            'Mulai aman dari <strong>Level 1 (Rp 29.000)</strong> dulu. Kalau nanti cocok dan mau naik ke Level 2 atau All-Access, <strong>cukup tambah selisih harganya saja</strong> — tidak perlu bayar dua kali.';
+            'Mulai aman dari <strong>Level 1 (Rp 29.000)</strong> dulu. Kalau nanti cocok dan mau naik ke Level 2 atau All-Access, <strong>cukup tambah selisih harganya saja</strong> - tidak perlu bayar dua kali.';
         }
         if (bundlePriceEl) bundlePriceEl.textContent = 'Rp 149.000';
         if (bundleNoteEl) bundleNoteEl.textContent = 'Sekali bayar · Upgrade dari L1 cukup +Rp 120.000';

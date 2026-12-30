@@ -31,7 +31,7 @@ export interface CurriculumLevel {
 }
 
 export const ACADEMY_PRICING = {
-  bundleTitle: 'Paket All-Access Early Bird (Level 1–4)',
+  bundleTitle: 'Paket All-Access Early Bird (Level 1-4)',
   bundleSubtitle: 'Kunci Semua 4 Level Lebih Awal · Rilis Bertahap · Bisa Upgrade Bayar Selisih',
   bundlePricePromo: 'Rp 149.000',
   bundlePriceEceran: 'Rp 316.000',
@@ -50,7 +50,7 @@ export const PRODUCTION_SOP = {
     'Resolusi layar 1920x1080 (Full HD), zoom browser/editor 125% agar teks tetap terbaca jelas di HP.',
     'Tutup semua tab pribadi & notifikasi, pastikan tidak ada API Key / token asli yang terlihat di layar.',
     'Gunakan Google Sheet dummy khusus rekaman (bukan data rahasia sekolah/klien asli).',
-    'Jaga durasi tiap video ringkas 5–8 menit (micro-learning) supaya penonton fokus & tidak lelah.',
+    'Jaga durasi tiap video ringkas 5-8 menit (micro-learning) supaya penonton fokus & tidak lelah.',
     'Tes mic 10 detik sebelum rekam penuh dan siapkan file Starter Kit/Prompt di 1 folder episode.',
   ],
   videoFormula: [
@@ -68,7 +68,7 @@ export const PRODUCTION_SOP = {
     },
   ],
   postRecord: [
-    'Potong jeda diam (>2 detik) atau loading lama agar tempo tetap padat 5–8 menit.',
+    'Potong jeda diam (>2 detik) atau loading lama agar tempo tetap padat 5-8 menit.',
     'Export MP4 1080p 30fps dengan volume suara stabil (-14 LUFS).',
     'Upload ke YouTube Unlisted / Google Drive lalu tempel link embed di Portal Belajar.',
     'Lampirkan file pendamping (Starter Kit / Prompt AI) tepat di bawah video.',

@@ -67,7 +67,7 @@ Nah, menurutmu gimana sebagai pembaca? Apakah pencatatan absensi kegiatan di sek
 
 Kalau Anda butuh **Mandor AI Orchestrator** untuk merancang sistem kerja, event, atau organisasi serupa dari nol sampai beres, mari ngobrol santai lewat WhatsApp:
 
-👉 [**Diskusikan Proyek Sistem & Otomasi Anda Bersama Kang Apri via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baca%20seri%20Pelantikan%20PASRIGA%2043%20dengan%20Gemini%20Antigravity.%20Saya%20tertarik%20diskusi%20untuk%20proyek%20serupa%20di%20instansi%20kami.)`
+👉 [**Diskusikan Proyek Sistem & Otomasi Anda Bersama Kang Apri via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20baca%20seri%20Pelantikan%20Paskibra%20SMPN%203%20Cimahi%20dengan%20Gemini%20Antigravity.%20Saya%20tertarik%20diskusi%20untuk%20proyek%20serupa%20di%20instansi%20kami.)`
   },
   {
     id: '49',
@@ -129,7 +129,7 @@ Nah, menurutmu gimana sebagai pembaca? Apakah laporan semester atau laporan kine
 
 Jika Anda membutuhkan **Mandor AI Orchestrator** untuk menyulap data spreadsheet Anda menjadi presentasi web berkelas dan bebas pusing revisi, yuk ngobrol lewat WhatsApp:
 
-👉 [**Konsultasi Pembuatan Presentasi Data & Dashboard via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20lihat%20presentasi%20laporan%206%20bulan%20PASRIGA%2043.%20Boleh%20diskusi%20untuk%20bikin%20presentasi%20data%20serupa%20di%20tempat%20kami?)`
+👉 [**Konsultasi Pembuatan Presentasi Data & Dashboard via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20lihat%20presentasi%20laporan%206%20bulan%20Paskibra%20SMPN%203%20Cimahi.%20Boleh%20diskusi%20untuk%20bikin%20presentasi%20data%20serupa%20di%20tempat%20kami?)`
   },
   {
     id: '50',
@@ -191,7 +191,7 @@ Nah, menurutmu gimana sebagai pembaca? Pernah mengalami momen acara penghargaan 
 
 Jika Anda ingin menghadirkan layar panggung interaktif yang tersambung rapi dengan database peserta dan membutuhkan **Mandor AI Orchestrator** untuk mengawalnya, mari diskusi lewat WhatsApp:
 
-👉 [**Konsultasi Sistem Panggung & Event Interaktif via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20dengan%20sistem%20layar%20pemanggilan%20panggung%20seperti%20PASRIGA%2043%20untuk%20acara%20kami.)`
+👉 [**Konsultasi Sistem Panggung & Event Interaktif via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20dengan%20sistem%20layar%20pemanggilan%20panggung%20seperti%20Paskibra%20SMPN%203%20Cimahi%20untuk%20acara%20kami.)`
   },
   {
     id: '51',
@@ -255,7 +255,7 @@ Nah, menurutmu gimana sebagai pembaca? Berapa hari biasanya waktu yang habis di 
 
 Jika Anda butuh bantuan **Mandor AI Orchestrator** untuk merancang sistem generator rapor otomatis langsung dari spreadsheet Anda, silakan hubungi saya lewat WhatsApp:
 
-👉 [**Konsultasi Sistem Rapor & Laporan Otomatis via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20dengan%20sistem%20cetak%2060%20rapor%20A4%20otomatis%20seperti%20di%20PASRIGA%2043.%20Boleh%20diskusi%20Kang?)`
+👉 [**Konsultasi Sistem Rapor & Laporan Otomatis via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20tertarik%20dengan%20sistem%20cetak%2060%20rapor%20A4%20otomatis%20seperti%20di%20Paskibra%20SMPN%203%20Cimahi.%20Boleh%20diskusi%20Kang?)`
   },
   {
     id: '52',
@@ -293,7 +293,7 @@ Dengan memperlakukan desain cetak sebagai output terprogram bersama Gemini Antig
     <figcaption>Hasil nyata Banner Pelantikan Paskibra Angkatan 43 ukuran 4x2 meter beresolusi tinggi yang diproduksi siap cetak tanpa pecah.</figcaption>
   </figure>
   <figure class="article-figure-desktop">
-    <span class="article-frame-tag">Suasana Lapangan PASRIGA</span>
+    <span class="article-frame-tag">Suasana Lapangan Paskibra SMPN 3 Cimahi</span>
     <img src="/images/pelantikan-43/dokumentasi-latihan-02.jpg" alt="Dokumentasi Pasukan Paskibra SMPN 3 Cimahi" loading="lazy" />
     <figcaption>Konsistensi identitas visual acara dari aplikasi digital, nametag dada, sertifikat, hingga panggung utama 4x2 meter.</figcaption>
   </figure>
@@ -697,6 +697,6 @@ Nah, menurutmu gimana sebagai pembaca setelah melihat kesebelas sistem yang berh
 
 Ingat satu hal: **tidak akan ada permintaan kalau tidak ada penawaran.** Jika Anda ingin saya hadir sebagai **Mandor AI Orchestrator** untuk merancang, mengawal, dan mengeksekusi proyek sistem atau acara serupa sampai benar benar berjalan rapi di tempat Anda, pintu diskusi selalu terbuka lewat WhatsApp:
 
-👉 [**Undang Kang Apri Jadi Mandor AI Orchestrator Proyek Anda via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20sudah%20baca%20seri%20lengkap%2011%20artikel%20Pelantikan%20PASRIGA%2043%20dengan%20Gemini%20Antigravity.%20Saya%20ingin%20berdiskusi%20untuk%20proyek%20serupa%20di%20instansi/bisnis%20kami.)`
+👉 [**Undang Kang Apri Jadi Mandor AI Orchestrator Proyek Anda via WhatsApp (+62 821-1831-3655)**](https://wa.me/6282118313655?text=Halo%20Kang%20Apri,%20saya%20sudah%20baca%20seri%20lengkap%2011%20artikel%20Pelantikan%20Paskibra%20SMPN%203%20Cimahi%20dengan%20Gemini%20Antigravity.%20Saya%20ingin%20berdiskusi%20untuk%20proyek%20serupa%20di%20instansi/bisnis%20kami.)`
   },
 ];
