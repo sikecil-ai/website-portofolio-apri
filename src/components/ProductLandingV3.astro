@@ -25,6 +25,8 @@ const isTrah = project.slug === 'trah-nusantara-aplikasi-silsilah-keluarga';
 const isKarya = project.slug === 'karyapulse-hr-presensi-shift-payroll';
 const isRobot = project.slug === 'ai-content-factory-robot-pembuat-materi';
 const isNoviar = project.slug === 'noviar-partners-website-firma-hukum';
+const isSaasHub = project.slug === 'saas-portal-hub-multi-tenant';
+const isApex = project.slug === 'apex-node-executive-command-center';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -302,6 +304,70 @@ const noviarHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const saasHubHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Arsitektur Central Kitchen · 100% Isolasi Database Per Klien · Rp 0 Server',
+  titleStart: 'Kelola Banyak Klien',
+  titleItalic: 'Multi-Tenant SaaS',
+  titleEnd: 'dari 1 Konsol Admin',
+  subtitle:
+    'Satu dashboard Super Admin untuk mendaftarkan sekolah/klien baru, auto-provisioning Google Sheets & Drive terisolasi, menerima pendaftaran publik mandiri, hingga mengelola Kanban Sales CRM 2-arah.',
+  primaryCta: 'Konsultasi Arsitektur Hub',
+  secondaryCta: 'Lihat Portal Registrasi',
+  heroImg: '/images/heroes/hero-robot-materi.png',
+  heroAlt: 'Tim operasional SaaS Indonesia mengelola banyak tenant sekolah dari satu konsol admin',
+  trust: [
+    { val: '100%', title: 'Isolasi Per Klien', desc: '1 Spreadsheet & 1 folder Drive terpisah per sekolah agar data tidak tercampur.' },
+    { val: 'Detik', title: 'Auto-Provisioning', desc: 'Memangkas setup manual 30-60 menit per tenant menjadi approval 1-klik.' },
+    { val: '2-Arah', title: 'Sales CRM Terpadu', desc: 'Kanban prospek, generator PDF penawaran, dan status aktivasi di satu tempat.' },
+    { val: 'Rp 0', title: 'Biaya Sewa Server', desc: 'Berjalan penuh di ekosistem Google Workspace tanpa tagihan VPS bulanan.' },
+  ],
+  storyBadge: 'Infrastruktur Inti · Ekosistem Multi-SaaS INKARSA',
+  storyHeadline: 'Dibangun untuk Menangani Pertumbuhan Klien Tanpa Repot Copy-Paste Manual',
+  storyBody:
+    'Saat klien sekolah dan organisasi bertambah (MAN Kota Cimahi, SMPN 3 Cimahi, SMK SGC), menyalin Spreadsheet dan menyambungkan konfigurasi satu per satu makan 30-60 menit dan rawan salah link. SaaS Portal Hub menyatukan seluruh orkestrasi Central Kitchen, Form Pendaftaran Publik, dan CRM ke dalam satu konsol.',
+  honestLimit:
+    'Optimal untuk puluhan hingga ratusan tenant skala sekolah atau UMKM dengan traffic harian wajar. Jika menembus ribuan tenant aktif serentak, registry disarankan bermigrasi ke Supabase/PostgreSQL.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+  priceSub: catalogItem?.priceNote || 'Custom Arsitektur Multi-Tenant / White-Label Boilerplate (Sekali Bayar)',
+  priceBullets: [
+    'Master Registry Multi-App (Composite Key) + Auto-Provisioning Drive & Sheets',
+    'Portal Pendaftaran Publik mandiri (cek slug live) + Modal Edit Tenant',
+    'Integrasi Kanban Sales CRM 2-arah + pendampingan arsitektur bersama Kang Apri',
+  ],
+};
+
+const apexHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Sunlit Warm Modernism · 5-Second Morning View · FCP < 1,5 Detik',
+  titleStart: 'Command Center',
+  titleItalic: '4 Pilar Hidup',
+  titleEnd: '& Bisnis Anti-Burnout',
+  subtitle:
+    'Satu layar eksekutif pribadi untuk melihat 3 prioritas terpenting (< 2 Jam Rule) dalam 5 detik tiap pagi, lengkap dengan AI Executive Triage, blok fokus 90 menit, dan Game Reward Gate disiplin layar.',
+  primaryCta: 'Konsultasi Executive OS',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-apex-node.png',
+  heroAlt: 'Founder muda Indonesia memantau 4 pilar prioritas harian lewat Apex Node OS di HP',
+  trust: [
+    { val: '5 Detik', title: 'Morning View Tenang', desc: 'Langsung tahu 3 tugas terpenting hari ini tanpa tenggelam di grup WA.' },
+    { val: '< 2 Jam', title: 'Aturan Sprint Fokus', desc: 'Memecah pekerjaan besar menjadi aksi konkret yang tuntas di bawah 2 jam.' },
+    { val: '90 Mnt', title: 'Blok Deep Work', desc: 'Dilengkapi Game Reward Gate agar disiplin layar dan istirahat tetap seimbang.' },
+    { val: 'Rp 0', title: 'Biaya Server Dasar', desc: 'Tersinkronisasi dengan Google Calendar API v3, Sheets pribadi & Gemini AI.' },
+  ],
+  storyBadge: 'Sistem Operasi Pribadi · Sunlit Warm Modernism',
+  storyHeadline: 'Mengakhiri Decision Fatigue & Context Switching Saat Mengawal Banyak Peran',
+  storyBody:
+    'Mengelola kepelatihan, pengembangan SaaS, bisnis, dan komitmen ruhiyah sekaligus mudah memecah fokus dan memicu burnout. Apex Node OS merangkum 4 pilar kunci ke dalam layar Desktop 1440px dan Mobile Companion 390px yang tenang, cepat (< 1,5 detik), dan 100% privat di akun Google Anda.',
+  honestLimit:
+    'Dirancang khusus sebagai Personal/Executive Operating System (single-owner). Untuk kolaborasi proyek tim besar di atas 20 orang, tetap disarankan memakai tool manajemen tim terpisah.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+  priceSub: catalogItem?.priceNote || 'Custom Personal Executive OS (Sekali Bayar, Rp 0 Biaya Server)',
+  priceBullets: [
+    'Custom 4 pilar prioritas hidup/bisnis & antarmuka Desktop 1440px + Mobile 390px',
+    'Koneksi Google Calendar API v3, Master DB Sheets & AI Omnibox Triage',
+    'Setup Focus Timer 90 menit, Game Reward Gate & SSOT Hub 1-pintu milik sendiri',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -312,9 +378,13 @@ const activeHeroMeta = isTahfidz
         ? robotHeroMeta
         : isNoviar
           ? noviarHeroMeta
-          : heroMeta;
+          : isSaasHub
+            ? saasHubHeroMeta
+            : isApex
+              ? apexHeroMeta
+              : heroMeta;
 
-const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar)
+const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -946,6 +1016,86 @@ const secondaryExternal = secondaryHref.startsWith('http');
             <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800">
               <div class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300 mb-1.5">Pratinjau Pesan WhatsApp Formal</div>
               <p id="sim-nv-msg" class="text-xs font-mono text-[#141D21] dark:text-slate-200 leading-relaxed whitespace-pre-line">Yth. Tim Advokat, saya ingin mengajukan permohonan konsultasi terkait Hukum Korporasi &amp; Kontrak Bisnis (Urgensi: Jadwal Konsultasi Minggu Ini). Mohon informasi ketersediaan jadwal pertemuan. Terima kasih.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isSaasHub && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Auto-Provisioning Tenant
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Ketik Nama Sekolah &amp; Lihat <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Workspace Terisolasi</span> Instan
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Uji alur pendaftaran tenant di samping. Lihat bagaimana SaaS Portal Hub membentuk slug unik, tautan portal, dan status isolasi Spreadsheet secara otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <label for="sim-sh-name" class="block text-xs font-bold text-[#141D21] dark:text-slate-200 mb-1.5">Nama Sekolah / Organisasi Demo</label>
+              <input id="sim-sh-name" type="text" value="SMAN 2 Cimahi" placeholder="Contoh: SMAN 2 Cimahi" class="w-full rounded-xl border border-[#D3DFE4] dark:border-slate-700 bg-[#F7FAFC] dark:bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-[#141D21] dark:text-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-3.5 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[10px] font-bold uppercase text-[#64748B] dark:text-slate-400">Slug &amp; Portal Unik</div>
+                <div id="sim-sh-url" class="text-xs font-mono font-bold text-[#00576C] dark:text-cyan-300 mt-1 break-all">sites.google.com/view/1-komando/sman2cimahi</div>
+              </div>
+              <div class="rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-3.5 border border-[#A7F3D0] dark:border-emerald-500/30">
+                <div class="text-[10px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Database Terisolasi</div>
+                <div id="sim-sh-db" class="text-xs font-bold text-[#064E3B] dark:text-emerald-200 mt-1">DB_KOMANDO_sman2cimahi.gsheet ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isApex && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/15 border border-[#A7F3D0] dark:border-emerald-500/30 text-[#0F7B5F] dark:text-emerald-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Morning View &amp; Reward Gate
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Centang <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Top 3 Tasks</span> untuk Buka Game Reward Gate
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Setiap tugas dirancang tuntas di bawah 2 jam. Klik ketiga prioritas di samping untuk melihat bagaimana Apex Node OS menjaga ritme Deep Work sebelum membuka waktu hiburan.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#D3DFE4] dark:border-slate-800">
+              <span class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Top 3 Prioritas (&lt; 2 Jam Rule)</span>
+              <span id="sim-ap-gate" class="px-3 py-1 rounded-full bg-[#FFFBEB] dark:bg-amber-500/15 border border-[#FCD34D] dark:border-amber-500/30 text-[#92400E] dark:text-amber-300 text-xs font-bold">
+                Reward Gate: TERKUNCI (1/3)
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              {[
+                { label: 'Pilar Bisnis: Review 2 Proposal Klien & Follow-Up WA', dur: '45 menit', done: true },
+                { label: 'Pilar Tech: Deploy Update Modul & Cek Telemetry', dur: '90 menit', done: false },
+                { label: 'Pilar Ruhiyah & Fisik: Tilawah Harian + Jalan Pagi', dur: '30 menit', done: false },
+              ].map((t) => (
+                <button
+                  type="button"
+                  data-done={t.done ? '1' : '0'}
+                  class={`sim-ap-task w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
+                    t.done
+                      ? 'bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+                      : 'bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#141D21] dark:text-slate-200'
+                  }`}
+                >
+                  <span class="text-xs font-bold">{t.label}</span>
+                  <span class="sim-ap-badge text-[10px] font-bold shrink-0">{t.done ? '✓ Tuntas' : t.dur}</span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -1745,6 +1895,51 @@ const secondaryExternal = secondaryHref.startsWith('http');
       sel.addEventListener('change', updateNoviarSim);
     });
     updateNoviarSim();
+
+    // 2I. Simulator SaaS Portal Hub (Provisioning Tenant)
+    const shName = document.getElementById('sim-sh-name');
+    const shUrl = document.getElementById('sim-sh-url');
+    const shDb = document.getElementById('sim-sh-db');
+    function updateSaasHubSim() {
+      if (!shName || !shUrl || !shDb) return;
+      const slug = (shName.value || 'sman2cimahi').toLowerCase().replace(/[^a-z0-9]/g, '') || 'demo';
+      shUrl.textContent = 'sites.google.com/view/1-komando/' + slug;
+      shDb.textContent = 'DB_KOMANDO_' + slug + '.gsheet ✓';
+    }
+    if (shName && shName.dataset.bound !== '1') {
+      shName.dataset.bound = '1';
+      shName.addEventListener('input', updateSaasHubSim);
+    }
+    updateSaasHubSim();
+
+    // 2J. Simulator Apex Node OS (Top 3 Tasks -> Game Reward Gate)
+    const apTasks = Array.from(document.querySelectorAll('.sim-ap-task'));
+    const apGate = document.getElementById('sim-ap-gate');
+    function updateApexSim() {
+      if (!apTasks.length || !apGate) return;
+      let done = 0;
+      apTasks.forEach((b) => { if (b.dataset.done === '1') done++; });
+      const unlocked = done === apTasks.length;
+      apGate.textContent = unlocked ? 'Reward Gate: TERBUKA ✓ (3/3)' : `Reward Gate: TERKUNCI (${done}/3)`;
+      apGate.className = unlocked
+        ? 'px-3 py-1 rounded-full bg-[#E3F6EE] dark:bg-emerald-500/20 border border-[#0F7B5F] dark:border-emerald-400 text-[#0F7B5F] dark:text-emerald-300 text-xs font-bold'
+        : 'px-3 py-1 rounded-full bg-[#FFFBEB] dark:bg-amber-500/15 border border-[#FCD34D] dark:border-amber-500/30 text-[#92400E] dark:text-amber-300 text-xs font-bold';
+    }
+    apTasks.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const nextDone = btn.dataset.done !== '1';
+        btn.dataset.done = nextDone ? '1' : '0';
+        btn.className = nextDone
+          ? 'sim-ap-task w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer bg-[#E3F6EE] dark:bg-emerald-500/15 border-[#0F7B5F] dark:border-emerald-500 text-[#064E3B] dark:text-emerald-200'
+          : 'sim-ap-task w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer bg-[#F7FAFC] dark:bg-slate-900 border-[#D3DFE4] dark:border-slate-700 text-[#141D21] dark:text-slate-200';
+        const badge = btn.querySelector('.sim-ap-badge');
+        if (badge) badge.textContent = nextDone ? '✓ Tuntas' : 'Klik Tuntaskan';
+        updateApexSim();
+      });
+    });
+    updateApexSim();
 
     // 3. Module Switcher
     const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
