@@ -21,6 +21,8 @@ const isIuran = project.slug === 'iuran-kas-digital-pelantikan-43';
 const isKasir = project.slug === 'si-paling-kasir-fnb-pos-inventory';
 const isThreads = project.slug === 'si-paling-threads-auto-publisher';
 const isTahfidz = project.slug === 'tahfidz-pro-sistem-hafalan-quran';
+const isTrah = project.slug === 'trah-nusantara-aplikasi-silsilah-keluarga';
+const isKarya = project.slug === 'karyapulse-hr-presensi-shift-payroll';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -170,9 +172,79 @@ const tahfidzHeroMeta: HeroMetaConfig = {
   ],
 };
 
-const activeHeroMeta = isTahfidz ? tahfidzHeroMeta : heroMeta;
+const trahHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Arsitektur DAG Lintas 7 Generasi · Privasi Penuh di Google Drive Keluarga',
+  titleStart: 'Silsilah Keluarga',
+  titleItalic: '7 Generasi',
+  titleEnd: '& Kalkulator Mahram',
+  subtitle:
+    'Abadikan sejarah keluarga besar lintas 7 generasi dalam pohon silsilah interaktif Desktop & Mobile, lengkap dengan Kalkulator Kekerabatan/Mahram, Focus Node, dan agenda haul tanpa biaya server tahunan.',
+  primaryCta: 'Konsultasi Trah Keluarga',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-tahfidz-pro.png',
+  heroAlt: 'Keluarga Indonesia berbaju batik modern tersenyum mengecek pohon silsilah digital di HP',
+  trust: [
+    { val: '7 Generasi', title: 'Pohon DAG Interaktif', desc: 'Mendukung pernikahan antar-kerabat (pedigree collapse) tanpa bagan rusak.' },
+    { val: 'Instan', title: 'Kalkulator Mahram', desc: 'Pilih 2 nama kerabat untuk cek hubungan nasab & status mahram otomatis.' },
+    { val: '2 Mode', title: 'Simpel & Detail', desc: 'Kartu vertikal ramah orang tua di HP plus bagan Focus Node di desktop.' },
+    { val: 'Rp 0', title: 'Biaya Server Tahunan', desc: 'Database tersimpan privat di akun Google perwakilan keluarga sendiri.' },
+  ],
+  storyBadge: 'Cerita Lapangan · Pemetaan Trah Besar 7 Generasi',
+  storyHeadline: 'Menjaga Silaturahmi & Kejelasan Nasab Saat Halalbihalal Keluarga Besar',
+  storyBody:
+    'Keluarga besar dengan ratusan jiwa lintas 7 generasi sering kebingungan saat ditanya hubungan kekerabatan atau status mahram, sementara bagan CorelDraw/PDF statis cepat usang tiap ada kelahiran atau pernikahan baru. Trah Nusantara memetakan silsilah dengan graf DAG yang mudah diperbarui pengurus trah.',
+  honestLimit:
+    'Sangat nyaman untuk keluarga besar skala 100 hingga 1.500 jiwa. Untuk trah di atas 3.000 jiwa dalam satu tampilan penuh, disarankan memakai mode Focus Node agar browser HP tetap ringan.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 1.750.000',
+  priceSub: catalogItem?.priceNote || 'Sekali Bayar untuk Keluarga Besar / Yayasan (Rp 0 Sewa Server)',
+  priceBullets: [
+    'Konversi data silsilah lama ke database DAG Google Sheets milik keluarga',
+    'Tampilan Desktop & Mobile lengkap dengan Kalkulator Mahram & Agenda Haul',
+    'Hak edit khusus pengurus trah + panduan update data kelahiran/pernikahan baru',
+  ],
+};
 
-const secondaryHref = (isThreads || isTahfidz)
+const karyaHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Konsol Desktop HR & Payroll · Optimal 15-100 Karyawan · PPh 21 TER',
+  titleStart: 'Presensi 3 Shift &',
+  titleItalic: 'Payroll PPh 21',
+  titleEnd: 'Selesai Hitungan Menit',
+  subtitle:
+    'Pangkas kerja manual rekap absensi dan hitung gaji 50 karyawan dari 3-4 hari kerja jadi hitungan menit. Dilengkapi Roster 3 Shift + WFA, Anti Fake GPS radius 100m, PPh 21 TER PP 58/2023, dan slip gaji WA.',
+  primaryCta: 'Jadwalkan Demo HRD',
+  secondaryCta: 'Baca Studi Kasus',
+  heroImg: '/images/heroes/hero-rekap-person.png',
+  heroAlt: 'Tim HRD profesional Indonesia tersenyum mengelola jadwal shift dan payroll di KaryaPulse',
+  trust: [
+    { val: '50 Staf', title: 'Skala Optimal UKM', desc: 'Mendukung komposisi pegawai Tetap, Kontrak, dan Harian secara terpadu.' },
+    { val: 'Menit', title: 'Pangkas 3-4 Hari Rekap', desc: 'Log absen, keterlambatan, dan lembur 1.5x/2.0x langsung masuk payroll.' },
+    { val: '100m', title: 'Anti Fake GPS', desc: 'Validasi geofencing radius kantor + deteksi Mock Location anti-titip absen.' },
+    { val: 'PP 58/2023', title: 'PPh 21 TER & CSV Bank', desc: 'Slip gaji PDF kirim WA/Email plus ekspor transfer BCA, Mandiri, dan BRI.' },
+  ],
+  storyBadge: 'Arsitektur HR Modern · Regulasi Indonesia',
+  storyHeadline: 'Membebaskan HRD dari Lembur 3 Hari Tiap Akhir Bulan',
+  storyBody:
+    'Perusahaan berkembang dengan 3 shift kerja (Pagi, Siang, Malam) sering terjebak mencocokkan log absensi, lembur, keterlambatan, dan pajak PPh 21 secara manual di akhir bulan. KaryaPulse menyatukan dashboard HR desktop, presensi anti Fake GPS, kalkulasi PPh 21 TER, hingga slip gaji PDF siap kirim WA tanpa biaya langganan per-karyawan.',
+  honestLimit:
+    'Dirancang ideal untuk UKM dan perusahaan berkembang skala 15 hingga 100 karyawan. Untuk korporasi di atas 300 karyawan multi-cabang dengan kebutuhan integrasi ERP enterprise, disarankan arsitektur backend cloud khusus.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+  priceSub: catalogItem?.priceNote || 'Sekali Bayar untuk Operasional HRD Kantor (Bebas Sewa Per-User)',
+  priceBullets: [
+    'Konsol Desktop HR + Mobile Presensi Geofencing 100m anti Fake GPS',
+    'Setup Roster 3 Shift, formula lembur, PPh 21 TER PP 58/2023 & BPJS',
+    'Template Slip Gaji PDF (WA/Email) + Export CSV BCA/Mandiri/BRI + UAT HRD',
+  ],
+};
+
+const activeHeroMeta = isTahfidz
+  ? tahfidzHeroMeta
+  : isTrah
+    ? trahHeroMeta
+    : isKarya
+      ? karyaHeroMeta
+      : heroMeta;
+
+const secondaryHref = (isThreads || isTahfidz || isTrah || isKarya)
   ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
   : (project.demoUrl || '#simulasi');
 const secondaryExternal = secondaryHref.startsWith('http');
@@ -606,6 +678,116 @@ const secondaryExternal = secondaryHref.startsWith('http');
               </div>
               <div class="mt-4 pt-3 border-t border-[#D3DFE4] dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400">
                 Langsung siap cetak Syahadah A4 berbingkai kaligrafi resmi lembaga.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isTrah && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Kalkulator Mahram
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Cek <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Hubungan Nasab</span> &amp; Status Mahram Instan
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Pilih contoh kerabat di samping untuk melihat bagaimana Trah Nusantara menelusuri jalur keturunan DAG dan menampilkan panggilan serta status mahram secara otomatis.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-trah-idx="0" class="sim-trah-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer">
+                Adik Kandung Ibu (Bibi)
+              </button>
+              <button type="button" data-trah-idx="1" class="sim-trah-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Anak dari Paman (Sepupu)
+              </button>
+              <button type="button" data-trah-idx="2" class="sim-trah-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer">
+                Anak dari Kakak (Keponakan)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-[#F7FAFC] dark:bg-slate-900 p-4 border border-[#D3DFE4] dark:border-slate-800">
+                <div class="text-[11px] font-bold uppercase text-[#64748B] dark:text-slate-400">Relasi &amp; Panggilan</div>
+                <div id="sim-trah-rel" class="p3-headline text-lg font-bold text-[#141D21] dark:text-white mt-1">Bibi / Tante (Saudari Ibu)</div>
+                <div id="sim-trah-path" class="text-xs text-[#435056] dark:text-slate-400 mt-1">Jalur DAG: Anda → Ibu → Kakek/Nenek → Saudari Ibu</div>
+              </div>
+              <div class="rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-4 border border-[#A7F3D0] dark:border-emerald-500/30" id="sim-trah-box">
+                <div class="text-[11px] font-bold uppercase text-[#0F7B5F] dark:text-emerald-300">Status Mahram</div>
+                <div id="sim-trah-mahram" class="p3-headline text-lg font-bold text-[#064E3B] dark:text-emerald-200 mt-1">MAHRAM MUABBAD (Nasab)</div>
+                <div id="sim-trah-note" class="text-xs text-[#064E3B]/80 dark:text-emerald-200/80 mt-1">Termasuk mahram selamanya karena hubungan darah langsung.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isKarya && (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 border border-[#B8DCE8] dark:border-cyan-500/30 text-[#00576C] dark:text-cyan-300 p3-label text-xs font-bold uppercase tracking-wider">
+              Simulasi Interaktif · Payslip &amp; PPh 21 TER
+            </span>
+            <h2 class="p3-headline text-2xl lg:text-3xl font-bold text-[#141D21] dark:text-white leading-tight">
+              Simulasi <span class="p3-serif italic font-normal text-[#00576C] dark:text-cyan-300">Take Home Pay</span> &amp; Lembur Otomatis
+            </h2>
+            <p class="p3-body text-sm sm:text-base text-[#435056] dark:text-slate-300 leading-relaxed">
+              Geser Gaji Pokok, Jam Lembur, dan Keterlambatan di samping untuk melihat estimasi <strong>Slip Gaji Resmi</strong> termasuk potongan BPJS &amp; PPh 21 TER secara real-time.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 space-y-4 shadow-sm">
+              <div class="text-xs font-bold text-[#00576C] dark:text-cyan-300 uppercase tracking-wider">Komponen Gaji Pegawai</div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Gaji Pokok + Tunjangan</span>
+                  <span id="sim-kp-gaji-val" class="font-mono font-bold text-[#00576C] dark:text-cyan-300">Rp 5.500.000</span>
+                </div>
+                <input id="sim-kp-gaji" type="range" min="3000000" max="15000000" step="250000" value="5500000" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Total Jam Lembur</span>
+                  <span id="sim-kp-lembur-val" class="font-mono font-bold text-[#0F7B5F] dark:text-emerald-300">10 jam</span>
+                </div>
+                <input id="sim-kp-lembur" type="range" min="0" max="40" step="2" value="10" class="w-full accent-[#0F7B5F] dark:accent-emerald-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#435056] dark:text-slate-300 font-medium">Terlambat (&gt; Grace 15m)</span>
+                  <span id="sim-kp-telat-val" class="font-mono font-bold text-[#92400E] dark:text-amber-300">1 kali</span>
+                </div>
+                <input id="sim-kp-telat" type="range" min="0" max="10" step="1" value="1" class="w-full accent-[#00576C] dark:accent-cyan-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-6 rounded-2xl border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-950 p-5 flex flex-col justify-between shadow-sm">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#0F7B5F] dark:text-emerald-300 uppercase tracking-wider">Preview Slip Gaji</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#E1F2F8] dark:bg-cyan-500/15 text-[#00576C] dark:text-cyan-300 text-[10px] font-bold">PPh 21 TER</span>
+                </div>
+                <div class="text-xs flex justify-between text-[#435056] dark:text-slate-300">
+                  <span>Upah Lembur</span>
+                  <span id="sim-kp-lembur-rp" class="font-mono font-bold text-[#0F7B5F] dark:text-emerald-300">+Rp 476.879</span>
+                </div>
+                <div class="text-xs flex justify-between text-[#435056] dark:text-slate-300">
+                  <span>BPJS + PPh 21 TER + Telat</span>
+                  <span id="sim-kp-pot-rp" class="font-mono font-bold text-rose-600 dark:text-rose-400">-Rp 244.884</span>
+                </div>
+                <div class="rounded-xl bg-[#E1F2F8] dark:bg-cyan-500/15 p-3.5 border border-[#B8DCE8] dark:border-cyan-500/30 mt-2">
+                  <div class="text-[11px] text-[#003543] dark:text-cyan-200 font-semibold">Take Home Pay (Gaji Bersih)</div>
+                  <div id="sim-kp-thp" class="p3-headline text-2xl font-bold text-[#00576C] dark:text-cyan-300 tabular-nums mt-0.5">Rp 5.731.995</div>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-[#D3DFE4] dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400">
+                Siap ekspor slip PDF ke WA &amp; CSV transfer BCA/Mandiri/BRI.
               </div>
             </div>
           </div>
@@ -1270,6 +1452,89 @@ const secondaryExternal = secondaryHref.startsWith('http');
       inp.addEventListener('input', updateTahfidzSim);
     });
     updateTahfidzSim();
+
+    // 2E. Simulator Trah Nusantara (Kalkulator Mahram)
+    const trahBtns = Array.from(document.querySelectorAll('.sim-trah-btn'));
+    const trahData = [
+      {
+        rel: 'Bibi / Tante (Saudari Ibu)',
+        path: 'Jalur DAG: Anda → Ibu → Kakek/Nenek → Saudari Ibu',
+        mahram: 'MAHRAM MUABBAD (Nasab)',
+        note: 'Termasuk mahram selamanya karena hubungan darah langsung.',
+        isMahram: true,
+      },
+      {
+        rel: 'Sepupu (Anak dari Paman)',
+        path: 'Jalur DAG: Anda → Ayah → Kakek → Paman → Sepupu',
+        mahram: 'BUKAN MAHRAM (Non-Mahram)',
+        note: 'Bukan mahram menurut fiqih; wajib menjaga adab hijab dan jabat tangan.',
+        isMahram: false,
+      },
+      {
+        rel: 'Keponakan (Anak dari Kakak)',
+        path: 'Jalur DAG: Anda → Orang Tua → Kakak Kandung → Keponakan',
+        mahram: 'MAHRAM MUABBAD (Nasab)',
+        note: 'Termasuk mahram selamanya karena keturunan langsung saudara kandung.',
+        isMahram: true,
+      },
+    ];
+    trahBtns.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.trahIdx || 0);
+        const item = trahData[idx] || trahData[0];
+        trahBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'sim-trah-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#00576C] dark:bg-cyan-400 text-white dark:text-slate-950 cursor-pointer'
+            : 'sim-trah-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#F1F6F8] dark:bg-slate-800 text-[#435056] dark:text-slate-300 border border-[#D3DFE4] dark:border-slate-700 cursor-pointer';
+        });
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('sim-trah-rel', item.rel);
+        setT('sim-trah-path', item.path);
+        setT('sim-trah-mahram', item.mahram);
+        setT('sim-trah-note', item.note);
+        const box = document.getElementById('sim-trah-box');
+        if (box) {
+          box.className = item.isMahram
+            ? 'rounded-xl bg-[#E3F6EE] dark:bg-emerald-500/15 p-4 border border-[#A7F3D0] dark:border-emerald-500/30'
+            : 'rounded-xl bg-[#FFFBEB] dark:bg-amber-500/15 p-4 border border-[#FCD34D] dark:border-amber-500/30';
+        }
+      });
+    });
+
+    // 2F. Simulator KaryaPulse (Payslip & PPh 21 TER)
+    const kpGaji = document.getElementById('sim-kp-gaji');
+    const kpLembur = document.getElementById('sim-kp-lembur');
+    const kpTelat = document.getElementById('sim-kp-telat');
+    function updateKaryaSim() {
+      if (!kpGaji || !kpLembur || !kpTelat) return;
+      const gaji = Number(kpGaji.value);
+      const jam = Number(kpLembur.value);
+      const telat = Number(kpTelat.value);
+      const lemburRp = Math.round((gaji / 173) * 1.5 * jam);
+      const bruto = gaji + lemburRp;
+      const bpjs = Math.round(gaji * 0.03);
+      const terRate = bruto <= 5400000 ? 0 : bruto <= 6500000 ? 0.005 : bruto <= 9000000 ? 0.015 : 0.03;
+      const pph21 = Math.round(bruto * terRate);
+      const dendaTelat = telat * 25000;
+      const totalPot = bpjs + pph21 + dendaTelat;
+      const thp = Math.max(0, bruto - totalPot);
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('sim-kp-gaji-val', 'Rp ' + gaji.toLocaleString('id-ID'));
+      setT('sim-kp-lembur-val', jam + ' jam');
+      setT('sim-kp-telat-val', telat + ' kali');
+      setT('sim-kp-lembur-rp', '+Rp ' + lemburRp.toLocaleString('id-ID'));
+      setT('sim-kp-pot-rp', '-Rp ' + totalPot.toLocaleString('id-ID'));
+      setT('sim-kp-thp', 'Rp ' + thp.toLocaleString('id-ID'));
+    }
+    [kpGaji, kpLembur, kpTelat].forEach((inp) => {
+      if (!inp || inp.dataset.bound === '1') return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('input', updateKaryaSim);
+    });
+    updateKaryaSim();
 
     // 3. Module Switcher
     const modBtns = Array.from(document.querySelectorAll('.p3-mod-btn'));
