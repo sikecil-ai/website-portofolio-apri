@@ -3,23 +3,28 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout seo={{ title: '404 - Halaman Tidak Ditemukan | INKARSA - Kang Apri', noindex: true }}>
-  <div class="min-h-[70vh] flex items-center justify-center px-4 py-20">
-    <div class="text-center max-w-md mx-auto glass-card p-8 sm:p-12 rounded-3xl border border-slate-200 dark:border-slate-800">
-      <div class="text-7xl font-extrabold text-brand-600 dark:text-brand-400 mb-4 font-mono">
+  <div class="min-h-[75vh] flex items-center justify-center px-4 py-24 bg-[#F7FAFC] dark:bg-[#070B14] transition-colors">
+    <div class="text-center max-w-md mx-auto bg-white dark:bg-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#E1F2F8] dark:bg-[#00576C]/30 text-[#00576C] dark:text-[#6EE7B7] text-xs font-bold uppercase tracking-wider mb-4">
+        INKARSA · 404
+      </div>
+      <div class="text-7xl font-serif-editorial italic text-[#00576C] dark:text-[#6EE7B7] mb-3 leading-none">
         404
       </div>
-      <h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+      <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
         Halaman Tidak Ditemukan
       </h1>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
         Maaf, halaman yang Anda tuju tidak tersedia atau telah dipindahkan.
       </p>
-      <a href="/" class="btn-primary">
-        <span>Kembali ke Beranda</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-        </svg>
-      </a>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="/" class="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[#00576C] hover:bg-[#004455] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors">
+          <span>← Kembali ke Beranda</span>
+        </a>
+        <a href="/produk" class="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-[#00576C]/50 font-semibold text-sm inline-flex items-center justify-center transition-colors">
+          <span>Lihat 21 Produk</span>
+        </a>
+      </div>
     </div>
   </div>
 </Layout>
