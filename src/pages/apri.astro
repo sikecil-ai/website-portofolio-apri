@@ -46,6 +46,10 @@ const threeChapters = [
       'Pola yang sama melahirkan Si Paling Rekap (dari keinginan mengolah data lomba secara akurat agar tim sendiri tahu kelebihan dan kekurangannya, sekaligus menyukseskan Kejurcab FORBASI Kota Cimahi) serta aplikasi pembukuan Iuran & Pelantikan 43 yang terinspirasi dari pengalaman dompet digital seperti ShopeePay dan DANA: begitu data masuk, struk atau kuitansi langsung siap cetak tanpa selisih.',
     ],
     tags: ['KOMANDO', 'Si Paling Rekap', 'Iuran & Pelantikan 43', 'MAN & SMPN 3 Cimahi'],
+    photo: '/images/apri/apri-05.jpg',
+    photoAlt: 'Kang Apri mengenakan topi Paskibra SMP Negeri 3 Cimahi mendampingi anggota pada momen pelantikan',
+    photoCaption: 'Momen pelantikan Paskibra SMP Negeri 3 Cimahi: mendampingi proses tumbuh anggota dari dekat.',
+    photoPos: 'object-[50%_25%]',
   },
   {
     step: 'BABAK 02 · CRM SOFTWARE HOUSE -> DAPUR MEGUMI HOTPLATE',
@@ -59,6 +63,10 @@ const threeChapters = [
       'Di fase ini juga keyakinan tentang Zero Server Cost (Rp 0/bulan) menguat. Bagi saya, teknologi yang semakin canggih seharusnya semakin murah dan bisa diakses siapa saja. Ketika menyadari Google sudah menyiapkan infrastruktur tangguh lewat Google Sheets dan Google Apps Script tanpa biaya sewa server bulanan, tidak ada alasan untuk membebani sekolah dan UMKM dengan tagihan langganan mahal. Selama dipakai untuk kebaikan, infrastruktur itu layak dimanfaatkan semaksimal mungkin.',
     ],
     tags: ['CRM Software House', 'Megumi Hotplate Cimahi', 'Si Paling Kasir', 'Zero Server Cost Rp 0'],
+    photo: '/images/apri/apri-06.jpg',
+    photoAlt: 'Kang Apri di balik konter kedai Megumi Hotplate Cimahi melayani pelanggan',
+    photoCaption: 'Operasional nyata di balik konter Megumi Hotplate Cimahi tempat Si Paling Kasir diuji setiap hari.',
+    photoPos: 'object-[50%_45%]',
   },
   {
     step: 'BABAK 03 · LAHIRNYA INKARSA',
@@ -72,6 +80,41 @@ const threeChapters = [
       'Membangun karya yang benar-benar terpakai di lapangan tidak mungkin selesai dalam sehari dua hari. INKARSA adalah komitmen jangka panjang agar sekolah, organisasi, dan pelaku usaha di Cimahi maupun seluruh Indonesia bisa memiliki sistem digital yang rapi, mandiri, dan memberi manfaat nyata.',
     ],
     tags: ['INKARSA', 'Filosofi Ki Hadjar Dewantara', 'Debater AREL Workflow', '21 Produk Live'],
+    photo: '/images/apri/apri-08.jpg',
+    photoAlt: 'Kang Apri bersama siswa-siswi berdiskusi langsung di depan laptop ThinkPad di ruang kelas',
+    photoCaption: 'Kolaborasi langsung bersama siswa di ruang kelas: menjembatani dunia pendidikan dan rekayasa aplikasi.',
+    photoPos: 'object-[50%_30%]',
+  },
+];
+
+const fieldGallery = [
+  {
+    src: '/images/apri/apri-04.jpg',
+    alt: 'Kang Apri berbatik bersama jajaran anggota Paskibra di lingkungan sekolah',
+    title: 'Kebersamaan Pembinaan Paskibra',
+    caption: 'Berdiri di tengah pasukan dan siswa binaan dalam kegiatan resmi sekolah di Kota Cimahi.',
+    pos: 'object-[50%_32%]',
+  },
+  {
+    src: '/images/apri/apri-07.jpg',
+    alt: 'Kang Apri bersama tim di balik booth Be Nice Coffee',
+    title: 'Kolaborasi Lapangan & UMKM',
+    caption: 'Berbagi energi operasional bersama tim di balik booth Be Nice Coffee.',
+    pos: 'object-[50%_42%]',
+  },
+  {
+    src: '/images/apri/apri-03.jpg',
+    alt: 'Momen apresiasi hangat Kang Apri bersama siswa di koridor sekolah',
+    title: 'Momen Apresiasi di Sekolah',
+    caption: 'Kehangatan hubungan antara pembina dan siswa yang jadi bahan bakar utama pengabdian.',
+    pos: 'object-[50%_38%]',
+  },
+  {
+    src: '/images/apri/apri-02.jpg',
+    alt: 'Kang Apri bersama siswa dan alumni di depan gedung MAN Kota Cimahi',
+    title: 'Jejak Nyata di MAN Kota Cimahi',
+    caption: 'Bersama generasi muda di MAN Kota Cimahi, lokasi implementasi aktif KOMANDO dan G-7KAIH.',
+    pos: 'object-[50%_88%]',
   },
 ];
 
@@ -131,6 +174,7 @@ const seoProps = {
   title: 'Mengenal Kang Apri (M. Apriyanto Wijaya, S.Tr.) | Founder INKARSA',
   description:
     'Cerita 3 babak M. Apriyanto Wijaya, S.Tr. (Kang Apri): 17 tahun membina Paskibra, dari CRM software house ke Megumi Hotplate, hingga mendirikan INKARSA di Kota Cimahi.',
+  image: '/images/apri/apri-08.jpg',
   canonicalURL,
   type: 'profile' as const,
   extraSchemas: [personSchema],
@@ -200,14 +244,16 @@ const seoProps = {
             </div>
           </div>
 
-          <div class="md:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-[#F1F6F8] dark:bg-slate-950/70 border border-[#D3DFE4] dark:border-slate-800">
-            <img
-              src="/images/avatar.svg"
-              alt="M. Apriyanto Wijaya (Kang Apri)"
-              width="96"
-              height="96"
-              class="w-24 h-24 rounded-full border-2 border-[#00576C]/40 dark:border-cyan-500/40 bg-white dark:bg-slate-900 p-1 mb-3 shadow-sm"
-            />
+          <div class="md:col-span-4 flex flex-col items-center text-center p-4 rounded-2xl bg-[#F1F6F8] dark:bg-slate-950/70 border border-[#D3DFE4] dark:border-slate-800">
+            <div class="w-full aspect-[4/5] rounded-xl overflow-hidden border border-[#D3DFE4] dark:border-slate-800 bg-slate-900 mb-3.5 shadow-sm">
+              <img
+                src="/images/apri/apri-01.jpg"
+                alt="Potret M. Apriyanto Wijaya, S.Tr. (Kang Apri), Founder INKARSA"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-[50%_78%]"
+              />
+            </div>
             <div class="text-sm font-extrabold text-[#141D21] dark:text-white">Kang Apri</div>
             <div class="text-xs font-semibold text-[#00576C] dark:text-cyan-400 mt-0.5">
               Zero Server Cost Architect
@@ -288,10 +334,26 @@ const seoProps = {
                 {ch.quote}
               </blockquote>
 
-              <div class="space-y-3.5 text-sm sm:text-[15px] text-[#435056] dark:text-slate-300 leading-relaxed">
-                {ch.paragraphs.map((p) => (
-                  <p>{p}</p>
-                ))}
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3.5 text-sm sm:text-[15px] text-[#435056] dark:text-slate-300 leading-relaxed">
+                  {ch.paragraphs.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+                <figure class="lg:col-span-5 rounded-2xl overflow-hidden border border-[#D3DFE4] dark:border-slate-800 bg-[#F7FAFC] dark:bg-slate-950 shadow-sm">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={ch.photo}
+                      alt={ch.photoAlt}
+                      loading="lazy"
+                      decoding="async"
+                      class={`w-full h-full object-cover ${ch.photoPos} hover:scale-[1.03] transition-transform duration-500`}
+                    />
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-[#435056] dark:text-slate-400 leading-relaxed border-t border-[#D3DFE4] dark:border-slate-800">
+                    {ch.photoCaption}
+                  </figcaption>
+                </figure>
               </div>
 
               <div class="flex flex-wrap gap-2 pt-3 border-t border-[#D3DFE4] dark:border-slate-800">
@@ -302,6 +364,45 @@ const seoProps = {
                 ))}
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Galeri Dokumentasi Lapangan Asli -->
+      <section class="space-y-5">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#00576C] dark:text-cyan-400">
+            Dokumentasi Lapangan Asli
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141D21] dark:text-white mt-1 leading-tight">
+            Potret Keseharian di{' '}
+            <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-300">
+              Sekolah, Organisasi &amp; UMKM
+            </span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {fieldGallery.map((item) => (
+            <figure class="group rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 shadow-sm flex flex-col">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-slate-900">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class={`w-full h-full object-cover ${item.pos} group-hover:scale-105 transition-transform duration-500`}
+                />
+              </div>
+              <figcaption class="p-4 flex-1 flex flex-col justify-between gap-1.5">
+                <div class="text-xs font-extrabold text-[#141D21] dark:text-white">
+                  {item.title}
+                </div>
+                <p class="text-[11px] text-[#435056] dark:text-slate-400 leading-relaxed">
+                  {item.caption}
+                </p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
