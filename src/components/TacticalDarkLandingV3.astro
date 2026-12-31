@@ -166,16 +166,29 @@ const heroMeta = isKomando
             </a>
           )}
 
-          <a
-            href="#simulasi"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
-          >
-            <span>Simulasi Interaktif</span>
-          </a>
+          {project.trailerVideoUrl ? (
+            <button
+              type="button"
+              id="td-open-trailer-btn"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              <span>▶ Trailer 30 Detik</span>
+            </button>
+          ) : (
+            <a
+              href="#simulasi"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 td-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
+            >
+              <span>Simulasi Interaktif</span>
+            </a>
+          )}
         </div>
 
         <!-- Secondary Utility Links -->
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 dark:border-slate-800 pt-4 text-xs">
+          {project.trailerVideoUrl && (
+            <a href="#simulasi" class="td-label font-semibold text-cyan-700 dark:text-cyan-300 hover:underline">Simulasi Interaktif</a>
+          )}
           <a href="#harga" class="td-label font-semibold text-cyan-700 dark:text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
           {guideDocUrl && (
             <a
@@ -936,6 +949,63 @@ const heroMeta = isKomando
   )}
 </div>
 
+<!-- MODAL TRAILER 30 DETIK -->
+{project.trailerVideoUrl && (
+  <div
+    id="td-trailer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="td-trailer-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+  >
+    <div class="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 p-4 sm:p-6 shadow-2xl">
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="td-trailer-title" class="td-headline text-base sm:text-lg font-bold text-[#141D21] dark:text-white">
+            Trailer 30 Detik · {isKomando ? 'Produk KOMANDO Paskibra' : project.title}
+          </h3>
+          <p class="td-body text-xs text-[#435056] dark:text-slate-300">
+            Alur absensi lapangan HP, Command Cockpit 11 modul, hingga cetak SPJ PDF A4 dalam 5 menit
+          </p>
+        </div>
+        <button
+          type="button"
+          id="td-close-trailer-btn"
+          aria-label="Tutup modal trailer"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D3DFE4] dark:border-slate-700 text-[#435056] dark:text-slate-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 cursor-pointer font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-[#D3DFE4] dark:border-slate-800">
+        <video
+          id="td-trailer-video"
+          poster={project.heroDesktopImage || '/images/screenshots/komando/komando-desktop-cockpit.png'}
+          controls
+          playsinline
+          preload="auto"
+          class="w-full h-full object-contain"
+        >
+          <source src={project.trailerVideoUrl} type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span class="td-body text-xs text-[#435056] dark:text-slate-300">Tertarik uji coba langsung untuk satuan Anda?</span>
+        <a
+          href={waClosingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-[#00576C] px-5 py-2 td-label text-xs font-bold text-white hover:bg-[#06718B] transition-colors"
+        >
+          Jadwalkan Demo WA
+        </a>
+      </div>
+    </div>
+  </div>
+)}
+
 <!-- FULLSCREEN SCROLLABLE LIGHTBOX (FIT + 100% ZOOM) -->
 <div id="td-lightbox" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md p-3 sm:p-5 text-white">
   <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800 shrink-0">
@@ -1295,6 +1365,53 @@ const heroMeta = isKomando
         if (e.key === 'Escape') closeLb();
         if (e.key === 'ArrowLeft') updateLb(currentIdx - 1);
         if (e.key === 'ArrowRight') updateLb(currentIdx + 1);
+      });
+    }
+
+    // 5. Trailer 30 Detik Modal
+    const trailerModal = document.getElementById('td-trailer-modal');
+    const trailerVideo = document.getElementById('td-trailer-video');
+    const openTrailerBtn = document.getElementById('td-open-trailer-btn');
+    const closeTrailerBtn = document.getElementById('td-close-trailer-btn');
+
+    function closeTrailer() {
+      if (!trailerModal) return;
+      trailerModal.classList.add('hidden');
+      trailerModal.classList.remove('flex');
+      if (trailerVideo && typeof trailerVideo.pause === 'function') trailerVideo.pause();
+      document.body.style.overflow = '';
+    }
+    if (openTrailerBtn && trailerModal && openTrailerBtn.dataset.bound !== '1') {
+      openTrailerBtn.dataset.bound = '1';
+      openTrailerBtn.addEventListener('click', () => {
+        trailerModal.classList.remove('hidden');
+        trailerModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (trailerVideo) {
+          if (trailerVideo.readyState === 0) trailerVideo.load();
+          trailerVideo.currentTime = 0;
+          trailerVideo.muted = false;
+          const p = trailerVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              trailerVideo.muted = true;
+              trailerVideo.play().catch(() => {});
+            });
+          }
+        }
+      });
+    }
+    if (closeTrailerBtn && closeTrailerBtn.dataset.bound !== '1') {
+      closeTrailerBtn.dataset.bound = '1';
+      closeTrailerBtn.addEventListener('click', closeTrailer);
+    }
+    if (trailerModal && trailerModal.dataset.bound !== '1') {
+      trailerModal.dataset.bound = '1';
+      trailerModal.addEventListener('click', (e) => {
+        if (e.target === trailerModal) closeTrailer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !trailerModal.classList.contains('hidden')) closeTrailer();
       });
     }
   }

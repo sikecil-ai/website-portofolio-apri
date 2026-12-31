@@ -18,6 +18,7 @@ export const projects: Project[] = [
     reviewCount: '147 Anggota & Purna',
     developer: 'M. Apriyanto Wijaya (Kang Apri)',
     verifiedBadge: 'Terverifikasi di 3 Satuan: MAN Kota Cimahi, SMPN 3 Cimahi & SMK SGC',
+    trailerVideoUrl: '/videos/01-komando-trailer-30s.mp4',
     demoUrl: 'https://sites.google.com/view/1-komando',
     repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
     articleSlug: 'kisah-komando-sistem-manajemen-paskibra',
