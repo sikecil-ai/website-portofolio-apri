@@ -245,3 +245,111 @@
     animation: none !important;
   }
 }
+
+/* =========================================================================
+   [DNA-11] INKARSA MOTION ENGINE v1.0 (UNIVERSAL DROP-IN CSS)
+   Compositor-only (transform/opacity) | Enter 150-250ms ease-out | Exit 140ms ease-in
+   Kompatibel: GAS HTML, Capacitor APK, Astro, Next.js, Static HTML
+   ========================================================================= */
+:root {
+  --ink-dur-micro: 150ms;
+  --ink-dur-enter: 210ms;
+  --ink-dur-exit: 140ms;
+  --ink-dur-sheet: 240ms;
+  --ink-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ink-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tabular Nums wajib agar Rolling Numbers & KPI stabil tanpa geser horizontal */
+.ink-num, .num, .stat-num, .kpi-val, [data-roll-num] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1. Enter & Exit Keyframes (Exit lebih cepat ~33% dari Enter) */
+@keyframes inkFadeIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes inkSlideUp { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes inkExitFade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes inkExitSheet { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes inkToastIn { from { transform: translate3d(24px, -8px, 0) scale(0.96); opacity: 0; } to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } }
+@keyframes inkToastOut { from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } to { transform: translate3d(28px, 0, 0) scale(0.96); opacity: 0; } }
+@keyframes inkStaggerIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes inkMorphPop { 0% { transform: scale(0.96); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+@keyframes inkMorphShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes inkPillPop { from { transform: scaleX(0.2); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes inkSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.ink-fade-in { animation: inkFadeIn var(--ink-dur-enter) var(--ink-ease-out) both; }
+.ink-modal-exit { animation: inkExitFade var(--ink-dur-exit) var(--ink-ease-in) forwards !important; pointer-events: none !important; }
+.ink-sheet-exit { animation: inkExitSheet var(--ink-dur-exit) var(--ink-ease-in) forwards !important; pointer-events: none !important; }
+.ink-toast-exit { animation: inkToastOut var(--ink-dur-exit) var(--ink-ease-in) forwards !important; }
+
+/* 2. Stagger List (35ms per item, cap max 9 item = ~315ms total) */
+.ink-stagger, .stagger-item {
+  opacity: 0;
+  animation: inkStaggerIn var(--ink-dur-enter) var(--ink-ease-out) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 9) * 35ms);
+}
+
+/* 3. Morph Button (idle -> loading -> success / error) */
+.ink-morph-btn {
+  transition: transform var(--ink-dur-micro) var(--ink-ease-out), background-color 180ms var(--ink-ease-out), border-color 180ms var(--ink-ease-out), opacity var(--ink-dur-micro) var(--ink-ease-out);
+}
+.ink-morph-btn[data-morph="loading"] { opacity: 0.92; transform: scale(0.985); pointer-events: none; }
+.ink-morph-btn[data-morph="success"] {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+  animation: inkMorphPop 220ms var(--ink-ease-spring);
+}
+.ink-morph-btn[data-morph="error"] {
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border-color: #fda4af !important;
+  animation: inkMorphShake 240ms var(--ink-ease-out);
+}
+.ink-spinner-inline {
+  display: inline-block; width: 15px; height: 15px;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: inkSpin 0.7s linear infinite; vertical-align: middle;
+}
+
+/* 4. Spring Tap, Nav Pill, & Swipe Bottom Sheet */
+button[onclick], [role="button"], .ink-spring-tap {
+  transition-timing-function: var(--ink-ease-spring);
+}
+.ink-spring-tap {
+  transition: transform 220ms var(--ink-ease-spring), background-color 160ms var(--ink-ease-out), border-color 160ms var(--ink-ease-out);
+}
+.ink-spring-tap:active { transform: scale(0.95); }
+.ink-nav-pill {
+  width: 18px; height: 3px; border-radius: 9999px; margin-top: 2px;
+  animation: inkPillPop 240ms var(--ink-ease-spring) both;
+}
+.ink-sheet-dragging { transition: none !important; will-change: transform; }
+.ink-sheet-snap { transition: transform 280ms var(--ink-ease-spring) !important; }
+
+/* 5. Grid Accordion (Smooth 0fr -> 1fr) */
+.ink-accordion { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms var(--ink-ease-out); }
+.ink-accordion.open { grid-template-rows: 1fr; }
+.ink-accordion > div { overflow: hidden; }
+
+/* 6. Reduced Motion (Wajib: gerak besar diganti cross-fade 120ms) */
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important; }
+  .ink-fade-in, .ink-stagger, .stagger-item, .fade-in, .toast {
+    animation: inkReducedIn 120ms ease-out both !important;
+    animation-delay: 0ms !important;
+  }
+  .ink-modal-exit, .ink-sheet-exit, .ink-toast-exit {
+    animation: inkExitFade 100ms ease-in forwards !important;
+  }
+  .ink-spring-tap:active, .ink-nav-pill,
+  .ink-morph-btn[data-morph="loading"],
+  .ink-morph-btn[data-morph="success"],
+  .ink-morph-btn[data-morph="error"] {
+    transform: none !important;
+    animation: none !important;
+  }
+  @keyframes inkReducedIn { from { opacity: 0; } to { opacity: 1; } }
+}
