@@ -97,7 +97,7 @@ const heroMeta: HeroMetaConfig = isIuran
           'Input penjualan cepat langsung dari HP kasir, hitung HPP resep bumbu dan laba bersih otomatis setiap malam, serta pantau stok bahan dan grafik Looker Studio tanpa biaya sewa POS bulanan.',
         primaryCta: 'Jadwalkan Demo Kasir',
         secondaryCta: 'Buka Portal Live',
-        heroImg: '/images/heroes/hero-rekap-person.png',
+        heroImg: '/images/heroes/hero-kasir-fnb.png',
         heroAlt: 'Pemilik usaha kuliner menggunakan sistem kasir smartphone Si Paling Kasir',
         trust: [
           { val: 'Rp 0', title: 'Biaya Sewa POS', desc: 'Bebas tagihan bulanan aplikasi kasir karena berjalan di Google Workspace usaha.' },
@@ -708,16 +708,29 @@ const secondaryExternal = secondaryHref.startsWith('http');
             <span>{activeHeroMeta.secondaryCta}</span>
           </a>
 
-          <a
-            href="#simulasi"
-            class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 p3-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
-          >
-            <span>Simulasi Interaktif</span>
-          </a>
+          {project.trailerVideoUrl ? (
+            <button
+              type="button"
+              id="p3-open-trailer-btn"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 p3-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              <span>▶ Trailer 30 Detik</span>
+            </button>
+          ) : (
+            <a
+              href="#simulasi"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full border border-[#D3DFE4] dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 p3-label text-sm font-semibold text-[#00576C] dark:text-cyan-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 transition-colors"
+            >
+              <span>Simulasi Interaktif</span>
+            </a>
+          )}
         </div>
 
         <!-- Secondary Utility Links -->
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D3DFE4] dark:border-slate-800 pt-4 text-xs">
+          {project.trailerVideoUrl && (
+            <a href="#simulasi" class="p3-label font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">Simulasi Interaktif</a>
+          )}
           <a href="#harga" class="p3-label font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">Harga &amp; Onboarding</a>
           {project.articleSlug && (
             <a href={`/artikel/${project.articleSlug}`} class="p3-label font-semibold text-[#00576C] dark:text-cyan-300 hover:underline">
@@ -2148,6 +2161,63 @@ const secondaryExternal = secondaryHref.startsWith('http');
   </div>
 </div>
 
+<!-- MODAL TRAILER 30 DETIK -->
+{project.trailerVideoUrl && (
+  <div
+    id="p3-trailer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="p3-trailer-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+  >
+    <div class="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-[#D3DFE4] dark:border-slate-800 p-4 sm:p-6 shadow-2xl">
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="p3-trailer-title" class="p3-headline text-base sm:text-lg font-bold text-[#141D21] dark:text-white">
+            Trailer 30 Detik · {(project.title.split(':')[0] || project.title).trim()}
+          </h3>
+          <p class="p3-body text-xs text-[#435056] dark:text-slate-300">
+            {project.tagline}
+          </p>
+        </div>
+        <button
+          type="button"
+          id="p3-close-trailer-btn"
+          aria-label="Tutup modal trailer"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D3DFE4] dark:border-slate-700 text-[#435056] dark:text-slate-300 hover:bg-[#F1F6F8] dark:hover:bg-slate-800 cursor-pointer font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-[#D3DFE4] dark:border-slate-800">
+        <video
+          id="p3-trailer-video"
+          poster={project.heroDesktopImage || project.image}
+          controls
+          playsinline
+          preload="auto"
+          class="w-full h-full object-contain"
+        >
+          <source src={project.trailerVideoUrl} type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span class="p3-body text-xs text-[#435056] dark:text-slate-300">Tertarik uji coba langsung untuk bisnis Anda?</span>
+        <a
+          href={waClosingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-[#00576C] px-5 py-2 p3-label text-xs font-bold text-white hover:bg-[#06718B] transition-colors"
+        >
+          Jadwalkan Demo WA
+        </a>
+      </div>
+    </div>
+  </div>
+)}
+
 <script is:inline>
   function initProductLandingV3() {
     // 1. Radial Observer
@@ -3149,6 +3219,53 @@ const secondaryExternal = secondaryHref.startsWith('http');
         if (e.key === 'Escape') closeLb();
         if (e.key === 'ArrowLeft') updateLb(currentIdx - 1);
         if (e.key === 'ArrowRight') updateLb(currentIdx + 1);
+      });
+    }
+
+    // 5. Trailer 30 Detik Modal
+    const trailerModal = document.getElementById('p3-trailer-modal');
+    const trailerVideo = document.getElementById('p3-trailer-video');
+    const openTrailerBtn = document.getElementById('p3-open-trailer-btn');
+    const closeTrailerBtn = document.getElementById('p3-close-trailer-btn');
+
+    function closeTrailer() {
+      if (!trailerModal) return;
+      trailerModal.classList.add('hidden');
+      trailerModal.classList.remove('flex');
+      if (trailerVideo && typeof trailerVideo.pause === 'function') trailerVideo.pause();
+      document.body.style.overflow = '';
+    }
+    if (openTrailerBtn && trailerModal && openTrailerBtn.dataset.bound !== '1') {
+      openTrailerBtn.dataset.bound = '1';
+      openTrailerBtn.addEventListener('click', () => {
+        trailerModal.classList.remove('hidden');
+        trailerModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (trailerVideo) {
+          if (trailerVideo.readyState === 0) trailerVideo.load();
+          trailerVideo.currentTime = 0;
+          trailerVideo.muted = false;
+          const p = trailerVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              trailerVideo.muted = true;
+              trailerVideo.play().catch(() => {});
+            });
+          }
+        }
+      });
+    }
+    if (closeTrailerBtn && closeTrailerBtn.dataset.bound !== '1') {
+      closeTrailerBtn.dataset.bound = '1';
+      closeTrailerBtn.addEventListener('click', closeTrailer);
+    }
+    if (trailerModal && trailerModal.dataset.bound !== '1') {
+      trailerModal.dataset.bound = '1';
+      trailerModal.addEventListener('click', (e) => {
+        if (e.target === trailerModal) closeTrailer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !trailerModal.classList.contains('hidden')) closeTrailer();
       });
     }
   }

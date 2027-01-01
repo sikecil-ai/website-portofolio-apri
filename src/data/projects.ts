@@ -1233,6 +1233,7 @@ export const projects: Project[] = [
     image: '/images/og-si-paling-kasir.png',
     heroDesktopImage: '/images/og-si-paling-kasir.png',
     heroMobileImage: '/images/og-si-paling-kasir.png',
+    trailerVideoUrl: '/videos/si-paling-kasir-trailer-30s.mp4',
     demoUrl: 'https://sites.google.com/view/sipalingkasir',
     repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
     articleSlug: 'arsitektur-zero-server-cost-megumi-hotplate',
