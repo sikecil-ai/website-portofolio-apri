@@ -35,6 +35,8 @@ const isSalesman = project.slug === 'inkarsa-web-studio-salesman';
 const isTiktok = project.slug === 'tiktok-affiliate-ai-studio';
 const isIgHandsfree = project.slug === 'instagram-handsfree-automation';
 const isBeNice = project.slug === 'be-nice-check-in-shift-tracker-umkm';
+const isAiQc = project.slug === 'ai-pemindai-qc-visual-coqe';
+const isBasketPjkr = project.slug === 'basketball-rules-challenge-pjkr';
 
 interface HeroMetaConfig {
   eyebrow: string;
@@ -632,6 +634,70 @@ const beNiceHeroMeta: HeroMetaConfig = {
   ],
 };
 
+const aiQcHeroMeta: HeroMetaConfig = {
+  eyebrow: 'INKARSA COQE · Python FastAPI + Computer Vision + SQLite',
+  titleStart: 'AI Pemindai QC Visual',
+  titleItalic: '7 Kelas OK/NG',
+  titleEnd: '& Grid 12 Zona',
+  subtitle:
+    'Inspeksi kualitas visual industri real-time dari foto, video, hingga live camera stream. Klasifikasi otomatis 7 kelas OK/NG, pemetaan cacat pada Grid 3x4 (A1-C4), dan arsip audit SQLite + CSV di server lokal.',
+  primaryCta: 'Audit Kebutuhan QC (WA)',
+  secondaryCta: 'Lihat Modul Sistem',
+  heroImg: '/images/heroes/hero-ai-qc.png',
+  heroAlt: 'Engineer Quality Control industri menggunakan sistem AI Pemindai QC INKARSA COQE',
+  trust: [
+    { val: '7 Kelas', title: 'Deteksi OK / NG', desc: 'Membedakan OK Good & Crack Mark dari NG Over Burn, Crack, Chipping & Broken.' },
+    { val: '12 Zona', title: 'Pemetaan Grid A1-C4', desc: 'Menandai titik lokasi defect pada grid 3x4 untuk mempercepat evaluasi produksi.' },
+    { val: 'SQLite', title: 'Arsip & Ekspor CSV', desc: 'Semua riwayat scan, defect rate, dan waktu proses tercatat rapi siap audit.' },
+    { val: 'Lokal', title: 'FastAPI Edge Ready', desc: 'Berjalan di PC/server lokal pabrik tanpa biaya API per frame yang membengkak.' },
+  ],
+  storyBadge: 'Arsitektur Computer Vision · INKARSA COQE v1',
+  storyHeadline: 'Membantu Tim QC Mendeteksi Cacat Visual Lebih Cepat & Konsisten',
+  storyBody:
+    'Inspeksi visual manual ratusan hingga ribuan unit produk per shift sangat rentan kelelahan mata dan standar yang berubah-ubah. INKARSA COQE menggabungkan backend Python FastAPI dengan model Computer Vision 7 kelas OK/NG serta pemetaan Grid 12 zona agar setiap cacat tercatat objektif di database SQLite.',
+  honestLimit:
+    'Optimal untuk inspeksi visual produk dengan pencahayaan dan sudut kamera yang konsisten di meja QC atau konveyor lokal. Akurasi bergantung pada kualitas dataset sampel OK/NG yang digunakan saat pelatihan model.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 3.500.000',
+  priceSub: catalogItem?.priceNote || 'Custom Model Deteksi Defect & Setup Lokal/Edge',
+  priceBullets: [
+    'Pelatihan model Computer Vision custom sesuai kelas defect produk Anda',
+    'Instalasi dashboard web FastAPI + pemetaan Grid 12 zona & database SQLite/CSV',
+    'Kalibrasi confidence threshold & panduan operasional untuk tim QC',
+  ],
+};
+
+const basketPjkrHeroMeta: HeroMetaConfig = {
+  eyebrow: 'Media Pembelajaran Interaktif PJKR · Rujukan FIBA Official Rules',
+  titleStart: 'Web Edukasi Olahraga',
+  titleItalic: '7 Modul Interaktif',
+  titleEnd: '& Kuis 12 Skenario',
+  subtitle:
+    'Media pembelajaran bola basket berbasis skenario wasit nyata (F1 sampai F7) dengan 12 soal kasus rujukan resmi FIBA Official Basketball Rules, pembahasan instan, dan desain mobile-first tanpa login.',
+  primaryCta: 'Pesan Web Edukasi Custom',
+  secondaryCta: 'Lihat Modul F1-F7',
+  heroImg: '/images/heroes/hero-basket-pjkr.png',
+  heroAlt: 'Pengajar PJKR tersenyum membawa bola basket untuk media pembelajaran interaktif Basketball Rules Challenge',
+  trust: [
+    { val: '7 Modul', title: 'Alur F1 sampai F7', desc: 'Mulai beranda, keselamatan, ringkasan aturan, kuis, refleksi, drill hingga rujukan.' },
+    { val: '12 Soal', title: 'Skenario Wasit FIBA', desc: 'Latihan keputusan Violation & Foul lengkap nomor pasal resmi FIBA.' },
+    { val: '0 Login', title: 'Akses Instan HP', desc: 'Siswa langsung membuka materi dan kuis tanpa daftar akun atau lupa password.' },
+    { val: 'Rp 0', title: 'Static Hosting', desc: 'Ringan dibuka di kelas/lapangan tanpa biaya sewa server bulanan.' },
+  ],
+  storyBadge: 'Media Pembelajaran Digital · PJKR & Pendidikan Olahraga',
+  storyHeadline: 'Menghidupkan Peraturan Bola Basket Jadi Simulasi Wasit Interaktif',
+  storyBody:
+    'Memahami perbedaan Traveling, Carrying, 3-Second, hingga Charging Foul sering sulit jika hanya dibaca dari teks panjang. Basketball Rules Challenge mengemas materi PJKR ke dalam 7 layar interaktif mobile-first dengan kuis skenario lapangan yang langsung memberi umpan balik pasal resmi FIBA.',
+  honestLimit:
+    'Dirancang sebagai media pembelajaran statis ringan tanpa database akun siswa (skor dievaluasi langsung di layar perangkat). Jika dibutuhkan rekap nilai ratusan siswa otomatis ke spreadsheet guru, bisa diintegrasikan dengan modul Google Sheets.',
+  priceMain: catalogItem?.priceLabel || 'Mulai Rp 750.000',
+  priceSub: catalogItem?.priceNote || 'Custom Media Pembelajaran Interaktif Sekolah/Kampus',
+  priceBullets: [
+    'Perancangan web interaktif 7 modul responsif sesuai silabus atau tema skripsi Anda',
+    'Bank soal kuis skenario + pembahasan rujukan otomatis & tampilan hasil refleksi',
+    'Deploy link publik siap pakai di kelas, lapangan, maupun sidang tugas akhir',
+  ],
+};
+
 const activeHeroMeta = isTahfidz
   ? tahfidzHeroMeta
   : isTrah
@@ -662,10 +728,16 @@ const activeHeroMeta = isTahfidz
                             ? igHandsfreeHeroMeta
                             : isBeNice
                               ? beNiceHeroMeta
-                              : heroMeta;
+                              : isAiQc
+                                ? aiQcHeroMeta
+                                : isBasketPjkr
+                                  ? basketPjkrHeroMeta
+                                  : heroMeta;
 
 const secondaryHref = (isIgHandsfree || isBeNice)
   ? '#simulasi'
+  : (isAiQc || isBasketPjkr)
+    ? '#modul'
   : (isThreads || isTahfidz || isTrah || isKarya || isRobot || isNoviar || isApex || isFaceless || isStickman || isTacRun || isKantorHub || isTiktok)
     ? (project.articleSlug ? `/artikel/${project.articleSlug}` : '#modul')
     : (project.demoUrl || '#simulasi');
