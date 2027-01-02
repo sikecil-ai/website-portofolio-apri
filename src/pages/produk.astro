@@ -29,6 +29,8 @@ const funnels: ('Semua' | FunnelType)[] = [
 ];
 
 const liveLandingCount = PRODUCT_CATALOG.filter((p) => p.isDedicatedPage).length;
+const totalProducts = PRODUCT_CATALOG.length;
+const maxProductCode = PRODUCT_CATALOG[PRODUCT_CATALOG.length - 1]?.code || '23';
 
 const PRODUCT_PREVIEW_MAP: Record<string, string> = {
   '00': '/images/screenshots/saas-portal-hub/saas-hub-desktop.png',
@@ -50,8 +52,9 @@ const PRODUCT_PREVIEW_MAP: Record<string, string> = {
   '16': '/images/screenshots/kantor-hub-ai/kantor-hub-desktop.png',
   '17': '/images/screenshots/salesman-cibeber/salesman-desktop.png',
   '18': '/images/screenshots/tiktok-studio/tiktok-desktop.png',
-  '19': '/images/og-si-paling-kasir.png',
-  '20': '/images/og-vibecoding.png',
+  '19': '/images/og-vibecoding.png',
+  '22': '/images/og-si-paling-kasir.png',
+  '23': '/images/apri/apri-07.jpg',
 };
 
 function resolvePrimaryHref(item: CatalogProduct): { href: string; label: string; external: boolean } {
@@ -72,7 +75,7 @@ function resolvePrimaryHref(item: CatalogProduct): { href: string; label: string
 }
 
 function buildFunnelHref(item: CatalogProduct): { href: string; external: boolean } {
-  if (item.code === '20' && item.funnel === 'Beli Langsung') {
+  if (item.code === '19' && item.funnel === 'Beli Langsung') {
     return { href: '/belajar', external: false };
   }
   const msgMap: Record<FunnelType, string> = {
@@ -93,16 +96,16 @@ const directorySchema = {
   '@type': 'CollectionPage',
   '@id': `${canonicalURL}/#webpage`,
   url: canonicalURL,
-  name: 'Direktori 21 Produk INKARSA (00-20) oleh Kang Apri',
+  name: `Direktori ${totalProducts} Produk INKARSA (00-${maxProductCode}) oleh Kang Apri`,
   description:
-    'Daftar isi lengkap 21 produk digital, aplikasi Android APK, SaaS sekolah, kasir UMKM, dan otomasi AI karya INKARSA lengkap dengan harga transparan.',
+    `Daftar isi lengkap ${totalProducts} produk digital, aplikasi Android APK, SaaS sekolah, kasir UMKM, dan otomasi AI karya INKARSA lengkap dengan harga transparan.`,
   inLanguage: 'id-ID',
 };
 
 const seoProps = {
-  title: 'Direktori 21 Produk (00-20) | INKARSA - Kang Apri',
+  title: `Direktori ${totalProducts} Produk (00-${maxProductCode}) | INKARSA - Kang Apri`,
   description:
-    'Daftar isi 21 produk INKARSA bernomor 00 sampai 20: KOMANDO, G-7KAIH, Si Paling Rekap, Iuran 43, Kasir Megumi, hingga AI Studio dengan harga transparan.',
+    `Daftar isi ${totalProducts} produk INKARSA bernomor 00 sampai ${maxProductCode}: KOMANDO, G-7KAIH, Si Paling Rekap, Iuran 43, Si Paling Kasir v2, Be Nice Check-In, hingga AI Studio dengan harga transparan.`,
   canonicalURL,
   type: 'website' as const,
   extraSchemas: [directorySchema],
@@ -117,7 +120,7 @@ const seoProps = {
       <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
         <a href="/" class="hover:text-[#00576C] dark:hover:text-cyan-400 transition-colors">Beranda</a>
         <span>/</span>
-        <span class="text-slate-800 dark:text-slate-200 font-semibold">Direktori Produk (00-20)</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold">Direktori Produk (00-{maxProductCode})</span>
       </nav>
 
       <!-- Hero Directory Header -->
@@ -126,15 +129,15 @@ const seoProps = {
           <div class="max-w-3xl space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00576C]/10 dark:bg-cyan-950/70 border border-[#00576C]/20 dark:border-cyan-800 text-[#00576C] dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
               <span>📂</span>
-              <span>Direktori Produk Resmi · Kode 00 s.d. 20</span>
+              <span>Direktori Produk Resmi · Kode 00 s.d. {maxProductCode}</span>
             </div>
 
             <h1 class="type-h1">
-              Daftar Isi <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-400">21 Produk INKARSA</span>
+              Daftar Isi <span class="font-editorial-serif italic font-normal text-[#00576C] dark:text-cyan-400">{totalProducts} Produk INKARSA</span>
             </h1>
 
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Seluruh ekosistem karya <strong>Kang Apri &amp; INKARSA</strong> bernomor urut <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">00</code> sampai <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">20</code>. Cek kategori, harga transparan, dan jalur funnel masing-masing sebelum masuk ke halaman detail.
+              Seluruh ekosistem karya <strong>Kang Apri &amp; INKARSA</strong> bernomor urut <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">00</code> sampai <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{maxProductCode}</code>. Cek kategori, harga transparan, dan jalur funnel masing-masing sebelum masuk ke halaman detail.
             </p>
           </div>
 
