@@ -4340,6 +4340,7 @@ export const projects: Project[] = [
     image: '/images/apri/apri-07.jpg',
     heroDesktopImage: '/images/apri/apri-07.jpg',
     heroMobileImage: '/images/apri/apri-07.jpg',
+    trailerVideoUrl: '/videos/23-be-nice-check-in-trailer-30s.mp4',
     repoUrl: 'https://github.com/sikecil-ai/website-portofolio-apri',
     featured: true,
     date: '2026 - 2027',
